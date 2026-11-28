@@ -37,6 +37,9 @@ jobs:
           echo "APKTOOL=$PWD/$jar" >> $GITHUB_ENV
           echo "TOOLS=$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION" >> $GITHUB_ENV
 
+      - name: Run VAST Integration Tests (Tests 1-3)
+        run: python3 ${{ github.workspace }}/tools/test_vast_integration.py
+
       - name: Download ORIGINAL APK from Dropbox
         run: |
           mkdir -p .cache/base dist
