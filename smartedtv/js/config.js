@@ -11,7 +11,7 @@ window.SMARTEDTV_CONFIG = {
 
   /* Android APK — EXACT share link provided for this build (Dropbox, dl=0).
      Updated 2026-11-27: SMARTEDTV.apk (263 MB, /SMARTEDTV UNIVERSAL/).
-     Previous file was SMARTEDTV-atual.apk (adn9elzkjzxof741bbui2). */
+     Previous file was SMARTEDTV-atual.apk (adn9elzkjzxof741bbui). */
   apkShareUrl: "https://www.dropbox.com/scl/fi/ixfw289m0sibcyfyrxf9g/SMARTEDTV.apk?rlkey=z59708sngkysw0c1ntmmur6lv&st=okcfec6i&dl=0",
 
   /* Same Dropbox link in its direct-download form (Dropbox's documented
@@ -28,22 +28,22 @@ window.SMARTEDTV_CONFIG = {
   ],
   defaultPlan: "10min",
 
-  /* Advertising — VAST (Clickadilla, Spot #1508180). PRIORITY path.
+  /* Advertising — VAST (Clickadilla, Spot #1508180).
+     Works on both Android TV (Kodi Python player) and mobile (WebView JS player).
      The player fetches this tag, plays the creative as a pre-roll and
      fires impression/start/quartile/complete/error tracking. No-fill,
      network failure and timeout all fall back cleanly to the content
-     (see js/vast.js). */
+     (see js/vast.js and kodi-addon vast.py). */
   vastTagUrl: "https://vast.yomeno.xyz/vast?spot_id=1508180",
-  adTimeoutMs: 8000,
+  adTimeoutMs: 10000,
 
-  /* Advertising — AdMob (mobile). ISOLATED and DISABLED by flag.
-     Validation focus is 100% on the VAST path above; AdMob is only
-     activated in a later step, after VAST approval. See docs/ADMOB.md
-     and js/admob.js. IDs below are the real production IDs. */
+  /* Advertising — AdMob (mobile). DISABLED.
+     VAST Clickadilla is the active ad path on both TV and mobile.
+     AdMob will be re-evaluated after VAST is validated in production. */
   admob: {
     enabled: false,
-    appId: "ca-app-pub-2066014755407744~5076693043",
-    appOpenAdUnitId: "ca-app-pub-2066014755407744/4214378379",
-    interstitialAdUnitId: "ca-app-pub-2066014755407744/3572039686"
+    appId: "",
+    appOpenAdUnitId: "",
+    interstitialAdUnitId: ""
   }
 };

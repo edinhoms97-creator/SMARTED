@@ -1,4 +1,4 @@
-name: Build APK - VAST Fix Only (Preserve Original Skin/UI)
+name: Build APK - VAST ClickAdilla (TV + Mobile)
 
 on:
   workflow_dispatch: {}
@@ -51,31 +51,35 @@ jobs:
       - name: Decode APK
         run: java -Xmx2g -jar $APKTOOL d -f -s .cache/base/base.apk -o .cache/work/decoded
 
-      - name: Find HilltopAds URLs in original APK
+      - name: Inspect original addon structure
         run: |
-          cd .cache/work/decoded
-          echo "=== HilltopAds references in ORIGINAL APK ==="
-          grep -rli "hilltop" --include="*.py" --include="*.js" --include="*.html" --include="*.xml" --include="*.json" --include="*.txt" --include="*.py" --include="*.js" --include="*.html" --include="*.xml" --include="*.json" . 2>/dev/null | while read f; do
-            echo "  $f:"
-            grep -in "hilltop" "$f" | head -3
-          done
+          echo "=== Original script.smartedtv.welcome contents ==="
+          ls -la .cache/work/decoded/assets/addons/script.smartedtv.welcome/ 2>/dev/null || echo "  Directory not found at expected path"
+          echo ""
+          echo "=== Searching for vast.py in decoded APK ==="
+          find .cache/work/decoded -name "vast.py" -o -name "vast_player.py" 2>/dev/null
+          echo ""
+          echo "=== Original smartedtv/js contents ==="
+          ls -la .cache/work/decoded/assets/smartedtv/js/ 2>/dev/null || echo "  Not found"
+          echo ""
+          echo "=== Original VAST URLs before replacement ==="
+          grep -r "VAST_TAG\|vastTagUrl\|hilltop" --include="*.py" --include="*.js" .cache/work/decoded/assets/addons/script.smartedtv.welcome/ .cache/work/decoded/assets/smartedtv/js/ 2>/dev/null | head -20
 
-      - name: Replace ONLY HilltopAds URLs with ClickAdilla
-        run: python3 ${{ github.workspace }}/tools/replace_vast_url.py .cache/work/decoded
-
-      - name: Verify replacement and skin/UI integrity
+      - name: Copy VAST implementation files (Python + JS)
         run: |
-          cd .cache/work/decoded
-          echo "=== After replacement ==="
-          python3 ${{ github.workspace }}/tools/check_hilltop.py .
+          echo "=== Replacing VAST client files (no skin/UI changes) ==="
+          python3 ${{ github.workspace }}/tools/copy_vast_files.py .cache/work/decoded
           echo ""
-          echo "ClickAdilla found in:"
-          grep -rli "vast.yomeno.xyz" --include="*.py" --include="*.js" . 2>/dev/null
-          echo ""
-          echo "Skin/UI file counts (preserved from original):"
-          echo "  Skin: $(find assets/addons/skin.estilo.personalizado -type f 2>/dev/null | wc -l) files"
-          echo "  Web UI: $(find assets/smartedtv -type f 2>/dev/null | wc -l) files"
-          echo "  Service: $(find assets/addons/service.smartedtv.startup -type f 2>/dev/null | wc -l) files"
+          echo "=== Verifying skin/UI preservation ==="
+          echo "Skin files: $(find .cache/work/decoded/assets/addons/skin.estilo.personalizado -type f 2>/dev/null | wc -l)"
+          echo "Web UI files (index.html preserved): $(ls -la .cache/work/decoded/assets/smartedtv/index.html 2>/dev/null | awk '{print $5}') bytes"
+          echo "Service addon: $(find .cache/work/decoded/assets/addons/service.smartedtv.startup -type f 2>/dev/null | wc -l) files (unchanged)"
+
+      - name: Replace any remaining HilltopAds URLs with ClickAdilla
+        run: |
+          echo "=== Replacing any residual HilltopAds URLs ==="
+          python3 ${{ github.workspace }}/tools/replace_vast_url.py .cache/work/decoded
+          python3 ${{ github.workspace }}/tools/check_hilltop.py .cache/work/decoded
 
       - name: Rebuild APK
         run: java -Xmx2g -jar $APKTOOL b .cache/work/decoded -o .cache/work/unsigned.apk
@@ -98,9 +102,16 @@ jobs:
         run: |
           $TOOLS/apksigner verify dist/SMARTEDTV-universal.apk
           echo "APK signature verified"
+          echo ""
+          echo "=== VAST URL in built APK ==="
+          unzip -p dist/SMARTEDTV-universal.apk assets/addons/script.smartedtv.welcome/vast.py | grep "VAST_TAG"
+          unzip -p dist/SMARTEDTV-universal.apk assets/smartedtv/js/config.js | grep "vastTagUrl"
+          echo ""
+          echo "=== AdMob status ==="
+          unzip -p dist/SMARTEDTV-universal.apk assets/smartedtv/js/config.js | grep "enabled"
+          echo ""
           echo "Size: $(stat -c%s dist/SMARTEDTV-universal.apk) bytes"
           echo "SHA256: $(sha256sum dist/SMARTEDTV-universal.apk | awk '{print $1}')"
-          echo "Original skin/UI/VIP/checkout/QR/navigation preserved"
 
       - name: Upload to Release
         run: gh release upload vast-fix-1508180 dist/SMARTEDTV-universal.apk --clobber
