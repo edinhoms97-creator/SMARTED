@@ -243,7 +243,7 @@ jobs:
           gh release download "$RELEASE_TAG" --pattern SMARTEDTV-universal.apk --dir .cache/android-validation
           if [[ "$RELEASE_TAG" == smarted-content-* ]]; then
             mkdir -p .cache/android-validation/upgrade-base
-            gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/android-validation/upgrade-base
+            gh release download smarted-original-ads-45996397116-1 --pattern SMARTEDTV-universal.apk --dir .cache/android-validation/upgrade-base
           fi
       - name: Testar payload estabilizado exato antes dos ciclos Android
         if: inputs.android_cycles
@@ -753,14 +753,14 @@ jobs:
         with:
           path: .cache/smartedtv-signing
           key: smartedtv-test-debug-key-v1
-      - name: Exact physically tested base and verification dependencies
+      - name: Exact user-restored 45996397116 base and verification dependencies
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           mkdir -p .cache/content-links/base
           exec > >(tee .cache/content-links/setup.log) 2>&1
-          gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-links/base
+          gh release download smarted-original-ads-45996397116-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-links/base
           python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
           npm ci --ignore-scripts --no-audit --no-fund
           npm run verify
