@@ -56,6 +56,18 @@ class Tests(unittest.TestCase):
         apk.require_universal(data)
         self.assertEqual(len(data["code_hashes"]), 3)
 
+    def test_kodi_arch_specific_dvdnav_names_are_equivalent(self):
+        path = self.archive(extras={"lib/armeabi-v7a/libdvdnav-arm.so": elf("armeabi-v7a"),
+                                    "lib/arm64-v8a/libdvdnav-aarch64.so": elf("arm64-v8a")})
+        apk.require_universal(apk.inspect_apk(path))
+        missing = self.archive(extras={"lib/armeabi-v7a/libdvdnav-arm.so": elf("armeabi-v7a")})
+        with self.assertRaisesRegex(ValueError, "library sets differ"):
+            apk.require_universal(apk.inspect_apk(missing))
+        wrong = self.archive(extras={"lib/armeabi-v7a/libdvdnav-arm.so": elf("armeabi-v7a"),
+                                     "lib/arm64-v8a/libdvdnav-aarch64.so": elf("armeabi-v7a")})
+        with self.assertRaisesRegex(ValueError, "architecture"):
+            apk.inspect_apk(wrong)
+
     def test_single_abi_cannot_be_renamed_universal(self):
         with self.assertRaisesRegex(ValueError, "NOT ARM-universal"):
             apk.require_universal(apk.inspect_apk(self.archive(("arm64-v8a",))))

@@ -128,8 +128,15 @@ def require_universal(inventory):
     require(all(abi in abis for abi in CONFIG["required_abis"]),
             "Base is NOT ARM-universal. Required: armeabi-v7a + arm64-v8a; found: "
             + ", ".join(sorted(abis)) + ". Supply a genuine multi-ABI base/native source; renaming is not a conversion.")
-    only_32 = sorted(set(abis["armeabi-v7a"]) - set(abis["arm64-v8a"]))
-    only_64 = sorted(set(abis["arm64-v8a"]) - set(abis["armeabi-v7a"]))
+    libs32 = set(abis["armeabi-v7a"])
+    libs64 = set(abis["arm64-v8a"])
+    # Kodi names its DVD navigation library by CPU; inspect_apk has already
+    # verified the ELF machine for each of these ABI-specific counterparts.
+    if "libdvdnav-arm.so" in libs32 and "libdvdnav-aarch64.so" in libs64:
+        libs32 = (libs32 - {"libdvdnav-arm.so"}) | {"libdvdnav.so"}
+        libs64 = (libs64 - {"libdvdnav-aarch64.so"}) | {"libdvdnav.so"}
+    only_32 = sorted(libs32 - libs64)
+    only_64 = sorted(libs64 - libs32)
     require(not only_32 and not only_64,
             "ARM32/ARM64 library sets differ; only 32-bit: " + ", ".join(only_32) +
             "; only 64-bit: " + ", ".join(only_64))

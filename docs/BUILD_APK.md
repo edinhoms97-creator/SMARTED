@@ -76,7 +76,7 @@ Não inventa canal, endpoint VIP, status de pagamento ou bridge AdMob. A welcome
 ## Verificações obrigatórias antes de entregar
 
 1. Base: hash confiável, tamanho quando é a base padrão, CRC ZIP, caminhos seguros e assinatura válida.
-2. ABIs: ARM32+ARM64 reais, cabeçalho ELF correspondente a cada diretório, mesmo conjunto de dependências nativas.
+2. ABIs: ARM32+ARM64 reais, cabeçalho ELF correspondente a cada diretório, mesmo conjunto de dependências nativas, com exceção explícita dos pares Kodi `libdvdnav-arm.so` / `libdvdnav-aarch64.so`, cada um validado pelo cabeçalho ELF.
 3. Fontes: árvore rastreada limpa; AdMob desativado; tag #1508180 presente.
 4. Assinatura de teste automática com `keytool`/`apksigner`, esquemas v1+v2+v3.
 5. `apksigner verify --verbose --print-certs` após assinatura.
