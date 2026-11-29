@@ -199,7 +199,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           echo "::notice title=VAST test APK SHA256::$(cat dist/SMARTEDTV-universal.apk.sha256)"
-          echo "::notice title=Comparacao do APK::$(tr -d '\n' < dist/apk-comparison.json)"
+          echo "::notice title=Comparacao do APK::$(tr -d '\n' < dist/apk-validation.json)"
 
   android_probe:
     name: Tentativa de teste Android (não certifica reprodução)
