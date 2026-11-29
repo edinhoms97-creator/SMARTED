@@ -50,6 +50,7 @@ def main():
     parser.add_argument('path', type=Path)
     parser.add_argument('--structure', action='store_true')
     parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--keys', action='store_true')
     args = parser.parse_args()
     if args.manifest:
         root = ET.parse(args.manifest).getroot()
@@ -64,6 +65,24 @@ def main():
                                    'enabled': element.get(android + 'enabled'),
                                    'exported': element.get(android + 'exported')})
         print('::notice title=Android ad components::' + json.dumps(components))
+        return
+    if args.keys:
+        with zipfile.ZipFile(args.path) as archive:
+            src = archive.read('assets/addons/service.smarted.bootstrap/ads_vast.py').decode('utf-8-sig')
+        tree = ast.parse(src)
+        result = {}
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name in ('exibir', 'reproduzir', 'exibir_e_devolver', '_candidatos_restauracao'):
+                values = set()
+                for item in ast.walk(node):
+                    if isinstance(item, ast.Subscript) and isinstance(item.slice, ast.Constant) and isinstance(item.slice.value, str):
+                        values.add(item.slice.value)
+                    if isinstance(item, ast.Call) and isinstance(item.func, ast.Attribute) and item.func.attr == 'get' and item.args and isinstance(item.args[0], ast.Constant) and isinstance(item.args[0].value, str):
+                        values.add(item.args[0].value)
+                    if isinstance(item, ast.Dict):
+                        values.update(key.value for key in item.keys if isinstance(key, ast.Constant) and isinstance(key.value, str))
+                result[node.name] = sorted(values)
+        print('::notice title=VAST receipt keys::' + json.dumps(result))
         return
     if args.structure:
         class Redact(ast.NodeTransformer):

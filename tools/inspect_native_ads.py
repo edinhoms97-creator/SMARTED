@@ -104,8 +104,9 @@ def main():
                         for insn in code.get_bc().get_instructions():
                             if insn.get_name().startswith('invoke-'):
                                 called = insn.get_output()
-                                if 'Lcom/google/android/gms/ads/' in called:
-                                    calls.append([owner, method.get_name(), called.split(', ')[-1]])
+                                target = called.split(', ')[-1]
+                                if target.startswith('Lcom/google/android/gms/ads/') and any(x in target for x in (';->initialize(', ';->load(', ';->show(')):
+                                    calls.append([owner, method.get_name(), target])
         print('::notice title=App native AdMob calls::' + json.dumps(calls, ensure_ascii=True))
         return
     result = {}
