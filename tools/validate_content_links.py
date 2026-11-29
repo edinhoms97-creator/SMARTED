@@ -72,7 +72,7 @@ def main():
             raw=(addon/'default.py').read_bytes()
         source,_=unpack(raw.decode())
         env,trace,dialogs=environment(source,a.out.parent)
-        if not discovered:
+        if discovered is None:
             home=env['getMovieData']('https://'+env['OVERFLIXTV_HOST'])
             links=list(dict.fromkeys(urljoin('https://www.overflix.download/',x) for x in re.findall(r'href=["\x27]([^"\x27]+)',home)))
             movies=[x for x in links if '/filmes/online/' in x]
@@ -110,32 +110,11 @@ def main():
             start=time.monotonic();value=env['overflix_resolver'](reference)
             rows.append(dict(kind=kind,native_dns_failure_injected=True,real_https_dns_and_provider=True,selected=bool(value and value!='stop'),elapsed=round(time.monotonic()-start,3)))
     report['after_forced_dns_failure']=dict(cases=rows,trace=trace,dialogs=dialogs,https_dns_calls=actual_doh.call_count,hosts=[call.args[0] for call in actual_doh.call_args_list])
+    if not actual_doh.called:raise RuntimeError('DNS fallback was not exercised; do not label this a recovery test')
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(report,indent=2)+'\n')
-    report['http_observations']=HTTP_OBSERVATIONS
-    a.out.write_text(json.dumps(report,indent=2)+'\n')
     transfer('Content actual before after requests',report)
     if not discovered:raise RuntimeError('No live catalog samples discovered; cannot claim link tests passed')
-    if not actual_doh.called:raise RuntimeError('DNS fallback was not exercised; do not label this a recovery test')
     if not all(x['selected'] for x in rows):raise RuntimeError('Real HTTPS DNS recovery failed; publication blocked')
     if not all(x['resolver_selected'] for x in report['versions']['after']['cases']):
         raise RuntimeError('Content link selection failed; publication blocked')
-HTTP_OBSERVATIONS=[]
-if __name__=='__main__':
-    original_send=requests.sessions.Session.send
-    def observed_send(session,request,**kwargs):
-        row=dict(host=urlparse(request.url).hostname,path=urlparse(request.url).path)
-        try:
-            response=original_send(session,request,**kwargs)
-            row.update(status=response.status_code,final_host=urlparse(response.url).hostname,bytes=len(response.content),content_type=response.headers.get('Content-Type'))
-            # No auth, query strings, cookies, page tokens or entire HTML in logs.
-            HTTP_OBSERVATIONS.append(row)
-            return response
-        except requests.RequestException as error:
-            row['error']=type(error).__name__
-            chain=[];cause=error
-            for _ in range(6):
-                chain.append(type(cause).__name__)
-                cause=getattr(cause,'reason',None) or cause.__cause__ or cause.__context__
-                if cause is None:break
-            row['error_chain']=chain;HTTP_OBSERVATIONS.append(row);raise
-    with patch.object(requests.sessions.Session,'send',observed_send):main()
+if __name__=='__main__':main()

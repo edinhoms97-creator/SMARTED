@@ -243,7 +243,7 @@ jobs:
           gh release download "$RELEASE_TAG" --pattern SMARTEDTV-universal.apk --dir .cache/android-validation
           if [[ "$RELEASE_TAG" == smarted-content-* ]]; then
             mkdir -p .cache/android-validation/upgrade-base
-            gh release download smarted-original-ads-45996397116-1 --pattern SMARTEDTV-universal.apk --dir .cache/android-validation/upgrade-base
+            gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/android-validation/upgrade-base
           fi
       - name: Testar payload estabilizado exato antes dos ciclos Android
         if: inputs.android_cycles
@@ -693,33 +693,22 @@ jobs:
   content_links_inspect:
     if: inputs.vast_function_lab == 'content-links-inspect'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 8
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Download exact physically tested base, read only
+      - name: Read-only exact restored 45996397116 APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .cache/content-links/base
-          gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-links/base
-      - name: Locate exact error and content resolver code
-        run: python3 tools/inspect_content_links.py .cache/content-links/base/SMARTEDTV-universal.apk --out .cache/content-links/inspection
-      - name: Inspect only existing content addon delivery and runtime repairs
-        run: python3 tools/inspect_content_links.py delivery
-      - name: Read existing updater without modifying bootstrap
-        run: python3 tools/inspect_content_links.py repair
-      - name: Inspect content HTTP functions
-        run: python3 tools/inspect_content_links.py emit transport
-      - name: Inspect existing addon DNS behavior
-        run: python3 tools/inspect_content_links.py emit dns
-      - name: Inspect exact domain and API configuration
-        run: python3 tools/inspect_content_links.py emit domains
-      - name: Probe actual content DNS TLS HTTPS and catalog endpoints
-        run: |
+          gh release download smarted-original-ads-45996397116-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-links/base
           python3 -m pip install --disable-pip-version-check requests==2.32.5
-          python3 tools/probe_content_links.py
+      - name: Native DNS TCP verified TLS and HTTP; no APK edits or publication
+        run: python3 tools/diagnose_content_endpoint.py .cache/content-links/base/SMARTEDTV-universal.apk --out .cache/content-links/inspection/native-resolver-audit.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -753,19 +742,17 @@ jobs:
         with:
           path: .cache/smartedtv-signing
           key: smartedtv-test-debug-key-v1
-      - name: Exact user-restored 45996397116 base and verification dependencies
+      - name: Exact physically tested base and verification dependencies
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           mkdir -p .cache/content-links/base
           exec > >(tee .cache/content-links/setup.log) 2>&1
-          gh release download smarted-original-ads-45996397116-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-links/base
+          gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-links/base
           python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
           npm ci --ignore-scripts --no-audit --no-fund
           npm run verify
-      - name: Read-only current content DNS and HTTPS diagnosis
-        run: python3 tools/diagnose_content_endpoint.py
       - name: Actual local HTTP and HTTPS, DNS fault injection, scope invariants
         run: python3 tools/test_content_network.py -v
       - name: Build sign and audit only content transport changes

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Pinned user-restored 45996397116 -> content transport only. Never relax ad preservation rules."""
+"""Pinned 46084100325 -> content transport only. Never relax ad preservation rules."""
 import argparse,ast,base64,difflib,hashlib,json,zipfile,zlib
 from pathlib import Path
 from apk_preservation import inventory,SIGNATURE
-BASE_SHA='33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67'
-BASE_RELEASE='smarted-original-ads-45996397116-1'
+from inspect_content_links import BASE_SHA
 ROOT=Path(__file__).resolve().parent.parent
 PREFIX='assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/'
 ENTRY=PREFIX+'default.py';NEW=PREFIX+'content_network.py'
@@ -92,13 +91,13 @@ def compare(base,result):
             if b.read(name)!=(ROOT/'android-build/content-links'/path).read_bytes():raise ValueError('Payload mismatch')
     return dict(changed=changed,preserved_entries=sum(before.get(k)==after.get(k) for k in before),
         changed_existing_functions=['repair.repair_profile (content-only delivery call)'],
-        changed_runtime_content_functions=['getMovieData','valide_v2'],base_sha256=BASE_SHA,base_release=BASE_RELEASE,
+        changed_runtime_content_functions=['getMovieData','valide_v2'],base_sha256=BASE_SHA,
         vast_all_entries_byte_identical=True,welcome_all_entries_byte_identical=True,
         admob_vip_player_skin_navigation_all_entries_byte_identical=True,
         seeded_addon_and_all_user_settings_preserved=True)
 
 def build(base,out,report):
-    assert hashlib.sha256(base.read_bytes()).hexdigest()==BASE_SHA,'Wrong user-restored 45996397116 base'
+    assert hashlib.sha256(base.read_bytes()).hexdigest()==BASE_SHA,'Wrong physical-test base'
     with zipfile.ZipFile(base) as source:
         original=source.read(REPAIR).decode();updated=repair_source(original)
         for name in (MODULE,DELIVERY):assert name not in source.namelist()
@@ -117,7 +116,7 @@ def build(base,out,report):
     (report.parent/'runtime-content-functions.diff').parent.mkdir(parents=True,exist_ok=True)
     (report.parent/'runtime-content-functions.diff').write_text(''.join(difflib.unified_diff(decoded.splitlines(True),runtime_after.splitlines(True),fromfile='installed-addon/default.py decoded',tofile='content-only/default.py decoded')))
     report.parent.mkdir(parents=True,exist_ok=True);report.write_text(json.dumps(result,indent=2)+'\n')
-    (report.parent/'content-functions.diff').write_text(''.join(difflib.unified_diff(original.splitlines(True),updated.splitlines(True),fromfile='45996397116/repair.py',tofile='content-recovery/repair.py')))
+    (report.parent/'content-functions.diff').write_text(''.join(difflib.unified_diff(original.splitlines(True),updated.splitlines(True),fromfile='46084100325/repair.py',tofile='content-recovery/repair.py')))
     print('::notice title=Content exact preservation audit::'+json.dumps(result))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('base',type=Path);p.add_argument('out',type=Path);p.add_argument('--report',type=Path,required=True);args=p.parse_args();build(args.base,args.out,args.report)
