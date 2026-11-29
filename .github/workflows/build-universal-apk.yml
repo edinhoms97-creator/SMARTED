@@ -283,7 +283,10 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: SMARTEDTV-VAST-mobile-diagnostic
-          path: mobile-report/mobile-probe.json
+          path: |
+            mobile-report/mobile-probe.json
+            mobile-report/frida-cycle-*.json
+            mobile-report/network-summary.json
           if-no-files-found: ignore
           retention-days: 7
 

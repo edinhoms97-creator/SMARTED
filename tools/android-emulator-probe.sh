@@ -16,6 +16,24 @@ finish() {
     kill "$emulator_pid" >/dev/null 2>&1 || true
     wait "$emulator_pid" 2>/dev/null || true
   fi
+  if [[ -s "$OUT/network.pcap" ]]; then
+    python3 tools/summarize_ad_pcap.py "$OUT/network.pcap" "$OUT/network-summary.json" || echo 'network_analysis=indisponivel' >> "$STATE"
+  fi
+  for events in "$OUT"/frida-cycle-*.json; do
+    [[ -f "$events" ]] || continue
+    python3 - "$events" <<'SUMMARY'
+import json, sys
+from collections import Counter
+try:
+    e = json.load(open(sys.argv[1]))
+    hooks = sum(x.get('event') == 'hooked' for x in e)
+    hits = Counter(x['method'] for x in e if x.get('event') == 'hit')
+    sequence = [x['event'] for x in e if x.get('event') in ('spawned', 'script_loaded', 'resumed', 'hooks_ready', 'background_requested', 'foreground_requested', 'capture_finished')]
+    print('::notice title=Frida ' + sys.argv[1].split('/')[-1] + '::' + json.dumps({'hooks': hooks, 'hits': dict(hits), 'sequence': sequence}))
+except (ValueError, OSError):
+    print('::warning::Relatorio da instrumentacao incompleto')
+SUMMARY
+  done
   python3 - "$STATE" "$REPORT" "$code" <<'PY'
 import json, sys
 from pathlib import Path
@@ -110,6 +128,24 @@ echo "emulator_abis=$abi" >> "$STATE"
 echo "native_bridge=${bridge:-indisponivel}" >> "$STATE"
 echo 'emulator_audio=desabilitado no runner sem dispositivo de audio' >> "$STATE"
 adb shell input keyevent 82 >/dev/null 2>&1 || true
+instrument=false
+# Runs only on a freshly created Google APIs AVD. All packages and tools are
+# installed on this disposable emulator, not on a user's device.
+if python3 -m pip install --quiet 'frida==16.7.19' 'dpkt==1.9.8' && \
+   curl --fail --location --retry 2 --max-time 180 'https://github.com/frida/frida/releases/download/16.7.19/frida-server-16.7.19-android-x86_64.xz' -o "$OUT/frida-server.xz" && \
+   echo '4bc938db27cbe1fec859e28f6bd34d269995a719de2f10e97e28c1bdcd9416c7  '"$OUT/frida-server.xz" | sha256sum -c - && \
+   xz -dc "$OUT/frida-server.xz" > "$OUT/frida-server" && \
+   adb root > "$OUT/frida-setup.raw" 2>&1 && timeout 60 adb wait-for-device && \
+   adb push "$OUT/frida-server" /data/local/tmp/frida-server >> "$OUT/frida-setup.raw" 2>&1 && \
+   adb shell chmod 755 /data/local/tmp/frida-server && \
+   adb shell '/data/local/tmp/frida-server >/dev/null 2>&1 &' ; then
+  instrument=true
+  echo 'instrumentacao=frida servidor iniciado; cobertura sujeita a instalacao dos hooks' >> "$STATE"
+  sleep 3
+else
+  echo 'instrumentacao=indisponivel; abrindo sem hooks' >> "$STATE"
+fi
+rm -f "$OUT/frida-server.xz" "$OUT/frida-server"
 for cycle in 1 2 3; do
   adb uninstall smartedtv.full >/dev/null 2>&1 || true
   if ! timeout 180 adb install "$APK" > "$OUT/install.raw" 2>&1; then
@@ -119,15 +155,23 @@ for cycle in 1 2 3; do
     exit 1
   fi
   adb logcat -c >/dev/null 2>&1 || true
-  if ! timeout 30 adb shell monkey -p smartedtv.full -c android.intent.category.LAUNCHER 1 > "$OUT/launch.raw" 2>&1; then
-    echo "cycle_${cycle}=instalado, inicializacao falhou" >> "$STATE"
-    exit 1
+  if [[ "$instrument" == true ]]; then
+    if timeout 110 python3 tools/frida_admob_probe.py --output "$OUT/frida-cycle-$cycle.json" > "$OUT/frida-run.raw" 2>&1; then
+      echo "cycle_${cycle}_instrumentacao=processo instrumentado; consulte eventos e cobertura" >> "$STATE"
+    else
+      echo "cycle_${cycle}_instrumentacao=falhou ou incompleta; nao interpretar como ausencia" >> "$STATE"
+    fi
+  else
+    if ! timeout 30 adb shell monkey -p smartedtv.full -c android.intent.category.LAUNCHER 1 > "$OUT/launch.raw" 2>&1; then
+      echo "cycle_${cycle}=instalado, inicializacao falhou" >> "$STATE"
+      exit 1
+    fi
+    sleep 45
   fi
-  sleep 45
   adb logcat -d -v brief > "$OUT/logcat.raw" 2>/dev/null || true
   ads_logs=$(grep -Eic 'MobileAds|SmartAds|Google Mobile Ads' "$OUT/logcat.raw" || true)
   crashes=$(grep -Eic 'FATAL EXCEPTION|Process: smartedtv\.full' "$OUT/logcat.raw" || true)
-  echo "cycle_${cycle}=instalado e aberto; linhas potencialmente AdMob=$ads_logs; marcadores de crash=$crashes; reproducao nao exercitada" >> "$STATE"
+  echo "cycle_${cycle}=instalado; linhas potencialmente AdMob=$ads_logs; marcadores de crash=$crashes; reproducao nao exercitada" >> "$STATE"
 done
 if [[ -f "$OUT/network.pcap" ]]; then
   echo "network_capture_bytes=$(wc -c < "$OUT/network.pcap" | tr -d ' ')" >> "$STATE"
