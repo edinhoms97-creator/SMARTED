@@ -241,7 +241,7 @@ jobs:
           if [[ -e /dev/kvm ]]; then sudo chmod a+rw /dev/kvm; fi
           mkdir -p .cache/android-validation
           gh release download "$RELEASE_TAG" --pattern SMARTEDTV-universal.apk --dir .cache/android-validation
-          if [[ "$RELEASE_TAG" == smarted-content-* ]]; then
+          if [[ "$RELEASE_TAG" == smarted-content-* ]] && python3 -c "import zipfile,sys; sys.exit('assets/addons/service.smarted.bootstrap/content_network.py' not in zipfile.ZipFile('.cache/android-validation/SMARTEDTV-universal.apk').namelist())"; then
             mkdir -p .cache/android-validation/upgrade-base
             gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/android-validation/upgrade-base
           fi

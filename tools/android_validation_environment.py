@@ -232,7 +232,29 @@ def prepare(report, sdk, apk):
             )
             names = ('smart_ads.py', 'ads_vast.py', 'ads_regra.py', 'ads_tracking.py', 'ads_openings.py')
             with zipfile.ZipFile(apk) as archive:
-                report['apk_ad_module_sha256'] = {name: hashlib.sha256(archive.read('assets/addons/service.smarted.bootstrap/'+name)).hexdigest() for name in names}
+                present = [name for name in names if 'assets/addons/service.smarted.bootstrap/'+name in archive.namelist()]
+                report['apk_ad_modules_absent_in_reference'] = sorted(set(names)-set(present))
+                report['apk_ad_module_sha256'] = {name: hashlib.sha256(archive.read('assets/addons/service.smarted.bootstrap/'+name)).hexdigest() for name in present}
+            names = present
+            # Read-only candidate delivery audit, no profile repair/injection.
+            from patch_brazuca_resolver import ENTRY, unpack
+            import ast
+            with zipfile.ZipFile(apk) as archive:
+                seed, _ = unpack(archive.read(ENTRY).decode())
+            if 'class _SmartedLinkError' in seed:
+                profile = '/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/plugin.video.BrazucaPlay.Matrix/default.py'
+                runtime = subprocess.run([tools['adb'], '-s', 'emulator-5554', 'exec-out', 'cat', profile], capture_output=True, timeout=30)
+                audit = {'runtime_read_code': runtime.returncode, 'native_content_invocation_tested': False}
+                try:
+                    source, _ = unpack(runtime.stdout.decode())
+                    def http_hash(text):
+                        node = next(n for n in ast.parse(text).body if isinstance(n, ast.FunctionDef) and n.name == 'getMovieData')
+                        return hashlib.sha256(ast.dump(node).encode()).hexdigest()
+                    audit.update(marker_present='class _SmartedLinkError' in source, candidate_http_ast_sha256=http_hash(seed), runtime_http_ast_sha256=http_hash(source))
+                    audit['candidate_resolver_delivered'] = audit['marker_present'] and audit['candidate_http_ast_sha256'] == audit['runtime_http_ast_sha256']
+                except Exception as error:
+                    audit.update(candidate_resolver_delivered=False, inspection_error=type(error).__name__)
+                report['brazuca_candidate_runtime'] = audit
             report['runtime_ad_module_sha256'] = {}
             for root in roots:
                 for name in names:

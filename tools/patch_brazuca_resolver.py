@@ -92,7 +92,7 @@ def transform(source):
             raise ValueError('Unknown original content API error handler')
         handler = handlers[0]
         original_handler = ast.get_source_segment(source, handler)
-        replacement = 'except Exception as error:\n        raise _smarted_link_error(error) from error'
+        replacement = 'except Exception as error:\n' + ' ' * (handler.col_offset+4) + 'raise _smarted_link_error(error) from error'
         new = old.replace(original_handler, replacement, 1)
         edits.append((n.lineno, n.end_lineno, old, new))
         changed_functions.append('resolver_api')

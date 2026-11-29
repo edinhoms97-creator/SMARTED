@@ -137,6 +137,8 @@ class Resolver(unittest.TestCase):
         with self.assertRaises(env['_SmartedLinkError']) as raised:env['resolver_api']('https://source.test/')
         self.assertEqual(raised.exception.kind,'read_timeout')
         self.assertIn('resolver_api',detail['functions'])
+        nested=source.replace('def resolver_api(url):\n    try:\n        return getMovieData(url)\n    except:\n        pass', 'def resolver_api(url):\n    if url:\n        try:\n            return getMovieData(url)\n        except:\n            pass')
+        updated,_=transform(nested);compile(updated,'<nested-original-api>','exec')
 
     def test_actual_apk_sources_if_provided(self):
         if not APK:self.skipTest('CI supplies original APK for full-source transformation gate')
