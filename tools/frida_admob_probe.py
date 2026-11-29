@@ -32,6 +32,23 @@ def main():
             # Do not persist stack traces, which can contain private runtime values.
             record({'event': 'script_error'})
 
+    def app_state(stage):
+        # Keep only app-owned activity identifiers, not a raw device dump.
+        import re
+        info = subprocess.run(['adb', 'shell', 'dumpsys', 'activity', 'activities'],
+                              capture_output=True, text=True, timeout=20, check=False).stdout
+        active = [line for line in info.splitlines()
+                  if 'mResumedActivity:' in line or 'topResumedActivity=' in line]
+        activity = None
+        for line in active:
+            match = re.search(r'smartedtv\.full/([A-Za-z0-9_.$]+)', line)
+            if match:
+                activity = match.group(1)
+                break
+        pids = subprocess.run(['adb', 'shell', 'pidof', 'smartedtv.full'],
+                              capture_output=True, text=True, timeout=10, check=False).stdout.strip()
+        record({'event': stage, 'process_alive': bool(pids), 'app_top_activity': activity})
+
     device = frida.get_usb_device(timeout=20)
     pid = device.spawn(['smartedtv.full'])
     record({'event': 'spawned'})
@@ -44,6 +61,7 @@ def main():
         device.resume(pid)
         record({'event': 'resumed'})
         time.sleep(35)
+        app_state('after_start')
         subprocess.run(['adb', 'shell', 'input', 'keyevent', 'KEYCODE_HOME'], timeout=15, check=True, stdout=subprocess.DEVNULL)
         record({'event': 'background_requested'})
         time.sleep(5)
@@ -51,6 +69,7 @@ def main():
                         'android.intent.category.LAUNCHER', '1'], timeout=30, check=True, stdout=subprocess.DEVNULL)
         record({'event': 'foreground_requested'})
         time.sleep(20)
+        app_state('after_foreground')
         record({'event': 'capture_finished'})
     finally:
         try:

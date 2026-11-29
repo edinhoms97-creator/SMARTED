@@ -29,7 +29,7 @@ try:
     hooked = [x['method'] for x in e if x.get('event') == 'hooked']
     errors = [x for x in e if x.get('event') in ('method_unavailable', 'class_unavailable', 'hook_error', 'script_error')]
     hits = Counter(x['method'] for x in e if x.get('event') == 'hit')
-    sequence = [x['event'] for x in e if x.get('event') in ('spawned', 'script_loaded', 'resumed', 'hooks_ready', 'background_requested', 'foreground_requested', 'capture_finished')]
+    sequence = [x for x in e if x.get('event') in ('spawned', 'script_loaded', 'resumed', 'hooks_ready', 'after_start', 'background_requested', 'foreground_requested', 'after_foreground', 'capture_finished')]
     print('::notice title=Frida ' + sys.argv[1].split('/')[-1] + '::' + json.dumps({'hooks': hooked, 'errors': errors, 'hits': dict(hits), 'sequence': sequence}))
 except (ValueError, OSError):
     print('::warning::Relatorio da instrumentacao incompleto')
@@ -174,6 +174,23 @@ for cycle in 1 2 3; do
   crashes=$(grep -Eic 'FATAL EXCEPTION|Process: smartedtv\.full' "$OUT/logcat.raw" || true)
   echo "cycle_${cycle}=instalado; linhas potencialmente AdMob=$ads_logs; marcadores de crash=$crashes; reproducao nao exercitada" >> "$STATE"
 done
+# Separate experiment, NOT a modified APK: Android package-manager state on
+# this disposable emulator only. Disable before first process launch, compare
+# provider hits, and never infer SDK-wide inactivity from a negative hook.
+if [[ "$instrument" == true ]]; then
+  adb uninstall smartedtv.full >/dev/null 2>&1 || true
+  if timeout 180 adb install "$APK" > "$OUT/install.raw" 2>&1 && \
+     adb shell pm disable-user --user 0 smartedtv.full/com.google.android.gms.ads.MobileAdsInitProvider > "$OUT/disable.raw" 2>&1; then
+    echo 'provider_experiment=componente desabilitado no gerenciador de pacotes apenas no AVD descartavel' >> "$STATE"
+    if timeout 110 python3 tools/frida_admob_probe.py --output "$OUT/frida-cycle-provider-disabled.json" > "$OUT/frida-run.raw" 2>&1; then
+      echo 'provider_experiment_result=instrumentacao terminou; ver eventos' >> "$STATE"
+    else
+      echo 'provider_experiment_result=instrumentacao incompleta' >> "$STATE"
+    fi
+  else
+    echo 'provider_experiment=falhou antes da instrumentacao' >> "$STATE"
+  fi
+fi
 if [[ -f "$OUT/network.pcap" ]]; then
   echo "network_capture_bytes=$(wc -c < "$OUT/network.pcap" | tr -d ' ')" >> "$STATE"
 fi
