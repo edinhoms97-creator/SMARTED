@@ -18,7 +18,8 @@ logger.remove()
 
 ADS = ('Lcom/google/android/gms/ads/', 'Lcom/google/android/gms/internal/ads/')
 APP = ('Lsmartedtv/', 'Lorg/xbmc/')
-FOCUS = ('Lsmartedtv/full/SmartAds;', 'Lsmartedtv/full/AppOpenActivity',
+FOCUS = ('Lsmartedtv/full/AdTela;', 'Lsmartedtv/full/AtualizaActivity;',
+         'Lsmartedtv/full/SmartAds;', 'Lsmartedtv/full/AppOpenActivity',
          'Lsmartedtv/full/PreRollActivity', 'Lcom/google/android/gms/ads/MobileAdsInitProvider;',
          'Lcom/google/android/gms/ads/AdService;', 'Lcom/google/android/gms/ads/AdActivity;')
 INVOKE = re.compile(r'(L[^\s,]+;)->([^\s(]+)\(')
@@ -65,7 +66,7 @@ def audit(path):
                                                       'Lcom/google/android/gms/internal/ads/',
                                                       'Landroid/app/', 'Landroid/content/', 'Landroid/os/')):
                                     calls.append(label)
-                            if target.startswith(FOCUS) and not owner.startswith(FOCUS):
+                            if target.startswith(FOCUS) and target != owner:
                                 out['native_focus_callers'].append([src, label])
                             if target.startswith(ADS) and not owner.startswith(ADS):
                                 if owner.startswith(APP):
@@ -115,9 +116,22 @@ def audit(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('apk', type=Path)
+    parser.add_argument('apk', type=Path, nargs='?')
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--lifecycle', action='store_true')
     args = parser.parse_args()
+    if args.lifecycle:
+        result = json.loads(args.report.read_text())
+        for src, calls in result['native_focus_methods']:
+            important = (any(k in src for k in ('AdTela;->onCreate', 'AtualizaActivity;->onCreate',
+                         'AppOpenActivity;->onCreate', 'PreRollActivity;->onCreate',
+                         'MobileAdsInitProvider;-><init>', 'MobileAdsInitProvider;->attachInfo',
+                         'MobileAdsInitProvider;->onCreate', 'AdService;->on')))
+            if important:
+                print('::notice title=Lifecycle ' + src + '::' + json.dumps(calls))
+        return
+    if args.apk is None:
+        parser.error('apk required for audit')
     result = audit(args.apk)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(result, indent=2, ensure_ascii=True) + '\n')

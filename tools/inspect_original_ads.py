@@ -52,6 +52,7 @@ def main():
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--keys', action='store_true')
     parser.add_argument('--integration', action='store_true')
+    parser.add_argument('--lifecycle', action='store_true')
     args = parser.parse_args()
     if args.manifest:
         root = ET.parse(args.manifest).getroot()
@@ -67,6 +68,28 @@ def main():
                                    'exported': element.get(android + 'exported'),
                                    'initializers': [child.get(android + 'name') for child in element.findall('meta-data')]})
         print('::notice title=Android ad components::' + json.dumps(components))
+        return
+    if args.lifecycle:
+        class Redact(ast.NodeTransformer):
+            def visit_Constant(self, node):
+                if isinstance(node.value, (str, bytes)):
+                    return ast.copy_location(ast.Constant(value='REDACTED'), node)
+                return node
+        selected = {
+            'smart_ads.py': ('iniciar_monitor', '_disparar', '_ciclo_vast',
+                             'mostrar_preroll', 'mostrar_abertura', 'abrir_anuncio', 'usar_vast'),
+            'service.py': ('main',),
+        }
+        with zipfile.ZipFile(args.path) as archive:
+            for name, names in selected.items():
+                tree = ast.parse(archive.read('assets/addons/service.smarted.bootstrap/' + name).decode('utf-8-sig'))
+                for fn in tree.body:
+                    if isinstance(fn, ast.FunctionDef) and fn.name in names:
+                        text = ast.unparse(Redact().visit(fn))
+                        if len(text) > 3600:
+                            text = text[:3600] + '\nTRUNCADO'
+                        message = text.replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D')
+                        print('::notice title=Python lifecycle ' + name + ' ' + fn.name + '::' + message)
         return
     if args.integration:
         result = []
