@@ -364,6 +364,9 @@ jobs:
       contents: write
       actions: read
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
       - name: Anexar somente APK auditado a prerelease ja criada
         env:
           GH_TOKEN: ${{ github.token }}
@@ -380,8 +383,17 @@ jobs:
           gh run download "$RUN_ID" --name SMARTED-original-ads-only --dir dist
           (cd dist && sha256sum -c SMARTEDTV-universal.apk.sha256)
           grep -F "$source" dist/INSTALLATION.txt
-          gh release upload "$tag" --clobber dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/reference-preservation.json dist/signature.txt dist/badging.txt
-          gh release edit "$tag" --notes-file dist/INSTALLATION.txt
+          if [[ "$RUN_ID" == 45996397116 ]]; then
+            # Republish the exact preserved original; NEVER rebuild/resign.
+            test "$source" = 9436b5ef63fe1e4d569328990c92ab1514ce9b0b
+            python3 tools/restore_requested_cycle.py dist
+            /usr/local/lib/android/sdk/build-tools/35.0.0/apksigner verify --verbose --print-certs dist/SMARTEDTV-universal.apk
+            gh release upload "$tag" dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/signature.txt dist/badging.txt dist/INSTALLATION.txt dist/restored-cycle-audit.json dist/RESTORED-CYCLE.md
+            gh release edit "$tag" --notes-file dist/RESTORED-CYCLE.md
+          else
+            gh release upload "$tag" --clobber dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/reference-preservation.json dist/signature.txt dist/badging.txt
+            gh release edit "$tag" --notes-file dist/INSTALLATION.txt
+          fi
 
   vast_function_lab:
     if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate'
