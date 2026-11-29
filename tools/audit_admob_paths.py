@@ -119,7 +119,14 @@ def main():
     parser.add_argument('apk', type=Path, nargs='?')
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--lifecycle', action='store_true')
+    parser.add_argument('--library-loads', action='store_true')
     args = parser.parse_args()
+    if args.library_loads:
+        result = json.loads(args.report.read_text())
+        selected = [item for item in result['google_non_ads_to_gma'] + result['other_library_to_gma']
+                    if item[1].endswith(('->initialize', '->load', '->show'))]
+        print('::notice title=Library ad load call sites::' + json.dumps(selected)[:3900])
+        return
     if args.lifecycle:
         result = json.loads(args.report.read_text())
         for src, calls in result['native_focus_methods']:

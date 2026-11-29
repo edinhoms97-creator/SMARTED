@@ -77,13 +77,14 @@ def main():
                 return node
         selected = {
             'smart_ads.py': ('iniciar_monitor', '_disparar', '_ciclo_vast',
-                             'mostrar_preroll', 'mostrar_abertura', 'abrir_anuncio', 'usar_vast'),
+                             'onAVStarted', 'onPlayBackStarted', 'onPlayBackStopped',
+                             'abertura_depois_do_boot', 'mostrar_preroll', 'mostrar_abertura', 'abrir_anuncio', 'usar_vast'),
             'service.py': ('main',),
         }
         with zipfile.ZipFile(args.path) as archive:
             for name, names in selected.items():
                 tree = ast.parse(archive.read('assets/addons/service.smarted.bootstrap/' + name).decode('utf-8-sig'))
-                for fn in tree.body:
+                for fn in ast.walk(tree):
                     if isinstance(fn, ast.FunctionDef) and fn.name in names:
                         text = ast.unparse(Redact().visit(fn))
                         if len(text) > 3600:
