@@ -1,0 +1,280 @@
+{
+  "kind": "read-only-exact-restored-APK-native-network-not-phone",
+  "base_sha256": "33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67",
+  "addon_entry": "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py",
+  "addon_sha256": "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42",
+  "generic_error_sites": [
+    {
+      "function": "overflix_resolver",
+      "function_line": 3354,
+      "message_lines": [
+        3470
+      ]
+    },
+    {
+      "function": "resolver1_episodes",
+      "function_line": 3788,
+      "message_lines": [
+        3823
+      ]
+    },
+    {
+      "function": "resolver2_episodes",
+      "function_line": 3829,
+      "message_lines": [
+        3863
+      ]
+    },
+    {
+      "function": "resolver3_episodes",
+      "function_line": 3869,
+      "message_lines": [
+        3898
+      ]
+    },
+    {
+      "function": "resolver4_episodes",
+      "function_line": 3904,
+      "message_lines": [
+        3976
+      ]
+    },
+    {
+      "function": "resolver5_episodes",
+      "function_line": 3982,
+      "message_lines": [
+        4094
+      ]
+    },
+    {
+      "function": "player_normal",
+      "function_line": 4534,
+      "message_lines": [
+        4587,
+        4601
+      ]
+    }
+  ],
+  "resolver_functions": [
+    {
+      "name": "getMovieData",
+      "line": 811,
+      "end_line": 947,
+      "source_sha256": "fa9a3f4e3e5debfffc1dfb8b894b5576a027bc31042198f7fd4a8c9e8772e042",
+      "exception_handlers": [
+        {
+          "type": "requests.exceptions.SSLError",
+          "line": 944,
+          "returns_empty_string": false,
+          "retries_with_verify_false": true
+        },
+        {
+          "type": "Exception",
+          "line": 946,
+          "returns_empty_string": true,
+          "retries_with_verify_false": false
+        },
+        {
+          "type": "bare except",
+          "line": 889,
+          "returns_empty_string": false,
+          "retries_with_verify_false": false
+        },
+        {
+          "type": "bare except",
+          "line": 894,
+          "returns_empty_string": false,
+          "retries_with_verify_false": false
+        }
+      ]
+    },
+    {
+      "name": "resolver_api",
+      "line": 1031,
+      "end_line": 1047,
+      "source_sha256": "6b372d650d27ae003826dbc52d57bba4c19169e75f1cb5d4f511c1c5a494fde5",
+      "exception_handlers": [
+        {
+          "type": "bare except",
+          "line": 1045,
+          "returns_empty_string": false,
+          "retries_with_verify_false": false
+        }
+      ]
+    },
+    {
+      "name": "valide_v2",
+      "line": 2809,
+      "end_line": 2843,
+      "source_sha256": "abffa58bf890c4bbd792126da3deb63f204365f6c09541d95cba1334df30b55e",
+      "exception_handlers": [
+        {
+          "type": "bare except",
+          "line": 2842,
+          "returns_empty_string": false,
+          "retries_with_verify_false": false
+        }
+      ]
+    },
+    {
+      "name": "overflix_domain",
+      "line": 3324,
+      "end_line": 3352,
+      "source_sha256": "2a89950d489d3ae5a1965ee2beb7bf5444057def4502da7848a6d87b5b7901f5",
+      "exception_handlers": [
+        {
+          "type": "Exception",
+          "line": 3349,
+          "returns_empty_string": false,
+          "retries_with_verify_false": false
+        }
+      ]
+    },
+    {
+      "name": "overflix_resolver",
+      "line": 3354,
+      "end_line": 3473,
+      "source_sha256": "5587b3a6433f82033a4c7a5e1126ce2cbfeee85a483050ddbcc2f89ff76e15de",
+      "exception_handlers": [
+        {
+          "type": "Exception",
+          "line": 3467,
+          "returns_empty_string": false,
+          "retries_with_verify_false": false
+        }
+      ]
+    }
+  ],
+  "configured_host": "www.overflix.download",
+  "original_timeout": [
+    5,
+    10
+  ],
+  "no_alternative_dns_proxy_vpn": true,
+  "no_apk_or_profile_writes": true,
+  "physical_tests": {
+    "wifi": "not available; NOT executed",
+    "independent_network": "not available; NOT executed",
+    "mobile": "not available; NOT executed",
+    "android_tv_box": "not available; NOT executed"
+  },
+  "native_network": [
+    {
+      "host": "www.overflix.download",
+      "request_path": "/",
+      "native_dns_only": true,
+      "dns": {
+        "ok": true,
+        "value": [
+          "104.21.55.3",
+          "172.67.143.194",
+          "2606:4700:3034::ac43:8fc2",
+          "2606:4700:3037::6815:3703"
+        ],
+        "seconds": 0.037
+      },
+      "tcp": {
+        "ok": true,
+        "value": {
+          "peer": "104.21.55.3"
+        },
+        "seconds": 0.006
+      },
+      "tls": {
+        "ok": true,
+        "value": {
+          "protocol": "TLSv1.3",
+          "certificate_verified": true
+        },
+        "seconds": 0.025
+      },
+      "http_first_bytes": {
+        "ok": false,
+        "errors": [
+          {
+            "type": "TimeoutError",
+            "errno": null
+          }
+        ],
+        "seconds": 10.01
+      },
+      "https_get_verified": {
+        "ok": false,
+        "errors": [
+          {
+            "type": "ReadTimeout",
+            "errno": null
+          },
+          {
+            "type": "ReadTimeoutError",
+            "errno": null
+          },
+          {
+            "type": "TimeoutError",
+            "errno": null
+          }
+        ],
+        "seconds": 27.293
+      }
+    },
+    {
+      "host": "www.overflix.living",
+      "request_path": "/",
+      "native_dns_only": true,
+      "dns": {
+        "ok": true,
+        "value": [
+          "104.21.41.25",
+          "172.67.159.17",
+          "2606:4700:3031::ac43:9f11",
+          "2606:4700:3037::6815:2919"
+        ],
+        "seconds": 0.001
+      },
+      "tcp": {
+        "ok": true,
+        "value": {
+          "peer": "172.67.159.17"
+        },
+        "seconds": 0.007
+      },
+      "tls": {
+        "ok": true,
+        "value": {
+          "protocol": "TLSv1.3",
+          "certificate_verified": true
+        },
+        "seconds": 0.026
+      },
+      "http_first_bytes": {
+        "ok": false,
+        "errors": [
+          {
+            "type": "TimeoutError",
+            "errno": null
+          }
+        ],
+        "seconds": 10.01
+      },
+      "https_get_verified": {
+        "ok": false,
+        "errors": [
+          {
+            "type": "ReadTimeout",
+            "errno": null
+          },
+          {
+            "type": "ReadTimeoutError",
+            "errno": null
+          },
+          {
+            "type": "TimeoutError",
+            "errno": null
+          }
+        ],
+        "seconds": 15.037
+      }
+    }
+  ],
+  "apk_bytes_unchanged": true
+}
