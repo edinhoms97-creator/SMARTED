@@ -128,8 +128,11 @@ def require_universal(inventory):
     require(all(abi in abis for abi in CONFIG["required_abis"]),
             "Base is NOT ARM-universal. Required: armeabi-v7a + arm64-v8a; found: "
             + ", ".join(sorted(abis)) + ". Supply a genuine multi-ABI base/native source; renaming is not a conversion.")
-    require(abis["armeabi-v7a"] == abis["arm64-v8a"],
-            "ARM32/ARM64 library sets differ; review native dependencies before claiming universal support")
+    only_32 = sorted(set(abis["armeabi-v7a"]) - set(abis["arm64-v8a"]))
+    only_64 = sorted(set(abis["arm64-v8a"]) - set(abis["armeabi-v7a"]))
+    require(not only_32 and not only_64,
+            "ARM32/ARM64 library sets differ; only 32-bit: " + ", ".join(only_32) +
+            "; only 64-bit: " + ", ".join(only_64))
 
 
 def launcher(root):
