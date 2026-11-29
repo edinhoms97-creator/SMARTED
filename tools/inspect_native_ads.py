@@ -89,7 +89,8 @@ def main():
         from loguru import logger
         logger.remove()
         targets = {
-            'Lcom/google/android/gms/ads/MobileAdsInitProvider;': {'onCreate', 'attachInfo'},
+            'Lcom/google/android/gms/ads/MobileAdsInitProvider;': {'<init>', 'onCreate', 'attachInfo'},
+            'Lcom/google/android/gms/ads/internal/client/zzek;': {'<init>', 'onCreate', 'attachInfo'},
             'Lsmartedtv/full/SmartAds;': {'init', 'adsPermitidos'},
             'Lsmartedtv/full/AppOpenActivity;': {'carregar'},
             'Lsmartedtv/full/PreRollActivity;': {'carregar'},
@@ -112,7 +113,7 @@ def main():
                         calls = [x.get_output().split(', ')[-1] for x in instr if x.get_name().startswith('invoke-')]
                         result.append({'dex': name, 'class': owner, 'method': method.get_name(),
                                        'descriptor': method.get_descriptor(), 'registers': code.get_registers_size(),
-                                       'tries': code.get_tries_size(), 'first': [[x.get_name(), x.get_length()] for x in instr[:4]],
+                                       'tries': code.get_tries_size(), 'ins': code.get_ins_size(), 'first': [[x.get_name(), x.get_length()] for x in instr[:4]],
                                        'calls': calls})
         for item in result:
             print('::notice title=Native focus::' + json.dumps(item, ensure_ascii=True).replace('%', '%25'))
