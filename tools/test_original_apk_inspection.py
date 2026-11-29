@@ -44,8 +44,12 @@ class OriginalApkInspectionTests(unittest.TestCase):
         script = (ROOT / 'tools/build-universal-apk.sh').read_text()
         self.assertLess(script.index('exit 1'), script.index('apk_pipeline.py prepare'))
         workflow = (ROOT / '.github/workflows/build-universal-apk.yml').read_text()
-        self.assertIn('Build suspenso:', workflow)
-        self.assertLess(workflow.index('Build suspenso:'), workflow.index('bash tools/build-universal-apk.sh 2>&1'))
+        self.assertNotIn('bash tools/build-universal-apk.sh 2>&1', workflow)
+        self.assertIn('bash tools/build-original-apk.sh 2>&1', workflow)
+        new = (ROOT / 'tools/build-original-apk.sh').read_text()
+        self.assertIn('compare_original_apk.py', new)
+        self.assertIn('--verify-ads', new)
+        self.assertNotIn('apk_pipeline.py prepare', new)
 
 
 if __name__ == '__main__':

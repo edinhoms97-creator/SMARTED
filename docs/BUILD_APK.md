@@ -1,15 +1,33 @@
-# Build manual do APK universal SMARTEDTV
+# APK original — reempacotamento pontual de anúncios
 
-> **Suspenso:** a pedido de preservar o APK do Dropbox, o pipeline anterior
-> foi bloqueado porque sobrescrevia skin, welcome e manifesto. O APK publicado
-> na execução 46211952669 **não atende** a esse requisito e não deve ser usado
-> como entrega desta solicitação. A inspeção do original identificou o addon
-> `service.smarted.bootstrap` e componentes AdMob nativos, incluindo
-> `MobileAdsInitProvider`. É necessário integrar e validar alterações apenas
-> no fluxo original e comparar os demais arquivos com a base antes de liberar
-> outro APK. Enquanto isso, o workflow executa somente diagnóstico e falha
-> deliberadamente; não publica APK. O histórico abaixo descreve o pipeline
-> antigo, não uma garantia da entrega solicitada.
+O pipeline antigo de overlay continua bloqueado (`tools/build-universal-apk.sh`):
+substituía skin, welcome e manifesto. A release anterior 46211952669 **não**
+atende ao requisito de preservar o APK do Dropbox.
+
+O fluxo atual `tools/build-original-apk.sh` reempacota a base fixada por tamanho
+ e hash Dropbox sem decodificar recursos. Ele altera somente:
+
+- `assets/addons/service.smarted.bootstrap/ads_vast.py` e `smart_ads.py`;
+- trechos específicos de `classes.dex` e `classes4.dex`, para desviar o provider
+  nativo e bloquear inicialização e carregamento AdMob;
+- os arquivos de assinatura, pois o APK precisa ser reassinado.
+
+`compare_original_apk.py --verify-ads` compara o conteúdo de todas as entradas
+ZIP não relacionadas à assinatura, rejeita adições/remoções e recalcula os quatro
+arquivos permitidos a partir da base. Isso inclui o manifesto compilado, todas as
+skins, telas, imagens e QR codes. Não garante que propriedades da assinatura ou
+os metadados binários de compactação sejam iguais. O APK usa assinatura de debug.
+
+Os testes do fluxo Python usam o código real extraído do APK e players simulados;
+a neutralização DEX tem verificação estática, **não** validação ART ou em
+aparelho. Ainda são necessários testes de instalação, inicialização, VAST real,
+retomada e ausência de tráfego AdMob em celular. Sem a chave original, o build
+não atualiza uma instalação assinada de outra forma: faça backup antes de uma
+instalação limpa. Não distribuir como produção.
+
+## Histórico do pipeline anterior
+
+O texto a seguir documenta o fluxo antigo e não descreve o APK pontual atual.
 
 ## O que este pipeline faz (e o que ele não faz)
 

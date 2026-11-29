@@ -17,7 +17,7 @@ AD_ASSETS = frozenset({
     'assets/addons/service.smarted.bootstrap/smart_ads.py',
     'assets/addons/service.smarted.bootstrap/ads_vast.py',
 })
-DEX = re.compile(r'^classes(?:[2-9][0-9]*)?\.dex$')
+DEX = re.compile(r'^classes(?:4)?\.dex$')
 SIGNATURE = re.compile(r'^META-INF/(?:MANIFEST\.MF|[^/]+\.(?:SF|RSA|DSA|EC))$', re.I)
 
 
@@ -39,6 +39,8 @@ def entries(archive):
 def compare(base_path, candidate_path):
     with zipfile.ZipFile(base_path) as base, zipfile.ZipFile(candidate_path) as candidate:
         before, after = entries(base), entries(candidate)
+        if 'AndroidManifest.xml' not in before:
+            raise ValueError('Base missing AndroidManifest.xml')
         if before != after:
             raise ValueError('APK entries differ: added=%s removed=%s' %
                              (sorted(after - before), sorted(before - after)))
@@ -54,13 +56,34 @@ def compare(base_path, candidate_path):
                 'note': 'Allowed DEX differences require a separate native ad audit.'}
 
 
+def verify_expected(base_path, candidate_path):
+    # Recompute the exact permitted edits independently from the original.
+    from patch_original_ads import patch_routing, patch_vast
+    from patch_native_admob import patch_dex
+    prefix = 'assets/addons/service.smarted.bootstrap/'
+    with zipfile.ZipFile(base_path) as base, zipfile.ZipFile(candidate_path) as result:
+        expected = {
+            prefix + 'ads_vast.py': patch_vast(base.read(prefix + 'ads_vast.py').decode('utf-8-sig')).encode('utf-8'),
+            prefix + 'smart_ads.py': patch_routing(base.read(prefix + 'smart_ads.py').decode('utf-8-sig')).encode('utf-8'),
+        }
+        for name in ('classes.dex', 'classes4.dex'):
+            expected[name] = patch_dex(base.read(name), name)[0]
+        for name, content in expected.items():
+            if base.read(name) == content or result.read(name) != content:
+                raise ValueError('Missing or unexpected ad-only patch: ' + name)
+    return sorted(expected)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('base', type=Path)
     parser.add_argument('candidate', type=Path)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--verify-ads', action='store_true')
     args = parser.parse_args()
     report = compare(args.base, args.candidate)
+    if args.verify_ads:
+        report['exact_ad_patches'] = verify_expected(args.base, args.candidate)
     args.report.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report))
 

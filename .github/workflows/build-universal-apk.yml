@@ -67,7 +67,7 @@ jobs:
           python3 -m unittest discover -s tools -p 'test_original_ads_patch.py' -v
           npm run build:standalone
           git diff --exit-code -- smartedtv/standalone/smartedtv-preview.html
-          bash -n tools/build-universal-apk.sh
+          bash -n tools/build-universal-apk.sh tools/build-original-apk.sh
           python3 -m compileall -q kodi-addon tools
 
       - name: Java 17 para apktool e assinatura
@@ -94,7 +94,7 @@ jobs:
           path: .cache/smartedtv-base
           key: smartedtv-base-${{ inputs.base_sha256 || 'dropbox-03c2b45efbe3256e6c11f8cc9809babe133a90b180eb007cf5908f597643e277' }}
 
-      - name: Inspecao somente leitura do APK original — build bloqueado
+      - name: Auditoria do APK original e testes de anuncios
         shell: bash
         run: |
           set -euo pipefail
@@ -117,8 +117,7 @@ jobs:
             exit 1
           fi
           echo '::notice::Testes VAST sobre os fontes originais extraidos do APK passaram.'
-          echo '::error::Build suspenso: o pipeline antigo substitui skin e telas. Integracao pontual ainda nao verificada.'
-          exit 1
+          echo '::notice::Pipeline antigo permanece bloqueado; seguindo somente com reempacotamento pontual.'
 
       - name: Cache chave apenas de debug (nunca producao)
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -152,7 +151,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p .cache
-          if ! bash tools/build-universal-apk.sh 2>&1 | tee .cache/build.log; then
+          if ! bash tools/build-original-apk.sh 2>&1 | tee .cache/build.log; then
             message=$(tail -n 1 .cache/build.log | cut -c 1-500)
             echo "::error::Build failed: ${message}"
             exit 1
@@ -189,8 +188,8 @@ jobs:
             echo '## APK verificado (assinatura de debug)'
             echo "Fonte: \`$GITHUB_SHA\`"
             echo "[Download do artefato (ZIP)]($ARTIFACT_URL)"
-            echo 'Assinatura, alinhamento, manifesto compilado, ABIs e conteudo verificados. Sem teste em aparelho.'
-            echo 'VAST ainda precisa de validacao real. AdMob desligado.'
+            echo 'Assinatura, alinhamento, ABIs e comparacao das entradas com a base verificados. Sem teste em aparelho.'
+            echo 'VAST e bloqueio AdMob precisam de validacao real em aparelho.'
             echo '```'
             cat dist/SMARTEDTV-universal.apk.sha256
             echo '```'
