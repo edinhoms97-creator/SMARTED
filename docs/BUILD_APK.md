@@ -1,5 +1,16 @@
 # Build manual do APK universal SMARTEDTV
 
+> **Suspenso:** a pedido de preservar o APK do Dropbox, o pipeline anterior
+> foi bloqueado porque sobrescrevia skin, welcome e manifesto. O APK publicado
+> na execução 46211952669 **não atende** a esse requisito e não deve ser usado
+> como entrega desta solicitação. A inspeção do original identificou o addon
+> `service.smarted.bootstrap` e componentes AdMob nativos, incluindo
+> `MobileAdsInitProvider`. É necessário integrar e validar alterações apenas
+> no fluxo original e comparar os demais arquivos com a base antes de liberar
+> outro APK. Enquanto isso, o workflow executa somente diagnóstico e falha
+> deliberadamente; não publica APK. O histórico abaixo descreve o pipeline
+> antigo, não uma garantia da entrega solicitada.
+
 ## O que este pipeline faz (e o que ele não faz)
 
 O repositório contém a welcome web, addons Python e skin Kodi, **não contém o projeto Android/Gradle nem os fontes nativos do Kodi**. Logo, não é possível compilar o player Kodi/NDK do zero aqui em 5–10 minutos.

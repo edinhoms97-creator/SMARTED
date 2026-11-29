@@ -62,6 +62,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm test
           python3 -m unittest discover -s tools -p 'test_apk_pipeline.py' -v
+          python3 -m unittest discover -s tools -p 'test_original_apk_inspection.py' -v
           npm run build:standalone
           git diff --exit-code -- smartedtv/standalone/smartedtv-preview.html
           bash -n tools/build-universal-apk.sh
