@@ -50,20 +50,29 @@ def main():
     parser.add_argument('--structure', action='store_true')
     args = parser.parse_args()
     if args.structure:
-        class Redact(ast.NodeTransformer):
-            def visit_Constant(self, node):
-                if isinstance(node.value, (str, bytes)):
-                    return ast.copy_location(ast.Constant(value="REDACTED"), node)
-                return node
-
         with zipfile.ZipFile(args.path) as archive:
             prefix = 'assets/addons/service.smarted.bootstrap/'
             for name in ('ads_vast.py', 'smart_ads.py', 'service.py', 'variante.py', 'ad_return.py'):
                 tree = ast.parse(archive.read(prefix + name).decode('utf-8-sig'))
-                text = ast.unparse(Redact().visit(tree))
-                for i in range(0, len(text), 2800):
-                    message = text[i:i + 2800].replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D')
-                    print('::notice title=Redacted ' + name + '::' + message)
+                functions = []
+                for node in ast.walk(tree):
+                    if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        continue
+                    calls = []
+                    for call in ast.walk(node):
+                        if isinstance(call, ast.Call):
+                            try:
+                                target = ast.unparse(call.func)
+                            except Exception:
+                                continue
+                            if any(term in target.lower() for term in ('ad', 'vast', 'abert', 'preroll', 'anunc', 'restaur', 'tocar', 'play', 'variante')):
+                                calls.append(target)
+                    functions.append([node.name, [a.arg for a in node.args.args], sorted(set(calls))])
+                assignments = [ast.unparse(n.targets[0]) for n in tree.body
+                               if isinstance(n, ast.Assign) and n.targets and isinstance(n.targets[0], ast.Name)]
+                text = json.dumps({'globals': assignments, 'functions': functions}, ensure_ascii=True)
+                message = text[:7000].replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D')
+                print('::notice title=Structure ' + name + '::' + message)
         return
     data = inventory(args.path)
     for key, value in data.items():
