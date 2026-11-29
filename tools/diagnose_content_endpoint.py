@@ -102,6 +102,20 @@ def main():
     with zipfile.ZipFile(args.apk) as apk:
         raw = apk.read(ENTRY)
         source, _ = unpack(raw.decode())
+    contracts = []
+    import io
+    with zipfile.ZipFile(args.apk) as apk:
+        candidates = [(ENTRY, raw)]
+        for name in apk.namelist():
+            if '/addons/packages/' in name and 'BrazucaPlay' in name and name.endswith('.zip'):
+                with zipfile.ZipFile(io.BytesIO(apk.read(name))) as package:
+                    for member in package.namelist():
+                        if member.endswith('/default.py'):
+                            candidates.append((name+'!'+member, package.read(member)))
+    for name, data in candidates:
+        decoded, _ = unpack(data.decode())
+        contracts.append({'path': name, 'functions': {n.name: ast.get_source_segment(decoded, n) for n in ast.parse(decoded).body if isinstance(n, ast.FunctionDef) and n.name in ('getMovieData', 'overflix_resolver')}})
+    transfer('Original link function contracts', contracts)
     tree = ast.parse(source)
     constants = {}
     for node in tree.body:

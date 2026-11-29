@@ -1,0 +1,8 @@
+{
+  "before_commit": "fca8b34c344018cc398191a7ac5f72e84af37440",
+  "before_git_status": "clean",
+  "branch": "arena/16384c6f-smarted",
+  "apk_base_release": "smarted-original-ads-45996397116-1",
+  "apk_base_sha256": "33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67",
+  "restrictions": "native DNS only; no proxy/VPN; TLS verification; existing VAST/endpoints unchanged; candidate allowed if service unavailable"
+}
