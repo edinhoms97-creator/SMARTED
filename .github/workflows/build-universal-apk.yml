@@ -66,7 +66,8 @@ jobs:
         run: python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --lifecycle
       - name: Disponibilidade de virtualizacao Android
         run: |
-          if [ -e /dev/kvm ]; then ls -l /dev/kvm; else echo '::notice title=Virtualizacao::/dev/kvm ausente'; fi
+          if [ -e /dev/kvm ]; then echo "::notice title=KVM device::$(stat -c '%A %U %G' /dev/kvm)"; else echo '::notice title=KVM device::/dev/kvm ausente'; fi
+          if sudo -n true; then echo '::notice title=KVM sudo::sudo sem senha disponivel'; else echo '::notice title=KVM sudo::sudo indisponivel'; fi
           test -c /dev/kvm && test -r /dev/kvm && test -w /dev/kvm && echo '::notice title=Virtualizacao::KVM acessivel' || echo '::notice title=Virtualizacao::KVM nao acessivel ao processo'
           if command -v adb; then adb devices -l; else echo '::notice title=ADB::adb indisponivel no runner'; fi
       - name: Relatorio de auditoria estatica

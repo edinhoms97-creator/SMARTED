@@ -41,6 +41,15 @@ if [[ ! -x "$SDKMANAGER" || ! -x "$AVDMANAGER" ]]; then
   echo 'failure=sdkmanager ou avdmanager ausente' >> "$STATE"
   exit 1
 fi
+if [[ -c /dev/kvm && ! -w /dev/kvm && ${GITHUB_ACTIONS:-} == true ]]; then
+  # GitHub-hosted ephemeral runners commonly expose KVM root-owned; follow
+  # Android emulator CI guidance without touching any persistent machine.
+  if sudo -n chmod a+rw /dev/kvm; then
+    echo 'kvm_permissions=ajustadas no runner descartavel' >> "$STATE"
+  else
+    echo 'kvm_permissions=nao foi possivel ajustar no runner' >> "$STATE"
+  fi
+fi
 if [[ -r /dev/kvm && -w /dev/kvm ]]; then
   accel=on
   echo 'kvm=disponivel' >> "$STATE"
@@ -67,7 +76,21 @@ fi
 emulator -avd smarted_vast -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect \
   -accel "$accel" -memory 3072 -tcpdump "$OUT/network.pcap" > "$OUT/emulator.log" 2>&1 &
 emulator_pid=$!
-if ! timeout 360 adb wait-for-device; then
+# Wait is bounded; report emulator termination immediately rather than
+# waiting blindly for adb. Do not persist raw emulator logs (may contain data).
+boot_device=false
+for _ in $(seq 1 180); do
+  if adb get-state 2>/dev/null | grep -qx device; then boot_device=true; break; fi
+  if ! kill -0 "$emulator_pid" 2>/dev/null; then
+    echo 'failure=processo do emulador terminou antes do ADB' >> "$STATE"
+    # Only a fixed allowlist of diagnostic error categories; no raw paths/URLs.
+    if grep -qi 'kvm\|hardware acceleration' "$OUT/emulator.log"; then echo 'emulator_error=aceleracao KVM indicada no log' >> "$STATE"; fi
+    if grep -qi 'memory\|out of memory' "$OUT/emulator.log"; then echo 'emulator_memory_error=possivel' >> "$STATE"; fi
+    exit 1
+  fi
+  sleep 2
+done
+if [[ "$boot_device" != true ]]; then
   echo 'failure=ADB nao detectou emulador em 360s' >> "$STATE"
   exit 1
 fi
