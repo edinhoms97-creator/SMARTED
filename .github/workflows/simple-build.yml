@@ -1,14 +1,12 @@
-name: Build APK - VAST ClickAdilla Only
+name: Build SMARTEDTV VAST
 
 on:
+  push:
+    branches: [arena/180d028f-smarted]
   workflow_dispatch:
 
 permissions:
   contents: write
-
-env:
-  ANDROID_HOME: /usr/local/lib/android/sdk
-  BUILD_TOOLS: '35.0.0'
 
 jobs:
   build:
@@ -17,102 +15,77 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
+        with:
+          distribution: temurin
+          java-version: '17'
 
-      - name: Install tools
+      - name: Tools
         run: |
           set -e
-          if [ ! -x "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" ]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BUILD_TOOLS"
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          if [ ! -x "$BT/apksigner" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"
           fi
           mkdir -p .cache
-          JAR=.cache/apktool.jar
-          if [ ! -f "$JAR" ]; then curl -fL -o "$JAR" "https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar"; fi
-          echo "APKTOOL=$PWD/$JAR" >> $GITHUB_ENV
-          echo "BT=$ANDROID_HOME/build-tools/$BUILD_TOOLS" >> $GITHUB_ENV
+          if [ ! -f .cache/apktool.jar ]; then
+            curl -fL -o .cache/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar
+          fi
+          echo "BT=$BT" >> $GITHUB_ENV
+          echo "APKTOOL=$PWD/.cache/apktool.jar" >> $GITHUB_ENV
 
-      - name: Download original APK
+      - name: VAST tests
+        run: python3 tools/test_vast_integration.py
+
+      - name: Download APK
         run: |
           mkdir -p .cache/base dist
           curl -fL --max-time 300 -o .cache/base/base.apk "https://www.dropbox.com/scl/fi/ixfw289m0sibcyfyrxf9g/SMARTEDTV.apk?rlkey=z59708sngkysw0c1ntmmur6lv&st=okcfec6i&dl=1"
           test "$(stat -c%s .cache/base/base.apk)" = "263222483"
-          echo "Downloaded OK"
 
-      - name: Decode APK
+      - name: Decode
         run: java -Xmx2g -jar $APKTOOL d -f -s .cache/base/base.apk -o .cache/work/d
 
-      - name: === DIAGNOSTIC: List ALL .py and .js files in decoded APK ===
+      - name: List structure
         run: |
-          echo "=== ALL .py FILES ==="
+          echo "PY files:"
           find .cache/work/d -name "*.py" -type f
-          echo ""
-          echo "=== ALL .js FILES ==="
-          find .cache/work/d -name "*.js" -type f
-          echo ""
-          echo "=== Files containing 'admob' ==="
-          grep -rli "admob" .cache/work/d/ --include="*.js" --include="*.py" --include="*.html" --include="*.xml" 2>/dev/null || echo "(none)"
-          echo ""
-          echo "=== Files containing 'hilltop' ==="
-          grep -rli "hilltop" .cache/work/d/ --include="*.js" --include="*.py" --include="*.html" 2>/dev/null || echo "(none)"
-          echo ""
-          echo "=== assets/addons/ directories ==="
-          find .cache/work/d/assets/addons -maxdepth 2 -type d 2>/dev/null
+          echo "JS files:"
+          find .cache/work/d -name "*.js" -type f | head -20
+          echo "AdMob refs:"
+          grep -rli "admob" .cache/work/d --include="*.js" --include="*.html" 2>/dev/null || echo none
 
-      - name: Copy VAST files (EXPLICIT cp)
+      - name: Copy VAST files
         run: |
-          set -e
-          # Create directories
           mkdir -p .cache/work/d/assets/addons/script.smartedtv.welcome
           mkdir -p .cache/work/d/assets/smartedtv/js
-          
-          # Copy files
           cp -v kodi-addon/script.smartedtv.welcome/vast.py .cache/work/d/assets/addons/script.smartedtv.welcome/vast.py
           cp -v kodi-addon/script.smartedtv.welcome/vast_player.py .cache/work/d/assets/addons/script.smartedtv.welcome/vast_player.py
           cp -v smartedtv/js/vast.js .cache/work/d/assets/smartedtv/js/vast.js
           cp -v smartedtv/js/config.js .cache/work/d/assets/smartedtv/js/config.js
-          
-          echo ""
-          echo "=== Verify copied files ==="
-          echo "vast.py first line:"
-          head -1 .cache/work/d/assets/addons/script.smartedtv.welcome/vast.py
-          echo "config.js vastTagUrl:"
-          grep vastTagUrl .cache/work/d/assets/smartedtv/js/config.js
+          echo "VAST_TAG in copied vast.py:"
+          grep VAST_TAG .cache/work/d/assets/addons/script.smartedtv.welcome/vast.py
 
-      - name: DISABLE AdMob everywhere
+      - name: Disable AdMob everywhere
         run: |
-          echo "=== Disabling AdMob in ALL JS/HTML files ==="
-          # Find all files referencing admob and disable them
           cd .cache/work/d
-          for f in $(grep -rli "admob" --include="*.js" --include="*.html" --include="*.py" . 2>/dev/null); do
-            echo "  Patching: $f"
-            # Replace enabled:true with enabled:false
-            sed -i 's/enabled\s*:\s*true/enabled:false/gi' "$f"
-            # Replace admob enabled flags
-            sed -i 's/admob\.enabled\s*=\s*true/admob.enabled=false/g' "$f"
-            sed -i 's/ADMOB_ENABLED\s*=\s*true/ADMOB_ENABLED=false/g' "$f"
-            # Null out admob unit IDs
+          for f in $(grep -rli "admob" --include="*.js" --include="*.html" . 2>/dev/null); do
+            echo "Patching $f"
+            sed -i 's/enabled:[[:space:]]*true/enabled:false/g' "$f"
             sed -i "s/ca-app-pub-[0-9]*~[0-9]*/''/g" "$f"
             sed -i "s/ca-app-pub-[0-9]*/[0-9]*/''/g" "$f"
           done
-          echo ""
-          echo "=== Verifying no admob enabled:true remains ==="
-          REMAINING=$(grep -ri "admob.*enabled.*true\|enabled.*admob.*true" --include="*.js" --include="*.html" . 2>/dev/null)
-          if [ -n "$REMAINING" ]; then
-            echo "WARNING: Some admob enabled:true found:"
-            echo "$REMAINING"
-          else
-            echo "OK: No active AdMob references found"
-          fi
+          echo "After patching:"
+          grep -ri "enabled" --include="*.js" assets/smartedtv/js/config.js 2>/dev/null
 
-      - name: Replace all HilltopAds URLs with ClickAdilla
+      - name: Replace HilltopAds
         run: |
-          python3 ${{ github.workspace }}/tools/replace_vast_url.py .cache/work/d
-          python3 ${{ github.workspace }}/tools/check_hilltop.py .cache/work/d
+          python3 tools/replace_vast_url.py .cache/work/d
+          python3 tools/check_hilltop.py .cache/work/d
 
-      - name: Rebuild APK
-        run: java -Xmx2g -jar $APKTOOL b .cache/work/d -o .cache/work/unsigned.apk 2>&1 | tail -5
+      - name: Rebuild
+        run: java -Xmx2g -jar $APKTOOL b .cache/work/d -o .cache/work/unsigned.apk 2>&1 | tail -3
 
-      - name: Zipalign and sign
+      - name: Sign
         run: |
           $BT/zipalign -P 16 -f 4 .cache/work/unsigned.apk .cache/work/aligned.apk
           keytool -genkey -v -keystore .cache/debug.keystore -alias debug \
@@ -123,22 +96,14 @@ jobs:
             --v1-signing-enabled true --v2-signing-enabled true \
             --out dist/SMARTEDTV-universal.apk .cache/work/aligned.apk
 
-      - name: FINAL VERIFICATION
+      - name: Verify
         run: |
           $BT/apksigner verify dist/SMARTEDTV-universal.apk
-          echo ""
-          echo "=== VAST/AdMob files in FINAL APK ==="
-          unzip -l dist/SMARTEDTV-universal.apk | grep -E "vast|config\.js|admob" 
-          echo ""
-          echo "=== vast.py VAST_TAG ==="
-          unzip -p dist/SMARTEDTV-universal.apk assets/addons/script.smartedtv.welcome/vast.py | grep -E "VAST_TAG|spot_id"
-          echo ""
-          echo "=== config.js - VAST and AdMob ==="
+          echo "VAST_TAG:"
+          unzip -p dist/SMARTEDTV-universal.apk assets/addons/script.smartedtv.welcome/vast.py | grep VAST_TAG
+          echo "config.js:"
           unzip -p dist/SMARTEDTV-universal.apk assets/smartedtv/js/config.js
-          echo ""
-          echo "=== SHA256 ==="
-          sha256sum dist/SMARTEDTV-universal.apk
-          echo ""
+          echo "SHA256: $(sha256sum dist/SMARTEDTV-universal.apk | awk '{print $1}')"
           echo "SIZE: $(stat -c%s dist/SMARTEDTV-universal.apk)"
 
       - name: Upload
