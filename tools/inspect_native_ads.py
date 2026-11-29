@@ -81,7 +81,33 @@ def class_inventory(data):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('apk')
+    parser.add_argument('--calls', action='store_true')
     args = parser.parse_args()
+    if args.calls:
+        from androguard.core.dex import DEX
+        from loguru import logger
+        logger.remove()
+        calls = []
+        with zipfile.ZipFile(args.apk) as z:
+            for name in z.namelist():
+                if not (name.startswith('classes') and name.endswith('.dex') and '/' not in name):
+                    continue
+                dex = DEX(z.read(name))
+                for cls in dex.get_classes():
+                    owner = cls.get_name()
+                    if not owner.startswith('Lsmartedtv/'):
+                        continue
+                    for method in cls.get_methods():
+                        code = method.get_code()
+                        if not code:
+                            continue
+                        for insn in code.get_bc().get_instructions():
+                            if insn.get_name().startswith('invoke-'):
+                                called = insn.get_output()
+                                if 'Lcom/google/android/gms/ads/' in called:
+                                    calls.append([owner, method.get_name(), called.split(', ')[-1]])
+        print('::notice title=App native AdMob calls::' + json.dumps(calls, ensure_ascii=True))
+        return
     result = {}
     with zipfile.ZipFile(args.apk) as z:
         for name in z.namelist():
