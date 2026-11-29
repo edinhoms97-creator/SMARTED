@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Exact 45996397116 binary -> ONLY Brazuca resolver sources, no later patches."""
 import argparse
+import base64
+import zlib
 import ast
 import difflib
 import hashlib
@@ -9,7 +11,6 @@ import json
 import zipfile
 from pathlib import Path
 from apk_preservation import inventory, SIGNATURE
-from patch_content_links import unpack, repack
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_SHA = '33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67'
@@ -19,6 +20,30 @@ MEMBER = 'plugin.video.BrazucaPlay.Matrix/default.py'
 ALLOWED = {ENTRY, PACKAGE}
 HELPERS = (ROOT/'android-build/brazuca-resolver/link_errors.py').read_text()
 MESSAGE_FUNCTIONS = {'overflix_resolver', 'player_normal'} | {'resolver%d_episodes' % i for i in range(1, 6)}
+
+
+def unpack(source):
+    layers = []
+    for _ in range(50):
+        if not (source.startswith('#encoded by Kodi') or source.startswith("exec((_)(b'")):
+            break
+        values = [n for n in ast.walk(ast.parse(source)) if isinstance(n, ast.Constant) and isinstance(n.value, bytes)]
+        if len(values) != 1:
+            raise ValueError('Unexpected original encoding')
+        node = values[0]
+        lines = source.splitlines(keepends=True)
+        start = sum(len(x) for x in lines[:node.lineno-1])+node.col_offset
+        end = sum(len(x) for x in lines[:node.end_lineno-1])+node.end_col_offset
+        layers.append((source[:start], source[end:]))
+        source = zlib.decompress(base64.b64decode(node.value[::-1])).decode('utf-8')
+    compile(source, '<original-decoded-resolver>', 'exec')
+    return source, layers
+
+
+def repack(source, layers):
+    for before, after in reversed(layers):
+        source = before+repr(base64.b64encode(zlib.compress(source.encode('utf-8'), 9))[::-1])+after
+    return source
 
 
 def sha(data):
