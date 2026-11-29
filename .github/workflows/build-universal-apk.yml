@@ -97,6 +97,9 @@ jobs:
           set -euo pipefail
           unset INPUT_BASE_URL INPUT_BASE_SHA256
           python3 tools/apk_pipeline.py download .cache/smartedtv-base/base.apk
+          ANALYZER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name apkanalyzer | sort -V | tail -1)
+          "$ANALYZER" manifest print .cache/smartedtv-base/base.apk > .cache/base-manifest.xml
+          python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --manifest .cache/base-manifest.xml
           python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --structure
           echo '::error::Build suspenso: o pipeline antigo substitui skin e telas. Integracao pontual ainda nao verificada.'
           exit 1

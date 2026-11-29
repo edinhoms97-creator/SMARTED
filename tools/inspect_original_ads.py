@@ -10,6 +10,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import xml.etree.ElementTree as ET
 import zipfile
 
 MARKERS = (b'admob', b'google.android.gms.ads', b'vast.yomeno', b'vastadtaguri',
@@ -48,7 +49,22 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('path', type=Path)
     parser.add_argument('--structure', action='store_true')
+    parser.add_argument('--manifest', type=Path)
     args = parser.parse_args()
+    if args.manifest:
+        root = ET.parse(args.manifest).getroot()
+        android = '{http://schemas.android.com/apk/res/android}'
+        app = root.find('application')
+        components = []
+        for element in app:
+            name = element.get(android + 'name', '')
+            if element.tag in ('provider', 'activity', 'service', 'receiver') and any(
+                    term in name.lower() for term in ('ads', 'admob', 'advert', 'mobileads')):
+                components.append({'type': element.tag, 'name': name,
+                                   'enabled': element.get(android + 'enabled'),
+                                   'exported': element.get(android + 'exported')})
+        print('::notice title=Android ad components::' + json.dumps(components))
+        return
     if args.structure:
         class Redact(ast.NodeTransformer):
             def visit_Constant(self, node):
