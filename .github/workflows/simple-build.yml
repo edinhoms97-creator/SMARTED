@@ -45,15 +45,6 @@ jobs:
       - name: Decode
         run: java -Xmx2g -jar $APKTOOL d -f -s .cache/base/base.apk -o .cache/work/d
 
-      - name: List structure
-        run: |
-          echo "PY files:"
-          find .cache/work/d -name "*.py" -type f
-          echo "JS files:"
-          find .cache/work/d -name "*.js" -type f | head -20
-          echo "AdMob refs:"
-          grep -rli "admob" .cache/work/d --include="*.js" --include="*.html" 2>/dev/null || echo none
-
       - name: Copy VAST files
         run: |
           mkdir -p .cache/work/d/assets/addons/script.smartedtv.welcome
@@ -62,20 +53,22 @@ jobs:
           cp -v kodi-addon/script.smartedtv.welcome/vast_player.py .cache/work/d/assets/addons/script.smartedtv.welcome/vast_player.py
           cp -v smartedtv/js/vast.js .cache/work/d/assets/smartedtv/js/vast.js
           cp -v smartedtv/js/config.js .cache/work/d/assets/smartedtv/js/config.js
-          echo "VAST_TAG in copied vast.py:"
-          grep VAST_TAG .cache/work/d/assets/addons/script.smartedtv.welcome/vast.py
 
-      - name: Disable AdMob everywhere
+      - name: Verify config
         run: |
-          cd .cache/work/d
-          for f in $(grep -rli "admob" --include="*.js" --include="*.html" . 2>/dev/null || true); do [ -z "$f" ] && echo "No admob refs found, skipping" && break;
-            echo "Patching $f"
-            sed -i 's/enabled:[[:space:]]*true/enabled:false/g' "$f"
-            sed -i "s/ca-app-pub-[0-9]*~[0-9]*/''/g" "$f"
-            sed -i "s/ca-app-pub-[0-9]*/[0-9]*/''/g" "$f"
-          done
-          echo "After patching:"
-          grep -ri "enabled" --include="*.js" assets/smartedtv/js/config.js 2>/dev/null
+          echo "=== config.js ==="
+          cat .cache/work/d/assets/smartedtv/js/config.js
+          echo ""
+          if grep -q 'enabled.*false' .cache/work/d/assets/smartedtv/js/config.js; then
+            echo "AdMob: DISABLED"
+          else
+            echo "ERROR: AdMob not disabled!" && exit 1
+          fi
+          if grep -q 'spot_id=1508180' .cache/work/d/assets/smartedtv/js/config.js; then
+            echo "VAST URL: OK"
+          else
+            echo "ERROR: VAST URL not found!" && exit 1
+          fi
 
       - name: Replace HilltopAds
         run: |
@@ -83,7 +76,7 @@ jobs:
           python3 tools/check_hilltop.py .cache/work/d
 
       - name: Rebuild
-        run: java -Xmx2g -jar $APKTOOL b .cache/work/d -o .cache/work/unsigned.apk 2>&1 | tail -3
+        run: java -Xmx2g -jar $APKTOOL b .cache/work/d -o .cache/work/unsigned.apk
 
       - name: Sign
         run: |
@@ -96,15 +89,16 @@ jobs:
             --v1-signing-enabled true --v2-signing-enabled true \
             --out dist/SMARTEDTV-universal.apk .cache/work/aligned.apk
 
-      - name: Verify
+      - name: Final Verify
         run: |
           $BT/apksigner verify dist/SMARTEDTV-universal.apk
           echo "VAST_TAG:"
           unzip -p dist/SMARTEDTV-universal.apk assets/addons/script.smartedtv.welcome/vast.py | grep VAST_TAG
           echo "config.js:"
           unzip -p dist/SMARTEDTV-universal.apk assets/smartedtv/js/config.js
-          echo "SHA256: $(sha256sum dist/SMARTEDTV-universal.apk | awk '{print $1}')"
+          echo ""
           echo "SIZE: $(stat -c%s dist/SMARTEDTV-universal.apk)"
+          echo "SHA256: $(sha256sum dist/SMARTEDTV-universal.apk | awk '{print $1}')"
 
       - name: Upload
         run: gh release upload vast-fix-1508180 dist/SMARTEDTV-universal.apk --clobber
