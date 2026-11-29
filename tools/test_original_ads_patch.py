@@ -103,8 +103,9 @@ class Tests(unittest.TestCase):
     def test_wrappers_impressions_after_start_and_resume_filter(self):
         m = self.module()
         fixture = (ROOT / 'smartedtv/testdata/vast-with-ad.xml').read_text()
-        wrapper = '<VAST><Ad><Wrapper><Impression>https://track.invalid/i?[CACHEBUSTING]</Impression><VASTAdTagURI>https://example.invalid/inline</VASTAdTagURI></Wrapper></Ad></VAST>'
-        responses = {TAG: wrapper, 'https://example.invalid/inline': fixture}
+        wrapper = '<VAST><Ad><Wrapper><Impression>https://track.invalid/i?[CACHEBUSTING]</Impression><VASTAdTagURI>https://example.invalid/second</VASTAdTagURI></Wrapper></Ad></VAST>'
+        second = '<VAST><Ad><Wrapper><Impression>https://track.invalid/j?[CACHEBUSTER]</Impression><VASTAdTagURI>https://example.invalid/inline</VASTAdTagURI></Wrapper></Ad></VAST>'
+        responses = {TAG: wrapper, 'https://example.invalid/second': second, 'https://example.invalid/inline': fixture}
         events, clock = [], [0.0]
         m._disparar_eventos = lambda urls: events.extend(urls)
         m._arquivo_atual = lambda: 'vod'
@@ -117,14 +118,34 @@ class Tests(unittest.TestCase):
         result = m.exibir(baixar_tag=lambda u: responses[u], dormir=lambda t: clock.__setitem__(0, clock[0] + t))
         self.assertTrue(result['exibido'], result)
         self.assertEqual(len([u for u in events if 'track.invalid/i' in u]), 1)
+        self.assertEqual(len([u for u in events if 'track.invalid/j' in u]), 1)
         self.assertTrue(any('track/impression?' in u for u in events))
         sent = []
         m.baixar = lambda url, timeout: sent.append(url) or b'ok'
         m.disparar(['https://track.invalid/?a=[CACHEBUSTER]&b=[CACHEBUSTING]'])
         self.assertRegex(sent[0], r'a=\d{8}&b=\d{8}')
-        # Test original return filter directly with controlled arguments when synthetic.
-        if not os.environ.get('ORIGINAL_APK'):
+        if os.environ.get('ORIGINAL_APK'):
+            m.extrair_url_real_do_proxy = lambda url: ''
+            m._proxy_local_inativo = lambda url: False
+            candidates = m._candidatos_restauracao({'caminho': 'https://video.invalid/movie',
+                'plugin_path': 'plugin://player/choose', 'url_real': '', 'ao_vivo': False})
+            self.assertEqual(candidates, ['https://video.invalid/movie'])
+        else:
             self.assertEqual(m._candidatos_restauracao({'caminhos': ['plugin://menu', 'https://video']}), ['https://video'])
+
+    def test_cyclic_wrapper_and_nofill_never_play_or_emit_impressions(self):
+        m = self.module()
+        events = []
+        m._disparar_eventos = lambda urls: events.extend(urls)
+        m._tocar = lambda *a: self.fail('should not play')
+        cycle = '<VAST><Ad><Wrapper><Impression>https://track.invalid/i</Impression><VASTAdTagURI>' + TAG.replace('&', '&amp;') + '</VASTAdTagURI></Wrapper></Ad></VAST>'
+        result = m.exibir(baixar_tag=lambda url: cycle)
+        self.assertEqual(result['motivo'], 'wrapper-invalido')
+        self.assertFalse(result['exibido'])
+        self.assertEqual(events, [])
+        result = m.exibir(baixar_tag=lambda url: '<VAST/>')
+        self.assertFalse(result['exibido'])
+        self.assertEqual(events, [])
 
     def test_stall_and_duration_watchdogs(self):
         m = self.module()
