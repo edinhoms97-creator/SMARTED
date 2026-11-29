@@ -51,6 +51,7 @@ def main():
     parser.add_argument('--structure', action='store_true')
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--keys', action='store_true')
+    parser.add_argument('--integration', action='store_true')
     args = parser.parse_args()
     if args.manifest:
         root = ET.parse(args.manifest).getroot()
@@ -59,12 +60,43 @@ def main():
         components = []
         for element in app:
             name = element.get(android + 'name', '')
-            if element.tag in ('provider', 'activity', 'service', 'receiver') and any(
-                    term in name.lower() for term in ('ads', 'admob', 'advert', 'mobileads')):
+            if (element.tag == 'provider' or (element.tag in ('activity', 'service', 'receiver') and any(
+                    term in name.lower() for term in ('ads', 'admob', 'advert', 'mobileads')))):
                 components.append({'type': element.tag, 'name': name,
                                    'enabled': element.get(android + 'enabled'),
-                                   'exported': element.get(android + 'exported')})
+                                   'exported': element.get(android + 'exported'),
+                                   'initializers': [child.get(android + 'name') for child in element.findall('meta-data')]})
         print('::notice title=Android ad components::' + json.dumps(components))
+        return
+    if args.integration:
+        result = []
+        with zipfile.ZipFile(args.path) as archive:
+            prefix = 'assets/addons/service.smarted.bootstrap/'
+            for entry in archive.infolist():
+                if not (entry.filename.startswith(prefix) and entry.filename.endswith('.py') and entry.file_size < 1024 * 1024):
+                    continue
+                try:
+                    tree = ast.parse(archive.read(entry).decode('utf-8-sig'))
+                except (SyntaxError, UnicodeDecodeError):
+                    continue
+                for node in ast.walk(tree):
+                    if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        continue
+                    targets = set()
+                    for call in ast.walk(node):
+                        if not isinstance(call, ast.Call):
+                            continue
+                        if any(isinstance(part, (ast.Call, ast.Constant, ast.Subscript)) for part in ast.walk(call.func)):
+                            continue
+                        try:
+                            target = ast.unparse(call.func)
+                        except Exception:
+                            continue
+                        if any(token in target.lower() for token in ('smart_ads.', 'admob', 'ads_vast.', 'selecionar_motor_anuncio', 'tocar_anuncio', 'usar_vast')):
+                            targets.add(target)
+                    if targets:
+                        result.append([entry.filename.removeprefix(prefix), node.name, sorted(targets)])
+        print('::notice title=Bootstrap ad integration::' + json.dumps(result, ensure_ascii=True).replace('%', '%25')[:12000])
         return
     if args.keys:
         with zipfile.ZipFile(args.path) as archive:

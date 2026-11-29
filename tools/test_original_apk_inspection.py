@@ -29,7 +29,7 @@ class OriginalApkInspectionTests(unittest.TestCase):
             self.assertEqual(report['dex'][0][0], 'classes.dex')
             self.assertNotIn(secret, str(report))
 
-    def test_manifest_reports_native_ad_components_only(self):
+    def test_manifest_reports_all_providers_and_ad_components(self):
         with tempfile.TemporaryDirectory() as temp:
             manifest = Path(temp) / 'AndroidManifest.xml'
             manifest.write_text('''<manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -38,7 +38,7 @@ class OriginalApkInspectionTests(unittest.TestCase):
             output = subprocess.check_output([sys.executable, str(ROOT / 'tools/inspect_original_ads.py'),
                                               'unused.apk', '--manifest', str(manifest)], text=True)
             self.assertIn('MobileAdsInitProvider', output)
-            self.assertNotIn('SecretProvider', output)
+            self.assertIn('SecretProvider', output)
 
     def test_old_overlay_build_is_explicitly_blocked(self):
         script = (ROOT / 'tools/build-universal-apk.sh').read_text()

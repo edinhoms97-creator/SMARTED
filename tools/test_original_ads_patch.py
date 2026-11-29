@@ -53,6 +53,8 @@ def perfil_dispositivo(): return ('mobile', '')
 def motor_anuncio(agora=None):
     """original"""
     return MOTOR_ADMOB, 'original'
+def tocar_anuncio(atividade, log=None, uri=''):
+    return 'legacy-admob'
 ''')
 
 
@@ -84,21 +86,37 @@ class Tests(unittest.TestCase):
         self.assertIn('SMARTED', self.modified)
         self.assertEqual(self.module().tag_configurada('https://wrong.invalid/'), TAG)
 
-    def test_mobile_routes_vast_tv_keeps_original(self):
+    def test_all_device_profiles_route_exclusively_to_vast(self):
         tree = ast.parse(self.routing)
         func = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'motor_anuncio')
-        # Execute only the inserted guard to avoid unrelated device APIs.
-        guard = func.body[1] if isinstance(func.body[0], ast.Expr) and isinstance(func.body[0].value, ast.Constant) else func.body[0]
-        dummy = ast.FunctionDef(name='route', args=ast.arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[]),
-                                body=[guard, ast.Return(value=ast.Constant('original'))], decorator_list=[])
-        code = compile(ast.fix_missing_locations(ast.Module(body=[dummy], type_ignores=[])), '<test>', 'exec')
-        env = {'perfil_dispositivo': lambda: ('mobile', ''), 'PERFIL_CELULAR': 'mobile', 'MOTOR_VAST': 'vast'}
-        exec(code, env)
-        self.assertEqual(env['route']()[0], 'vast')
-        env['perfil_dispositivo'] = lambda: ('tv', '')
-        self.assertEqual(env['route'](), 'original')
-        env['perfil_dispositivo'] = lambda: (_ for _ in ()).throw(RuntimeError())
-        self.assertEqual(env['route']()[0], 'vast')
+        # Run the actual patched function: classification and health fallback must
+        # never be consulted, even when legacy selectors would choose AdMob.
+        module = ast.Module(body=[func], type_ignores=[])
+        env = {'MOTOR_VAST': 'vast'}
+        exec(compile(ast.fix_missing_locations(module), '<patched original>', 'exec'), env)
+        for profile in ('mobile', 'android-tv', 'google-tv', 'box', 'stick', 'projector', 'unknown'):
+            with self.subTest(profile=profile):
+                env['perfil_dispositivo'] = lambda: (profile, '')
+                self.assertEqual(env['motor_anuncio'](), ('vast', 'Modo de teste: somente VAST'))
+
+    def test_original_preroll_routes_to_vast_without_admob_fallback(self):
+        tree = ast.parse(self.routing)
+        candidates = [n for n in tree.body if isinstance(n, ast.FunctionDef)
+                      and n.name in ('motor_anuncio', 'tocar_anuncio')]
+        self.assertEqual(len(candidates), 2)
+        exec_tree = ast.Module(body=candidates, type_ignores=[])
+        calls = []
+        env = {'MOTOR_VAST': 'vast', 'ATIVIDADE_ABERTURA': 'open',
+               'android': lambda: True, 'perfil_dispositivo': lambda: ('mobile', ''),
+               'tocar_anuncio_de_video': lambda log: calls.append('vast') or False,
+               'xbmc': types.SimpleNamespace(executebuiltin=lambda *a: self.fail('AdMob launched'))}
+        exec(compile(ast.fix_missing_locations(exec_tree), '<patched original>', 'exec'), env)
+        # No-fill/error is returned to the caller; there is no fallback AdMob.
+        env['perfil_dispositivo'] = lambda: (_ for _ in ()).throw(RuntimeError('must not classify'))
+        self.assertFalse(env['tocar_anuncio']('preroll'))
+        self.assertEqual(calls, ['vast'])
+        self.assertFalse(env['tocar_anuncio']('open'))
+        self.assertEqual(calls, ['vast'])
 
     def test_wrappers_impressions_after_start_and_resume_filter(self):
         m = self.module()

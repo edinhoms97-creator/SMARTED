@@ -58,18 +58,19 @@ Path('dist/manifest-validation.json').write_text(json.dumps(manifest, indent=2) 
 info = {'revision': sys.argv[1], 'base': 'Dropbox SMARTEDTV.apk',
         'vast_tag': 'https://vast.yomeno.xyz/vast?spot_id=1508180',
         'ad_code_id': '474056', 'ad_code_name': 'SMARTED',
-        'mode': 'surgical-repackage-debug-signed', 'runtime_tested': False}
+        'mode': 'vast-only-validation-debug-signed', 'runtime_tested': False}
 Path('dist/build-info.json').write_text(json.dumps(info, indent=2) + '\n')
 PY
 (cd "$OUT" && sha256sum SMARTEDTV-universal.apk > SMARTEDTV-universal.apk.sha256)
 cat > "$OUT/INSTALLATION.txt" <<EOF
-SMARTEDTV-universal.apk - BUILD DE TESTE, NAO PRODUCAO
+SMARTEDTV-universal.apk - TESTE VAST EXCLUSIVO, NAO PRODUCAO
 Fonte: $REVISION
 Base: SMARTEDTV.apk fixado do Dropbox. AndroidManifest, skin, telas, QR codes e
 outros arquivos permanecem identicos como entradas ZIP; quatro arquivos de
 anuncios foram alterados, alem da assinatura. Consulte apk-validation.json.
 Assinatura de debug: nao atualiza APK com certificado diferente. Faca backup;
 pode ser necessario desinstalar a versao anterior antes do sideload.
+Este teste usa VAST em todos os dispositivos; nao e a regra de producao.
 Nenhum teste de instalacao, ART, codecs, VAST real ou retomada em hardware foi
 executado. Valide em aparelho de teste antes de distribuir. AdMob nativo foi
 neutralizado por edicoes especificas de DEX validadas estaticamente; a ausencia

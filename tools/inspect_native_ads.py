@@ -130,7 +130,7 @@ def main():
                 dex = DEX(z.read(name))
                 for cls in dex.get_classes():
                     owner = cls.get_name()
-                    if not owner.startswith('Lsmartedtv/'):
+                    if not owner.startswith(('Lsmartedtv/', 'Lorg/xbmc/')):
                         continue
                     for method in cls.get_methods():
                         code = method.get_code()

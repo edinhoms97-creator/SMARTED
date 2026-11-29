@@ -60,18 +60,25 @@ def patch_vast(source):
 
 
 def patch_routing(source):
-    node = functions(source)['motor_anuncio']
+    nodes = functions(source)
+    guards = {
+        'motor_anuncio': ("    # Temporary test mode: VAST only, on every Android device.\n"
+                          "    return (MOTOR_VAST, 'Modo de teste: somente VAST')\n"),
+        'tocar_anuncio': ("    # Never invoke the native AdMob activity or fall back to it in this test.\n"
+                           "    if not android() or atividade == ATIVIDADE_ABERTURA:\n"
+                           "        return False\n"
+                           "    return tocar_anuncio_de_video(log)\n"),
+    }
     lines = source.splitlines(keepends=True)
-    index = node.body[0].lineno - 1
-    if isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str):
-        index = node.body[0].end_lineno
-    guard = ("    # Mobile: use VAST only while AdMob is disabled.\n"
-             "    try:\n"
-             "        if perfil_dispositivo()[0] == PERFIL_CELULAR:\n"
-             "            return (MOTOR_VAST, 'AdMob temporariamente desativado')\n"
-             "    except Exception:\n"
-             "        return (MOTOR_VAST, 'Perfil indisponivel; AdMob desativado')\n")
-    lines.insert(index, guard)
+    for name in sorted(guards, key=lambda key: nodes[key].lineno, reverse=True):
+        node = nodes[name]
+        expected_args = {'motor_anuncio': ['agora'], 'tocar_anuncio': ['atividade', 'log', 'uri']}[name]
+        if [arg.arg for arg in node.args.args] != expected_args:
+            raise ValueError('unexpected ad routing signature: ' + name)
+        index = node.body[0].lineno - 1
+        if isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str):
+            index = node.body[0].end_lineno
+        lines.insert(index, guards[name])
     result = ''.join(lines)
     ast.parse(result)
     return result
