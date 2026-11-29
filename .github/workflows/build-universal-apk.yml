@@ -63,6 +63,7 @@ jobs:
           npm test
           python3 -m unittest discover -s tools -p 'test_apk_pipeline.py' -v
           python3 -m unittest discover -s tools -p 'test_original_apk_inspection.py' -v
+          python3 -m unittest discover -s tools -p 'test_compare_original_apk.py' -v
           npm run build:standalone
           git diff --exit-code -- smartedtv/standalone/smartedtv-preview.html
           bash -n tools/build-universal-apk.sh
@@ -101,7 +102,7 @@ jobs:
           ANALYZER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name apkanalyzer | sort -V | tail -1)
           "$ANALYZER" manifest print .cache/smartedtv-base/base.apk > .cache/base-manifest.xml
           python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --manifest .cache/base-manifest.xml
-          python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --structure
+          python3 tools/inspect_native_ads.py .cache/smartedtv-base/base.apk
           echo '::error::Build suspenso: o pipeline antigo substitui skin e telas. Integracao pontual ainda nao verificada.'
           exit 1
 
