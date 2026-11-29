@@ -5,6 +5,7 @@ Prints paths and marker presence, never file contents or credentials.  The APK
 is not extracted or modified. Intended for the Android CI runner.
 """
 import argparse
+import ast
 from collections import Counter
 import json
 from pathlib import Path
@@ -46,7 +47,24 @@ def inventory(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('path', type=Path)
+    parser.add_argument('--structure', action='store_true')
     args = parser.parse_args()
+    if args.structure:
+        class Redact(ast.NodeTransformer):
+            def visit_Constant(self, node):
+                if isinstance(node.value, (str, bytes)):
+                    return ast.copy_location(ast.Constant(value="REDACTED"), node)
+                return node
+
+        with zipfile.ZipFile(args.path) as archive:
+            prefix = 'assets/addons/service.smarted.bootstrap/'
+            for name in ('ads_vast.py', 'smart_ads.py', 'service.py', 'variante.py', 'ad_return.py'):
+                tree = ast.parse(archive.read(prefix + name).decode('utf-8-sig'))
+                text = ast.unparse(Redact().visit(tree))
+                for i in range(0, len(text), 2800):
+                    message = text[i:i + 2800].replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D')
+                    print('::notice title=Redacted ' + name + '::' + message)
+        return
     data = inventory(args.path)
     for key, value in data.items():
         # GitHub Actions annotations expose the inventory without transferring
