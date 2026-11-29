@@ -1,0 +1,22 @@
+{
+  "original_run": 45996397116,
+  "original_source": "9436b5ef63fe1e4d569328990c92ab1514ce9b0b",
+  "apk_sha256": "33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67",
+  "apk_bytes": 263222581,
+  "restored_original_artifact_without_rebuild_or_resign": true,
+  "vast_selected": true,
+  "vast_tag": "https://vast.yomeno.xyz/vast?spot_id=1508180",
+  "interval_seconds": 0,
+  "admob_enabled": false,
+  "original_preservation": {
+    "changed": [
+      "assets/addons/service.smarted.bootstrap/ads_admob.py",
+      "assets/addons/service.smarted.bootstrap/ads_regra.py",
+      "assets/addons/service.smarted.bootstrap/ads_vast.py",
+      "assets/addons/service.smarted.bootstrap/smart_ads.py"
+    ],
+    "preserved_entries": 8048,
+    "skin_manifest_resources_startup_unchanged": true
+  },
+  "no_new_provider_or_native_playback_test": true
+}
