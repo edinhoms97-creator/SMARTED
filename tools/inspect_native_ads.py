@@ -82,7 +82,41 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('apk')
     parser.add_argument('--calls', action='store_true')
+    parser.add_argument('--focus', action='store_true')
     args = parser.parse_args()
+    if args.focus:
+        from androguard.core.dex import DEX
+        from loguru import logger
+        logger.remove()
+        targets = {
+            'Lcom/google/android/gms/ads/MobileAdsInitProvider;': {'onCreate', 'attachInfo'},
+            'Lsmartedtv/full/SmartAds;': {'init', 'adsPermitidos'},
+            'Lsmartedtv/full/AppOpenActivity;': {'carregar'},
+            'Lsmartedtv/full/PreRollActivity;': {'carregar'},
+        }
+        result = []
+        with zipfile.ZipFile(args.apk) as z:
+            for name in z.namelist():
+                if not (name.startswith('classes') and name.endswith('.dex') and '/' not in name):
+                    continue
+                dex = DEX(z.read(name))
+                for cls in dex.get_classes():
+                    owner = cls.get_name()
+                    if owner not in targets:
+                        continue
+                    for method in cls.get_methods():
+                        if method.get_name() not in targets[owner] or not method.get_code():
+                            continue
+                        code = method.get_code()
+                        instr = list(code.get_bc().get_instructions())
+                        calls = [x.get_output().split(', ')[-1] for x in instr if x.get_name().startswith('invoke-')]
+                        result.append({'dex': name, 'class': owner, 'method': method.get_name(),
+                                       'descriptor': method.get_descriptor(), 'registers': code.get_registers_size(),
+                                       'tries': code.get_tries_size(), 'first': [[x.get_name(), x.get_length()] for x in instr[:4]],
+                                       'calls': calls})
+        for item in result:
+            print('::notice title=Native focus::' + json.dumps(item, ensure_ascii=True).replace('%', '%25'))
+        return
     if args.calls:
         from androguard.core.dex import DEX
         from loguru import logger
