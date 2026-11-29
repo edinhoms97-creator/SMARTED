@@ -1,72 +1,85 @@
 #!/usr/bin/env python3
-"""Copy ONLY the essential VAST implementation files from repo into decoded APK.
+"""Copy VAST implementation files from repo into decoded APK.
 
-This replaces the VAST client code with the robust implementation that has:
-- TLS 1.2, wrapper chain resolution (5 hops)
-- MP4 progressive media selection (Kodi compatible)
-- VPAID filtering
-- Tracking beacons (impression/start/quartiles/complete/error/skip)
-- Fallback without black screen on error/nofill/timeout
-- Exact resume of content after pre-roll
-
-Files REPLACED (VAST logic only):
-  assets/addons/script.smartedtv.welcome/vast.py        <- kodi-addon/.../vast.py
-  assets/addons/script.smartedtv.welcome/vast_player.py  <- kodi-addon/.../vast_player.py
-  assets/smartedtv/js/vast.js                            <- smartedtv/js/vast.js
-  assets/smartedtv/js/config.js                          <- smartedtv/js/config.js
-
-Files PRESERVED (not touched):
-  - Skin (skin.estilo.personalizado/)
-  - Service startup (service.smartedtv.startup/)
-  - Web UI (index.html, app.js, services.js, CSS, assets/)
-  - addon.xml files, default.py (already correct)
-  - All other APK files
+Auto-detects existing VAST file locations; falls back to standard
+Kodi APK asset paths if not found.
 """
 import os
 import sys
 import shutil
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+REPO = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+DECODED = sys.argv[1] if len(sys.argv) > 1 else ".cache/work/decoded"
 
-# Source (repo) -> Destination (in decoded APK)
-FILES_TO_COPY = [
-    # Kodi Python VAST client
+FILES = [
     ("kodi-addon/script.smartedtv.welcome/vast.py",
-     "assets/addons/script.smartedtv.welcome/vast.py"),
+     "assets/addons/script.smartedtv.welcome/vast.py",
+     ["vast.py"]),
     ("kodi-addon/script.smartedtv.welcome/vast_player.py",
-     "assets/addons/script.smartedtv.welcome/vast_player.py"),
-    # Web JS VAST client
-    ("smartedtv/js/vast.js", "assets/smartedtv/js/vast.js"),
-    ("smartedtv/js/config.js", "assets/smartedtv/js/config.js"),
+     "assets/addons/script.smartedtv.welcome/vast_player.py",
+     ["vast_player.py"]),
+    ("smartedtv/js/vast.js",
+     "assets/smartedtv/js/vast.js",
+     ["vast.js"]),
+    ("smartedtv/js/config.js",
+     "assets/smartedtv/js/config.js",
+     ["config.js"]),
 ]
 
 
-def main():
-    if len(sys.argv) < 2:
-        print("Usage: copy_vast_files.py <decoded_apk_dir>")
-        sys.exit(1)
+def find_existing(names, base_dir, subpath_hint=None):
+    """Find existing files matching names in base_dir."""
+    found = []
+    for root, dirs, files in os.walk(base_dir):
+        for f in files:
+            if f in names:
+                full = os.path.join(root, f)
+                if subpath_hint is None or subpath_hint in full:
+                    found.append(full)
+    return found
 
-    decoded_dir = sys.argv[1]
+
+def main():
+    print("=== Searching for existing VAST files in decoded APK ===")
     copied = 0
 
-    for src_rel, dst_rel in FILES_TO_COPY:
-        src = os.path.join(REPO_ROOT, src_rel)
-        dst = os.path.join(decoded_dir, dst_rel)
-
+    for src_rel, default_dst, fnames in FILES:
+        src = os.path.join(REPO, src_rel)
         if not os.path.exists(src):
-            print(f"ERROR: Source not found: {src}")
-            sys.exit(1)
+            print(f"  WARNING: Source missing: {src}")
+            continue
 
-        dst_dir = os.path.dirname(dst)
-        os.makedirs(dst_dir, exist_ok=True)
-        shutil.copy2(src, dst)
-        size = os.path.getsize(dst)
-        print(f"  Copied: {src_rel} -> {dst_rel} ({size} bytes)")
+        # Search for existing files to replace
+        existing = find_existing(fnames, DECODED)
+
+        # Also search in raw extracted assets
+        raw = ".cache/work/raw_assets/assets"
+        raw_existing = []
+        if os.path.isdir(raw):
+            raw_existing = find_existing(fnames, ".cache/work/raw_assets")
+
+        target = None
+        for p in existing:
+            target = p
+            break
+
+        if not target:
+            # Use default path
+            target = os.path.join(DECODED, default_dst)
+            print(f"  Using default path: {default_dst}")
+        else:
+            print(f"  Found existing: {os.path.relpath(target, DECODED)}")
+
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        shutil.copy2(src, target)
+        print(f"  COPIED: {src_rel} -> {os.path.relpath(target, DECODED)} ({os.path.getsize(target)} bytes)")
         copied += 1
 
     print(f"\nTotal VAST files copied: {copied}")
-    print("Skin, UI, VIP, checkout, QR, navigation: PRESERVED")
+    if copied == 0:
+        print("ERROR: No files copied!")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
