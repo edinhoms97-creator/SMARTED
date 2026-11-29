@@ -764,6 +764,8 @@ jobs:
           python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
           npm ci --ignore-scripts --no-audit --no-fund
           npm run verify
+      - name: Read-only current content DNS and HTTPS diagnosis
+        run: python3 tools/diagnose_content_endpoint.py
       - name: Actual local HTTP and HTTPS, DNS fault injection, scope invariants
         run: python3 tools/test_content_network.py -v
       - name: Build sign and audit only content transport changes

@@ -72,7 +72,7 @@ def main():
             raw=(addon/'default.py').read_bytes()
         source,_=unpack(raw.decode())
         env,trace,dialogs=environment(source,a.out.parent)
-        if discovered is None:
+        if not discovered:
             home=env['getMovieData']('https://'+env['OVERFLIXTV_HOST'])
             links=list(dict.fromkeys(urljoin('https://www.overflix.download/',x) for x in re.findall(r'href=["\x27]([^"\x27]+)',home)))
             movies=[x for x in links if '/filmes/online/' in x]
@@ -131,5 +131,11 @@ if __name__=='__main__':
             HTTP_OBSERVATIONS.append(row)
             return response
         except requests.RequestException as error:
-            row['error']=type(error).__name__;HTTP_OBSERVATIONS.append(row);raise
+            row['error']=type(error).__name__
+            chain=[];cause=error
+            for _ in range(6):
+                chain.append(type(cause).__name__)
+                cause=getattr(cause,'reason',None) or cause.__cause__ or cause.__context__
+                if cause is None:break
+            row['error_chain']=chain;HTTP_OBSERVATIONS.append(row);raise
     with patch.object(requests.sessions.Session,'send',observed_send):main()
