@@ -1,4 +1,4 @@
-name: Build APK - VAST ClickAdilla (TV + Mobile)
+name: Build SMARTEDTV APK (VAST ClickAdilla)
 
 on:
   workflow_dispatch:
@@ -8,8 +8,8 @@ permissions:
 
 env:
   ANDROID_HOME: /usr/local/lib/android/sdk
-  BUILD_TOOLS_VERSION: '35.0.0'
-  APKTOOL_VERSION: '2.12.1'
+  BT: '35.0.0'
+  APKTOOL_V: '2.12.1'
 
 jobs:
   build:
@@ -17,79 +17,66 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Install apktool
+      - name: Setup build tools
         run: |
           set -e
-          if [[ ! -x "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/apksigner" ]]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BUILD_TOOLS_VERSION"
+          if [ ! -x "$ANDROID_HOME/build-tools/$BT/apksigner" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BT"
           fi
           mkdir -p .cache
-          export JAR=".cache/apktool.jar"
-          if [[ ! -f "$JAR" ]]; then
-            curl --fail --location -o "$JAR" "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+          JAR=.cache/apktool.jar
+          if [ ! -f "$JAR" ]; then
+            curl -fL -o "$JAR" "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_V}/apktool_${APKTOOL_V}.jar"
           fi
-          echo "APKTOOL=$PWD/.cache/apktool.jar" >> $GITHUB_ENV
-          echo "TOOLS=$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION" >> $GITHUB_ENV
+          echo "APKTOOL=$PWD/$JAR" >> $GITHUB_ENV
+          echo "TOOLS=$ANDROID_HOME/build-tools/$BT" >> $GITHUB_ENV
 
-      - name: VAST Integration Tests
+      - name: VAST tests
         run: python3 ${{ github.workspace }}/tools/test_vast_integration.py
 
       - name: Download original APK
         run: |
           mkdir -p .cache/base dist
-          curl -L --max-time 300 -o .cache/base/base.apk "https://www.dropbox.com/scl/fi/ixfw289m0sibcyfyrxf9g/SMARTEDTV.apk?rlkey=z59708sngkysw0c1ntmmur6lv&st=okcfec6i&dl=1"
+          curl -fL --max-time 300 -o .cache/base/base.apk "https://www.dropbox.com/scl/fi/ixfw289m0sibcyfyrxf9g/SMARTEDTV.apk?rlkey=z59708sngkysw0c1ntmmur6lv&st=okcfec6i&dl=1"
           test "$(stat -c%s .cache/base/base.apk)" = "263222483"
 
-      - name: List APK contents
-        run: |
-          echo "=== APK py files ==="
-          unzip -l .cache/base/base.apk | grep "\.py$" || echo none
-          echo "=== APK js files ==="
-          unzip -l .cache/base/base.apk | grep "\.js$" | head -20
-          echo "=== addon paths ==="
-          unzip -l .cache/base/base.apk | grep -i "addon\|vast\|smartedtv" | head -30
-
       - name: Decode APK
-        run: java -Xmx2g -jar $APKTOOL d -f -s .cache/base/base.apk -o .cache/work/decoded
+        run: java -Xmx2g -jar $APKTOOL d -f -s .cache/base/base.apk -o .cache/work/d 2>&1 | tail -5
 
-      - name: Inspect decoded structure
+      - name: Copy VAST files into decoded APK
         run: |
-          echo "=== Top level ==="
-          ls .cache/work/decoded/
-          echo "=== Find vast files ==="
-          find .cache/work/decoded -name "vast.py" -o -name "vast.js" -o -name "config.js" 2>/dev/null || echo not found
-          echo "=== All py files ==="
-          find .cache/work/decoded -name "*.py" -type f 2>/dev/null
-          echo "=== assets tree ==="
-          find .cache/work/decoded/assets -maxdepth 4 -type d 2>/dev/null | head -40
+          set -x
+          # Ensure target directories exist
+          mkdir -p .cache/work/d/assets/addons/script.smartedtv.welcome
+          mkdir -p .cache/work/d/assets/smartedtv/js
+          # Copy all 4 VAST files
+          cp -v kodi-addon/script.smartedtv.welcome/vast.py .cache/work/d/assets/addons/script.smartedtv.welcome/vast.py
+          cp -v kodi-addon/script.smartedtv.welcome/vast_player.py .cache/work/d/assets/addons/script.smartedtv.welcome/vast_player.py
+          cp -v smartedtv/js/vast.js .cache/work/d/assets/smartedtv/js/vast.js
+          cp -v smartedtv/js/config.js .cache/work/d/assets/smartedtv/js/config.js
+          echo ""
+          echo "=== Verify files copied ==="
+          head -3 .cache/work/d/assets/addons/script.smartedtv.welcome/vast.py
+          grep vastTagUrl .cache/work/d/assets/smartedtv/js/config.js
 
-      - name: Copy VAST files
-        run: python3 ${{ github.workspace }}/tools/copy_vast_files.py .cache/work/decoded
-
-      - name: Verify copy
+      - name: Replace any residual HilltopAds URLs
         run: |
-          echo "=== After copy: vast.py VAST_TAG ==="
-          find .cache/work/decoded -name "vast.py" -exec grep VAST_TAG {} \;
-          echo "=== After copy: config.js vastTagUrl ==="
-          find .cache/work/decoded -name "config.js" -path "*smartedtv*" -exec grep vastTagUrl {} \;
+          python3 ${{ github.workspace }}/tools/replace_vast_url.py .cache/work/d
+          python3 ${{ github.workspace }}/tools/check_hilltop.py .cache/work/d
 
-      - name: Replace residual HilltopAds URLs
+      - name: Rebuild APK with apktool
+        run: java -Xmx2g -jar $APKTOOL b .cache/work/d -o .cache/work/unsigned.apk 2>&1 | tail -5
+
+      - name: Zipalign
+        run: $TOOLS/zipalign -P 16 -f 4 .cache/work/unsigned.apk .cache/work/aligned.apk
+
+      - name: Generate debug keystore and sign
         run: |
-          python3 ${{ github.workspace }}/tools/replace_vast_url.py .cache/work/decoded
-          python3 ${{ github.workspace }}/tools/check_hilltop.py .cache/work/decoded
-
-      - name: Rebuild APK
-        run: java -Xmx2g -jar $APKTOOL b .cache/work/decoded -o .cache/work/unsigned.apk
-
-      - name: Zipalign and sign
-        run: |
-          $TOOLS/zipalign -P 16 -f 4 .cache/work/unsigned.apk .cache/work/aligned.apk
           keytool -genkey -v -keystore .cache/debug.keystore -alias debug \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass android -keypass android -dname "CN=SMARTEDTV" -noprompt 2>&1 | tail -1
@@ -97,17 +84,29 @@ jobs:
             --key-pass pass:android --ks-key-alias debug \
             --v1-signing-enabled true --v2-signing-enabled true \
             --out dist/SMARTEDTV-universal.apk .cache/work/aligned.apk
-          echo "Final size: $(stat -c%s dist/SMARTEDTV-universal.apk)"
-          echo "SHA256: $(sha256sum dist/SMARTEDTV-universal.apk | awk '{print $1}')"
 
-      - name: Verify final APK
+      - name: Verify APK contains VAST files
         run: |
           $TOOLS/apksigner verify dist/SMARTEDTV-universal.apk
-          echo "=== Checking VAST URL in APK ==="
-          unzip -p dist/SMARTEDTV-universal.apk assets/addons/script.smartedtv.welcome/vast.py | grep VAST_TAG || echo "vast.py not at expected path, searching..."
-          unzip -l dist/SMARTEDTV-universal.apk | grep vast.py
+          echo ""
+          echo "=== VAST files in final APK ==="
+          unzip -l dist/SMARTEDTV-universal.apk | grep -E "vast\.(py|js)|config\.js|vast_player\.py"
+          echo ""
+          echo "=== VAST_TAG in vast.py ==="
+          unzip -p dist/SMARTEDTV-universal.apk assets/addons/script.smartedtv.welcome/vast.py | grep VAST_TAG
+          echo ""
+          echo "=== vastTagUrl in config.js ==="
+          unzip -p dist/SMARTEDTV-universal.apk assets/smartedtv/js/config.js | grep vastTagUrl
+          echo ""
+          echo "=== AdMob enabled? ==="
+          unzip -p dist/SMARTEDTV-universal.apk assets/smartedtv/js/config.js | grep -A2 "admob:"
+          echo ""
+          SIZE=$(stat -c%s dist/SMARTEDTV-universal.apk)
+          SHA=$(sha256sum dist/SMARTEDTV-universal.apk | awk '{print $1}')
+          echo "Size: $SIZE bytes"
+          echo "SHA256: $SHA"
 
-      - name: Upload to Release
+      - name: Upload to release
         run: gh release upload vast-fix-1508180 dist/SMARTEDTV-universal.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
