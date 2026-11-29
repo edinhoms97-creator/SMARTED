@@ -100,6 +100,7 @@ def run_session(on_fallback=None):
             started = False
             last_pos = None
             progress_at = time.monotonic()
+            started_at = None
             while not monitor.abortRequested():
                 if player.finished.is_set():
                     result["outcome"] = player.outcome
@@ -107,10 +108,11 @@ def run_session(on_fallback=None):
                 if player.ready.is_set() and player.isPlayingVideo():
                     if not started:
                         started = True
+                        started_at = time.monotonic()
                         vast.fire_all(ad["impressions"])
                         vast.fire_all(ad["tracking"].get("start"))
                     pos = player.getTime()
-                    if pos != last_pos:
+                    if last_pos is None or pos > last_pos:
                         last_pos, progress_at = pos, time.monotonic()
                     total = player.getTotalTime() or ad.get("duration") or 0
                     for event, fraction in (("firstQuartile", .25), ("midpoint", .5),
@@ -118,7 +120,11 @@ def run_session(on_fallback=None):
                         if total and pos / total >= fraction and event not in fired:
                             fired.add(event)
                             vast.fire_all(ad["tracking"].get(event))
-                if time.monotonic() - progress_at >= 12:
+                duration = ad.get("duration") or (player.getTotalTime() if started else 0) or 0
+                if started_at is not None and duration > 0 and time.monotonic() - started_at >= duration + 5:
+                    result.update(outcome="error", reason="creative-duration-exceeded")
+                    break
+                if time.monotonic() - progress_at >= 3:
                     result.update(outcome="error", reason="creative-stall")
                     break
                 if monitor.waitForAbort(.1):

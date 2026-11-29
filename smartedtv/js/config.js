@@ -34,6 +34,8 @@ window.SMARTEDTV_CONFIG = {
      network failure and timeout all fall back cleanly to the content
      (see js/vast.js). */
   vastTagUrl: "https://vast.yomeno.xyz/vast?spot_id=1508180",
+  vastAdCodeId: "474056",
+  vastAdCodeName: "SMARTED",
   adTimeoutMs: 8000,
 
   /* Advertising — AdMob (mobile). ISOLATED and DISABLED by flag.

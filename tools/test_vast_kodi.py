@@ -24,7 +24,7 @@ class Runtime:
     def wait(self, seconds):
         self.clock += seconds
         if self.current == "ad" and self.mode != "stall":
-            self.pos += seconds * 100
+            self.pos += seconds * (0.1 if self.mode == "slow" else 100)
             if self.pos >= 30:
                 if self.mode == "completed":
                     self.player.onPlayBackEnded()
@@ -119,13 +119,58 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["outcome"], "error")
         self.assertIn("error", events)
         self.assertNotIn("complete", events)
-        self.assertLess(rt.clock, 16)
+        self.assertGreaterEqual(rt.clock, 3)
+        self.assertLess(rt.clock, 3.2)
         self.assertTrue(result["resumeConfirmed"])
+
+    def test_duration_cap_even_with_progress(self):
+        rt, result, events = self.run_case("slow")
+        self.assertEqual(result["reason"], "creative-duration-exceeded")
+        self.assertGreaterEqual(rt.clock, 35)
+        self.assertLess(rt.clock, 35.2)
+        self.assertTrue(result["resumeConfirmed"])
+        self.assertNotIn("complete", events)
 
     def test_seek_failure_is_not_confirmed(self):
         _, result, _ = self.run_case("seek-fail")
         self.assertFalse(result["resumeConfirmed"])
         self.assertEqual(result["resumeReason"], "seek-not-confirmed")
+
+    def test_wrapper_chain_to_player_and_no_menu(self):
+        rt = Runtime()
+        from pathlib import Path
+        inline = (Path(__file__).parent / "../smartedtv/testdata/vast-with-ad.xml").read_text(encoding="utf-8").replace("https://example.com/ads/demo-1280.mp4", "ad")
+        wrapper = lambda next_url: ("<VAST><Ad><Wrapper><Impression>https://track.invalid/w?[CACHEBUSTING]</Impression>"
+                                    "<VASTAdTagURI>" + next_url + "</VASTAdTagURI></Wrapper></Ad></VAST>")
+        responses = {vast.VAST_TAG: wrapper("https://test.invalid/next"), "https://test.invalid/next": wrapper("/inline"), "https://test.invalid/inline": inline}
+        sent = []
+        with patch.dict(sys.modules, {"xbmc": rt.module()}):
+            sys.modules.pop("vast_player", None)
+            adapter = importlib.import_module("vast_player")
+            with patch.object(vast, "fetch_vast", side_effect=lambda url, **kw: responses[url]), \
+                 patch.object(vast, "fire_all", side_effect=lambda urls, **kw: sent.extend(urls or [])), \
+                 patch.object(adapter.time, "monotonic", side_effect=lambda: rt.clock):
+                result = adapter.run_session()
+        self.assertEqual(result["outcome"], "completed")
+        self.assertTrue(result["resumeConfirmed"])
+        self.assertEqual(len([u for u in sent if "track.invalid/w?" in u]), 2)
+        self.assertEqual(rt.plays[1], ("vod", "preserved-listitem"))
+        self.assertEqual(len(rt.plays), 2)  # direct play, no menu API involved
+
+    def test_cachebusting_macros(self):
+        captured = []
+        class Response:
+            def close(self): pass
+        with patch.object(vast.urllib.request, "urlopen", side_effect=lambda req, **kw: (captured.append(req.full_url), Response())[1]):
+            vast.fire("https://track.invalid/?a=[CACHEBUSTER]&b=[CACHEBUSTING]")
+        self.assertRegex(captured[0], r"a=\d{8}&b=\d{8}$")
+
+    def test_cyclic_wrapper_is_bounded(self):
+        xml = '<VAST><Ad><Wrapper><VASTAdTagURI>https://test.invalid/loop</VASTAdTagURI></Wrapper></Ad></VAST>'
+        with patch.object(vast, "fetch_vast", return_value=xml) as fetch:
+            result = vast.play_preroll_or_fallback("https://test.invalid/loop")
+        self.assertEqual(result["reason"], "invalid-or-cyclic-wrapper")
+        self.assertEqual(fetch.call_count, 1)
 
     def test_tls_is_verified_and_minimum_12(self):
         import ssl

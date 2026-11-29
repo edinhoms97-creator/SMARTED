@@ -31,7 +31,8 @@
   "use strict";
 
   var DEFAULT_TIMEOUT_MS = 8000;
-  var STALL_TIMEOUT_MS = 12000;
+  var STALL_TIMEOUT_MS = 3000;
+  var MAX_WRAPPERS = 5;
 
   /* ---------- time helpers ---------- */
 
@@ -89,7 +90,8 @@
     macros = macros || {};
     {
       if (macros.errorCode !== undefined) u = u.split("[ERRORCODE]").join(String(macros.errorCode));
-      u = u.split("[CACHEBUSTER]").join(String(Math.floor(Math.random() * 1e9)));
+      var cb = String(Math.floor(10000000 + Math.random() * 90000000));
+      u = u.split("[CACHEBUSTER]").join(cb).split("[CACHEBUSTING]").join(cb);
       u = u.split("[TIMESTAMP]").join(encodeURIComponent(new Date().toISOString()));
     }
     try {
@@ -210,6 +212,7 @@
         mediaFile: chooseMediaFile(mediaFiles),
         clickThrough: textOf(adEl, "ClickThrough"),
         clickTracking: allText(adEl, "ClickTracking"),
+        wrapperUrl: textOf(adEl, "VASTAdTagURI"),
         impressions: allText(adEl, "Impression"),
         tracking: tracking
       });
@@ -243,6 +246,31 @@
     });
   }
 
+  // Follow only bounded HTTP(S) wrapper chains; retain tracking in order.
+  function resolveVast(tagUrl, timeoutMs) {
+    var seen = {}, impressions = [], tracking = {};
+    function visit(url, depth) {
+      if (!/^https?:\/\//i.test(url) || seen[url]) return Promise.reject(new Error("invalid-or-cyclic-wrapper"));
+      seen[url] = true;
+      return fetchVast(url, timeoutMs).then(function (xml) {
+        var parsed = parseVast(xml);
+        if (!parsed.ads.length) return parsed;
+        var ad = parsed.ads[0];
+        impressions = impressions.concat(ad.impressions);
+        Object.keys(ad.tracking).forEach(function (key) {
+          tracking[key] = (tracking[key] || []).concat(ad.tracking[key]);
+        });
+        if (ad.wrapperUrl) {
+          if (depth >= MAX_WRAPPERS) throw new Error("wrapper-limit");
+          return visit(new URL(ad.wrapperUrl, url).href, depth + 1);
+        }
+        ad.impressions = impressions; ad.tracking = tracking;
+        return parsed;
+      });
+    }
+    return visit(tagUrl, 0);
+  }
+
   /* ---------- pre-roll player ---------- */
 
   function VastPlayer(opts) {
@@ -257,6 +285,7 @@
     this._overlay = null;
     this._video = null;
     this._stallTimer = null;
+    this._durationTimer = null;
   }
 
   VastPlayer.prototype.play = function () {
@@ -273,13 +302,7 @@
       self._finish({ outcome: "error", reason: "no-tag-url" });
       return this._playPromise;
     }
-    fetchVast(this.tagUrl, this.timeoutMs).then(function (xml) {
-      var parsed;
-      try {
-        parsed = parseVast(xml);
-      } catch (e) {
-        return self._finish({ outcome: "error", reason: "parse-failed" });
-      }
+    resolveVast(this.tagUrl, this.timeoutMs).then(function (parsed) {
       if (!parsed.ads.length) {
         /* No-fill: clean fallback, no overlay ever shown. */
         return self._finish({
@@ -347,13 +370,17 @@
         if (self._done) return;
         if (!self._impressionFired) {
           self._impressionFired = true;
+          var duration = ad.duration || (isFinite(video.duration) ? video.duration : 0);
+          if (duration > 0) self._durationTimer = setTimeout(function () {
+            if (!self._done) { self._fireError(405); self._finish({ outcome: "error", reason: "creative-duration-exceeded" }); }
+          }, (duration + 5) * 1000);
           fireAll(ad.impressions, null, self.onEvent, "impression");
         }
         self._fire("start");
       });
       video.addEventListener("timeupdate", function () {
         if (self._done) return;
-        if (video.currentTime !== lastPosition) { lastPosition = video.currentTime; armStall(); }
+        if (video.currentTime > lastPosition) { lastPosition = video.currentTime; armStall(); }
         var d = video.duration || ad.duration || 0;
         if (!d) return;
         var p = video.currentTime / d;
@@ -429,6 +456,7 @@
     if (this._done) return result;
     this._done = true;
     clearTimeout(this._stallTimer);
+    clearTimeout(this._durationTimer);
     if (this._video) {
       try { this._video.pause(); this._video.removeAttribute("src"); this._video.load(); } catch (e) {}
     }

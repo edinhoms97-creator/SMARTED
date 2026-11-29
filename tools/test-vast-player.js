@@ -30,7 +30,7 @@ function env(xml = fixture) {
     play() { this.playCalls++; this.paused = false; return Promise.resolve(); }
   }
   const context = {
-    DOMParser, Promise, Date, Math, Error, AbortController,
+    DOMParser, Promise, Date, Math, Error, AbortController, URL,
     document: { body: new Element("body"), createElement: tag => new Element(tag) },
     Image: class { set src(url) { beacons.push(url); } },
     fetch: async () => ({ ok: true, text: async () => xml }),
@@ -106,7 +106,7 @@ async function test(name, fn) { await fn(); passed++; console.log("ok   " + name
   await test("mid-ad stall resumes content and fires error, not complete", async () => {
     const e = env(); const p = e.player(); const done = p.play(); await flush();
     p._video.emit("playing"); p._video.currentTime = 1; p._video.emit("timeupdate");
-    await e.tick(12001); assert.equal((await done).reason, "creative-stall");
+    await e.tick(3001); assert.equal((await done).reason, "creative-stall");
     assert(e.beacons.some(url => url.includes("code=405")));
     assert(!e.beacons.some(url => url.includes("/complete?")));
   });
@@ -122,6 +122,40 @@ async function test(name, fn) { await fn(); passed++; console.log("ok   " + name
     e.context.SmartedtvAdMobBridge = { showAppOpen() { calls++; } };
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../smartedtv/js/admob.js"), "utf8"), e.context);
     assert.equal((await e.context.SmartedtvAdMob.showAppOpen()).connected, false); assert.equal(calls, 0);
+  });
+  await test("wrapper chain impressions expand only when playback starts", async () => {
+    const e = env(); const calls = [];
+    const wrapper = next => `<VAST><Ad><Wrapper><Impression>https://track.invalid/w?cb=[CACHEBUSTING]</Impression><VASTAdTagURI>${next}</VASTAdTagURI></Wrapper></Ad></VAST>`;
+    const inline = fixture.replace("spot=1508180&amp;ad=001", "spot=1508180&amp;cb=[CACHEBUSTER]");
+    e.context.fetch = async url => { calls.push(url); return {ok: true, text: async () => calls.length < 3 ? wrapper(calls.length === 1 ? "/second" : "/inline") : inline}; };
+    const p = e.player(), done = p.play(); await flush(); await flush();
+    assert.deepEqual(calls, ["https://test.invalid/vast", "https://test.invalid/second", "https://test.invalid/inline"]);
+    assert.equal(e.beacons.length, 0);
+    p._video.emit("playing"); p._video.emit("playing");
+    assert.equal(e.beacons.length, 4); // three impressions and start
+    assert.equal(e.beacons.filter(u => u.includes("track.invalid/w?")).length, 2);
+    assert(!e.beacons.some(u => u.includes("[CACHEBUST")));
+    p._video.emit("ended"); assert.equal((await done).resumeConfirmed, true);
+  });
+  await test("cyclic wrapper falls back without playback or impressions", async () => {
+    const e = env('<VAST><Ad><Wrapper><Impression>https://track.invalid/i</Impression><VASTAdTagURI>/vast</VASTAdTagURI></Wrapper></Ad></VAST>');
+    const result = await e.player().play();
+    assert.equal(result.reason, "invalid-or-cyclic-wrapper"); assert.equal(e.beacons.length, 0); assert.equal(result.resumeConfirmed, true);
+  });
+  await test("duration plus five seconds caps continuously progressing creative", async () => {
+    const e = env(); const p = e.player(), done = p.play(); await flush();
+    p._video.emit("playing");
+    for (let i = 1; i <= 35; i++) { p._video.currentTime = i / 2; p._video.emit("timeupdate"); await e.tick(1000); }
+    const result = await done; assert.equal(result.reason, "creative-duration-exceeded"); assert.equal(result.resumeConfirmed, true);
+  });
+  await test("all AdMob formats remain disabled with a live bridge", async () => {
+    const e = env(); let calls = 0;
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../smartedtv/js/config.js"), "utf8"), e.context);
+    e.context.SmartedtvAdMobBridge = { showAppOpen() { calls++; }, showInterstitial() { calls++; }, showRewarded() { calls++; } };
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../smartedtv/js/admob.js"), "utf8"), e.context);
+    assert.equal(e.context.SmartedtvAdMob.isAvailable(), false);
+    for (const method of ["showAppOpen", "showInterstitial", "showRewarded"]) assert.equal((await e.context.SmartedtvAdMob[method]()).reason, "disabled-by-flag");
+    assert.equal(calls, 0);
   });
   console.log(`\n${passed} lifecycle tests passed`);
 })().catch(err => { console.error(err); process.exitCode = 1; });

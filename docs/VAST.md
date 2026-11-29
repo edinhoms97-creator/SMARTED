@@ -2,7 +2,7 @@
 
 ## Estado desta entrega
 
-- Tag principal: `https://vast.yomeno.xyz/vast?spot_id=1508180` (Clickadilla #1508180).
+- Tag principal: `https://vast.yomeno.xyz/vast?spot_id=1508180` (Clickadilla spot #1508180; AD Code ID #474056, AD Code name SMARTED).
 - Web: `smartedtv/js/vast.js`, conectado a `ads.startSession()`.
 - Kodi: `vast.py` (transporte/parser) + `vast_player.py` (player/tracking/retomada), conectados à confirmação da janela welcome em uma thread de trabalho.
 - AdMob separado: `smartedtv/js/admob.js`, **`admob.enabled: false`**; IDs fornecidos em `config.js`. Sem SDK/bridge Android neste repositório. Ver [ADMOB.md](ADMOB.md).
@@ -19,10 +19,10 @@
 1. Captura posição e estado de pausa do VOD antes da requisição; pausa o conteúdo enquanto resolve o anúncio.
 2. XML vazio, `<VAST/>`, ausência de `<Ad>`, XML inválido, rede ou timeout liberam o conteúdo sem overlay persistente. Erros não impedem a retomada.
 3. Uma URL `<Error>` dentro de um anúncio válido é tracking de falha, **não no-fill**.
-4. Reproduz o primeiro anúncio linear Inline disponível e prefere MP4. Não implementa ad pods nem resolução recursiva de Wrappers nesta versão; respostas sem mídia direta caem no fallback.
-5. Impression/start são emitidos após o começo efetivo da mídia (`playing` / `onAVStarted`), não na busca da tag. Quartis e complete são deduplicados. Interrupção não gera complete; falha de mídia gera error 405. URLs de tracking são beacons best-effort, sem garantia de recebimento pelo provedor.
+4. Reproduz o primeiro anúncio linear Inline disponível e prefere MP4. Resolve até 5 Wrappers, preservando impressões e tracking em ordem; ciclos, URLs inválidas e limite excedido levam ao fallback. Ad pods não são implementados.
+5. Macros `[CACHEBUSTER]` e `[CACHEBUSTING]` são expandidas no envio. Impression/start são emitidos após o começo efetivo da mídia (`playing` / `onAVStarted`), não na busca da tag. Quartis e complete são deduplicados. Interrupção não gera complete; falha de mídia gera error 405. URLs de tracking são beacons best-effort, sem garantia de recebimento pelo provedor.
 6. Web: skipoffset em segundos ou porcentagem; botão desabilitado até o limite, com checagem também no handler. D-PAD fica no overlay e o foco volta ao controle anterior.
-7. Watchdog de 12 segundos cobre falha de início e ausência de progresso no meio da mídia; remove o anúncio e restaura o conteúdo.
+7. Watchdog de 3 segundos sem avanço cobre falha de início e travamento; outro limite encerra após a duração conhecida + 5 segundos desde o início. Remove o anúncio e restaura o conteúdo.
 8. Retomada web: mantém o mesmo elemento de vídeo, restaura `currentTime`, aguarda `seeked` quando necessário e confere diferença ≤ 50 ms. Fallback de confirmação: 1,5 s. `resumeConfirmed: false` informa seek não confirmado; não é mascarado como sucesso. A posição é conferida antes de dar play. Um VOD originalmente pausado permanece pausado.
 9. Retomada Kodi: preserva URL + ListItem + posição, reabre a fonte e solicita seek, conferindo posição por até 3 s (tolerância 250 ms, devido à API/amostragem Kodi). Não declara precisão absoluta de frame. Streams ao vivo/não-seekable podem retornar `resumeConfirmed: false`.
 
@@ -55,9 +55,9 @@ npm run build:standalone
 ```
 
 - `tools/test-vast.js`: 28 verificações do parser/helpers.
-- `tools/test-vast-player.js`: 10 testes de ciclo com DOM/mídia/relógio simulados, incluindo timeout sem AbortController, corpo travado, pulo antecipado, seek confirmado/não confirmado, tracking, stall e flag AdMob.
+- `tools/test-vast-player.js`: 14 testes de ciclo com DOM/mídia/relógio simulados, incluindo timeout sem AbortController, corpo travado, pulo antecipado, seek confirmado/não confirmado, tracking, stall e flag AdMob.
 - `tools/test_vast_py.py`: 23 verificações do parser e fallback Python.
-- `tools/test_vast_kodi.py`: 6 testes com API Kodi simulada, incluindo conclusão, interrupção, no-fill, stall, seek falho e TLS verificado.
+- `tools/test_vast_kodi.py`: 10 testes com API Kodi simulada, incluindo conclusão, interrupção, no-fill, stall, seek falho e TLS verificado.
 
 O diagnóstico XML no stderr do primeiro teste é intencional (fixture de XML malformado). Estes testes não certificam reprodução/codecs em aparelho real.
 

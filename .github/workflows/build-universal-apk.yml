@@ -37,8 +37,8 @@ jobs:
   build:
     name: Testar, reempacotar e verificar
     runs-on: ubuntu-24.04
-    # Target is 5–10 min with a warm cache, NOT a guaranteed SLA.
-    timeout-minutes: 8
+    # Cold downloads and APK verification can take longer than a warm-cache build.
+    timeout-minutes: 50
     steps:
       - name: Checkout da revisao solicitada
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -119,7 +119,15 @@ jobs:
           echo "APKTOOL_JAR=$GITHUB_WORKSPACE/$jar" >> "$GITHUB_ENV"
 
       - name: Build APK universal, zipalign, assinatura e validacao
-        run: bash tools/build-universal-apk.sh
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .cache
+          if ! bash tools/build-universal-apk.sh 2>&1 | tee .cache/build.log; then
+            message=$(tail -n 1 .cache/build.log | cut -c 1-500)
+            echo "::error::Build failed: ${message}"
+            exit 1
+          fi
 
       - name: Artefato — exatamente um APK, checksum e verificacoes
         id: artifact
@@ -164,7 +172,7 @@ jobs:
     if: inputs.publish_release
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 2
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:

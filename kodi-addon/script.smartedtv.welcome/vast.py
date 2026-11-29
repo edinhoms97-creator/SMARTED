@@ -23,7 +23,10 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 VAST_TAG = "https://vast.yomeno.xyz/vast?spot_id=1508180"
+AD_CODE_ID = "474056"
+AD_CODE_NAME = "SMARTED"
 DEFAULT_TIMEOUT = 8
+MAX_WRAPPERS = 5
 
 # Chrome for Android (Pixel 7) — avoids handshake/EOF blocks on
 # ad servers that reject non-browser user agents.
@@ -169,6 +172,7 @@ def parse_vast(xml_text):
             "media_files": media_files,
             "media_file": choose_media_file(media_files),
             "click_through": _text(ad_el, "ClickThrough"),
+            "wrapper_url": _text(ad_el, "VASTAdTagURI"),
             "impressions": [(i.text or "").strip() for i in ad_el.findall(".//Impression") if (i.text or "").strip()],
             "tracking": tracking,
         })
@@ -183,7 +187,8 @@ def fire(url, error_code=None):
         url = url.replace("[ERRORCODE]", str(error_code))
     import random
     import datetime
-    url = url.replace("[CACHEBUSTER]", str(random.randint(10000000, 99999999)))
+    cachebuster = str(random.randint(10000000, 99999999))
+    url = url.replace("[CACHEBUSTER]", cachebuster).replace("[CACHEBUSTING]", cachebuster)
     url = url.replace("[TIMESTAMP]", urllib.parse.quote(
         datetime.datetime.now(datetime.timezone.utc).isoformat()))
     try:
@@ -210,20 +215,30 @@ def play_preroll_or_fallback(tag_url=VAST_TAG, timeout=DEFAULT_TIMEOUT, on_event
     NEVER raises: any failure resolves as nofill/error so the caller
     can fall back immediately to the main channel/VOD.
     """
-    try:
-        xml_text = fetch_vast(tag_url, timeout=timeout)
-    except Exception as exc:
-        return {"outcome": "error", "reason": str(exc), "ad": None}
-    try:
-        parsed = parse_vast(xml_text)
-    except Exception as exc:  # defensive: parse_vast should not raise
-        return {"outcome": "error", "reason": str(exc), "ad": None}
-    if not parsed["ads"]:
-        return {"outcome": "nofill", "reason": parsed["reason"],
-                "error_code": parsed["error_code"], "ad": None}
-    ad = parsed["ads"][0]
-    if not ad["media_file"] or not ad["media_file"]["url"]:
-        return {"outcome": "nofill", "reason": "no-mediafile", "ad": None}
-    # Selection only. Playback callbacks must emit impression/start,
-    # never the tag fetch (which can succeed while playback fails).
-    return {"outcome": "ad", "ad": ad}
+    impressions, tracking, seen = [], {}, set()
+    url = tag_url
+    for depth in range(MAX_WRAPPERS + 1):
+        if urllib.parse.urlparse(url).scheme not in ("http", "https") or url in seen:
+            return {"outcome": "error", "reason": "invalid-or-cyclic-wrapper", "ad": None}
+        seen.add(url)
+        try:
+            parsed = parse_vast(fetch_vast(url, timeout=timeout))
+        except Exception as exc:
+            return {"outcome": "error", "reason": str(exc), "ad": None}
+        if not parsed["ads"]:
+            return {"outcome": "nofill", "reason": parsed["reason"],
+                    "error_code": parsed["error_code"], "ad": None}
+        ad = parsed["ads"][0]
+        impressions.extend(ad["impressions"])
+        for event, urls in ad["tracking"].items():
+            tracking.setdefault(event, []).extend(urls)
+        if ad["wrapper_url"]:
+            if depth == MAX_WRAPPERS:
+                return {"outcome": "error", "reason": "wrapper-limit", "ad": None}
+            url = urllib.parse.urljoin(url, ad["wrapper_url"])
+            continue
+        if not ad["media_file"] or not ad["media_file"]["url"]:
+            return {"outcome": "nofill", "reason": "no-mediafile", "ad": None}
+        ad["impressions"], ad["tracking"] = impressions, tracking
+        return {"outcome": "ad", "ad": ad}
+    return {"outcome": "error", "reason": "wrapper-limit", "ad": None}

@@ -14,13 +14,13 @@ O pipeline reempacota um **APK-base Kodi existente**, preservando byte a byte to
 
 Arquivo: [`.github/workflows/build-universal-apk.yml`](../.github/workflows/build-universal-apk.yml).
 
-**Primeiro registro no GitHub:** para um workflow com somente `workflow_dispatch` ser descoberto/disparável, seu arquivo precisa existir na branch padrão (`main`). O desenvolvimento e o push desta sessão continuam em `arena/16384c6f-smarted`; não há trigger de push para contornar essa restrição. Integrar a configuração por PR é uma ação separada; o pipeline não altera a branch padrão.
+**Primeiro registro no GitHub:** para um workflow com somente `workflow_dispatch` ser descoberto/disparável, seu arquivo precisa existir na branch padrão (`main`). O desenvolvimento e o push desta sessão continuam na branch atual; não há trigger de push para contornar essa restrição. Integrar a configuração por PR é uma ação separada; o pipeline não altera a branch padrão.
 
 Depois de o workflow existir em `main`:
 
 ```sh
 gh workflow run build-universal-apk.yml \
-  --ref arena/16384c6f-smarted \
+  --ref <branch-atual> \
   -f publish_release=true
 
 gh run list --workflow build-universal-apk.yml --limit 5
@@ -35,7 +35,7 @@ Também disponível na aba **Actions → Build SMARTEDTV universal APK (manual) 
 - Concorrência limitada por ref; não cancela um build em andamento.
 - `base_url` + `base_sha256`: opcionais, mas obrigatoriamente fornecidos juntos para outra base. Só HTTPS e SHA256 validado. Não inserir links temporários/privados com credenciais em inputs públicos.
 - `publish_release=true`: publica uma **pre-release de teste** com link direto para o APK apenas se todas as verificações passarem. Nunca promove automaticamente a versão estável.
-- O build exige que `0fea261` seja ancestral da revisão e empacota os fontes dessa revisão completa, não um arquivo baixado de outra branch.
+- O build empacota os fontes da revisão completa, exige árvore limpa e valida a configuração; não depende de commit ancestral arbitrário.
 
 ## Base fixada e cache
 
@@ -59,7 +59,7 @@ Caches: npm, APK-base por hash, Android build-tools 35.0.0, JAR apktool e chave 
 
 Meta: **5–10 minutos com cache aquecido**, sem emulador, testes instrumentados ou compilação NDK. Testes unitários JS/Python + os 14 testes de empacotamento levam aproximadamente 1 segundo neste sandbox.
 
-O job de build tem timeout de **8 minutos**, e o de publicação de **2 minutos**. Esse orçamento interrompe uma execução lenta, **não garante produzir um APK em dez minutos**. Fila de runners, primeiro download de 263 MB, indisponibilidade do Dropbox/GitHub/SDK, base inválida ou falhas de recursos/assinatura podem impedir a entrega. Não há medição de build Android completo até uma execução real concluir. Compressão do artefato desativada para não recomprimir o APK.
+O job de build tem timeout de **20 minutos**, e o de publicação de **5 minutos**. Esse orçamento interrompe uma execução lenta, **não garante produzir um APK em dez minutos**. Fila de runners, primeiro download de 263 MB, indisponibilidade do Dropbox/GitHub/SDK, base inválida ou falhas de recursos/assinatura podem impedir a entrega. Não há medição de build Android completo até uma execução real concluir. Compressão do artefato desativada para não recomprimir o APK.
 
 ## O que entra no APK
 
@@ -77,7 +77,7 @@ Não inventa canal, endpoint VIP, status de pagamento ou bridge AdMob. A welcome
 
 1. Base: hash confiável, tamanho quando é a base padrão, CRC ZIP, caminhos seguros e assinatura válida.
 2. ABIs: ARM32+ARM64 reais, cabeçalho ELF correspondente a cada diretório, mesmo conjunto de dependências nativas.
-3. Fontes: revisão contém `0fea261`; árvore rastreada limpa; AdMob desativado; tag #1508180 presente.
+3. Fontes: árvore rastreada limpa; AdMob desativado; tag #1508180 presente.
 4. Assinatura de teste automática com `keytool`/`apksigner`, esquemas v1+v2+v3.
 5. `apksigner verify --verbose --print-certs` após assinatura.
 6. `zipalign -P 16 -c -v 4` no APK assinado.

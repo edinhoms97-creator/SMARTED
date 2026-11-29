@@ -12,13 +12,15 @@ TOOLS="$ANDROID_HOME/build-tools/$(python3 -c 'from tools.apk_pipeline import CO
 ANALYZER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name apkanalyzer | sort -V | tail -1)"
 REVISION="$(git rev-parse HEAD)"
 mkdir -p "$OUT" "$WORK"
+# Never leave a stale or partially verified APK looking like a successful build.
+rm -f "$OUT/SMARTEDTV-universal.apk" "$OUT/SMARTEDTV-universal.apk.sha256"
+trap 'rm -f "$OUT/SMARTEDTV-universal.apk" "$OUT/SMARTEDTV-universal.apk.sha256"' ERR
 for tool in "$TOOLS/zipalign" "$TOOLS/apksigner" "$TOOLS/aapt2" "$ANALYZER"; do
   [[ -x "$tool" ]] || { echo "Missing Android SDK tool: $tool" >&2; exit 1; }
 done
 command -v java >/dev/null
 command -v keytool >/dev/null
-# Require all requested VAST changes, and a clean source tree for provenance.
-git merge-base --is-ancestor 0fea261 HEAD
+# Require a clean source tree; content gates in apk_pipeline verify the ad configuration.
 git diff --exit-code HEAD -- smartedtv kodi-addon skin tools android-build .github
 python3 - "$APKTOOL_JAR" <<'PY'
 import hashlib, sys

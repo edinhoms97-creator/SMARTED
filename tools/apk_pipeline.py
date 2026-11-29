@@ -213,6 +213,8 @@ def prepare(decoded, revision, source_manifest=None):
     config_text = (ROOT / "smartedtv/js/config.js").read_text()
     require(re.search(r"admob:\s*\{\s*enabled:\s*false", config_text), "AdMob must remain disabled")
     require("https://vast.yomeno.xyz/vast?spot_id=1508180" in config_text, "Expected VAST tag missing")
+    require(re.search(r'vastAdCodeId:\s*["\']474056["\']', config_text) and
+            re.search(r'vastAdCodeName:\s*["\']SMARTED["\']', config_text), "Expected VAST ad code metadata missing")
     ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
     for addon in ADDONS:
         source = ROOT / ("skin" if addon.startswith("skin.") else "kodi-addon") / addon

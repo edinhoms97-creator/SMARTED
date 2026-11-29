@@ -4,7 +4,9 @@ O AdMob é o **segundo** caminho de anúncios (mobile), isolado do VAST.
 O foco de validação é 100% no VAST Clickadilla; o AdMob só é ativado
 em etapa posterior, após a aprovação do VAST. Até lá, ele está
 **desativado por flag** (`smartedtv/js/config.js` → `admob.enabled: false`)
-e nenhuma chamada é feita.
+e nenhuma chamada à bridge web é feita. O APK-base preserva Dex nativo;
+sem inspeção/execução do binário não é possível garantir que ele não contenha
+algum SDK ou fluxo nativo de anúncios independente.
 
 ## IDs reais (produção)
 
