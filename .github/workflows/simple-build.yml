@@ -301,3 +301,4 @@ Total files copied: {copied}")
         run: gh release upload vast-fix-1508180 dist/SMARTEDTV-universal.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
