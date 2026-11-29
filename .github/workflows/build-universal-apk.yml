@@ -108,6 +108,10 @@ jobs:
           python3 tools/inspect_native_ads.py .cache/smartedtv-base/base.apk --focus
           python3 tools/inspect_native_ads.py .cache/smartedtv-base/base.apk --calls
           python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --keys
+          if ! ORIGINAL_APK=.cache/smartedtv-base/base.apk python3 -m unittest discover -s tools -p 'test_patch_native_admob.py' -v 2>&1 | tee .cache/native-test.log; then
+            echo "::error::Teste estatico DEX falhou: $(tail -n 9 .cache/native-test.log | tr '\n' ' ' | cut -c 1-1000)"
+            exit 1
+          fi
           if ! ORIGINAL_APK=.cache/smartedtv-base/base.apk python3 -m unittest discover -s tools -p 'test_original_ads_patch.py' -v 2>&1 | tee .cache/original-test.log; then
             echo "::error::Testes sobre codigo original falharam: $(tail -n 8 .cache/original-test.log | tr '\n' ' ' | cut -c 1-1000)"
             exit 1
