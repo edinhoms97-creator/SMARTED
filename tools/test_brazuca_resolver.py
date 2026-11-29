@@ -22,7 +22,7 @@ def environment(source):
     env=dict(requests=requests,TIMEOUT_DEFAULT=(5,10),cache_manager=Cache(),hash_url=lambda v:hashlib.sha256(v.encode()).hexdigest(),time=time,re=re,json=json,urlparse=urlparse,
              sec_ch_ua='original-test',useragent='original-test',update_dict=lambda d,m,k,v:dict(d,**{k:v}),OVERFLIXTV_HOST='www.overflix.download',
              xbmcgui=types.SimpleNamespace(Dialog=Dialog),notify=lambda *args:None)
-    selected=[n for n in ast.parse(source).body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and (n.name.startswith('_Smarted') or n.name.startswith('_smarted') or n.name in ('getMovieData','overflix_resolver'))]
+    selected=[n for n in ast.parse(source).body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and (n.name.startswith('_Smarted') or n.name.startswith('_smarted') or n.name in ('getMovieData','overflix_resolver','resolver_api'))]
     exec(compile(ast.Module(body=selected,type_ignores=[]),'<exact-resolver-functions>','exec'),env)
     return env,messages
 
@@ -127,6 +127,16 @@ class Resolver(unittest.TestCase):
         self.assertEqual(env['overflix_resolver']('movie2=sample-42'),'stop');self.assertIn('formato',messages[-1][1])
         env['getMovieData']=lambda *a,**kw:json.dumps({'servers_dub':'','servers_leg':''})
         self.assertEqual(env['overflix_resolver']('movie2=sample-42'),'stop');self.assertIn('vazia',messages[-1][1])
+
+    def test_content_api_wrapper_does_not_swallow_network_failure(self):
+        source='\n\n'.join(CONTRACTS[0]['functions'].values())
+        source+='\n\ndef resolver_api(url):\n    try:\n        return getMovieData(url)\n    except:\n        pass\n'
+        updated,detail=transform(source);env,_=environment(updated)
+        def fail(*a,**kw):raise env['_SmartedLinkError']('read_timeout')
+        env['getMovieData']=fail
+        with self.assertRaises(env['_SmartedLinkError']) as raised:env['resolver_api']('https://source.test/')
+        self.assertEqual(raised.exception.kind,'read_timeout')
+        self.assertIn('resolver_api',detail['functions'])
 
     def test_actual_apk_sources_if_provided(self):
         if not APK:self.skipTest('CI supplies original APK for full-source transformation gate')

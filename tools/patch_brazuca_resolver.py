@@ -83,6 +83,19 @@ def transform(source):
         updated = updated.replace(old, new, 1)
     edits = [(get.lineno, get.end_lineno, original, updated)]
     changed_functions = ['getMovieData']
+    # The content API wrapper must not swallow the classified transport error.
+    if 'resolver_api' in functions:
+        n = functions['resolver_api']
+        old = ast.get_source_segment(source, n)
+        handlers = [h for h in ast.walk(n) if isinstance(h, ast.ExceptHandler)]
+        if len(handlers) != 1:
+            raise ValueError('Unknown original content API error handler')
+        handler = handlers[0]
+        original_handler = ast.get_source_segment(source, handler)
+        replacement = 'except Exception as error:\n        raise _smarted_link_error(error) from error'
+        new = old.replace(original_handler, replacement, 1)
+        edits.append((n.lineno, n.end_lineno, old, new))
+        changed_functions.append('resolver_api')
     # Only the metadata resolver; source-selected hosts and provider inventory stay.
     if 'overflix_resolver' in functions:
         n = functions['overflix_resolver']
@@ -101,12 +114,12 @@ def transform(source):
         changed_functions.append(n.name)
     # Message literals ONLY: no changes to playback, dialogs, layout or routes.
     message_count = 0
-    for name in sorted(MESSAGE_FUNCTIONS & functions.keys()):
+    for name in sorted(functions):
         n = functions[name]
         old = ast.get_source_segment(source, n)
         existing = next((x for x in edits if x[0] == n.lineno), None)
         new = existing[3] if existing else old
-        literals = [v for v in ast.walk(n) if isinstance(v, ast.Constant) and isinstance(v.value, str) and '1.1.1.1' in v.value and 'Operadoras' in v.value]
+        literals = [v for v in ast.walk(n) if isinstance(v, ast.Constant) and isinstance(v.value, str) and ('1.1.1.1' in v.value or 'warp' in v.value.lower()) and 'operador' in v.value.lower()]
         for literal in literals:
             text = ast.get_source_segment(source, literal)
             if not new.count(text):
@@ -119,7 +132,7 @@ def transform(source):
             edits.append((n.lineno, n.end_lineno, old, new))
             if name not in changed_functions:
                 changed_functions.append(name+' (error literal only)')
-    if not message_count:
+    if not message_count and 'overflix_resolver' in functions:
         raise ValueError('Original misleading message missing')
     lines = source.splitlines(keepends=True)
     offsets = [0]
