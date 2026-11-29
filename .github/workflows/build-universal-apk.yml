@@ -396,7 +396,7 @@ jobs:
           fi
 
   vast_function_lab:
-    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate'
+    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -824,3 +824,78 @@ jobs:
             .cache/content-validation/revalidation.json
             .cache/content-validation/log.txt
           retention-days: 30
+
+  brazuca_resolver_release:
+    if: inputs.vast_function_lab == 'brazuca-resolver-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Download ONLY the exact restored binary; preserve untouched backup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/brazuca-resolver/{base,release,work}
+          gh release download smarted-original-ads-45996397116-1 --pattern SMARTEDTV-universal.apk --dir .cache/brazuca-resolver/base
+          echo '33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67  .cache/brazuca-resolver/base/SMARTEDTV-universal.apk' | sha256sum -c
+          cp .cache/brazuca-resolver/base/SMARTEDTV-universal.apk .cache/brazuca-resolver/release/reference-original.apk
+          chmod a-w .cache/brazuca-resolver/release/reference-original.apk
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+      - name: Resolver success, failures, TLS, URLs, headers and original-source scope
+        run: |
+          set -o pipefail
+          python3 tools/test_brazuca_resolver.py --apk .cache/brazuca-resolver/base/SMARTEDTV-universal.apk -v 2>&1 | tee .cache/brazuca-resolver/tests.log
+      - name: Repackage ONLY resolver entries and sign with identical certificate
+        run: |
+          set -o pipefail
+          bash tools/build_brazuca_resolver.sh 2>&1 | tee .cache/brazuca-resolver/build.log
+      - name: Live candidate requests; remote failure recorded, never called success
+        run: |
+          set -o pipefail
+          python3 tools/validate_brazuca_candidate.py .cache/brazuca-resolver/release/SMARTEDTV-universal.apk --out .cache/brazuca-resolver/release/live-requests.json 2>&1 | tee .cache/brazuca-resolver/live.log
+      - name: Report actual failure without inventing an APK
+        if: failure()
+        run: |
+          for f in .cache/brazuca-resolver/*.log; do test ! -f "$f" || python3 tools/report_build_diagnostics.py "$f"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SMARTED-Brazuca-resolver-candidate
+          path: |
+            .cache/brazuca-resolver/release/
+            .cache/brazuca-resolver/*.log
+          compression-level: 0
+          retention-days: 30
+      - name: Publish candidate only after integrity and local correction tests
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="smarted-content-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python3 tools/brazuca_candidate_notes.py .cache/brazuca-resolver/release
+          cd .cache/brazuca-resolver/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTED — candidato: resolvedor Brazuca, VAST original 45996397116 intacto' --notes-file CANDIDATE.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json source-preservation.json all-entries.json signature.txt base-signature.txt badging.txt seed-resolver.diff package-resolver.diff live-requests.json CANDIDATE.md

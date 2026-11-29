@@ -5,6 +5,13 @@ cd "$(dirname "$0")/.."
 npm test
 python3 tools/test_content_network.py
 python3 tools/test_content_patch.py
+if python3 -c 'import requests' >/dev/null 2>&1; then
+  python3 tools/test_brazuca_resolver.py
+else
+  echo 'SKIP new resolver HTTP tests: requests absent locally; required by candidate CI'
+fi
+bash -n tools/build_brazuca_resolver.sh
+python3 -m py_compile tools/patch_brazuca_resolver.py tools/validate_brazuca_candidate.py android-build/brazuca-resolver/link_errors.py
 bash -n tools/build_content_links.sh
 python3 -m py_compile tools/patch_content_links.py tools/validate_content_links.py android-build/content-links/content_network.py
 python3 -m unittest discover -s tools -p 'test_apk_pipeline.py' -v
