@@ -107,9 +107,7 @@ jobs:
           python3 tools/inspect_native_ads.py .cache/smartedtv-base/base.apk
           python3 -m pip install --quiet androguard==4.1.3
           python3 tools/inspect_native_ads.py .cache/smartedtv-base/base.apk --focus
-          python3 tools/inspect_native_ads.py .cache/smartedtv-base/base.apk --calls
           python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --keys
-          python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --integration
           if ! ORIGINAL_APK=.cache/smartedtv-base/base.apk python3 -m unittest discover -s tools -p 'test_patch_native_admob.py' -v 2>&1 | tee .cache/native-test.log; then
             echo "::error::Teste estatico DEX falhou: $(tail -n 9 .cache/native-test.log | tr '\n' ' ' | cut -c 1-1000)"
             exit 1
@@ -121,6 +119,10 @@ jobs:
           echo '::notice::Testes VAST sobre os fontes originais extraidos do APK passaram.'
           echo '::notice::Pipeline antigo permanece bloqueado; seguindo somente com reempacotamento pontual.'
 
+      - name: Auditoria adicional de rotas Python
+        run: python3 tools/inspect_original_ads.py .cache/smartedtv-base/base.apk --integration
+      - name: Auditoria adicional de chamadas nativas
+        run: python3 tools/inspect_native_ads.py .cache/smartedtv-base/base.apk --calls
       - name: Cache chave apenas de debug (nunca producao)
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
@@ -195,8 +197,9 @@ jobs:
             echo '```'
             cat dist/SMARTEDTV-universal.apk.sha256
             echo '```'
-            echo "::notice title=VAST test APK SHA256::$(cat dist/SMARTEDTV-universal.apk.sha256)"
           } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=VAST test APK SHA256::$(cat dist/SMARTEDTV-universal.apk.sha256)"
+          echo "::notice title=Comparacao do APK::$(tr -d '\n' < dist/apk-comparison.json)"
 
   android_probe:
     name: Tentativa de teste Android (não certifica reprodução)
