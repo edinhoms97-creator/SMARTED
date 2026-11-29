@@ -29,8 +29,9 @@ try:
     hooked = [x['method'] for x in e if x.get('event') == 'hooked']
     errors = [x for x in e if x.get('event') in ('method_unavailable', 'class_unavailable', 'hook_error', 'script_error')]
     hits = Counter(x['method'] for x in e if x.get('event') == 'hit')
+    hit_timing = [{'method': x['method'], 'seconds': x.get('seconds')} for x in e if x.get('event') == 'hit']
     sequence = [x for x in e if x.get('event') in ('spawned', 'script_loaded', 'resumed', 'hooks_ready', 'after_start', 'background_requested', 'foreground_requested', 'after_foreground', 'capture_finished')]
-    print('::notice title=Frida ' + sys.argv[1].split('/')[-1] + '::' + json.dumps({'hooks': hooked, 'errors': errors, 'hits': dict(hits), 'sequence': sequence}))
+    print('::notice title=Frida ' + sys.argv[1].split('/')[-1] + '::' + json.dumps({'hooks': hooked, 'errors': errors, 'hits': dict(hits), 'hit_timing': hit_timing, 'sequence': sequence}))
 except (ValueError, OSError):
     print('::warning::Relatorio da instrumentacao incompleto')
 SUMMARY
@@ -180,15 +181,32 @@ done
 if [[ "$instrument" == true ]]; then
   adb uninstall smartedtv.full >/dev/null 2>&1 || true
   if timeout 180 adb install "$APK" > "$OUT/install.raw" 2>&1 && \
-     adb shell pm disable-user --user 0 smartedtv.full/com.google.android.gms.ads.MobileAdsInitProvider > "$OUT/disable.raw" 2>&1; then
-    echo 'provider_experiment=componente desabilitado no gerenciador de pacotes apenas no AVD descartavel' >> "$STATE"
-    if timeout 110 python3 tools/frida_admob_probe.py --output "$OUT/frida-cycle-provider-disabled.json" > "$OUT/frida-run.raw" 2>&1; then
+     adb shell am force-stop smartedtv.full && \
+     adb shell pm disable-user --user 0 smartedtv.full/com.google.android.gms.ads.MobileAdsInitProvider > "$OUT/disable.raw" 2>&1 && \
+     grep -Eqi 'new state: disabled(-user)?' "$OUT/disable.raw"; then
+    adb shell am force-stop smartedtv.full >/dev/null 2>&1 || true
+    echo 'provider_experiment=pm relatou desativacao do componente no AVD descartavel' >> "$STATE"
+    # Package manager stdout and return code are not sufficient: record only
+    # whether the provider appears under disabledComponents for user 0.
+    adb shell dumpsys package smartedtv.full > "$OUT/package-state.raw" 2>&1 || true
+    python3 - "$OUT/package-state.raw" "$STATE" <<'PROVIDER_STATE'
+from pathlib import Path
+import re, sys
+text = Path(sys.argv[1]).read_text(errors='replace')
+user = re.search(r'User 0:.*?(?=\n\s*User [0-9]+:|\Z)', text, re.S)
+section = re.search(r'disabledComponents:\s*\n((?:[ \t]+[^\n]+\n)*)', user.group(0)) if user else None
+provider = 'com.google.android.gms.ads.MobileAdsInitProvider'
+verified = bool(section and provider in section.group(1))
+with open(sys.argv[2], 'a') as out:
+    out.write('provider_disabled_state_verified=' + str(verified).lower() + '\n')
+PROVIDER_STATE
+    if timeout 210 python3 tools/frida_admob_probe.py --startup-wait 120 --output "$OUT/frida-cycle-provider-disabled.json" > "$OUT/frida-run.raw" 2>&1; then
       echo 'provider_experiment_result=instrumentacao terminou; ver eventos' >> "$STATE"
     else
       echo 'provider_experiment_result=instrumentacao incompleta' >> "$STATE"
     fi
   else
-    echo 'provider_experiment=falhou antes da instrumentacao' >> "$STATE"
+    echo 'provider_experiment=pm nao confirmou desativacao; teste nao executado' >> "$STATE"
   fi
 fi
 if [[ -f "$OUT/network.pcap" ]]; then

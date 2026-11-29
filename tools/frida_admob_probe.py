@@ -12,6 +12,7 @@ import frida
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--startup-wait', type=int, default=35, choices=range(1, 181))
     parser.add_argument('--script', type=Path, default=Path('tools/frida_admob_probe.js'))
     args = parser.parse_args()
     events = []
@@ -60,7 +61,7 @@ def main():
         record({'event': 'script_loaded'})
         device.resume(pid)
         record({'event': 'resumed'})
-        time.sleep(35)
+        time.sleep(args.startup_wait)
         app_state('after_start')
         subprocess.run(['adb', 'shell', 'input', 'keyevent', 'KEYCODE_HOME'], timeout=15, check=True, stdout=subprocess.DEVNULL)
         record({'event': 'background_requested'})
