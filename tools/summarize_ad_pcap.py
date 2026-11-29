@@ -50,11 +50,28 @@ def sni(payload):
 def summarize(path):
     counts = Counter()
     with open(path, 'rb') as src:
-        for _, packet in dpkt.pcap.Reader(src):
+        reader = dpkt.pcap.Reader(src)
+        counts['pcap_linktype'] = reader.datalink()
+        iterator = iter(reader)
+        while True:
+            try:
+                _, packet = next(iterator)
+            except StopIteration:
+                break
+            except Exception:
+                counts['truncated_records'] += 1
+                break
             counts['packets'] += 1
             try:
-                ethernet = dpkt.ethernet.Ethernet(packet)
-                ip = ethernet.data
+                if reader.datalink() == dpkt.pcap.DLT_EN10MB:
+                    ip = dpkt.ethernet.Ethernet(packet).data
+                elif reader.datalink() in (dpkt.pcap.DLT_RAW, 101):
+                    ip = dpkt.ip.IP(packet) if packet[0] >> 4 == 4 else dpkt.ip6.IP6(packet)
+                elif reader.datalink() == 113:
+                    ip = dpkt.sll.SLL(packet).data
+                else:
+                    counts['unsupported_linktype_packets'] += 1
+                    continue
                 if not isinstance(ip, (dpkt.ip.IP, dpkt.ip6.IP6)):
                     continue
                 transport = ip.data
@@ -79,7 +96,9 @@ def summarize(path):
                                 match = category(host)
                                 if match: counts['http_host_' + match] += 1
                                 break
-            except (ValueError, dpkt.NeedData, dpkt.UnpackError, AttributeError):
+            except Exception:
+                # Individual malformed, truncated or unsupported frames must not
+                # invalidate counts already observed. No payload is reported.
                 counts['unparsed_packets'] += 1
     return {'counts': dict(counts), 'scope': 'whole_emulator_not_app_uid',
             'limitations': ['No TLS decryption or application response bodies.',
@@ -89,6 +108,13 @@ def summarize(path):
 
 
 if __name__ == '__main__':
-    result = summarize(sys.argv[1])
+    try:
+        result = summarize(sys.argv[1])
+    except Exception as e:
+        result = {'error': type(e).__name__, 'scope': 'whole_emulator_not_app_uid',
+                  'limitations': ['PCAP analysis failed; no network conclusions possible.']}
+        Path(sys.argv[2]).write_text(json.dumps(result, indent=2) + '\n')
+        print('::warning title=Emulator network analysis failed::' + type(e).__name__)
+        raise SystemExit(1)
     Path(sys.argv[2]).write_text(json.dumps(result, indent=2) + '\n')
     print('::notice title=Emulator network summary::' + json.dumps(result))

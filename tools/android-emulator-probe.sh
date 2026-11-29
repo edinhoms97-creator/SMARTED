@@ -26,10 +26,11 @@ import json, sys
 from collections import Counter
 try:
     e = json.load(open(sys.argv[1]))
-    hooks = sum(x.get('event') == 'hooked' for x in e)
+    hooked = [x['method'] for x in e if x.get('event') == 'hooked']
+    errors = [x for x in e if x.get('event') in ('method_unavailable', 'class_unavailable', 'hook_error', 'script_error')]
     hits = Counter(x['method'] for x in e if x.get('event') == 'hit')
     sequence = [x['event'] for x in e if x.get('event') in ('spawned', 'script_loaded', 'resumed', 'hooks_ready', 'background_requested', 'foreground_requested', 'capture_finished')]
-    print('::notice title=Frida ' + sys.argv[1].split('/')[-1] + '::' + json.dumps({'hooks': hooks, 'hits': dict(hits), 'sequence': sequence}))
+    print('::notice title=Frida ' + sys.argv[1].split('/')[-1] + '::' + json.dumps({'hooks': hooked, 'errors': errors, 'hits': dict(hits), 'sequence': sequence}))
 except (ValueError, OSError):
     print('::warning::Relatorio da instrumentacao incompleto')
 SUMMARY

@@ -72,6 +72,8 @@ jobs:
           if sudo -n true; then echo '::notice title=KVM sudo::sudo sem senha disponivel'; else echo '::notice title=KVM sudo::sudo indisponivel'; fi
           test -c /dev/kvm && test -r /dev/kvm && test -w /dev/kvm && echo '::notice title=Virtualizacao::KVM acessivel' || echo '::notice title=Virtualizacao::KVM nao acessivel ao processo'
           if command -v adb; then adb devices -l; else echo '::notice title=ADB::adb indisponivel no runner'; fi
+      - name: Uma consulta real de rede VAST fora do aplicativo
+        run: python3 tools/probe_vast_endpoint.py audit/live-vast.json
       - name: Identificar pacote de instrumentacao (nao executar)
         run: |
           curl --fail --location --retry 2 --max-time 180 'https://github.com/frida/frida/releases/download/16.7.19/frida-server-16.7.19-android-x86_64.xz' -o /tmp/frida-server.xz
@@ -82,7 +84,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: smartedtv-admob-static-audit
-          path: audit/admob-paths.json
+          path: |
+            audit/admob-paths.json
+            audit/live-vast.json
           if-no-files-found: ignore
           retention-days: 14
 
