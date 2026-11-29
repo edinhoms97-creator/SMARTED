@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Repackage an existing multi-ABI Kodi APK; no Android emulator or NDK build.
 set -Eeuo pipefail
+# Block the previous overlay build: it replaces the Dropbox skin/screens.
+echo "Build bloqueado: este pipeline substituiria a skin e telas do APK original." >&2
+exit 1
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
 OUT="$ROOT/dist"
