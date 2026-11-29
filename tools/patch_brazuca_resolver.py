@@ -119,7 +119,7 @@ def transform(source):
         old = ast.get_source_segment(source, n)
         existing = next((x for x in edits if x[0] == n.lineno), None)
         new = existing[3] if existing else old
-        literals = [v for v in ast.walk(n) if isinstance(v, ast.Constant) and isinstance(v.value, str) and ('1.1.1.1' in v.value or 'warp' in v.value.lower()) and 'operador' in v.value.lower()]
+        literals = [v for v in ast.walk(n) if isinstance(v, ast.Constant) and isinstance(v.value, str) and (('1.1.1.1' in v.value or 'warp' in v.value.lower()) and 'operador' in v.value.lower() or 'operadoras bloqueando' in v.value.lower() or '1.1.1.1 + warp' in v.value.lower())]
         for literal in literals:
             text = ast.get_source_segment(source, literal)
             if not new.count(text):

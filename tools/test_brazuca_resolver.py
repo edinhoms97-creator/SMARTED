@@ -140,6 +140,15 @@ class Resolver(unittest.TestCase):
         nested=source.replace('def resolver_api(url):\n    try:\n        return getMovieData(url)\n    except:\n        pass', 'def resolver_api(url):\n    if url:\n        try:\n            return getMovieData(url)\n        except:\n            pass')
         updated,_=transform(nested);compile(updated,'<nested-original-api>','exec')
 
+    def test_outer_error_literals_only_no_player_logic_changed(self):
+        source='\n\n'.join(CONTRACTS[0]['functions'].values())
+        source+='\n\ndef player_normal():\n    # All playback statements remain identical.\n    try:\n        return original_player()\n    except Exception:\n        show("Operadoras bloqueando!")\n        show("Use DNS ou o APP 1.1.1.1 + WARP da Playstore.")\n'
+        updated,detail=transform(source)
+        self.assertIn('return original_player()',updated)
+        self.assertNotIn('Operadoras bloqueando!',updated)
+        self.assertNotIn('1.1.1.1 + WARP',updated)
+        self.assertIn('player_normal (error literal only)',detail['functions'])
+
     def test_actual_apk_sources_if_provided(self):
         if not APK:self.skipTest('CI supplies original APK for full-source transformation gate')
         with zipfile.ZipFile(APK) as z:
