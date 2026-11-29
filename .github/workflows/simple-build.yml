@@ -227,9 +227,26 @@ jobs:
               copied += 1
 
           print(f"\nTotal files copied: {copied}")
+          # If no existing files found, use default paths (standard Kodi APK layout)
           if copied == 0:
-              print("ERROR: No files were copied!")
-              sys.exit(1)
+              default_targets = [
+                  ("kodi-addon/script.smartedtv.welcome/vast.py",
+                   "assets/addons/script.smartedtv.welcome/vast.py"),
+                  ("kodi-addon/script.smartedtv.welcome/vast_player.py",
+                   "assets/addons/script.smartedtv.welcome/vast_player.py"),
+                  ("smartedtv/js/vast.js", "assets/smartedtv/js/vast.js"),
+                  ("smartedtv/js/config.js", "assets/smartedtv/js/config.js"),
+              ]
+              for src_rel, dst_rel in default_targets:
+                  src = os.path.join(REPO, src_rel)
+                  dst = os.path.join(DECODED, dst_rel)
+                  os.makedirs(os.path.dirname(dst), exist_ok=True)
+                  shutil.copy2(src, dst)
+                  print(f'DEFAULT COPY: {src_rel} -> {dst} ({os.path.getsize(dst)} bytes)')
+                  copied += 1
+
+          print(f"
+Total files copied: {copied}")
           PYEOF
 
       - name: Show VAST files AFTER copy
