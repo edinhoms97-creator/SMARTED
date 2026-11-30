@@ -50,7 +50,12 @@ def run_probe(adb,evidence,apk):
                 'manifest_as_app_uid':cmd('shell','su',uid,'cat',REMOTE+'/addon.xml'),
                 'stock_manifest_as_app_uid':cmd('shell','su',uid,'cat',paths[-1])}
     try:
-        if os.environ.get('ANDROID_NATIVE_LIVE_CALLBACK_CANDIDATE')=='true':
+        if os.environ.get('ANDROID_NATIVE_LIVE_REOPEN')=='true':
+            from patch_live_reopen import compare
+            report['candidate_preservation']=compare(os.environ['LIVE_REOPEN_BASE_APK'],apk)
+            report['apk_modified']=True
+            report['candidate_applied']=True
+        elif os.environ.get('ANDROID_NATIVE_LIVE_CALLBACK_CANDIDATE')=='true':
             from patch_live_callbacks import compare
             report['candidate_preservation']=compare(os.environ['LIVE_CALLBACK_BASE_APK'],apk)
             report['apk_modified']=True
@@ -79,7 +84,7 @@ def run_probe(adb,evidence,apk):
         addon=folder/LAB_ID;addon.mkdir(exist_ok=True)
         manifest='<?xml version="1.0" encoding="UTF-8"?><addon id="'+LAB_ID+'" name="Native VAST lab" version="1.0.1" provider-name="local-test"><requires><import addon="xbmc.python" version="3.0.0"/></requires><extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension><extension point="xbmc.addon.metadata"><summary lang="en_GB">Disposable local test only</summary><description lang="en_GB">Native fixture runner, not production</description><platform>all</platform><license>MIT</license></extension></addon>'
         ET.fromstring(manifest);(addon/'addon.xml').write_text(manifest)
-        (addon/'default.py').write_bytes(Path('tools/native_live_vast_script.py').read_bytes())
+        (addon/'default.py').write_bytes(Path('tools/native_live_reopen_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_REOPEN')=='true' else 'tools/native_live_vast_script.py').read_bytes())
         originals=addon/'original';originals.mkdir(exist_ok=True);original_hashes={}
         with zipfile.ZipFile(apk) as z:
             prefix='assets/addons/service.smarted.bootstrap/'
@@ -126,6 +131,8 @@ def run_probe(adb,evidence,apk):
         report['media_probe']=json.loads(subprocess.check_output(['ffprobe','-v','quiet','-show_format','-show_streams','-of','json',str(folder/'ad.mp4')]))
         class Handler(FixtureHandler):
             def do_GET(self):
+                if os.environ.get('ANDROID_NATIVE_LIVE_REOPEN')=='true' and self.path.startswith('/next-live.m3u8'):
+                    self.path=self.path.replace('/next-live.m3u8','/live.m3u8',1)
                 if self.path.startswith('/pixel/'):
                     self.send_response(204);self.end_headers();self.log_message('PIXEL %s',self.path);return
                 super().do_GET()

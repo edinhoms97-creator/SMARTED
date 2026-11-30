@@ -9,6 +9,9 @@ python3 tools/test_kodi_lab_http.py
 python3 tools/test_kodi_lab_acceptance.py
 python3 tools/test_analyze_native_complete.py
 python3 tools/test_live_callbacks.py
+python3 tools/test_live_reopen.py
+bash -n tools/build_live_reopen.sh
+python3 -m py_compile tools/patch_live_reopen.py android-build/live-reopen/live_reopen.py tools/native_live_reopen_script.py
 bash -n tools/build_live_callbacks.sh
 python3 -m py_compile tools/patch_live_callbacks.py android-build/live-callback/vast_live.py
 python3 tools/test_live_vast_completion.py
