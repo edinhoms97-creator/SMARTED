@@ -1001,8 +1001,14 @@ jobs:
           mkdir -p .cache/live-vast/base
           gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/live-vast/base
           python3 tools/inspect_live_vast_conflict.py .cache/live-vast/base/SMARTEDTV-universal.apk
-      - name: Compare shared live and VOD lifecycle read-only
-        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk
+      - name: Compare shared live and VOD lifecycle read-only 0
+        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk 0
+      - name: Compare shared live and VOD lifecycle read-only 1
+        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk 1
+      - name: Compare shared live and VOD lifecycle read-only 2
+        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk 2
+      - name: Compare shared live and VOD lifecycle read-only 3
+        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk 3
 
   live_vast_release:
     if: inputs.vast_function_lab == 'live-vast-release'
