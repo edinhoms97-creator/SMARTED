@@ -1,0 +1,23 @@
+{
+  "status": "BLOCKED_NOT_FIXED",
+  "root_cause_observed": false,
+  "corrective_apk_generated": false,
+  "apk_application_entries_changed": [],
+  "base_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "live_cycles_required": 3,
+  "live_cycles_executed": 0,
+  "vod_native_before_after_executed": false,
+  "start_midpoint_thirdQuartile_complete_validated": false,
+  "tracking_dispatch_validated": false,
+  "single_restore_validated": false,
+  "known_24_second_fixture_generated_and_ffprobed": true,
+  "known_24_second_fixture_playback_validated": false,
+  "attempt_runs": [
+    46476411687,
+    46477661054,
+    46478612483,
+    46481164268
+  ],
+  "last_blocker": "Native script launch not confirmed; Addons.ExecuteAddon rejected with -32602, event log absent.",
+  "known_control_path": "ads_vast.exibir_e_devolver -> exibir/reproduzir -> restaurar after receipt; triggering early exit NOT observed"
+}

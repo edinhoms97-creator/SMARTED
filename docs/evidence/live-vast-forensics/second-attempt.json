@@ -1,0 +1,43 @@
+{
+  "run": 46477661054,
+  "status": "blocked-cannot-isolate-production-http",
+  "android_executed": true,
+  "install": {
+    "code": 0,
+    "output": "Performing Streamed Install\nSuccess\n"
+  },
+  "launch": {
+    "code": 0,
+    "output": "Starting: Intent { cmp=smartedtv.full/.Splash }\nStatus: ok\nLaunchState: COLD\nActivity: smartedtv.full/.Splash\nTotalTime: 2098\nWaitTime: 2108\nComplete\n"
+  },
+  "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "lab": {
+    "kind": "native-Kodi-controlled-media-and-VAST-fixture; not user/catalog/provider validation",
+    "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+    "apk_modified": false,
+    "profile_lab_changes": [
+      "stop stock bootstrap script only in ephemeral lab; block production HTTP ad traffic for test UID",
+      "add F12 keymap and lab Python script; no VIP setting changes"
+    ],
+    "status": "blocked-cannot-isolate-production-http",
+    "production_tracking_sent": false,
+    "cycles": [],
+    "rpc_probe": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": "pong"
+    },
+    "disable_stock_service": {
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "id": 1,
+      "jsonrpc": "2.0"
+    },
+    "firewall": {
+      "code": 2,
+      "output": "iptables v1.8.4 (legacy): Couldn't find match `multiport'\n\nTry `iptables -h' or 'iptables --help' for more information.\n"
+    }
+  }
+}

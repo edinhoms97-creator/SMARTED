@@ -117,8 +117,9 @@ def run_probe(adb,evidence,apk):
             time.sleep(8)
         else:report['status']='native-script-not-completed-before-deadline'
         for filename in ('events.jsonl','result.json'):
-            data=subprocess.run([adb,'-s','emulator-5554','exec-out','cat',remote+'/'+filename],capture_output=True,timeout=20)
-            (evidence/('native-lab-'+filename)).write_bytes(data.stdout if data.returncode==0 else b'')
+            exists=cmd('shell','test','-f',remote+'/'+filename)['code']==0
+            data=subprocess.run([adb,'-s','emulator-5554','exec-out','cat',remote+'/'+filename],capture_output=True,timeout=20) if exists else None
+            (evidence/('native-lab-'+filename)).write_bytes(data.stdout if data is not None and data.returncode==0 else b'')
         if (evidence/'native-lab-events.jsonl').exists():
             raw=(evidence/'native-lab-events.jsonl').read_text(errors='replace')
             encoded=base64.b64encode(gzip.compress(raw.encode())).decode()

@@ -1,0 +1,249 @@
+{
+  "run": 46481164268,
+  "status": "blocked-native-script-not-launched",
+  "android_executed": true,
+  "install": {
+    "code": 0,
+    "output": "Performing Streamed Install\nSuccess\n"
+  },
+  "launch": {
+    "code": 0,
+    "output": "Starting: Intent { cmp=smartedtv.full/.Splash }\nStatus: ok\nLaunchState: COLD\nActivity: smartedtv.full/.Splash\nTotalTime: 2511\nWaitTime: 2532\nComplete\n"
+  },
+  "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "lab": {
+    "kind": "native-Kodi-controlled-media-and-VAST-fixture; not user/catalog/provider validation",
+    "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+    "apk_modified": false,
+    "profile_lab_changes": [
+      "stop stock bootstrap script only in ephemeral lab; block production HTTP ad traffic for test UID",
+      "add temporary script.smartedtv.vastlab addon and fallback keymap; no VIP setting changes"
+    ],
+    "status": "blocked-native-script-not-launched",
+    "production_tracking_sent": false,
+    "cycles": [],
+    "rpc_probe": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": "pong"
+    },
+    "disable_stock_service": {
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "id": 1,
+      "jsonrpc": "2.0"
+    },
+    "firewall": [
+      {
+        "code": 0,
+        "output": ""
+      },
+      {
+        "code": 0,
+        "output": ""
+      }
+    ],
+    "ipv6_default_route": {
+      "code": 0,
+      "output": ""
+    },
+    "media_probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "Constrained Baseline",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "width": 320,
+          "height": 180,
+          "coded_width": 320,
+          "coded_height": 180,
+          "closed_captions": 0,
+          "film_grain": 0,
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuv420p",
+          "level": 12,
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "refs": 1,
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1",
+          "time_base": "1/12800",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 307200,
+          "duration": "24.000000",
+          "bit_rate": "3185",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "600",
+          "extradata_size": 38,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "vendor_id": "[0][0][0][0]",
+            "encoder": "Lavc60.31.102 libx264"
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "sample_fmt": "fltp",
+          "sample_rate": "44100",
+          "channels": 1,
+          "channel_layout": "mono",
+          "bits_per_sample": 0,
+          "initial_padding": 0,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/44100",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 1058400,
+          "duration": "24.000000",
+          "bit_rate": "69250",
+          "nb_frames": "1035",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler",
+            "vendor_id": "[0][0][0][0]"
+          }
+        }
+      ],
+      "format": {
+        "filename": "/home/runner/work/SMARTED/SMARTED/.cache/native-live-vast/ad.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "24.000000",
+        "size": "234305",
+        "bit_rate": "78101",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf60.16.100"
+        }
+      }
+    },
+    "mkdir": {
+      "code": 0,
+      "output": ""
+    },
+    "push_lib": {
+      "code": 0,
+      "output": "/home/runner/work/SMARTED/SMARTED/.cache/native-live-vast/original/: 18 files pushed, 0 skipped. 1.0 MB/s (370395 bytes in 0.351s)\n"
+    },
+    "push_script": {
+      "code": 0,
+      "output": "tools/native_live_vast_script.py: 1 file pushed, 0 skipped. 66.2 MB/s (8827 bytes in 0.000s)\n"
+    },
+    "test_addon_push": {
+      "code": 0,
+      "output": "/home/runner/work/SMARTED/SMARTED/.cache/native-live-vast/script.smartedtv.vastlab/: 2 files pushed, 0 skipped. 0.1 MB/s (9296 bytes in 0.092s)\n"
+    },
+    "keymap_push": {
+      "code": 0,
+      "output": "/home/runner/work/SMARTED/SMARTED/.cache/native-live-vast/native-vast-lab.xml: 1 file pushed, 0 skipped. 1.0 MB/s (156 bytes in 0.000s)\n"
+    },
+    "restart_stop": {
+      "code": 0,
+      "output": ""
+    },
+    "restart_launch": {
+      "code": 0,
+      "output": "Starting: Intent { cmp=smartedtv.full/.Splash }\nStatus: ok\nLaunchState: COLD\nActivity: smartedtv.full/.Main\nTotalTime: 2654\nWaitTime: 2660\nComplete\n"
+    },
+    "lab_addon_details": {
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "id": 1,
+      "jsonrpc": "2.0"
+    },
+    "lab_addon_enable": {
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "id": 1,
+      "jsonrpc": "2.0"
+    },
+    "lab_addon_execute": {
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "id": 1,
+      "jsonrpc": "2.0"
+    },
+    "stop_stock_service_key": {
+      "code": 0,
+      "output": ""
+    },
+    "launch_lab_key": {
+      "code": 0,
+      "output": ""
+    }
+  }
+}
