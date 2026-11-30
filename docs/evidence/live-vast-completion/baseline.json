@@ -1,0 +1,10 @@
+{
+  "before_commit": "894c25817c226ccc495e8ab14ef6485b3040af98",
+  "git_status_before": "clean",
+  "branch": "arena/16384c6f-smarted",
+  "base_build": 46466727859,
+  "base_source": "5cac6e38b81d5379ceeea594a700e1c3346addfa",
+  "base_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "user_confirmation": "VOD ads working perfectly; live VAST starts then channel returns prematurely",
+  "scope": "live-only watchdog/resume conflict; preserve VOD, tracking, frequency, URLs, original error recovery and all other features"
+}
