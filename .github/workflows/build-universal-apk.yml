@@ -1133,20 +1133,9 @@ jobs:
           ANDROID_HOME: /usr/local/lib/android/sdk
           ANDROID_NATIVE_VAST_FORENSICS: 'true'
         run: python3 tools/android_validation_environment.py --prepare --apk .cache/android-validation/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
-      - name: Do not mark missing native cycles as successful validation
+      - name: Require native ad identity, quartiles and single return; never approve receipts alone
         if: always()
-        run: |
-          python3 - <<'PYGATE'
-          import json
-          from pathlib import Path
-          p=Path('.cache/android-validation/native-live-vast.json')
-          r=json.loads(p.read_text()) if p.exists() else {'status':'missing-native-report'}
-          cycles=r.get('native',{}).get('cycles',[])
-          executed=sum(bool(c.get('finished')) for c in cycles)
-          print('::notice title=Native playback execution gate::'+json.dumps({'status':r['status'],'cycles_executed':executed,'cycles_expected':5,'correction_validated':False}))
-          if r['status']!='native-lab-cycles-recorded' or executed!=5:
-              raise SystemExit('BLOCKED: native playback evidence not collected; job completion is NOT test approval')
-          PYGATE
+        run: python3 tools/kodi_lab_acceptance.py .cache/android-validation
       - name: Preserve raw evidence (exclude APK and generated media)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

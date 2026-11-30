@@ -3,6 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 npm test
+# Transport/gate tests only; never native playback approval.
+python3 tools/test_kodi_lab_rpc.py
+python3 tools/test_kodi_lab_http.py
+python3 tools/test_kodi_lab_acceptance.py
 python3 tools/test_live_vast_completion.py
 bash -n tools/build_live_vast_completion.sh
 python3 -m py_compile tools/patch_live_vast_completion.py
