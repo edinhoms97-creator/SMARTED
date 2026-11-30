@@ -1,0 +1,22 @@
+{
+  "build_run": 46466727859,
+  "apk_source_commit": "5cac6e38b81d5379ceeea594a700e1c3346addfa",
+  "canonical_verify": "passed in CI",
+  "specific_tests": {
+    "count": 12,
+    "result": "passed against full recovered modules",
+    "types": [
+      "controlled callback/player doubles",
+      "real local HTTP pixel receiver",
+      "source/AST scope invariants"
+    ]
+  },
+  "android_run": 46467156825,
+  "android_install": true,
+  "android_launch": true,
+  "extracted_cache_ad_modules_match": true,
+  "real_movie_episode_live_playback": "NOT EXECUTED",
+  "physical_device": "NOT EXECUTED",
+  "production_impression_pixels": "NOT SENT",
+  "provider_dashboard_accounting": "NOT VALIDATED"
+}
