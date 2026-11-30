@@ -405,7 +405,7 @@ jobs:
           fi
 
   vast_function_lab:
-    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'native-lab-contract'
+    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -1163,7 +1163,7 @@ jobs:
             .cache/native-live-vast/live-ffmpeg.log
 
   native_lab_contract:
-    if: inputs.vast_function_lab == 'native-lab-contract'
+    if: startsWith(inputs.vast_function_lab, 'native-lab-contract')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -1176,6 +1176,15 @@ jobs:
       - name: Read existing native registration logs only
         env:
           GH_TOKEN: ${{ github.token }}
+          SELECTOR: ${{ inputs.vast_function_lab }}
         run: |
-          gh run download 46481164268 --name native-live-vast-forensics --dir .cache/native-registration-read
-          python3 tools/read_native_lab_registration.py .cache/native-registration-read
+          set -euo pipefail
+          if [[ "$SELECTOR" == native-lab-contract ]]; then run=46481164268
+          elif [[ "$SELECTOR" =~ ^native-lab-contract-([0-9]+)$ ]]; then run="${BASH_REMATCH[1]}"
+          else exit 2; fi
+          gh run download "$run" --name native-live-vast-forensics --dir .cache/native-registration-read
+          python3 tools/read_native_lab_registration.py .cache/native-registration-read registration
+      - name: Expose actual API and registration metadata read-only
+        run: python3 tools/read_native_lab_registration.py .cache/native-registration-read metadata
+      - name: Expose actual native player event trace read-only
+        run: python3 tools/read_native_lab_registration.py .cache/native-registration-read events
