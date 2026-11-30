@@ -1,0 +1,23 @@
+{
+  "status": "apk-launch-attempted-content-cycles-not-executed",
+  "apk_sha256": "1f8df8381fbecebacb750cf17312b45c57b8e603980ecddb4e1832890c64f5a8",
+  "android_executed": true,
+  "brazuca_candidate_runtime": {
+    "runtime_read_code": 0,
+    "native_content_invocation_tested": false,
+    "candidate_resolver_delivered": false,
+    "inspection_error": "SyntaxError"
+  },
+  "install": {
+    "code": 0,
+    "output": "Performing Streamed Install\nSuccess\n"
+  },
+  "launch": {
+    "code": 0,
+    "output": "Starting: Intent { cmp=smartedtv.full/.Splash }\nStatus: ok\nLaunchState: COLD\nActivity: smartedtv.full/.Splash\nTotalTime: 2471\nWaitTime: 2477\nComplete\n"
+  },
+  "requested_image": "system-images;android-30;google_apis;x86_64",
+  "ro.product.cpu.abilist": "x86_64,x86,arm64-v8a,armeabi-v7a,armeabi",
+  "tested_release": "smarted-content-46325617452-1",
+  "not_the_final_apk": true
+}

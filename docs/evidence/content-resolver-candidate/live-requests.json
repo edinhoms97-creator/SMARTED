@@ -1,0 +1,22 @@
+{
+  "kind": "candidate-real-metadata-requests-not-physical-playback",
+  "apk_sha256": "d0a125de070630310f53007ca0fe297283537905e39d3d1aa64d0136bece9948",
+  "native_plays": 0,
+  "trace": [
+    {
+      "host": "www.overflix.download",
+      "path": "/",
+      "ok": false,
+      "kind": "read_timeout",
+      "http_status": null,
+      "seconds": 10.045
+    }
+  ],
+  "cases": [],
+  "dialogs": [],
+  "no_dns_proxy_vpn_added": true,
+  "status": "remote_request_failed_candidate_not_functionally_validated",
+  "failure_kind": "read_timeout",
+  "http_status": null,
+  "visible_message": "[B]Nao foi possivel obter o link.[/B][CR]O servidor nao respondeu dentro do prazo de leitura."
+}

@@ -1,0 +1,44 @@
+{
+  "base_sha256": "33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67",
+  "base_build": 45996397116,
+  "changed": [
+    "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip",
+    "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py"
+  ],
+  "nested_zip_changed": [
+    "plugin.video.BrazucaPlay.Matrix/default.py"
+  ],
+  "preserved_entries": 8050,
+  "dex_libraries_vast_admob_manifest_resources_skin_startup_identical": true,
+  "no_other_runtime_file_changes": true,
+  "entry_count": 8052,
+  "source_changes": {
+    "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip": {
+      "functions": [
+        "getMovieData",
+        "player_normal (error literal only)",
+        "playlist (error literal only)"
+      ],
+      "error_literals_replaced": 8,
+      "all_other_source_bytes_preserved": true,
+      "no_endpoint_header_retry_timeout_changes": true
+    },
+    "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py": {
+      "functions": [
+        "getMovieData",
+        "resolver_api",
+        "overflix_resolver",
+        "player_normal (error literal only)",
+        "resolver1_episodes (error literal only)",
+        "resolver2_episodes (error literal only)",
+        "resolver3_episodes (error literal only)",
+        "resolver4_episodes (error literal only)",
+        "resolver5_episodes (error literal only)"
+      ],
+      "error_literals_replaced": 8,
+      "all_other_source_bytes_preserved": true,
+      "no_endpoint_header_retry_timeout_changes": true
+    }
+  },
+  "original_backup_sha256": "33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67"
+}
