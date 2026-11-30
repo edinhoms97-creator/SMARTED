@@ -1177,3 +1177,13 @@ jobs:
         run: python3 tools/read_native_lab_registration.py .cache/native-registration-read metadata
       - name: Expose actual native player event trace read-only
         run: python3 tools/read_native_lab_registration.py .cache/native-registration-read events
+      - name: Read native EOF, close and decoder records from the same existing artifact
+        run: python3 tools/read_native_lab_registration.py .cache/native-registration-read completion
+      - name: Inspect complete association in original APK without executing playback or tracking
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/complete-contract
+          gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/complete-contract
+          python3 tools/audit_native_complete_source.py .cache/complete-contract/SMARTEDTV-universal.apk tools/native_live_vast_script.py
