@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 npm test
+python3 tools/test_live_vast_completion.py
+bash -n tools/build_live_vast_completion.sh
+python3 -m py_compile tools/patch_live_vast_completion.py
 python3 tools/test_vast_three_changes.py
 bash -n tools/build_vast_three_changes.sh
 python3 -m py_compile tools/patch_vast_three_changes.py android-build/vast-three-changes/tracking_helpers.py
