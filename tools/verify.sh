@@ -8,6 +8,9 @@ python3 tools/test_kodi_lab_rpc.py
 python3 tools/test_kodi_lab_http.py
 python3 tools/test_kodi_lab_acceptance.py
 python3 tools/test_analyze_native_complete.py
+python3 tools/test_live_callbacks.py
+bash -n tools/build_live_callbacks.sh
+python3 -m py_compile tools/patch_live_callbacks.py android-build/live-callback/vast_live.py
 python3 tools/test_live_vast_completion.py
 bash -n tools/build_live_vast_completion.sh
 python3 -m py_compile tools/patch_live_vast_completion.py

@@ -90,7 +90,7 @@ try:
     vast.exibir_e_devolver=exhibit
     watched={'onPlayBackStopped','onPlayBackEnded','onPlayBackError','onAVStarted','onPlayBackStarted','_disparar','_ciclo_vast','_tocar_de_novo','vigiar'}
     def profile(frame,event,arg):
-        if event=='return' and frame.f_code.co_name=='reproduzir' and ROOT+'/original/' in frame.f_code.co_filename:
+        if event=='return' and frame.f_code.co_name in ('reproduzir','reproduzir_live') and ROOT+'/original/' in frame.f_code.co_filename:
             observer=frame.f_locals.get('observer')
             emit('ad-playback-return',receipt={k:v for k,v in (arg or {}).items() if k not in ('url_anuncio','anuncio')} if isinstance(arg,dict) else None,
                  observer_flags={n:getattr(observer,n,None) for n in ('active','ended','stopped','failed')},

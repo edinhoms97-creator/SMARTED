@@ -6,7 +6,7 @@ and restore its SELinux context before registering. Query the running Kodi's
 schema/registry first. ACK is not execution proof: require its native event file.
 Local VAST fixture and media only, never provider-accounting validation.
 """
-import base64,gzip,hashlib,json,re,subprocess,threading,time,zipfile
+import base64,gzip,hashlib,json,os,re,subprocess,threading,time,zipfile
 from functools import partial
 from http.server import ThreadingHTTPServer
 from kodi_lab_http import FixtureHandler
@@ -50,7 +50,13 @@ def run_probe(adb,evidence,apk):
                 'manifest_as_app_uid':cmd('shell','su',uid,'cat',REMOTE+'/addon.xml'),
                 'stock_manifest_as_app_uid':cmd('shell','su',uid,'cat',paths[-1])}
     try:
-        if report['apk_sha256']!=BASE_SHA:raise ValueError('Native lab only accepts approved-VOD baseline')
+        if os.environ.get('ANDROID_NATIVE_LIVE_CALLBACK_CANDIDATE')=='true':
+            from patch_live_callbacks import compare
+            report['candidate_preservation']=compare(os.environ['LIVE_CALLBACK_BASE_APK'],apk)
+            report['apk_modified']=True
+            report['candidate_applied']=True
+        elif report['apk_sha256']!=BASE_SHA:
+            raise ValueError('Native lab only accepts approved-VOD baseline or audited live callback candidate')
         cmd('root');cmd('wait-for-device');cmd('forward','tcp:19090','tcp:9090')
         report['rpc_probe']=rpc('JSONRPC.Ping')
         if report['rpc_probe'].get('result')!='pong':report['status']='blocked-native-rpc-unavailable';return report
