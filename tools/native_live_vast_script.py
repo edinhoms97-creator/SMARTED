@@ -103,7 +103,17 @@ try:
     original_builtin('Dialog.Close(all,true)')
     for cycle,media in [('vod-before','content.mp4'),('live-1','live.m3u8'),('live-2','live.m3u8'),('live-3','live.m3u8'),('vod-after','content.mp4')]:
         context['cycle']=cycle;emit('content-request',media=media)
-        original_builtin('PlayMedia("http://10.0.2.2:18765/%s?cycle=%s")'%(media,cycle))
+        route='http://10.0.2.2:18765/%s?cycle=%s'%(media,cycle)
+        if media=='live.m3u8':
+            # Match the original Brazuca playlist() live hand-off shape.
+            item=xbmcgui.ListItem(cycle,path=route)
+            item.setProperty('http-reconnect','true');item.setProperty('ForceResolvePlugin','true')
+            item.getVideoInfoTag().setMediaType('video')
+            playlist=xbmc.PlayList(xbmc.PLAYLIST_VIDEO);playlist.clear();playlist.add(route,item)
+            emit('content-native-playlist-request',entries=1,repeat='RepeatOne as original channel playlist')
+            xbmc.Player().play(playlist);builtin('PlayerControl(RepeatOne)')
+        else:
+            original_builtin('PlayMedia("%s")'%route)
         deadline=time.monotonic()+65;thresholds=set()
         while time.monotonic()<deadline:
             current=snapshot()

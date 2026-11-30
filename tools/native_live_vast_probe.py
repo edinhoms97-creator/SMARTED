@@ -48,8 +48,13 @@ def run_probe(adb,evidence,apk):
         packages=cmd('shell','cmd','package','list','packages','-U','smartedtv.full')
         match=re.search(r'uid:(\d+)',packages['output'])
         if not match:report['status']='blocked-cannot-find-app-uid';return report
-        report['firewall']=cmd('shell','iptables','-I','OUTPUT','1','-m','owner','--uid-owner',match.group(1),'!','-d','10.0.2.2','-p','tcp','-m','multiport','--dports','80,443','-j','REJECT')
-        if report['firewall']['code']!=0:report['status']='blocked-cannot-isolate-production-http';return report
+        report['firewall']=[cmd('shell','iptables','-I','OUTPUT','1','-m','owner','--uid-owner',match.group(1),'!','-d','10.0.2.2','-p','tcp','--dport',port,'-j','REJECT') for port in ('80','443')]
+        if any(row['code']!=0 for row in report['firewall']):report['status']='blocked-cannot-isolate-production-http';return report
+        report['ipv6_default_route']=cmd('shell','ip','-6','route','show','default')
+        if report['ipv6_default_route']['output'].strip():
+            ipv6=[cmd('shell','ip6tables','-I','OUTPUT','1','-m','owner','--uid-owner',match.group(1),'-p','tcp','--dport',port,'-j','REJECT') for port in ('80','443')]
+            report['firewall_ipv6']=ipv6
+            if any(row['code']!=0 for row in ipv6):report['status']='blocked-cannot-isolate-ipv6-http';return report
         ffmpeg=['ffmpeg','-hide_banner','-loglevel','error','-y']
         for name,seconds,color in [('ad.mp4',24,'blue'),('content.mp4',120,'green')]:
             subprocess.run(ffmpeg+['-f','lavfi','-i',f'color=c={color}:s=320x180:r=25','-f','lavfi','-i','sine=frequency=660:sample_rate=44100',
