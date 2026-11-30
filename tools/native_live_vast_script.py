@@ -94,7 +94,12 @@ try:
             observer=frame.f_locals.get('observer')
             emit('ad-playback-return',receipt={k:v for k,v in (arg or {}).items() if k not in ('url_anuncio','anuncio')} if isinstance(arg,dict) else None,
                  observer_flags={n:getattr(observer,n,None) for n in ('active','ended','stopped','failed')},
-                 last_position=frame.f_locals.get('last_position'),snapshot=snapshot())
+                 last_position=frame.f_locals.get('last_position'),reason=frame.f_locals.get('reason'),
+                 exit_line=frame.f_lineno,snapshot=snapshot())
+            return
+        if event=='return' and frame.f_code.co_name=='_aguardar_anuncio_tocar' and ROOT+'/original/' in frame.f_code.co_filename:
+            emit('ad-start-wait-return',accepted=arg,previous_file=label(frame.f_locals.get('anterior','')),
+                 last_checked_file=label(frame.f_locals.get('atual','')),snapshot=snapshot())
             return
         if event!='call' or frame.f_code.co_name not in watched:return
         filename=frame.f_code.co_filename
@@ -135,7 +140,7 @@ try:
         while time.monotonic()<deadline:
             current=snapshot()
             if current.get('file')=='lab-ad':
-                for threshold in (0,12,18):
+                for threshold in (0,6,12,18):
                     if current.get('position',-1)>=threshold and threshold not in thresholds:
                         emit('native-position-milestone',seconds=threshold,snapshot=current);thresholds.add(threshold)
             if cycle in completed:

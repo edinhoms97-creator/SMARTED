@@ -133,7 +133,8 @@ def run_probe(adb,evidence,apk):
         report['execute']=rpc('Addons.ExecuteAddon',report['execute_request'])
         notice('Registered native lab execution',{'details':report['enabled_details'],'request':report['execute_request'],'response':report['execute']})
         if report['execute'].get('result')!='OK':report['status']='blocked-execute-rejected';return report
-        launch_deadline=time.monotonic()+35;deadline=time.monotonic()+420
+        # Host evidence-collection window ONLY. No application playback timer changes.
+        launch_deadline=time.monotonic()+35;deadline=time.monotonic()+600
         while time.monotonic()<deadline:
             data=remote_bytes(REMOTE+'/result.json')
             if data:
