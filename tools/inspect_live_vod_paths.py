@@ -24,4 +24,4 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
      selected.append(dict(name=node.name,source=ast.unparse(Redact().visit(node))[:25000]))
    if selected:rows.append(dict(path=name,functions=selected))
 payload=base64.b64encode(gzip.compress(json.dumps(rows).encode())).decode()
-for i in range(0,len(payload),3200):print('::notice title=Live VOD paths::'+json.dumps(dict(part=i//3200,data=payload[i:i+3200])))
+for i in range(0,len(payload),12000):print('::notice title=Live VOD paths::'+json.dumps(dict(part=i//12000,data=payload[i:i+12000])))
