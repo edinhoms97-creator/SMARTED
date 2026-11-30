@@ -1,0 +1,133 @@
+{
+  "kind": "controlled-clock-player-frames-and-callbacks; NOT physical playback",
+  "tests_run": 10,
+  "passed": true,
+  "source": "exact APK modules",
+  "before": {
+    "receipt": {
+      "exibido": true,
+      "motivo": "pulado",
+      "segundos": 2.1,
+      "eventos": [
+        "skip",
+        "start"
+      ],
+      "precisa_restaurar": true,
+      "url_anuncio": "https://media.test/ad.mp4",
+      "anuncio": "creative",
+      "conteudo_devolvido": true,
+      "retomada_confirmada": true
+    },
+    "events": [
+      [
+        "ad-start",
+        0
+      ],
+      [
+        "pixel:inline",
+        0
+      ],
+      [
+        "pixel:start",
+        0
+      ],
+      [
+        "pixel:view",
+        0
+      ],
+      [
+        "watchdog-start",
+        0.1
+      ],
+      [
+        "surface-fallback",
+        2.1
+      ],
+      [
+        "watchdog-reopen",
+        2.1
+      ],
+      [
+        "pixel:skip",
+        2.1
+      ],
+      [
+        "restore-live",
+        2.1
+      ]
+    ]
+  },
+  "after": {
+    "receipt": {
+      "exibido": true,
+      "motivo": "concluido",
+      "segundos": 4.0,
+      "eventos": [
+        "complete",
+        "firstQuartile",
+        "midpoint",
+        "start",
+        "thirdQuartile"
+      ],
+      "precisa_restaurar": true,
+      "url_anuncio": "https://media.test/ad.mp4",
+      "anuncio": "creative",
+      "conteudo_devolvido": true,
+      "retomada_confirmada": true
+    },
+    "events": [
+      [
+        "ad-start",
+        0
+      ],
+      [
+        "pixel:inline",
+        0
+      ],
+      [
+        "pixel:start",
+        0
+      ],
+      [
+        "pixel:view",
+        0
+      ],
+      [
+        "watchdog-start",
+        0.1
+      ],
+      [
+        "pixel:progress",
+        1.1
+      ],
+      [
+        "pixel:q1",
+        1.1
+      ],
+      [
+        "pixel:q2",
+        2.0
+      ],
+      [
+        "pixel:q3",
+        3.0
+      ],
+      [
+        "pixel:complete",
+        4.0
+      ],
+      [
+        "restore-live",
+        4.0
+      ]
+    ]
+  },
+  "vod_paired_regressions": [
+    "complete",
+    "error",
+    "timeout",
+    "not-started"
+  ],
+  "real_ad_or_channel_playback": false,
+  "tracking_pixels_to_provider_sent": false
+}
