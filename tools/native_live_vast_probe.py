@@ -8,7 +8,8 @@ Local VAST fixture and media only, never provider-accounting validation.
 """
 import base64,gzip,hashlib,json,re,subprocess,threading,time,zipfile
 from functools import partial
-from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
+from kodi_lab_http import FixtureHandler
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from kodi_lab_rpc import request as rpc
@@ -117,7 +118,7 @@ def run_probe(adb,evidence,apk):
         for name,seconds,color in [('ad.mp4',24,'blue'),('content.mp4',120,'green')]:
             subprocess.run(ffmpeg+['-f','lavfi','-i',f'color=c={color}:s=320x180:r=25','-f','lavfi','-i','sine=frequency=660:sample_rate=44100','-t',str(seconds),'-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-g','50','-c:a','aac','-movflags','+faststart',str(folder/name)],check=True,timeout=90)
         report['media_probe']=json.loads(subprocess.check_output(['ffprobe','-v','quiet','-show_format','-show_streams','-of','json',str(folder/'ad.mp4')]))
-        class Handler(SimpleHTTPRequestHandler):
+        class Handler(FixtureHandler):
             def do_GET(self):
                 if self.path.startswith('/pixel/'):
                     self.send_response(204);self.end_headers();self.log_message('PIXEL %s',self.path);return
