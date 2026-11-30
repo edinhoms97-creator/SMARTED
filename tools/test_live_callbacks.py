@@ -31,9 +31,12 @@ def _scenario(mode='complete',stale=False,strip_query=False):
         if stale and 2<state['now']<2.15:callback('onPlayBackEnded')
         if state['bound'] and mode=='complete' and state['position']>=24 and not state['done']:
             state.update(done=True,playing=False,path='');callback('onPlayBackEnded');callback('onPlayBackEnded')
-        if state['bound'] and mode in ('stop','error','replace') and state['position']>=8 and not state['done']:
+        if state['bound'] and mode in ('stop','error','replace','replace-end') and state['position']>=8 and not state['done']:
             state['done']=True
-            if mode=='replace':state.update(path='user/another.mp4',playing=True);callback('onAVStarted')
+            if mode in ('replace','replace-end'):
+                state.update(path='user/another.mp4',playing=True);callback('onAVStarted')
+                if mode=='replace-end':
+                    state.update(path='',playing=False);callback('onPlayBackEnded')
             else:
                 state.update(playing=False,path='');callback('onPlayBackStopped' if mode=='stop' else 'onPlayBackError')
         if state['bound'] and mode=='eof-only' and state['position']>=18 and not state['done']:state.update(done=True,playing=False,path='')
@@ -108,9 +111,10 @@ class Tests(unittest.TestCase):
             self.assertEqual(receipt['motivo'],reason);self.assertNotIn('complete',tracks)
             self.assertEqual(state['events'].count('restore'),1);self.assertLess(state['now'],46)
     def test_unrelated_user_stream_not_overwritten(self):
-        receipt,state,tracks,_=scenario('replace')
-        self.assertEqual(receipt['motivo'],'conteudo-substituido');self.assertNotIn('restore',state['events'])
-        self.assertNotIn('complete',tracks)
+        for mode in ('replace','replace-end'):
+            receipt,state,tracks,_=scenario(mode)
+            self.assertEqual(receipt['motivo'],'conteudo-substituido');self.assertNotIn('restore',state['events'])
+            self.assertNotIn('complete',tracks)
     def test_scope_ast_preserves_every_original_function_after_removing_only_live_dispatch(self):
         verify_vod_ast(ast.parse(SOURCE),ast.parse(transform(SOURCE)))
         before={n.name:ast.dump(n) for n in ast.parse(SOURCE).body if isinstance(n,ast.FunctionDef)}

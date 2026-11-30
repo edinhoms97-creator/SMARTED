@@ -91,7 +91,7 @@ def reproduzir_live(vast, anuncio, log=None, tempo_maximo=45, tocar=None, dormir
         def onPlayBackEnded(self):
             path, playing, _ = _state()
             # A delayed channel callback while the ad is playing is not its end.
-            if self.active and self.owned and not playing and (not path or _matches(path, expected)):
+            if self.active and self.owned and not self.replaced and not playing and (not path or _matches(path, expected)):
                 self.ended = True
                 _live_event(log, 'ad-native-ended')
             else:
@@ -131,14 +131,14 @@ def reproduzir_live(vast, anuncio, log=None, tempo_maximo=45, tocar=None, dormir
                 while vast._agora() - start < tempo_maximo:
                     # Drain native callbacks before classifying a missing player.
                     wait(.1)
+                    if observer.replaced:
+                        reason = 'conteudo-substituido'
+                        break
                     if observer.ended:
                         reason = 'concluido'
                         break
                     if observer.failed:
                         reason = 'erro-player'
-                        break
-                    if observer.replaced:
-                        reason = 'conteudo-substituido'
                         break
                     if observer.stopped:
                         reason = 'pulado'
