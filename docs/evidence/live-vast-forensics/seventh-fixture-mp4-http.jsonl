@@ -1,0 +1,79 @@
+{"at": 1796065297.3969576, "message": "\"HEAD http://10.0.2.2:18765/content.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065298.3606205, "message": "\"HEAD http://10.0.2.2:18765/content.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065298.9952898, "message": "\"GET http://10.0.2.2:18765/content.mp4?cycle=vod-before HTTP/1.1\" 206 -"}
+{"at": 1796065300.2860463, "message": "\"GET http://10.0.2.2:18765/content.mp4?cycle=vod-before HTTP/1.1\" 206 -"}
+{"at": 1796065314.013067, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065314.9527824, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065315.516721, "message": "\"HEAD http://10.0.2.2:18765/content.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065315.5565965, "message": "\"GET http://10.0.2.2:18765/ad.mp4?cycle=vod-before HTTP/1.1\" 206 -"}
+{"at": 1796065316.4703274, "message": "\"GET http://10.0.2.2:18765/ad.mp4?cycle=vod-before HTTP/1.1\" 206 -"}
+{"at": 1796065316.5193996, "message": "\"HEAD http://10.0.2.2:18765/content.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065324.6883833, "message": "\"HEAD http://10.0.2.2:18765/content.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065324.9837008, "message": "\"GET /pixel/impression?cycle=vod-before HTTP/1.1\" 204 -"}
+{"at": 1796065324.9838908, "message": "PIXEL /pixel/impression?cycle=vod-before"}
+{"at": 1796065324.9888122, "message": "\"GET /pixel/start?cycle=vod-before HTTP/1.1\" 204 -"}
+{"at": 1796065324.988908, "message": "PIXEL /pixel/start?cycle=vod-before"}
+{"at": 1796065325.0935276, "message": "\"HEAD http://10.0.2.2:18765/content.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065325.7561786, "message": "\"GET http://10.0.2.2:18765/content.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065325.8435962, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065326.3691297, "message": "\"GET http://10.0.2.2:18765/content.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065326.4195483, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065358.5090837, "message": "\"HEAD http://10.0.2.2:18765/content.mp4?cycle=vod-before HTTP/1.1\" 200 -"}
+{"at": 1796065363.9545417, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065364.24293, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065366.4074883, "message": "\"GET /pixel/impression?cycle=live-1 HTTP/1.1\" 204 -"}
+{"at": 1796065366.407619, "message": "PIXEL /pixel/impression?cycle=live-1"}
+{"at": 1796065366.5398839, "message": "\"GET /pixel/start?cycle=live-1 HTTP/1.1\" 204 -"}
+{"at": 1796065366.5402677, "message": "PIXEL /pixel/start?cycle=live-1"}
+{"at": 1796065366.7210796, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065366.7875464, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065374.7002923, "message": "\"GET /pixel/firstQuartile?cycle=live-1 HTTP/1.1\" 204 -"}
+{"at": 1796065374.7004569, "message": "PIXEL /pixel/firstQuartile?cycle=live-1"}
+{"at": 1796065380.8683026, "message": "\"GET /pixel/midpoint?cycle=live-1 HTTP/1.1\" 204 -"}
+{"at": 1796065380.868463, "message": "PIXEL /pixel/midpoint?cycle=live-1"}
+{"at": 1796065385.126817, "message": "\"GET /pixel/thirdQuartile?cycle=live-1 HTTP/1.1\" 204 -"}
+{"at": 1796065385.1269827, "message": "PIXEL /pixel/thirdQuartile?cycle=live-1"}
+{"at": 1796065408.8532186, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?cycle=live-1 HTTP/1.1\" 200 -"}
+{"at": 1796065482.890256, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065483.4520993, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065485.2479546, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065485.7603354, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065485.9164035, "message": "\"GET /pixel/impression?cycle=live-2 HTTP/1.1\" 204 -"}
+{"at": 1796065485.9165769, "message": "PIXEL /pixel/impression?cycle=live-2"}
+{"at": 1796065486.158245, "message": "\"GET /pixel/start?cycle=live-2 HTTP/1.1\" 204 -"}
+{"at": 1796065486.1584294, "message": "PIXEL /pixel/start?cycle=live-2"}
+{"at": 1796065492.9776928, "message": "\"GET /pixel/firstQuartile?cycle=live-2 HTTP/1.1\" 204 -"}
+{"at": 1796065492.9778957, "message": "PIXEL /pixel/firstQuartile?cycle=live-2"}
+{"at": 1796065498.1461682, "message": "\"GET /pixel/midpoint?cycle=live-2 HTTP/1.1\" 204 -"}
+{"at": 1796065498.1463382, "message": "PIXEL /pixel/midpoint?cycle=live-2"}
+{"at": 1796065503.9480517, "message": "\"GET /pixel/thirdQuartile?cycle=live-2 HTTP/1.1\" 204 -"}
+{"at": 1796065503.9482443, "message": "PIXEL /pixel/thirdQuartile?cycle=live-2"}
+{"at": 1796065508.776362, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?cycle=live-2 HTTP/1.1\" 200 -"}
+{"at": 1796065582.0417264, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065582.6001744, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065584.0083954, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065584.0661995, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065584.6334085, "message": "\"GET /pixel/impression?cycle=live-3 HTTP/1.1\" 204 -"}
+{"at": 1796065584.633595, "message": "PIXEL /pixel/impression?cycle=live-3"}
+{"at": 1796065584.7817743, "message": "\"GET /pixel/start?cycle=live-3 HTTP/1.1\" 204 -"}
+{"at": 1796065584.7819495, "message": "PIXEL /pixel/start?cycle=live-3"}
+{"at": 1796065591.1583538, "message": "\"GET /pixel/firstQuartile?cycle=live-3 HTTP/1.1\" 204 -"}
+{"at": 1796065591.1585348, "message": "PIXEL /pixel/firstQuartile?cycle=live-3"}
+{"at": 1796065597.7741852, "message": "\"GET /pixel/midpoint?cycle=live-3 HTTP/1.1\" 204 -"}
+{"at": 1796065597.7743683, "message": "PIXEL /pixel/midpoint?cycle=live-3"}
+{"at": 1796065603.6473186, "message": "\"GET /pixel/thirdQuartile?cycle=live-3 HTTP/1.1\" 204 -"}
+{"at": 1796065603.6475194, "message": "PIXEL /pixel/thirdQuartile?cycle=live-3"}
+{"at": 1796065623.9173803, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?cycle=live-3 HTTP/1.1\" 200 -"}
+{"at": 1796065661.728735, "message": "\"HEAD http://10.0.2.2:18765/content.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065691.8546438, "message": "\"HEAD http://10.0.2.2:18765/content.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065692.399798, "message": "\"GET http://10.0.2.2:18765/content.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065692.9545689, "message": "\"GET http://10.0.2.2:18765/content.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065697.3828554, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065697.959531, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796065698.5422482, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065698.579705, "message": "\"HEAD http://10.0.2.2:18765/content.mp4?cycle=vod-after HTTP/1.1\" 200 -"}
+{"at": 1796065698.5987499, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796065699.828435, "message": "\"GET /pixel/impression?cycle=vod-after HTTP/1.1\" 204 -"}
+{"at": 1796065699.8286407, "message": "PIXEL /pixel/impression?cycle=vod-after"}
+{"at": 1796065700.0980966, "message": "\"GET /pixel/start?cycle=vod-after HTTP/1.1\" 204 -"}
+{"at": 1796065700.0983007, "message": "PIXEL /pixel/start?cycle=vod-after"}

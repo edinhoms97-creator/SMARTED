@@ -1,75 +1,129 @@
-# VAST ao vivo — investigação bloqueada; correção não demonstrada
+# VAST ao vivo — rastreador nativo iniciado; correção ainda não comprovada
 
-**Estado: NÃO CORRIGIDO. Não foi gerado novo APK.**
+**Nenhum APK foi modificado, recompilado, reassinado ou publicado nesta investigação. Nenhuma correção de produção foi aplicada.**
 
-A regra de não alterar por suposição foi mantida. A tentativa anterior do vigia não foi repetida, e nenhum callback, prazo de proteção ou código de aplicação foi modificado neste acompanhamento.
+## Escopo preservado
 
-## Base
-
-APK 46466727859, com VOD aprovado pelo usuário. SHA-256:
+Base aprovada para VOD: APK da execução 46466727859, SHA-256:
 
 `93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c`
 
-A versão rejeitada 46471447379 não foi usada como base para reaplicar a mudança de vigia. Nenhum pacote foi recompilado/reassinado/publicado como solução.
+O laboratório rejeita outro hash. Usa o Android descartável, um addon adicional, os módulos originais extraídos dessa base e um criativo local de **24,000 s**, H.264/AAC. Não usa anúncios/pixels de produção como teste. Não altera VOD, VAST, tracking, frequência, watchdogs, resolução de canais, proxy/DNS do aplicativo, VIP, AdMob, player, UI, skin ou Manifest. As regras de isolamento de rede são apenas do emulador de teste.
 
-## O que foi investigado além da rotina VAST
+A tentativa rejeitada de alterar só o vigia (APK 46471447379) não foi reaplicada.
 
-A inspeção somente leitura decodificou também as funções de reprodução do addon Brazuca, além do serviço SMARTED, retorno de conteúdo e monitor de anúncios. Inventário com hashes em `evidence/live-vast-forensics/playback-owner-inventory.json`.
+## 1. Bloqueio de registro/execução superado com evidência nativa
 
-- `player_normal` e `playlist` do Brazuca: resolução do canal, entrega ao player, proxy, playlist e `RepeatOne`.
-- `MonitorPreRoll`: callbacks de início/AV/stop/end, mutex do ciclo VAST e chamada do vigia de imagem.
-- `ads_vast.reproduzir`: observador `_AdEvents`, saídas por `onPlayBackEnded`, `onPlayBackStopped`, erro, ausência de vídeo, tela preta, travamento e prazo máximo.
-- `ads_vast.exibir_e_devolver`: solicita `restaurar` depois que `exibir` devolve o recibo.
-- `restaurar` e `_smarted_restaurar_original`: reabertura/reconexão e diferença entre retomada de canal sem seek e VOD com seek.
-- Rotas AdMob/foco presentes em `smart_ads`, além do retorno VIP (`retomar.continuar`), examinadas sem modificá-las.
+Execução [46484192470](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46484192470), commit `b82c40e`:
 
-**Isso mapeia quem pode controlar/retomar o player, mas NÃO identifica qual saída foi acionada no problema do usuário.** A existência de uma chamada ou uma corrida possível no código não prova que tenha ocorrido no aparelho. Não foi atribuída a causa a `RepeatOne`, proxy, callback atrasado ou outro componente sem registro de execução.
-
-## Laboratório Android e registros reais
-
-O Android 11/API 30 iniciou o APK ARM original por tradução nativa. Isso comprova instalação/abertura, não reprodução de anúncio. Foi preparado um ensaio isolado, com criativo local H.264/AAC de **24,000 segundos**, duração conferida por ffprobe, para cinco ciclos: VOD, três aberturas de TV ao vivo e VOD novamente.
-
-O plano de instrumentação registra callbacks nativos, estado/posição do vídeo, quartis/complete, recibo de saída, chamada de restauração e pilha de quem emite PlayMedia. Ele usa módulos originais extraídos do APK e mídia/VAST locais. NÃO usa anúncios Clickadilla para fabricar impressões. As mudanças de perfil, addon de laboratório e bloqueio preventivo de tráfego são exclusivos do emulador descartável; não fazem parte do APK.
-
-**O ensaio não chegou a executar os ciclos.**
-
-| Execução | Resultado observado |
-|---|---|
-| [46476411687](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46476411687) | Instalação/abertura OK; API do Kodi recusou desativar o serviço (`-32602`, `Invalid params`). Ensaio interrompido antes de tocar mídia. |
-| [46477661054](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46477661054) | Preparação bloqueada: módulo `multiport` indisponível no firewall do emulador. Nenhum ciclo executado. |
-| [46478612483](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46478612483) | Regras por porta aplicadas, mídia de 24 s gerada, APK reiniciado. ADB aceitou as teclas, mas o script nativo não iniciou; arquivo de eventos ausente. ADB retornar zero NÃO comprova execução do script. |
-| [46481164268](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46481164268) | Tentativa adicional por addon temporário/API nativa: `Addons.GetAddonDetails`, `SetAddonEnabled` e `ExecuteAddon` responderam `Invalid params`; rastreamento não iniciou. |
-
-Trecho do último resultado:
+- Kodi **21.3**, revisão **20251031-a3a448d-dirty**, JSON-RPC **13.5.0**, consultados no processo em execução.
+- `JSONRPC.Introspect` confirmou a assinatura real de `Addons.ExecuteAddon`: `addonid` string obrigatório; `params` opcional, objeto de strings, lista de strings ou string, padrão `""`; `wait` boolean opcional, padrão `false`.
+- Portanto, omitir `params` nas tentativas anteriores não prova um erro de assinatura. O `-32602` também era compatível com falha de localização do addon.
+- O novo addon temporário foi encontrado em `/data/user/0/smartedtv.full/cache/apk/assets/addons/script.smartedtv.vastlab/`. `GetAddonDetails` confirmou `enabled: true`.
+- `ExecuteAddon` com `{"addonid":"script.smartedtv.vastlab","params":[],"wait":false}` respondeu `OK`.
+- **Prova de execução além do ACK:** o Python do próprio Kodi escreveu:
 
 ```json
-{
-  "android_executed": true,
-  "install": {"code": 0, "output": "Performing Streamed Install\nSuccess\n"},
-  "lab_status": "blocked-native-script-not-launched",
-  "rpc_probe": {"result": "pong"},
-  "lab_addon_execute": {"error": {"code": -32602, "message": "Invalid params."}},
-  "cycles": []
-}
+{"at":0.0,"cycle":"setup","event":"lab-start","thread":"MainThread","fixture":true,"production_requests":false}
 ```
 
-Os quatro resultados detalhados estão em `evidence/live-vast-forensics/*-attempt.json`. Os artefatos `native-live-vast-forensics` nas execuções preservam logs Android/Kodi. Os workflows de coleta antigos terminaram sem erro do comando principal apesar do bloqueio: **workflow verde não significa ciclos aprovados**. Foi acrescentada uma trava explícita para que futuras execuções falhem quando os ciclos nativos não forem coletados.
+A instalação foi deslocada para os assets extraídos, os arquivos novos receberam leitura/ownership/contexto compatíveis e o registro foi verificado antes da execução. Essas mudanças foram conjuntas; **não foi isolado qual detalhe impedia o registro antigo**. A leitura como UID do aplicativo já funcionava antes do ajuste de ownership nessa tentativa. Não se atribui a causa anterior a permissões sem prova. O antigo `special://home` estava correto; o erro anterior de keymap `Line 0` continua histórico, não é uma causa estabelecida.
 
-## Critérios que continuam pendentes
+O script então ficou retido após a chamada síncrona de laboratório `StopScript`. Na execução seguinte foi usado o caminho exato da extensão `service.py` e envio assíncrono, com eventos antes/depois. Não foi modificado o serviço original.
 
-- **0 de 3 reproduções de TV ao vivo executadas/validadas.**
-- Sem sequência observada `start → 50% → 75% → complete → retomada`.
-- Sem comprovação nativa de tracking ou ausência de retomada duplicada.
-- Sem comparação nativa de VOD antes/depois de uma correção — nenhuma correção foi aplicada.
-- Sem evento/callback real identificado como origem do corte no aparelho.
-- Sem validação em TV física, canais do usuário ou painel Clickadilla.
+Evidência: `evidence/live-vast-forensics/fifth-attempt.json`.
 
-O arquivo `evidence/live-vast-forensics/acceptance-status.json` registra esses critérios como não atendidos. Gerar uma mídia e verificar sua duração NÃO equivale a reproduzi-la.
+## 2. Servidor local corrigido — não é correção do APK
 
-## Preservação e arquivos alterados
+Execução [46487054891](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46487054891), commit `3d792a4`: o rastreador avançou até os ciclos, mas o servidor local devolvia **404** aos pedidos MP4 em formato HTTP absoluto:
 
-**Nenhuma entrada do APK foi alterada.** Portanto não houve alteração no VOD, tracking, URL, Wrapper/InLine, macros, frequência, AdMob, VIP, player nativo, interface, skin ou Manifest. Isso é preservação por ausência de alteração, não comprovação de reprodução antes/depois.
+```text
+HEAD http://10.0.2.2:18765/ad.mp4?cycle=live-2 HTTP/1.1 → 404
+GET  http://10.0.2.2:18765/ad.mp4?cycle=live-2 HTTP/1.1 → 404
+```
 
-As mudanças do repositório são somente de investigação: `tools/inspect_live_player_owners.py`, `tools/native_live_vast_probe.py`, `tools/native_live_vast_script.py`, hook condicionado por variável de laboratório em `tools/android_validation_environment.py`, job isolado em `.github/workflows/build-universal-apk.yml` e esta documentação/evidência. `npm run verify` e compilação Python passaram; isso também não substitui os ciclos Android pendentes.
+Um `start` chegou a ser emitido enquanto o snapshot ainda apontava para `lab-live`. Isso **não** foi contado como reprodução do anúncio.
 
-Não há link nem SHA de um novo APK corretivo, pois nenhuma correção foi demonstrada. O bloqueio atual é obter um rastreamento nativo válido de uma execução que reproduza o corte. Nenhuma alteração por hipótese foi entregue para contornar essa falta de evidência.
+O commit `54e61af` ajustou exclusivamente o servidor de mídia da infraestrutura: aceita o formato absoluto da autoridade local e pedidos de byte range para GET/HEAD. Não encaminha tráfego, não troca endpoint e não altera configuração de proxy. Testes locais cobrem o pedido exato que devolvia 404, HEAD, ranges e recusa de autoridade externa. São testes de transporte, não reprodução Kodi.
+
+Evidência: `sixth-attempt.json`, `sixth-native-events.jsonl`, `sixth-fixture-mp4-http.jsonl` e `sixth-native-acceptance.json`, no diretório de evidências deste relatório.
+
+## 3. Anúncio realmente tocou em três ciclos live; complete não foi confirmado
+
+Execução [46489760301](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46489760301), commit `54e61af`:
+
+- MP4 passou a responder **200** para HEAD e **206** para GET com range.
+- O Kodi reportou arquivo `lab-ad`, duração **24 s** e posições de vídeo **6 s, 12 s e 18 s** nos três ciclos de TV ao vivo.
+- Foram registrados `firstQuartile`, `midpoint` e `thirdQuartile` em todos os três. Os pixels são exclusivamente locais.
+- **Nenhum `complete` foi registrado. Não há aprovação de três ciclos completos.**
+
+| Ciclo | Resultado real observado |
+|---|---|
+| VOD antes | `travamento` após 6,3 s no loop. No retorno: `last_position=11.797` herdado da transição, mas o anúncio estava em `5.296/24 s`. Restauração não confirmada naquele retorno. Nenhuma alteração de VOD foi feita. |
+| Live 1 | Anúncio observado até ≥18 s, três quartis; recibo `interrompido`, flags `ended/stopped/failed=false`. Retorno confirmado ao live. |
+| Live 2 | Anúncio observado até ≥18 s; última posição do loop `22.999 s`, três quartis; recibo `interrompido`, flags falsas. Retorno confirmado ao live. |
+| Live 3 | Anúncio observado até ≥18 s, três quartis; recibo `interrompido`, flags falsas. Retorno confirmado ao live. |
+| VOD depois | Anúncio iniciou, mas a janela de coleta do host terminou antes do resultado final. Comparação incompleta. |
+
+### Quem efetivamente chamou a volta no laboratório
+
+Nos três ciclos live, a pilha registrada foi:
+
+```text
+MonitorPreRoll._ciclo_vast
+  → smart_ads.abrir_anuncio / tocar_anuncio_de_video
+  → ads_vast.exibir_e_devolver
+  → ads_vast.restaurar
+  → ads_vast._smarted_restaurar_original
+  → ao_vivo._tocar_de_novo
+  → xbmc.executebuiltin(PlayMedia(lab-live))
+```
+
+Não apareceu uma chamada independente do vigia reabrindo o canal antes dessa cadeia. Isso identifica o **solicitante observado da retomada**, mas ainda não demonstra um corte precoce do anúncio live no cenário do usuário.
+
+Exemplo real, ciclo `live-2`, tempos monotônicos em segundos desde o início do laboratório:
+
+```text
+199.696  tracking start
+206.612  firstQuartile, lab-ad em 6.173/24 s
+211.669  midpoint, lab-ad em 12.129/24 s
+217.623  thirdQuartile, lab-ad em 18.036/24 s
+222.779  reproduzir retorna motivo=interrompido; last_position=22.999;
+         ended=false, stopped=false, failed=false
+222.787  restore-request, chamado por exibir_e_devolver
+222.797  ao_vivo._tocar_de_novo
+223.001  native-ended observado no MainThread
+227.597  restore-return confirmado, arquivo lab-live
+```
+
+Nos três ciclos, `native-ended` foi entregue ao observador principal **0,222 a 0,298 s depois** do retorno da função do anúncio. Não foi registrada execução do callback `_AdEvents.onPlayBackEnded` do observador criado no worker antes desse retorno. Isso evidencia uma divergência entre a classificação do loop e o evento nativo de término; **não autoriza afirmar que o canal cortou o criativo antes de seu término real**.
+
+A observação de VOD no laboratório também divergiu da experiência aprovada pelo usuário. Não se extrapola a falha da fixture para dizer que o VOD do usuário está quebrado, nem se altera seu funcionamento para acomodar o ensaio.
+
+Evidência bruta: `seventh-native-events.jsonl`, `seventh-fixture-mp4-http.jsonl`; resumo `seventh-attempt.json`; avaliação conservadora `seventh-native-acceptance.json`.
+
+## 4. Coleta complementar
+
+Execução [46492390103](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46492390103), commit `189f4e4`, iniciada para completar o VOD final e registrar a decisão de aceitação do início do anúncio.
+
+Apenas a janela de **captura do host de teste** passou de 420 para 600 s. **Nenhum timer, watchdog ou espera de reprodução da aplicação mudou.** Foram adicionados registros de retorno de `_aguardar_anuncio_tocar` e do motivo/linha de saída. Resultado pendente no momento desta seção; não é contado como sucesso.
+
+## Critérios e limites
+
+- Registro do addon, contrato JSON-RPC real e início do rastreador: **confirmados**.
+- Três anúncios live reproduzidos nativamente até pelo menos 75%: **observados**.
+- Três ciclos live com `complete` legítimo e uma única volta após complete: **0 aprovados**.
+- VOD antes/depois completo e aprovado: **pendente**.
+- Causa do corte precoce específico nos canais/dispositivo do usuário: **ainda não comprovada**.
+- Correção mínima exclusiva de live: **não aplicada nem apresentada como solução**.
+- TV física, catálogo do usuário e painel Clickadilla: **não validados**.
+
+A trava `tools/kodi_lab_acceptance.py` exige identidade real do anúncio, quartis em ordem, conclusão legítima e retorno único. Cinco funções terem retornado, um RPC `OK` ou um workflow verde não bastam. Mesmo uma fixture aprovada manteria `correction_validated=false` e `user_catalog_or_provider_validation=false`.
+
+## Histórico anterior e preservação
+
+As quatro tentativas anteriores continuam em `first-attempt.json` a `fourth-attempt.json`: [46476411687](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46476411687), [46477661054](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46477661054), [46478612483](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46478612483), [46481164268](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46481164268). Nenhuma executou os ciclos. A leitura [46483411961](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46483411961) só inspecionou artefatos anteriores.
+
+O inventário estático de possíveis donos do player está em `playback-owner-inventory.json`. Ele não substitui a pilha observada acima.
+
+As alterações são ferramentas de laboratório, workflow de coleta, testes e evidências/documentação. **Nenhuma entrada do APK foi alterada. Não há novo APK corretivo nem novo SHA/link de distribuição.**

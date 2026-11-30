@@ -1,0 +1,85 @@
+{
+  "status": "native-script-not-completed-before-deadline",
+  "tracker_start_confirmed": true,
+  "fixture_cycles": [
+    {
+      "cycle": "vod-before",
+      "checks": {
+        "receipt_collected": false,
+        "native_ad_identity_seen": false,
+        "receipt_concluded": false,
+        "quartiles_in_order_once": false,
+        "start_belongs_to_ad": false,
+        "native_progress_18s_seen": false,
+        "complete_not_premature": false,
+        "one_restore_after_complete": false,
+        "return_to_original_confirmed": false
+      },
+      "passed": false
+    },
+    {
+      "cycle": "live-1",
+      "checks": {
+        "receipt_collected": false,
+        "native_ad_identity_seen": false,
+        "receipt_concluded": false,
+        "quartiles_in_order_once": false,
+        "start_belongs_to_ad": false,
+        "native_progress_18s_seen": false,
+        "complete_not_premature": false,
+        "one_restore_after_complete": false,
+        "return_to_original_confirmed": false
+      },
+      "passed": false
+    },
+    {
+      "cycle": "live-2",
+      "checks": {
+        "receipt_collected": false,
+        "native_ad_identity_seen": false,
+        "receipt_concluded": false,
+        "quartiles_in_order_once": false,
+        "start_belongs_to_ad": false,
+        "native_progress_18s_seen": false,
+        "complete_not_premature": false,
+        "one_restore_after_complete": false,
+        "return_to_original_confirmed": false
+      },
+      "passed": false
+    },
+    {
+      "cycle": "live-3",
+      "checks": {
+        "receipt_collected": false,
+        "native_ad_identity_seen": false,
+        "receipt_concluded": false,
+        "quartiles_in_order_once": false,
+        "start_belongs_to_ad": false,
+        "native_progress_18s_seen": false,
+        "complete_not_premature": false,
+        "one_restore_after_complete": false,
+        "return_to_original_confirmed": true
+      },
+      "passed": false
+    },
+    {
+      "cycle": "vod-after",
+      "checks": {
+        "receipt_collected": false,
+        "native_ad_identity_seen": false,
+        "receipt_concluded": false,
+        "quartiles_in_order_once": false,
+        "start_belongs_to_ad": false,
+        "native_progress_18s_seen": false,
+        "complete_not_premature": false,
+        "one_restore_after_complete": false,
+        "return_to_original_confirmed": false
+      },
+      "passed": false
+    }
+  ],
+  "fixture_cycles_passed": 0,
+  "native_fixture_validated": false,
+  "correction_validated": false,
+  "user_catalog_or_provider_validation": false
+}

@@ -1,0 +1,214 @@
+{
+  "run": 46487054891,
+  "commit": "3d792a4",
+  "playback_approval": false,
+  "application": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+      "name": "Kodi",
+      "version": {
+        "major": 21,
+        "minor": 3,
+        "revision": "20251031-a3a448d-dirty",
+        "tag": "stable"
+      }
+    }
+  },
+  "jsonrpc_version": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "version": {
+        "major": 13,
+        "minor": 5,
+        "patch": 0
+      }
+    }
+  },
+  "execute_schema": {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+      "description": "JSON-RPC API of XBMC",
+      "id": "http://xbmc.org/jsonrpc/ServiceDescription.json",
+      "methods": {
+        "Addons.ExecuteAddon": {
+          "description": "Executes the given addon with the given parameters (if possible)",
+          "params": [
+            {
+              "name": "addonid",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "default": "",
+              "name": "params",
+              "type": [
+                {
+                  "additionalProperties": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "description": "URL path (must start with / or ?",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "default": false,
+              "name": "wait",
+              "type": "boolean"
+            }
+          ],
+          "permission": "ExecuteAddon",
+          "returns": {
+            "type": "string"
+          },
+          "type": "method"
+        }
+      },
+      "version": "13.5.0"
+    }
+  },
+  "addon_details": {
+    "id": 11,
+    "jsonrpc": "2.0",
+    "result": {
+      "addon": {
+        "addonid": "script.smartedtv.vastlab",
+        "enabled": false,
+        "path": "/data/user/0/smartedtv.full/cache/apk/assets/addons/script.smartedtv.vastlab/",
+        "type": "xbmc.python.script",
+        "version": "1.0.1"
+      }
+    }
+  },
+  "enable": {
+    "id": 13,
+    "jsonrpc": "2.0",
+    "result": "OK"
+  },
+  "enabled_details": {
+    "id": 14,
+    "jsonrpc": "2.0",
+    "result": {
+      "addon": {
+        "addonid": "script.smartedtv.vastlab",
+        "enabled": true,
+        "path": "/data/user/0/smartedtv.full/cache/apk/assets/addons/script.smartedtv.vastlab/",
+        "type": "xbmc.python.script",
+        "version": "1.0.1"
+      }
+    }
+  },
+  "execute_request": {
+    "addonid": "script.smartedtv.vastlab",
+    "params": [],
+    "wait": false
+  },
+  "execute": {
+    "id": 15,
+    "jsonrpc": "2.0",
+    "result": "OK"
+  },
+  "status": "native-script-not-completed-before-deadline",
+  "tracker_start_confirmed": true,
+  "tracker_event_file_bytes": 31178,
+  "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "apk_modified": false,
+  "native_rows": 122,
+  "ad_file_snapshots": 0,
+  "content_cycles_requested": [
+    "vod-before",
+    "live-1",
+    "live-2",
+    "live-3",
+    "vod-after"
+  ],
+  "observed_ad_returns": [
+    {
+      "at": 149.003,
+      "cycle": "live-1",
+      "event": "ad-playback-return",
+      "thread": "smarted-vast-preroll",
+      "receipt": {
+        "exibido": false,
+        "motivo": "nao-iniciou",
+        "precisa_restaurar": true
+      },
+      "observer_flags": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "last_position": null,
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    },
+    {
+      "at": 194.882,
+      "cycle": "live-2",
+      "event": "ad-playback-return",
+      "thread": "smarted-vast-preroll",
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 2.3,
+        "eventos": [
+          "start"
+        ],
+        "precisa_restaurar": true
+      },
+      "observer_flags": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "last_position": 4.188,
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    },
+    {
+      "at": 298.324,
+      "cycle": "live-3",
+      "event": "ad-playback-return",
+      "thread": "smarted-vast-preroll",
+      "receipt": {
+        "exibido": false,
+        "motivo": "nao-iniciou",
+        "precisa_restaurar": true
+      },
+      "observer_flags": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "last_position": null,
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    }
+  ],
+  "findings": [
+    "StopScript exact service.py path posted asynchronously; lab continued after 8.025s.",
+    "Fixture MP4 absolute-form HEAD/GET requests returned HTTP 404. No snapshot shows lab-ad.",
+    "live-2 sent start while snapshot still lab-live; this is NOT proof of ad playback.",
+    "Reopen caller observed in failed-media lab: exibir_e_devolver -> restaurar -> _smarted_restaurar_original -> ao_vivo._tocar_de_novo.",
+    "All quartiles and complete absent; user interruption cause remains unproven."
+  ]
+}

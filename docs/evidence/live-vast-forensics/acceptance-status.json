@@ -1,11 +1,11 @@
 {
-  "status": "BLOCKED_NOT_FIXED",
+  "status": "NATIVE_TRACER_RUNNING_PLAYBACK_NOT_APPROVED",
   "root_cause_observed": false,
   "corrective_apk_generated": false,
   "apk_application_entries_changed": [],
   "base_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
   "live_cycles_required": 3,
-  "live_cycles_executed": 0,
+  "live_cycles_executed": 3,
   "vod_native_before_after_executed": false,
   "start_midpoint_thirdQuartile_complete_validated": false,
   "tracking_dispatch_validated": false,
@@ -16,8 +16,24 @@
     46476411687,
     46477661054,
     46478612483,
-    46481164268
+    46481164268,
+    46484192470,
+    46487054891,
+    46489760301
   ],
-  "last_blocker": "Native script launch not confirmed; Addons.ExecuteAddon rejected with -32602, event log absent.",
-  "known_control_path": "ads_vast.exibir_e_devolver -> exibir/reproduzir -> restaurar after receipt; triggering early exit NOT observed"
+  "last_blocker": "Native playback now observed. Complete absent; live returns interrupted before late native-ended. VOD-after collection incomplete at host deadline. User-specific early cutoff not proven.",
+  "known_control_path": "Observed: ads_vast.reproduzir returns interrupted -> exibir_e_devolver -> restaurar -> _smarted_restaurar_original -> ao_vivo._tocar_de_novo -> PlayMedia(lab-live). Early external interrupter not observed.",
+  "native_lab_addon_registered": true,
+  "runtime_executeaddon_contract_verified": true,
+  "native_tracer_start_confirmed": true,
+  "live_cycles_with_native_ad_identity_observed": 3,
+  "live_cycles_validated_complete_and_single_return": 0,
+  "known_24_second_fixture_native_playback_observed": true,
+  "tracking_dispatch_observed": [
+    "start",
+    "firstQuartile",
+    "midpoint",
+    "thirdQuartile"
+  ],
+  "tracking_complete_observed": false
 }
