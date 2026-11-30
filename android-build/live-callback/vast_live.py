@@ -16,6 +16,20 @@ def _key(url):
     return (url or '').split('|', 1)[0].strip()
 
 
+def _matches(observed, requested):
+    """Kodi GetDynPath may omit HTTP query options (confirmed native fixture).
+
+    Never remove/change options from the playback/tracking URL. For identity,
+    accept only an exact origin+path if Kodi omitted ALL query options. A runtime
+    URL with different nonempty options is another stream. Ownership still
+    requires this session's native AVStarted, not this comparison alone.
+    """
+    observed, requested = _key(observed), _key(requested)
+    if not observed or not requested:
+        return False
+    return observed == requested or ('?' not in observed and observed == requested.split('?', 1)[0])
+
+
 def _state():
     p = xbmc.Player()
     try:
@@ -68,16 +82,16 @@ def reproduzir_live(vast, anuncio, log=None, tempo_maximo=45, tocar=None, dormir
 
         def onAVStarted(self):
             path, playing, _ = _state()
-            if self.active and path == expected and playing:
+            if self.active and _matches(path, expected) and playing:
                 self.owned = True
                 _live_event(log, 'ad-bound')
-            elif self.owned and path and path != expected:
+            elif self.owned and path and not _matches(path, expected):
                 self.replaced = True
 
         def onPlayBackEnded(self):
             path, playing, _ = _state()
             # A delayed channel callback while the ad is playing is not its end.
-            if self.active and self.owned and not playing and path in ('', expected):
+            if self.active and self.owned and not playing and (not path or _matches(path, expected)):
                 self.ended = True
                 _live_event(log, 'ad-native-ended')
             else:
@@ -86,7 +100,7 @@ def reproduzir_live(vast, anuncio, log=None, tempo_maximo=45, tocar=None, dormir
         def onPlayBackStopped(self):
             path, _, _ = _state()
             if self.active and self.owned:
-                if path and path != expected:
+                if path and not _matches(path, expected):
                     self.replaced = True
                 else:
                     self.stopped = True
@@ -131,7 +145,7 @@ def reproduzir_live(vast, anuncio, log=None, tempo_maximo=45, tocar=None, dormir
                         break
                     now = vast._agora()
                     path, playing, position = _state()
-                    if path and path != expected:
+                    if path and not _matches(path, expected):
                         reason = 'conteudo-substituido'
                         break
                     if not playing:
@@ -143,7 +157,7 @@ def reproduzir_live(vast, anuncio, log=None, tempo_maximo=45, tocar=None, dormir
                             break
                         continue
                     missing_at = None
-                    if path != expected:
+                    if not _matches(path, expected):
                         continue
                     vast._garantir_tela_cheia()
                     if vast._audio_sem_quadro_video():
@@ -206,9 +220,20 @@ def exibir_e_devolver_live(vast, estado, log=None, tag='', altura_tela=0,
             _live_event(log, 'restore-once', reason=receipt.get('motivo'))
             confirmed = vast.restaurar(estado, log=log, dormir=dormir or _sleep,
                                       url_anuncio=receipt.get('url_anuncio', ''))
-            path, playing, _ = _state()
             targets = {_key(p) for p in vast._candidatos_restauracao(estado)}
-            confirmed = bool(confirmed and playing and path in targets and path != _key(receipt.get('url_anuncio', '')))
+            # Original live restoration only enqueues PlayMedia and may return
+            # while the ad is still current (native evidence). Observe once,
+            # without reissuing playback, within original restaurar's 20s bound.
+            deadline = vast._agora() + 20.0
+            confirmed = False
+            while vast._agora() < deadline:
+                path, playing, _ = _state()
+                if playing and any(_matches(path, target) for target in targets) and not _matches(path, receipt.get('url_anuncio', '')):
+                    confirmed = True
+                    break
+                if path and not _matches(path, receipt.get('url_anuncio', '')) and not any(_matches(path, target) for target in targets):
+                    break  # Do not overwrite/wait for a user-selected stream.
+                (dormir or _sleep)(.1)
             receipt['conteudo_devolvido'] = confirmed
             receipt['retomada_confirmada'] = confirmed
         return receipt

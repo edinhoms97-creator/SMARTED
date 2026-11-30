@@ -9,7 +9,9 @@ contract=json.loads((ROOT/'docs/evidence/native-complete/source-contract.json').
 SOURCE='\n\n'.join(n['source'] for n in contract['modules']['ads_vast.py']['selected'].values())
 
 
-def _scenario(mode='complete',stale=False):
+def _scenario(mode='complete',stale=False,strip_query=False):
+    ad_url='https://media.test/ad.mp4?session=active'
+    runtime_url=ad_url.split('?',1)[0] if strip_query else ad_url
     state={'now':0.,'path':'channel/live.m3u8','playing':True,'position':87.,'players':[],'events':[],'bound':False,'done':False}
     class Player:
         def __init__(self):self.creator=threading.get_ident();state['players'].append(self)
@@ -22,7 +24,7 @@ def _scenario(mode='complete',stale=False):
     def sleep(ms):
         state['now']+=ms/1000.
         if not state['bound'] and state['now']>=.3:
-            state.update(bound=True,path='https://media.test/ad.mp4',position=0.,playing=True)
+            state.update(bound=True,path=runtime_url,position=0.,playing=True)
             callback('onAVStarted')
         elif state['bound'] and not state['done']:
             state['position']+=ms/1000.
@@ -53,7 +55,7 @@ def _scenario(mode='complete',stale=False):
         _audio_sem_quadro_video=lambda:False,_posicao_e_duracao=lambda:(state['position'],24.),
         _desligar_surface_tela_preta=lambda **kw:None,restaurar=restore,
         _player_tocando_video=lambda:state['playing'],_candidatos_restauracao=lambda s:[s['caminho']])
-    ad={'url':'https://media.test/ad.mp4','duracao':24.,'eventos':{e:['https://pixel.test/'+e] for e in ('start','firstQuartile','midpoint','thirdQuartile','complete','skip')}}
+    ad={'url':ad_url,'duracao':24.,'eventos':{e:['https://pixel.test/'+e] for e in ('start','firstQuartile','midpoint','thirdQuartile','complete','skip')}}
     def exibir(**kwargs):return kwargs['_reproduzir_live'](ad,log=kwargs.get('log'),tempo_maximo=kwargs['tempo_maximo'])
     vast.exibir=exibir
     receipt=live.exibir_e_devolver_live(vast,{'ao_vivo':True,'caminho':'channel/live.m3u8'},tempo_maximo=45)
@@ -81,6 +83,17 @@ class Tests(unittest.TestCase):
             self.assertEqual(state['events'].count('restore'),1)
             self.assertLess(state['events'].index('complete'),state['events'].index('restore'))
             self.assertGreaterEqual(state['now'],24);self.assertTrue(receipt['retomada_confirmada'])
+    def test_native_kodi_query_omission_three_live_cycles(self):
+        for _ in range(3):
+            receipt,state,tracks,live=scenario(strip_query=True)
+            self.assertEqual(receipt['motivo'],'concluido')
+            self.assertEqual(tracks.count('complete'),1)
+            self.assertEqual(state['events'].count('restore'),1)
+            self.assertTrue(receipt['retomada_confirmada'])
+        self.assertFalse(live._matches('https://media.test/ad.mp4?session=foreign','https://media.test/ad.mp4?session=active'))
+        self.assertFalse(live._matches('https://other.test/ad.mp4','https://media.test/ad.mp4?session=active'))
+        self.assertFalse(live._matches('https://media.test/another.mp4','https://media.test/ad.mp4?session=active'))
+
     def test_stale_end_while_ad_is_playing_does_not_complete(self):
         receipt,state,tracks,_=scenario(stale=True)
         self.assertEqual(receipt['motivo'],'concluido');self.assertGreaterEqual(state['now'],24)
