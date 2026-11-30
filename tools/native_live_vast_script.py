@@ -5,10 +5,10 @@ and controlled live/VOD content. Not a reproduction on user's channels/device.
 """
 import hashlib,json,os,sys,threading,time,traceback
 import xbmc,xbmcgui
-ROOT='/sdcard/SMARTEDVastLab'
+ROOT=os.path.dirname(os.path.abspath(__file__))
 EVENTS=ROOT+'/events.jsonl'
 RESULT=ROOT+'/result.json'
-# A second F12 must not create duplicate monitors/test cycles.
+# A repeated ExecuteAddon request must not create duplicate monitors/cycles.
 window=xbmcgui.Window(10000)
 if window.getProperty('smarted.native.lab.running')=='1':
     raise SystemExit
@@ -35,7 +35,8 @@ def emit(event,**fields):
 
 try:
     emit('lab-start',fixture=True,production_requests=False)
-    xbmc.executebuiltin('StopScript(service.smarted.bootstrap)',True)
+    config=json.load(open(ROOT+'/lab-config.json'))
+    xbmc.executebuiltin('StopScript(%s)'%config['stock_service_id'],True)
     xbmc.sleep(8000)
     emit('stock-service-stop-requested-for-lab')
     sys.path.insert(0,ROOT+'/original')
@@ -84,6 +85,12 @@ try:
     vast.exibir_e_devolver=exhibit
     watched={'onPlayBackStopped','onPlayBackEnded','onPlayBackError','onAVStarted','onPlayBackStarted','_disparar','_ciclo_vast','_tocar_de_novo','vigiar'}
     def profile(frame,event,arg):
+        if event=='return' and frame.f_code.co_name=='reproduzir' and ROOT+'/original/' in frame.f_code.co_filename:
+            observer=frame.f_locals.get('observer')
+            emit('ad-playback-return',receipt={k:v for k,v in (arg or {}).items() if k not in ('url_anuncio','anuncio')} if isinstance(arg,dict) else None,
+                 observer_flags={n:getattr(observer,n,None) for n in ('active','ended','stopped','failed')},
+                 last_position=frame.f_locals.get('last_position'),snapshot=snapshot())
+            return
         if event!='call' or frame.f_code.co_name not in watched:return
         filename=frame.f_code.co_filename
         if ROOT+'/original/' not in filename:return
@@ -99,6 +106,8 @@ try:
         def onPlayBackStopped(self):emit('native-stopped',snapshot=snapshot())
         def onPlayBackEnded(self):emit('native-ended',snapshot=snapshot())
         def onPlayBackError(self):emit('native-error',snapshot=snapshot())
+        def onPlayBackPaused(self):emit('native-paused',snapshot=snapshot())
+        def onPlayBackResumed(self):emit('native-resumed',snapshot=snapshot())
     observer=NativeObserver()
     monitor=smart.iniciar_monitor(log=lambda message,*a:emit('original-log',message=message.replace(vast.VAST_TAG_PADRAO,'<production-tag>')[:240]))
     emit('monitor-ready',created=monitor is not None,engine=smart.motor_anuncio()[0],vip=smart.vip_ativo())
