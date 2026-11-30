@@ -30,8 +30,9 @@ def main(folder):
         interval = constant(z.read(PREFIX+'ads_regra.py').decode(), 'INTERVALO')
         smart = ast.parse(z.read(PREFIX+'smart_ads.py').decode())
         motor = next(n for n in smart.body if isinstance(n, ast.FunctionDef) and n.name == 'motor_anuncio')
-        assert isinstance(motor.body[0], ast.Return)
-        assert motor.body[0].value.elts[0].id == 'MOTOR_VAST'
+        returns = [node for node in motor.body if isinstance(node, ast.Return)]
+        assert len(returns) == 1
+        assert returns[0].value.elts[0].id == 'MOTOR_VAST'
         assert {'lib/armeabi-v7a/libkodi.so', 'lib/arm64-v8a/libkodi.so'}.issubset(z.namelist())
     assert hashlib.sha256(apk.read_bytes()).hexdigest() == SHA
     report = dict(original_run=int(RUN), original_source=SOURCE, apk_sha256=SHA, apk_bytes=apk.stat().st_size,
