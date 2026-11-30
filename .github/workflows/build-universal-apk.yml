@@ -373,7 +373,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ inputs.publish_existing_run }}
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          mkdir -p .cache
+          exec > >(tee .cache/restore-publication.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/restore-publication.log' ERR
           [[ "$RUN_ID" =~ ^[0-9]+$ ]]
           tag="smarted-original-ads-${RUN_ID}-1"
           source=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq .head_sha)
