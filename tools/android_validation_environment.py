@@ -182,6 +182,9 @@ def prepare(report, sdk, apk):
                 time.sleep(120)
             evidence = Path('.cache/android-validation')
             evidence.mkdir(parents=True, exist_ok=True)
+            if os.environ.get('ANDROID_NATIVE_VAST_FORENSICS') == 'true':
+                from native_live_vast_probe import run_probe
+                report['native_live_vast_probe'] = run_probe(tools['adb'], evidence, apk)
             if os.environ.get('ANDROID_CONTENT_CYCLES') == 'true':
                 from android_content_cycles import run_cycles
                 report.update(run_cycles(tools['adb'], evidence, apk))
