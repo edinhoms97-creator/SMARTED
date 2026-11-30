@@ -1198,6 +1198,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
           distribution: temurin
@@ -1212,6 +1213,8 @@ jobs:
         run: |
           set -Eeuo pipefail
           mkdir -p .cache/live-callback/{base,release,work}
+          exec > >(tee .cache/live-callback/setup.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/live-callback/setup.log' ERR
           gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/live-callback/base
           echo '93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c  .cache/live-callback/base/SMARTEDTV-universal.apk' | sha256sum -c
           test -f .cache/smartedtv-signing/debug.keystore
@@ -1225,7 +1228,10 @@ jobs:
       - name: Build and verify live-only candidate, certificate, universal ABIs and per-entry preservation
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
-        run: bash tools/build_live_callbacks.sh
+        run: |
+          set -Eeo pipefail
+          trap 'python3 tools/report_build_diagnostics.py .cache/live-callback/build.log' ERR
+          bash tools/build_live_callbacks.sh 2>&1 | tee .cache/live-callback/build.log
       - name: Prepare optional real Kodi emulator attempt (not physical validation)
         id: native_setup
         continue-on-error: true
