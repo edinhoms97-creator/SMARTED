@@ -390,6 +390,12 @@ jobs:
             /usr/local/lib/android/sdk/build-tools/35.0.0/apksigner verify --verbose --print-certs dist/SMARTEDTV-universal.apk
             gh release upload "$tag" dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/signature.txt dist/badging.txt dist/INSTALLATION.txt dist/restored-cycle-audit.json dist/RESTORED-CYCLE.md
             gh release edit "$tag" --notes-file dist/RESTORED-CYCLE.md
+          elif [[ "$RUN_ID" == 45992589750 ]]; then
+            test "$source" = 6b45630cf007191c22f8c74305c3321647527949
+            python3 tools/restore_previous_original.py dist
+            /usr/local/lib/android/sdk/build-tools/35.0.0/apksigner verify --verbose --print-certs dist/SMARTEDTV-universal.apk
+            gh release upload "$tag" dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/signature.txt dist/badging.txt dist/INSTALLATION.txt dist/restored-previous-audit.json dist/RESTORED-PREVIOUS.md
+            gh release edit "$tag" --notes-file dist/RESTORED-PREVIOUS.md
           else
             gh release upload "$tag" --clobber dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/reference-preservation.json dist/signature.txt dist/badging.txt
             gh release edit "$tag" --notes-file dist/INSTALLATION.txt
