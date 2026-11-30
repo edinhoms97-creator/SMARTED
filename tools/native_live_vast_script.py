@@ -36,9 +36,14 @@ def emit(event,**fields):
 try:
     emit('lab-start',fixture=True,production_requests=False)
     config=json.load(open(ROOT+'/lab-config.json'))
-    xbmc.executebuiltin('StopScript(%s)'%config['stock_service_id'],True)
+    # Never SendMsg(wait=True) while the native application thread may need
+    # the interpreter lock to stop another Python invoker. Also avoid the
+    # stock addon's ambiguous service.py + check.py extension selection.
+    emit('stock-service-stop-request',mode='asynchronous',library=os.path.basename(config['stock_service_path']))
+    xbmc.executebuiltin('StopScript(%s)'%config['stock_service_path'])
+    emit('stock-service-stop-posted')
     xbmc.sleep(8000)
-    emit('stock-service-stop-requested-for-lab')
+    emit('stock-service-stop-wait-finished')
     sys.path.insert(0,ROOT+'/original')
     import smart_ads as smart
     import ads_vast as vast

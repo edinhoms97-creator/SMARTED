@@ -10,7 +10,8 @@ if group=='registration':
   out[str(p.relative_to(root))]='\n'.join(re.sub(r'https?://\S+','<redacted-url>',s) for s in selected)
 elif group=='metadata':
  for p in root.rglob('*.json'):
-  if p.name in ('actual-kodi-api.json','native-live-vast.json','native-lab-result.json'):out[p.name]=json.loads(p.read_text())
+  if p.name in ('actual-kodi-api.json','native-live-vast.json','native-lab-result.json'):
+   text=p.read_text();out[p.name]=json.loads(text) if text.strip() else {'missing_native_result':True}
 elif group=='events':
  for p in root.rglob('*.jsonl'):
   if p.name in ('native-lab-events.jsonl','native-lab-http.jsonl'):

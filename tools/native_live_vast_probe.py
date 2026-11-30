@@ -80,7 +80,10 @@ def run_probe(adb,evidence,apk):
             for n in z.namelist():
                 if n.startswith(prefix) and n.endswith('.py'):
                     data=z.read(n);(originals/Path(n).name).write_bytes(data);original_hashes[Path(n).name]=hashlib.sha256(data).hexdigest()
-        (addon/'lab-config.json').write_text(json.dumps({'stock_service_id':ET.fromstring(report['stock_manifest']).attrib['id']}))
+        stock_xml=ET.fromstring(report['stock_manifest'])
+        service_extension=next(e for e in stock_xml.findall('extension') if e.get('point')=='xbmc.service')
+        (addon/'lab-config.json').write_text(json.dumps({'stock_service_id':stock_xml.attrib['id'],
+            'stock_service_path':ADDON_ROOT+'/service.smarted.bootstrap/'+service_extension.attrib['library']}))
         report['original_module_hashes']=original_hashes
         # Explicitly readable files, not inherited host umask. New directory only.
         for p in addon.rglob('*'):p.chmod(0o755 if p.is_dir() else 0o644)
