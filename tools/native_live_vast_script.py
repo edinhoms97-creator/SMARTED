@@ -35,6 +35,9 @@ def emit(event,**fields):
 
 try:
     emit('lab-start',fixture=True,production_requests=False)
+    xbmc.executebuiltin('StopScript(service.smarted.bootstrap)',True)
+    xbmc.sleep(8000)
+    emit('stock-service-stop-requested-for-lab')
     sys.path.insert(0,ROOT+'/original')
     import smart_ads as smart
     import ads_vast as vast

@@ -4,7 +4,7 @@
 APK/production module bytes remain unchanged. Explicit lab-only differences:
 stock bootstrap disabled in ephemeral profile to avoid production ad requests;
 original Python modules loaded by lab script; VAST download is a local fixture;
-extra keymap launches script. Not user's device/catalog/Clickadilla validation.
+temporary lab addon launches script through native RPC; keymap is a fallback. Not user's device/catalog/Clickadilla validation.
 """
 import base64,gzip,json,re,socket,subprocess,time,threading,hashlib,zipfile
 from functools import partial
@@ -16,7 +16,7 @@ def run_probe(adb,evidence,apk):
     report={'kind':'native-Kodi-controlled-media-and-VAST-fixture; not user/catalog/provider validation',
             'apk_sha256':hashlib.sha256(Path(apk).read_bytes()).hexdigest(),'apk_modified':False,
             'profile_lab_changes':['stop stock bootstrap script only in ephemeral lab; block production HTTP ad traffic for test UID',
-                'add F12 keymap and lab Python script; no VIP setting changes'],
+                'add temporary script.smartedtv.vastlab addon and fallback keymap; no VIP setting changes'],
             'status':'preparing','production_tracking_sent':False,'cycles':[]}
     def cmd(*args,timeout=30):
         try:
@@ -82,13 +82,27 @@ def run_probe(adb,evidence,apk):
         report['mkdir']=cmd('shell','mkdir','-p',remote)
         report['push_lib']=cmd('push',str(module_dir),remote+'/original')
         report['push_script']=cmd('push',str(script),remote+'/probe.py')
+        # A Python modal welcome can swallow function keys. A disposable user
+        # script addon lets native Addons.ExecuteAddon launch the probe directly.
+        addon=folder/'script.smartedtv.vastlab';addon.mkdir(exist_ok=True)
+        (addon/'addon.xml').write_text('<addon id="script.smartedtv.vastlab" name="Native VAST lab" version="1.0.0" provider-name="local-test"><requires><import addon="xbmc.python" version="3.0.0"/></requires><extension point="xbmc.python.script" library="default.py"/><extension point="xbmc.addon.metadata"><summary lang="en_GB">Disposable local test only</summary><description lang="en_GB">Native fixture runner, not production</description><platform>all</platform><license>MIT</license></extension></addon>')
+        (addon/'default.py').write_bytes(script.read_bytes())
+        addon_parent='/sdcard/Android/data/smartedtv.full/files/.kodi/addons'
+        cmd('shell','mkdir','-p',addon_parent)
+        report['test_addon_push']=cmd('push',str(addon),addon_parent+'/script.smartedtv.vastlab')
+
         keymap=folder/'native-vast-lab.xml';keymap.write_text('<keymap><global><keyboard><f11>StopScript(service.smarted.bootstrap)</f11><f12>RunScript(/sdcard/SMARTEDVastLab/probe.py)</f12></keyboard></global></keymap>')
         profile='/sdcard/Android/data/smartedtv.full/files/.kodi/userdata/keymaps'
         cmd('shell','mkdir','-p',profile);report['keymap_push']=cmd('push',str(keymap),profile+'/native-vast-lab.xml')
         report['restart_stop']=cmd('shell','am','force-stop','smartedtv.full');report['restart_launch']=cmd('shell','am','start','-W','-n','smartedtv.full/smartedtv.full.Splash',timeout=60)
         # Native cold ARM interpreter restart is slow. F12 keymap is loaded at boot.
-        time.sleep(45);report['stop_stock_service_key']=cmd('shell','input','keyevent','141');time.sleep(5);report['launch_lab_key']=cmd('shell','input','keyevent','142')
-        deadline=time.monotonic()+420;events=[]
+        time.sleep(45)
+        report['lab_addon_details']=rpc('Addons.GetAddonDetails',{'addonid':'script.smartedtv.vastlab','properties':['enabled','path']})
+        report['lab_addon_enable']=rpc('Addons.SetAddonEnabled',{'addonid':'script.smartedtv.vastlab','enabled':True})
+        report['lab_addon_execute']=rpc('Addons.ExecuteAddon',{'addonid':'script.smartedtv.vastlab','wait':False})
+        if report['lab_addon_execute'].get('result')!='OK':
+            report['stop_stock_service_key']=cmd('shell','input','keyevent','141');time.sleep(5);report['launch_lab_key']=cmd('shell','input','keyevent','142')
+        launch_deadline=time.monotonic()+70;deadline=time.monotonic()+420;events=[]
         while time.monotonic()<deadline:
             out=cmd('exec-out','cat',remote+'/result.json')
             if out['code']==0:
@@ -98,13 +112,13 @@ def run_probe(adb,evidence,apk):
                     native=json.loads(raw);report['native']=native;report['status']=native.get('status','native-result');break
                 except (ValueError,subprocess.SubprocessError):pass
             started=cmd('shell','test','-f',remote+'/events.jsonl')
-            if started['code']!=0 and deadline-time.monotonic()<350:
-                report['stop_stock_service_retry']=cmd('shell','input','keyevent','141');report['retry_lab_key']=cmd('shell','input','keyevent','142')
+            if started['code']!=0 and time.monotonic()>launch_deadline:
+                report['status']='blocked-native-script-not-launched';break
             time.sleep(8)
         else:report['status']='native-script-not-completed-before-deadline'
         for filename in ('events.jsonl','result.json'):
             data=subprocess.run([adb,'-s','emulator-5554','exec-out','cat',remote+'/'+filename],capture_output=True,timeout=20)
-            (evidence/('native-lab-'+filename)).write_bytes(data.stdout)
+            (evidence/('native-lab-'+filename)).write_bytes(data.stdout if data.returncode==0 else b'')
         if (evidence/'native-lab-events.jsonl').exists():
             raw=(evidence/'native-lab-events.jsonl').read_text(errors='replace')
             encoded=base64.b64encode(gzip.compress(raw.encode())).decode()
