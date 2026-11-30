@@ -1,4 +1,6 @@
-# Correção exclusiva: vigia do canal não interrompe VAST
+# Tentativa anterior: proteção do vigia durante VAST
+
+> **Resultado informado pelo usuário: não resolveu.** O anúncio da TV ao vivo continua sendo interrompido. Este APK não deve ser apresentado como correção confirmada. Os testes abaixo demonstram somente o conflito simulado do vigia, não a causa do problema no aparelho. A comparação posterior confirmou que VOD e TV ao vivo já usam o mesmo reprodutor VAST; ver `LIVE_VOD_VAST_COMPARISON.md`.
 
 ## Entrega
 
