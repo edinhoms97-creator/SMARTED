@@ -405,7 +405,7 @@ jobs:
           fi
 
   vast_function_lab:
-    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && inputs.vast_function_lab != 'live-callback-release' && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
+    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && inputs.vast_function_lab != 'live-callback-release' && !startsWith(inputs.vast_function_lab, 'live-callback-evidence-') && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -1295,3 +1295,24 @@ jobs:
             .cache/android-validation/*.log
             .cache/android-validation/*.jpg
             .cache/android-emulator.log
+
+  live_callback_evidence:
+    if: startsWith(inputs.vast_function_lab, 'live-callback-evidence-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read already-recorded candidate native and HTTP receipts only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTOR: ${{ inputs.vast_function_lab }}
+        run: |
+          set -Eeuo pipefail
+          [[ "$SELECTOR" =~ ^live-callback-evidence-([0-9]+)$ ]]
+          gh run download "${BASH_REMATCH[1]}" --name live-callback-candidate-evidence --dir .cache/live-callback-read
+          python3 tools/read_live_callback_evidence.py .cache/live-callback-read
