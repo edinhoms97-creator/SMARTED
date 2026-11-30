@@ -90,6 +90,12 @@ try:
     vast.exibir_e_devolver=exhibit
     watched={'onPlayBackStopped','onPlayBackEnded','onPlayBackError','onAVStarted','onPlayBackStarted','_disparar','_ciclo_vast','_tocar_de_novo','vigiar'}
     def profile(frame,event,arg):
+        if event=='return' and frame.f_code.co_name=='onAVStarted' and frame.f_code.co_filename.endswith('/vast_live.py'):
+            local=frame.f_locals
+            def fixture_value(value):
+                return str(value) if str(value).startswith('http://10.0.2.2:18765/') else '<not-fixture>'
+            emit('live-bind-diagnostic',expected=fixture_value(local.get('expected')),actual=fixture_value(local.get('path')),
+                 playing=local.get('playing'),active=getattr(local.get('self'),'active',None),owned=getattr(local.get('self'),'owned',None))
         if event=='return' and frame.f_code.co_name in ('reproduzir','reproduzir_live') and ROOT+'/original/' in frame.f_code.co_filename:
             observer=frame.f_locals.get('observer')
             emit('ad-playback-return',receipt={k:v for k,v in (arg or {}).items() if k not in ('url_anuncio','anuncio')} if isinstance(arg,dict) else None,
