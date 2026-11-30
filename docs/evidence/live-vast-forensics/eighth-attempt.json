@@ -1,0 +1,580 @@
+{
+  "run": 46492390103,
+  "commit": "189f4e4",
+  "playback_approval": false,
+  "application": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+      "name": "Kodi",
+      "version": {
+        "major": 21,
+        "minor": 3,
+        "revision": "20251031-a3a448d-dirty",
+        "tag": "stable"
+      }
+    }
+  },
+  "jsonrpc_version": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "version": {
+        "major": 13,
+        "minor": 5,
+        "patch": 0
+      }
+    }
+  },
+  "execute_schema": {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+      "description": "JSON-RPC API of XBMC",
+      "id": "http://xbmc.org/jsonrpc/ServiceDescription.json",
+      "methods": {
+        "Addons.ExecuteAddon": {
+          "description": "Executes the given addon with the given parameters (if possible)",
+          "params": [
+            {
+              "name": "addonid",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "default": "",
+              "name": "params",
+              "type": [
+                {
+                  "additionalProperties": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "description": "URL path (must start with / or ?",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "default": false,
+              "name": "wait",
+              "type": "boolean"
+            }
+          ],
+          "permission": "ExecuteAddon",
+          "returns": {
+            "type": "string"
+          },
+          "type": "method"
+        }
+      },
+      "version": "13.5.0"
+    }
+  },
+  "addon_details": {
+    "id": 11,
+    "jsonrpc": "2.0",
+    "result": {
+      "addon": {
+        "addonid": "script.smartedtv.vastlab",
+        "enabled": false,
+        "path": "/data/user/0/smartedtv.full/cache/apk/assets/addons/script.smartedtv.vastlab/",
+        "type": "xbmc.python.script",
+        "version": "1.0.1"
+      }
+    }
+  },
+  "enable": {
+    "id": 13,
+    "jsonrpc": "2.0",
+    "result": "OK"
+  },
+  "enabled_details": {
+    "id": 14,
+    "jsonrpc": "2.0",
+    "result": {
+      "addon": {
+        "addonid": "script.smartedtv.vastlab",
+        "enabled": true,
+        "path": "/data/user/0/smartedtv.full/cache/apk/assets/addons/script.smartedtv.vastlab/",
+        "type": "xbmc.python.script",
+        "version": "1.0.1"
+      }
+    }
+  },
+  "execute_request": {
+    "addonid": "script.smartedtv.vastlab",
+    "params": [],
+    "wait": false
+  },
+  "execute": {
+    "id": 15,
+    "jsonrpc": "2.0",
+    "result": "OK"
+  },
+  "status": "native-lab-cycles-recorded",
+  "tracker_start_confirmed": true,
+  "tracker_event_file_bytes": 62443,
+  "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "apk_modified": false,
+  "native": {
+    "status": "native-lab-cycles-recorded",
+    "cycles": [
+      {
+        "cycle": "vod-before",
+        "native_milestones": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "receipt": {
+          "exibido": true,
+          "motivo": "interrompido",
+          "segundos": 23.5,
+          "eventos": [
+            "firstQuartile",
+            "midpoint",
+            "start",
+            "thirdQuartile"
+          ],
+          "precisa_restaurar": true,
+          "conteudo_devolvido": true,
+          "retomada_confirmada": true
+        },
+        "finished": true,
+        "after": {
+          "file": "lab-vod",
+          "playing": true,
+          "position": 5.574,
+          "duration": 120.0,
+          "paused": false
+        }
+      },
+      {
+        "cycle": "live-1",
+        "native_milestones": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "receipt": {
+          "exibido": true,
+          "motivo": "interrompido",
+          "segundos": 40.2,
+          "eventos": [
+            "firstQuartile",
+            "midpoint",
+            "start",
+            "thirdQuartile"
+          ],
+          "precisa_restaurar": true,
+          "conteudo_devolvido": true,
+          "retomada_confirmada": true
+        },
+        "finished": true,
+        "after": {
+          "file": "lab-live",
+          "playing": true,
+          "position": 0.0,
+          "duration": 0.0,
+          "paused": false
+        }
+      },
+      {
+        "cycle": "live-2",
+        "native_milestones": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "receipt": {
+          "exibido": true,
+          "motivo": "timeout-anuncio",
+          "segundos": 45.2,
+          "eventos": [
+            "firstQuartile",
+            "midpoint",
+            "start",
+            "thirdQuartile"
+          ],
+          "precisa_restaurar": true,
+          "conteudo_devolvido": true,
+          "retomada_confirmada": true
+        },
+        "finished": true,
+        "after": {
+          "file": "lab-live",
+          "playing": true,
+          "position": 44.949,
+          "duration": 24.0,
+          "paused": false
+        }
+      },
+      {
+        "cycle": "live-3",
+        "native_milestones": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "receipt": {
+          "exibido": true,
+          "motivo": "interrompido",
+          "segundos": 22.4,
+          "eventos": [
+            "firstQuartile",
+            "midpoint",
+            "start",
+            "thirdQuartile"
+          ],
+          "precisa_restaurar": true,
+          "conteudo_devolvido": true,
+          "retomada_confirmada": true
+        },
+        "finished": true,
+        "after": {
+          "file": "lab-live",
+          "playing": true,
+          "position": 0.466,
+          "duration": 0.0,
+          "paused": false
+        }
+      },
+      {
+        "cycle": "vod-after",
+        "native_milestones": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "receipt": {
+          "exibido": true,
+          "motivo": "interrompido",
+          "segundos": 22.3,
+          "eventos": [
+            "firstQuartile",
+            "midpoint",
+            "start",
+            "thirdQuartile"
+          ],
+          "precisa_restaurar": true,
+          "conteudo_devolvido": true,
+          "retomada_confirmada": true
+        },
+        "finished": true,
+        "after": {
+          "file": "lab-vod",
+          "playing": true,
+          "position": 1.452,
+          "duration": 120.0,
+          "paused": false
+        }
+      }
+    ],
+    "real_native_playback": true,
+    "user_catalog_or_provider_validation": false,
+    "correction_applied": false
+  },
+  "original_module_hashes": {
+    "repository.py": "cee2d693b01da2d24ad9565850dc30d35cb4b8d0bf1ed99a1de0cf0d80523849",
+    "retomar.py": "523c1218d5639a703f3a492c429c58b612525b526a829b3c091618e036d3be30",
+    "ad_return.py": "e5e92999e9e200476e55ac9d4a6000fb9ad8afb2afd90a1650d79d52731ed112",
+    "ads_regra.py": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+    "ads_vast.py": "25e9d4b35c8116635b59e7cbdbeff400364aacf58fac8b544a87d30fb4263776",
+    "ao_vivo.py": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c",
+    "check.py": "99357d4c09d85e587782963b06a6dc6cbd0791f4147555cf036272c5a814eaaa",
+    "favourites.py": "4880877fdd7ca447a9e33fde1bb31b9026b469fb7692defff2649d1d188bd8e7",
+    "menu_smarted.py": "8349c135dab8491e91a1445cb286063dcc28fca9bdccaa30c6b285d7b2bab787",
+    "performance.py": "e79286e08a32086253822220f5064ec857de785622ceb8f3a75326680940ebd6",
+    "repair.py": "2a387829819342c94dfae1bdd99a3f7b5ae6428fead403679508d9e92734fb78",
+    "service.py": "d8784cc145e532ec6947c670a18e8edba0ad0da856180060f73c95cef4065233",
+    "skin_setup.py": "686e00d32b41fccb9b49bd3991b8760ef18306b4de14a4f01c1fd14db0ce2412",
+    "smart_ads.py": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+    "smarted_release.py": "ef611b2e3bcc989cdbd8aceeb96b7532b34afc599c70701e115dbfecd629221a",
+    "variante.py": "5e544594ce6a33e80208546013ab31080991636b682d2740714985216ee84fe5",
+    "vip.py": "f219873a6557c75775a98c6a048242fc486427b61c6c09a6ca3322ae0af21d99",
+    "ads_admob.py": "6a5281b10d12487f81f18045836506e6fe1851565d4cedf1baed5019f989a05a"
+  },
+  "observed_ad_returns": [
+    {
+      "at": 52.12,
+      "cycle": "vod-before",
+      "event": "ad-playback-return",
+      "thread": "smarted-vast-preroll",
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 23.5,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true
+      },
+      "observer_flags": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "last_position": 23.133,
+      "reason": "interrompido",
+      "exit_line": 694,
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    },
+    {
+      "at": 167.052,
+      "cycle": "live-1",
+      "event": "ad-playback-return",
+      "thread": "smarted-vast-preroll",
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 40.2,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true
+      },
+      "observer_flags": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "last_position": 38.689,
+      "reason": "interrompido",
+      "exit_line": 694,
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    },
+    {
+      "at": 253.475,
+      "cycle": "live-2",
+      "event": "ad-playback-return",
+      "thread": "smarted-vast-preroll",
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.2,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true
+      },
+      "observer_flags": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "last_position": 42.289,
+      "reason": "timeout-anuncio",
+      "exit_line": 694,
+      "snapshot": {
+        "file": "lab-ad",
+        "playing": true,
+        "position": 42.49,
+        "duration": 24.0,
+        "paused": false
+      }
+    },
+    {
+      "at": 290.362,
+      "cycle": "live-3",
+      "event": "ad-playback-return",
+      "thread": "smarted-vast-preroll",
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 22.4,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true
+      },
+      "observer_flags": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "last_position": 22.673000000000002,
+      "reason": "interrompido",
+      "exit_line": 694,
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    },
+    {
+      "at": 386.176,
+      "cycle": "vod-after",
+      "event": "ad-playback-return",
+      "thread": "smarted-vast-preroll",
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 22.3,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true
+      },
+      "observer_flags": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "last_position": 21.85,
+      "reason": "interrompido",
+      "exit_line": 694,
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    }
+  ],
+  "start_decisions": [
+    {
+      "at": 28.23,
+      "cycle": "vod-before",
+      "event": "ad-start-wait-return",
+      "thread": "smarted-vast-preroll",
+      "accepted": true,
+      "previous_file": "lab-vod",
+      "last_checked_file": "lab-ad",
+      "snapshot": {
+        "file": "lab-ad",
+        "playing": true,
+        "position": 6.857,
+        "duration": 120.0,
+        "paused": false
+      }
+    },
+    {
+      "at": 126.645,
+      "cycle": "live-1",
+      "event": "ad-start-wait-return",
+      "thread": "smarted-vast-preroll",
+      "accepted": true,
+      "previous_file": "lab-live",
+      "last_checked_file": "lab-live",
+      "snapshot": {
+        "file": "lab-live",
+        "playing": true,
+        "position": 1.251,
+        "duration": 0.0,
+        "paused": false
+      }
+    },
+    {
+      "at": 207.796,
+      "cycle": "live-2",
+      "event": "ad-start-wait-return",
+      "thread": "smarted-vast-preroll",
+      "accepted": true,
+      "previous_file": "lab-live",
+      "last_checked_file": "lab-live",
+      "snapshot": {
+        "file": "lab-live",
+        "playing": true,
+        "position": 1.288,
+        "duration": 0.0,
+        "paused": false
+      }
+    },
+    {
+      "at": 267.361,
+      "cycle": "live-3",
+      "event": "ad-start-wait-return",
+      "thread": "smarted-vast-preroll",
+      "accepted": true,
+      "previous_file": "lab-live",
+      "last_checked_file": "lab-ad",
+      "snapshot": {
+        "file": "lab-ad",
+        "playing": true,
+        "position": 3.403,
+        "duration": 0.0,
+        "paused": false
+      }
+    },
+    {
+      "at": 363.309,
+      "cycle": "vod-after",
+      "event": "ad-start-wait-return",
+      "thread": "smarted-vast-preroll",
+      "accepted": true,
+      "previous_file": "lab-vod",
+      "last_checked_file": "lab-ad",
+      "snapshot": {
+        "file": "lab-ad",
+        "playing": true,
+        "position": 3.055,
+        "duration": 120.0,
+        "paused": false
+      }
+    }
+  ],
+  "native_ended_callbacks": [
+    {
+      "at": 290.56,
+      "cycle": "live-3",
+      "event": "native-ended",
+      "thread": "MainThread",
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    },
+    {
+      "at": 386.403,
+      "cycle": "vod-after",
+      "event": "native-ended",
+      "thread": "MainThread",
+      "snapshot": {
+        "snapshot_error": "RuntimeError"
+      }
+    }
+  ],
+  "findings": [
+    "All five native fixture cycles recorded, including VOD-before/after. All reached 18s with 24s ad duration.",
+    "No complete observed in any cycle; zero cycles approved.",
+    "Live-1/live-3 and both VODs returned interrupted; live-2 returned timeout-anuncio after 45.2s.",
+    "All original ad-observer flags ended/stopped/failed were false at function return.",
+    "Actual live reopen caller: exibir_e_devolver -> restaurar -> _smarted_restaurar_original -> ao_vivo._tocar_de_novo -> PlayMedia.",
+    "Live-2 restore returned true while snapshot still identified lab-ad, duration24; receipt alone does not prove return.",
+    "Startup wait accepted lab-live as ad start in live-1 and live-2. No production modification made.",
+    "User-specific premature-cut cause remains unproven; no live-only production patch is justified by this collection."
+  ]
+}

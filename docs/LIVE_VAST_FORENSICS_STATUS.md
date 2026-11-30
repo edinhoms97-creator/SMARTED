@@ -102,18 +102,43 @@ A observação de VOD no laboratório também divergiu da experiência aprovada 
 
 Evidência bruta: `seventh-native-events.jsonl`, `seventh-fixture-mp4-http.jsonl`; resumo `seventh-attempt.json`; avaliação conservadora `seventh-native-acceptance.json`.
 
-## 4. Coleta complementar
+## 4. Coleta complementar concluída — cinco ciclos registrados, zero aprovados
 
-Execução [46492390103](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46492390103), commit `189f4e4`, iniciada para completar o VOD final e registrar a decisão de aceitação do início do anúncio.
+Execução [46492390103](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46492390103), commit `189f4e4`: os cinco ciclos chegaram a um recibo, o script escreveu `lab-finished` em **421,254 s** e o host recolheu o resultado nativo completo. O hash do APK continuou exatamente o da base aprovada.
 
-Apenas a janela de **captura do host de teste** passou de 420 para 600 s. **Nenhum timer, watchdog ou espera de reprodução da aplicação mudou.** Foram adicionados registros de retorno de `_aguardar_anuncio_tocar` e do motivo/linha de saída. Resultado pendente no momento desta seção; não é contado como sucesso.
+Apenas a janela de **captura do host de teste** passou de 420 para 600 s. **Nenhum timer, watchdog ou espera de reprodução da aplicação mudou.** Foram adicionados registros de retorno de `_aguardar_anuncio_tocar` e do motivo/linha de saída.
+
+| Ciclo | Anúncio local 24 s, com posição ≥18 s | Quartis 25/50/75% | Recibo real | Complete |
+|---|---|---|---|---|
+| VOD antes | Sim | Registrados | `interrompido`, 23,5 s no loop | Ausente |
+| Live 1 | Sim | Registrados | `interrompido`, 40,2 s no loop | Ausente |
+| Live 2 | Sim | Registrados | `timeout-anuncio`, 45,2 s no loop | Ausente |
+| Live 3 | Sim | Registrados | `interrompido`, 22,4 s no loop | Ausente |
+| VOD depois | Sim | Registrados | `interrompido`, 22,3 s no loop | Ausente |
+
+Os segundos do recibo medem o **loop**, não a duração efetiva do criativo. Há anomalias de temporização/estado na execução ARM traduzida do emulador: por exemplo, no live 2 o player ainda informava `lab-ad`, posição `42.49` e duração `24` ao sair por timeout. Não se interpreta isso como duração real do arquivo, corte precoce nem prova de funcionamento no dispositivo do usuário.
+
+Constatações diretamente verificáveis:
+
+- A função original `_aguardar_anuncio_tocar` aceitou o início enquanto o arquivo ainda era `lab-live` nos ciclos live 1 e 2. O observador principal depois confirmou a entrada em `lab-ad` com duração 24 s.
+- Na saída de todos os cinco ciclos, as flags do observador original `ended`, `stopped` e `failed` continuavam falsas. Não houve `complete` em nenhum deles.
+- No live 3, a sequência foi: retorno `interrompido` em **290.362**, pedido de restauração em **290.368**, `PlayMedia(lab-live)` por `_tocar_de_novo` em **290.416**, e entrega de `native-ended` em **290.560**.
+- No VOD final ocorreu sequência semelhante: retorno `interrompido` em **386.176** e entrega de `native-ended` em **386.403**. Isso não é uma assinatura exclusiva de live.
+- No live 2, `restaurar` devolveu `true`, mas seu snapshot ainda mostrava `lab-ad`. A avaliação independente **rejeitou** esse recibo como confirmação da volta.
+- A pilha que solicita o retorno live permaneceu a de `exibir_e_devolver → restaurar → _smarted_restaurar_original → ao_vivo._tocar_de_novo → PlayMedia`. Não foi observada outra rotina independente tomando o player antes dessa decisão.
+
+**Resultado de aceitação: 0/5 ciclos aprovados; 0/3 lives com complete legítimo e volta única comprovada.** O workflow falhou na trava de aceitação, apesar de a coleta ter terminado. O job de leitura [46494851116](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46494851116) apenas extraiu esses artefatos, sem repetir playback ou modificar o aplicativo.
+
+Evidências: `eighth-attempt.json`, `eighth-native-events.jsonl`, `eighth-fixture-mp4-http.jsonl` e `eighth-native-acceptance.json`.
+
+**Decisão:** não há base para entregar uma alteração exclusiva de TV ao vivo como solução do corte relatado. A coleta identifica quem solicita a retomada e problemas de classificação de término no laboratório, mas não prova um componente exclusivo de live interrompendo o criativo antes da conclusão real. Não foi aplicado patch de produção, nem alterado o VOD para fazer o ensaio passar.
 
 ## Critérios e limites
 
 - Registro do addon, contrato JSON-RPC real e início do rastreador: **confirmados**.
 - Três anúncios live reproduzidos nativamente até pelo menos 75%: **observados**.
 - Três ciclos live com `complete` legítimo e uma única volta após complete: **0 aprovados**.
-- VOD antes/depois completo e aprovado: **pendente**.
+- Coleta de VOD antes/depois: **executada**, porém **não aprovada**; ambos sem `complete` no laboratório. Isso não altera nem substitui a experiência de VOD aprovada pelo usuário.
 - Causa do corte precoce específico nos canais/dispositivo do usuário: **ainda não comprovada**.
 - Correção mínima exclusiva de live: **não aplicada nem apresentada como solução**.
 - TV física, catálogo do usuário e painel Clickadilla: **não validados**.
