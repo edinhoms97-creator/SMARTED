@@ -1,0 +1,116 @@
+{
+  "public_commit": "a3a448d26b8d560a65655dab2cd122994dc4e146",
+  "runtime_revision": "20251031-a3a448d-dirty",
+  "limitation": "Exact public revision prefix; uncommitted changes of the shipped binary are not available. This is source analysis, not an inspection of its native callback queue.",
+  "sources": [
+    {
+      "path": "xbmc/interfaces/python/CallbackHandler.cpp",
+      "url": "https://github.com/xbmc/xbmc/blob/a3a448d26b8d560a65655dab2cd122994dc4e146/xbmc/interfaces/python/CallbackHandler.cpp",
+      "git_blob_sha1": "8fd31a7c0261fcaee148ca009167ec9422bde366",
+      "sha256": "716a773ec9d03484d25c56c8ffabe7bf72c713d2309769331d4092ea7e8048c0",
+      "license": "GPL-2.0-or-later",
+      "excerpts": [
+        {
+          "first_line": 17,
+          "last_line": 45,
+          "text": "    /**\n     * We are ASS-U-MEing that this construction is happening\n     *  within the context of a Python call. This way we can\n     *  store off the PyThreadState to later verify that we're\n     *  handling callbacks in the appropriate thread.\n     */\n    PythonCallbackHandler::PythonCallbackHandler()\n    {\n      XBMC_TRACE;\n      objectThreadState = PyThreadState_Get();\n    }\n\n    /**\n     * Now we are answering the question as to whether or not we are in the\n     *  PyThreadState that we were in when we started.\n     */\n    bool PythonCallbackHandler::isStateOk(AddonClass* obj)\n    {\n      XBMC_TRACE;\n      PyThreadState* state = PyThreadState_Get();\n      if (objectThreadState == state)\n      {\n        // make sure the interpreter is still active.\n        AddonClass::Ref<XBMCAddon::Python::PythonLanguageHook> lh(XBMCAddon::Python::PythonLanguageHook::GetIfExists(state->interp));\n        if (lh.isNotNull() && lh->HasRegisteredAddonClassInstance(obj) && lh.get() == obj->GetLanguageHook())\n          return true;\n      }\n      return false;\n    }"
+        }
+      ]
+    },
+    {
+      "path": "xbmc/interfaces/python/LanguageHook.cpp",
+      "url": "https://github.com/xbmc/xbmc/blob/a3a448d26b8d560a65655dab2cd122994dc4e146/xbmc/interfaces/python/LanguageHook.cpp",
+      "git_blob_sha1": "0d4747f01313347475fa5802d6db10d175a01cce",
+      "sha256": "091657c89c508c76af069afa0f615f1266788c35d1a066c2cac7bff6972852e1",
+      "license": "GPL-2.0-or-later",
+      "excerpts": [
+        {
+          "first_line": 35,
+          "last_line": 53,
+          "text": "    }\n\n    void PythonLanguageHook::MakePendingCalls()\n    {\n      XBMC_TRACE;\n      PythonCallbackHandler::makePendingCalls();\n    }\n\n    void PythonLanguageHook::DelayedCallOpen()\n    {\n      XBMC_TRACE;\n      PyGILLock::releaseGil();\n    }\n\n    void PythonLanguageHook::DelayedCallClose()\n    {\n      XBMC_TRACE;\n      PyGILLock::acquireGil();\n    }"
+        },
+        {
+          "first_line": 100,
+          "last_line": 117,
+          "text": "\n    /**\n     * PythonCallbackHandler expects to be instantiated PER AddonClass instance\n     *  that is to be used as a callback. This is why this cannot be instantiated\n     *  once.\n     *\n     * There is an expectation that this method is called from the Python thread\n     *  that instantiated an AddonClass that has the potential for a callback.\n     *\n     * See RetardedAsyncCallbackHandler for more details.\n     * See PythonCallbackHandler for more details\n     * See PythonCallbackHandler::PythonCallbackHandler for more details\n     */\n    XBMCAddon::CallbackHandler* PythonLanguageHook::GetCallbackHandler()\n    {\n      XBMC_TRACE;\n      return new PythonCallbackHandler();\n    }"
+        }
+      ]
+    },
+    {
+      "path": "xbmc/interfaces/legacy/CallbackHandler.cpp",
+      "url": "https://github.com/xbmc/xbmc/blob/a3a448d26b8d560a65655dab2cd122994dc4e146/xbmc/interfaces/legacy/CallbackHandler.cpp",
+      "git_blob_sha1": "f5671688c4b5580bd1524424cf70319a3f0212b8",
+      "sha256": "841241ece12a0e89538a7a3ef13049102687c2d0dd5455b1e55e23ec95aa7969",
+      "license": "GPL-2.0-or-later",
+      "excerpts": [
+        {
+          "first_line": 37,
+          "last_line": 46,
+          "text": "\n  void RetardedAsyncCallbackHandler::invokeCallback(Callback* cb)\n  {\n    XBMC_TRACE;\n    std::unique_lock<CCriticalSection> lock(critSection);\n    g_callQueue.push_back(new AsyncCallbackMessage(cb,this));\n  }\n\n  RetardedAsyncCallbackHandler::~RetardedAsyncCallbackHandler()\n  {"
+        },
+        {
+          "first_line": 64,
+          "last_line": 77,
+          "text": "  void RetardedAsyncCallbackHandler::makePendingCalls()\n  {\n    XBMC_TRACE;\n    std::unique_lock<CCriticalSection> lock(critSection);\n    CallbackQueue::iterator iter = g_callQueue.begin();\n    while (iter != g_callQueue.end())\n    {\n      AddonClass::Ref<AsyncCallbackMessage> p(*iter);\n\n      // only call when we are in the right thread state\n      if(p->handler->isStateOk(p->cb->getObject()))\n      {\n        // remove it from the queue. No matter what we're done with\n        //  this. Even if it doesn't execute for some reason."
+        },
+        {
+          "first_line": 119,
+          "last_line": 123,
+          "text": "      }\n      else // if we're not in the right thread for this callback...\n        ++iter;\n    }\n  }"
+        }
+      ]
+    },
+    {
+      "path": "xbmc/interfaces/legacy/ModuleXbmc.cpp",
+      "url": "https://github.com/xbmc/xbmc/blob/a3a448d26b8d560a65655dab2cd122994dc4e146/xbmc/interfaces/legacy/ModuleXbmc.cpp",
+      "git_blob_sha1": "290d5753599f4f9e8447d5c8c564b3b3f4cf108c",
+      "sha256": "215726b011de58f5cfb7cc1c33c42adfeb29f5f4c85a98864ab36a1819b8d888",
+      "license": "GPL-2.0-or-later",
+      "excerpts": [
+        {
+          "first_line": 142,
+          "last_line": 161,
+          "text": "    void sleep(long timemillis)\n    {\n      XBMC_TRACE;\n\n      XbmcThreads::EndTime<> endTime{std::chrono::milliseconds(timemillis)};\n      while (!endTime.IsTimePast())\n      {\n        LanguageHook* lh = NULL;\n        {\n          DelayedCallGuard dcguard;\n          lh = dcguard.getLanguageHook(); // borrow this\n          long nextSleep = endTime.GetTimeLeft().count();\n          if (nextSleep > 100)\n            nextSleep = 100; // only sleep for 100 millis\n          KODI::TIME::Sleep(std::chrono::milliseconds(nextSleep));\n        }\n        if (lh != NULL)\n          lh->MakePendingCalls();\n      }\n    }"
+        }
+      ]
+    },
+    {
+      "path": "xbmc/interfaces/legacy/Player.cpp",
+      "url": "https://github.com/xbmc/xbmc/blob/a3a448d26b8d560a65655dab2cd122994dc4e146/xbmc/interfaces/legacy/Player.cpp",
+      "git_blob_sha1": "4fc961cd8828c95b1f27db9294b85d3b212fedba",
+      "sha256": "94c5a9a3422fa4d004bc552d02fde8a88de6e00ccc4bf03b84e5ee773a5981f2",
+      "license": "GPL-2.0-or-later",
+      "excerpts": [
+        {
+          "first_line": 51,
+          "last_line": 74,
+          "text": "\n    Player::Player()\n    {\n      iPlayList = PLAYLIST::TYPE_MUSIC;\n\n      // now that we're done, register hook me into the system\n      if (languageHook)\n      {\n        DelayedCallGuard dc(languageHook);\n        languageHook->RegisterPlayerCallback(this);\n      }\n    }\n\n    Player::~Player()\n    {\n      deallocating();\n\n      // we're shutting down so unregister me.\n      if (languageHook)\n      {\n        DelayedCallGuard dc(languageHook);\n        languageHook->UnregisterPlayerCallback(this);\n      }\n    }"
+        },
+        {
+          "first_line": 221,
+          "last_line": 237,
+          "text": "    void Player::OnPlayBackEnded()\n    {\n      XBMC_TRACE;\n      invokeCallback(new CallbackFunction<Player>(this,&Player::onPlayBackEnded));\n    }\n\n    void Player::OnPlayBackStopped()\n    {\n      XBMC_TRACE;\n      invokeCallback(new CallbackFunction<Player>(this,&Player::onPlayBackStopped));\n    }\n\n    void Player::OnPlayBackError()\n    {\n      XBMC_TRACE;\n      invokeCallback(new CallbackFunction<Player>(this,&Player::onPlayBackError));\n    }"
+        }
+      ]
+    },
+    {
+      "path": "xbmc/cores/VideoPlayer/VideoPlayer.cpp",
+      "url": "https://github.com/xbmc/xbmc/blob/a3a448d26b8d560a65655dab2cd122994dc4e146/xbmc/cores/VideoPlayer/VideoPlayer.cpp",
+      "git_blob_sha1": "5a42065fc935c61bf469698d1710f5a493f98d0a",
+      "sha256": "68daa7164773856a4ff89d231a85de401128449e21f1fe55ddc1ccd1199a70f8",
+      "license": "GPL-2.0-or-later",
+      "excerpts": [
+        {
+          "first_line": 2523,
+          "last_line": 2539,
+          "text": "void CVideoPlayer::OnExit()\n{\n  CLog::Log(LOGINFO, \"CVideoPlayer::OnExit()\");\n\n  // set event to inform openfile something went wrong in case openfile is still waiting for this event\n  SetCaching(CACHESTATE_DONE);\n\n  // close each stream\n  if (!m_bAbortRequest)\n    CLog::Log(LOGINFO, \"VideoPlayer: eof, waiting for queues to empty\");\n\n  CFileItem fileItem(m_item);\n  UpdateFileItemStreamDetails(fileItem);\n\n  CloseStream(m_CurrentAudio, !m_bAbortRequest);\n  CloseStream(m_CurrentVideo, !m_bAbortRequest);\n  CloseStream(m_CurrentTeletext,!m_bAbortRequest);"
+        },
+        {
+          "first_line": 2585,
+          "last_line": 2599,
+          "text": "  CFFmpegLog::ClearLogLevel();\n  m_bStop = true;\n\n  bool error = m_error;\n  bool close = m_bCloseRequest;\n  m_outboundEvents->Submit([=]() {\n    if (close)\n      cb->OnPlayBackStopped();\n    else if (error)\n      cb->OnPlayBackError();\n    else\n      cb->OnPlayBackEnded();\n  });\n}\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "evidence_run": 46492390103,
+  "base_commit": "48404f1",
+  "analysis_kind": "offline, existing records only",
+  "original_apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "parser_contract": {
+    "label": "Parser contract only, NOT playback or completion evidence",
+    "lab_script_sha256": "06907184aa9ebe20f50fbed945a66210c6719d71a4d489f3de8d8228b48c125d",
+    "fixture_xml_sha256": "42628f318c4d474fb950356cb519ac0e5d6ae04b81b89082486f2fa15c0ab85a",
+    "selected_media": "http://10.0.2.2:18765/ad.mp4?cycle=complete-contract",
+    "duration": 24.0,
+    "complete_urls": [
+      "http://10.0.2.2:18765/pixel/complete?cycle=complete-contract",
+      "http://10.0.2.2:18765/pixel/complete?cycle=complete-contract"
+    ],
+    "complete_mapped_to_selected_creative": true,
+    "tracking_dedupe_initially_empty": true
+  },
+  "cycles": [
+    {
+      "cycle": "vod-before",
+      "receipt_reason": "interrompido",
+      "receipt_loop_seconds": 23.5,
+      "native_eof_before_next_open": true,
+      "native_eof_rows": [
+        {
+          "line": 911,
+          "text": "2026-11-30 19:17:28.676 T:6242     info <general>: Process - eof reading from demuxer"
+        }
+      ],
+      "native_queue_drain_rows": [
+        {
+          "line": 913,
+          "text": "2026-11-30 19:17:28.677 T:6242     info <general>: VideoPlayer: eof, waiting for queues to empty"
+        }
+      ],
+      "classification": "native EOF path observed; original observer did not recognize completion",
+      "rendering_of_all_600_frames_proven": false,
+      "native_ended_captured": [],
+      "original_observer_calls": [],
+      "original_observer_flags_on_return": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "ad_return_at": 52.12,
+      "restore_requests": [
+        {
+          "at": 52.169,
+          "cycle": "vod-before",
+          "event": "restore-request",
+          "thread": "smarted-vast-preroll",
+          "snapshot": {
+            "snapshot_error": "RuntimeError"
+          },
+          "stack": [
+            "smart_ads.py:_ciclo_vast:1179",
+            "smart_ads.py:abrir_anuncio:835",
+            "smart_ads.py:tocar_anuncio:586",
+            "smart_ads.py:tocar_anuncio_de_video:686",
+            "default.py:exhibit:85",
+            "ads_vast.py:exibir_e_devolver:1017"
+          ]
+        }
+      ],
+      "ended_delivery_after_return_seconds": [],
+      "max_reported_ad_position": 18.16,
+      "complete_dispatches": 0,
+      "complete_pixels_received": 0,
+      "native_playback_approved": false
+    },
+    {
+      "cycle": "live-1",
+      "receipt_reason": "interrompido",
+      "receipt_loop_seconds": 40.2,
+      "native_eof_before_next_open": true,
+      "native_eof_rows": [
+        {
+          "line": 1184,
+          "text": "2026-11-30 19:19:23.579 T:6741     info <general>: Process - eof reading from demuxer"
+        }
+      ],
+      "native_queue_drain_rows": [
+        {
+          "line": 1186,
+          "text": "2026-11-30 19:19:23.580 T:6741     info <general>: VideoPlayer: eof, waiting for queues to empty"
+        }
+      ],
+      "classification": "native EOF path observed; original observer did not recognize completion",
+      "rendering_of_all_600_frames_proven": false,
+      "native_ended_captured": [],
+      "original_observer_calls": [],
+      "original_observer_flags_on_return": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "ad_return_at": 167.052,
+      "restore_requests": [
+        {
+          "at": 167.06,
+          "cycle": "live-1",
+          "event": "restore-request",
+          "thread": "smarted-vast-preroll",
+          "snapshot": {
+            "snapshot_error": "RuntimeError"
+          },
+          "stack": [
+            "smart_ads.py:_ciclo_vast:1179",
+            "smart_ads.py:abrir_anuncio:835",
+            "smart_ads.py:tocar_anuncio:586",
+            "smart_ads.py:tocar_anuncio_de_video:686",
+            "default.py:exhibit:85",
+            "ads_vast.py:exibir_e_devolver:1017"
+          ]
+        }
+      ],
+      "ended_delivery_after_return_seconds": [],
+      "max_reported_ad_position": 18.105,
+      "complete_dispatches": 0,
+      "complete_pixels_received": 0,
+      "native_playback_approved": false
+    },
+    {
+      "cycle": "live-2",
+      "receipt_reason": "timeout-anuncio",
+      "receipt_loop_seconds": 45.2,
+      "native_eof_before_next_open": false,
+      "native_eof_rows": [],
+      "native_queue_drain_rows": [],
+      "classification": "timeout; natural completion not established",
+      "rendering_of_all_600_frames_proven": false,
+      "native_ended_captured": [],
+      "original_observer_calls": [],
+      "original_observer_flags_on_return": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "ad_return_at": 253.475,
+      "restore_requests": [
+        {
+          "at": 253.61,
+          "cycle": "live-2",
+          "event": "restore-request",
+          "thread": "smarted-vast-preroll",
+          "snapshot": {
+            "file": "lab-ad",
+            "playing": true,
+            "position": 42.694,
+            "duration": 24.0,
+            "paused": false
+          },
+          "stack": [
+            "smart_ads.py:_ciclo_vast:1179",
+            "smart_ads.py:abrir_anuncio:835",
+            "smart_ads.py:tocar_anuncio:586",
+            "smart_ads.py:tocar_anuncio_de_video:686",
+            "default.py:exhibit:85",
+            "ads_vast.py:exibir_e_devolver:1017"
+          ]
+        }
+      ],
+      "ended_delivery_after_return_seconds": [],
+      "max_reported_ad_position": 44.949,
+      "complete_dispatches": 0,
+      "complete_pixels_received": 0,
+      "native_playback_approved": false
+    },
+    {
+      "cycle": "live-3",
+      "receipt_reason": "interrompido",
+      "receipt_loop_seconds": 22.4,
+      "native_eof_before_next_open": true,
+      "native_eof_rows": [
+        {
+          "line": 1571,
+          "text": "2026-11-30 19:21:27.029 T:7080     info <general>: Process - eof reading from demuxer"
+        }
+      ],
+      "native_queue_drain_rows": [
+        {
+          "line": 1573,
+          "text": "2026-11-30 19:21:27.029 T:7080     info <general>: VideoPlayer: eof, waiting for queues to empty"
+        }
+      ],
+      "classification": "native EOF path observed; original observer did not recognize completion",
+      "rendering_of_all_600_frames_proven": false,
+      "native_ended_captured": [
+        {
+          "at": 290.56,
+          "cycle": "live-3",
+          "event": "native-ended",
+          "thread": "MainThread",
+          "snapshot": {
+            "snapshot_error": "RuntimeError"
+          }
+        }
+      ],
+      "original_observer_calls": [],
+      "original_observer_flags_on_return": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "ad_return_at": 290.362,
+      "restore_requests": [
+        {
+          "at": 290.368,
+          "cycle": "live-3",
+          "event": "restore-request",
+          "thread": "smarted-vast-preroll",
+          "snapshot": {
+            "snapshot_error": "RuntimeError"
+          },
+          "stack": [
+            "smart_ads.py:_ciclo_vast:1179",
+            "smart_ads.py:abrir_anuncio:835",
+            "smart_ads.py:tocar_anuncio:586",
+            "smart_ads.py:tocar_anuncio_de_video:686",
+            "default.py:exhibit:85",
+            "ads_vast.py:exibir_e_devolver:1017"
+          ]
+        }
+      ],
+      "ended_delivery_after_return_seconds": [
+        0.198
+      ],
+      "max_reported_ad_position": 18.056,
+      "complete_dispatches": 0,
+      "complete_pixels_received": 0,
+      "native_playback_approved": false
+    },
+    {
+      "cycle": "vod-after",
+      "receipt_reason": "interrompido",
+      "receipt_loop_seconds": 22.3,
+      "native_eof_before_next_open": true,
+      "native_eof_rows": [
+        {
+          "line": 1821,
+          "text": "2026-11-30 19:23:02.744 T:7269     info <general>: Process - eof reading from demuxer"
+        }
+      ],
+      "native_queue_drain_rows": [
+        {
+          "line": 1823,
+          "text": "2026-11-30 19:23:02.744 T:7269     info <general>: VideoPlayer: eof, waiting for queues to empty"
+        }
+      ],
+      "classification": "native EOF path observed; original observer did not recognize completion",
+      "rendering_of_all_600_frames_proven": false,
+      "native_ended_captured": [
+        {
+          "at": 386.403,
+          "cycle": "vod-after",
+          "event": "native-ended",
+          "thread": "MainThread",
+          "snapshot": {
+            "snapshot_error": "RuntimeError"
+          }
+        }
+      ],
+      "original_observer_calls": [],
+      "original_observer_flags_on_return": {
+        "active": false,
+        "ended": false,
+        "stopped": false,
+        "failed": false
+      },
+      "ad_return_at": 386.176,
+      "restore_requests": [
+        {
+          "at": 386.183,
+          "cycle": "vod-after",
+          "event": "restore-request",
+          "thread": "smarted-vast-preroll",
+          "snapshot": {
+            "snapshot_error": "RuntimeError"
+          },
+          "stack": [
+            "smart_ads.py:_ciclo_vast:1179",
+            "smart_ads.py:abrir_anuncio:835",
+            "smart_ads.py:tocar_anuncio:586",
+            "smart_ads.py:tocar_anuncio_de_video:686",
+            "default.py:exhibit:85",
+            "ads_vast.py:exibir_e_devolver:1017"
+          ]
+        }
+      ],
+      "ended_delivery_after_return_seconds": [
+        0.227
+      ],
+      "max_reported_ad_position": 18.187,
+      "complete_dispatches": 0,
+      "complete_pixels_received": 0,
+      "native_playback_approved": false
+    }
+  ],
+  "confirmed_immediate_complete_blocker": "No receipt reason is concluido; complete dispatch branch was never reached.",
+  "thread_delivery_mechanism": "Original _AdEvents created in smarted-vast-preroll; default wait is time.sleep. Main observer pumps xbmc.sleep in MainThread. Kodi callback handler is bound to creator thread.",
+  "runtime_native_queue_inspected": false,
+  "exclusive_live_defect_proven": false,
+  "production_fix_applied": false,
+  "apk_generated": false,
+  "callback_pumping_AB_test_executed": false,
+  "caution": "Native EOF proves end-of-input path, not that every frame was rendered. Missing native-ended is not proof Kodi never emitted it. No 75%=>complete inference."
+}

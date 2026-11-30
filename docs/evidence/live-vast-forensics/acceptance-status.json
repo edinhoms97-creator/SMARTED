@@ -40,5 +40,22 @@
   "last_native_collection_run": 46492390103,
   "native_fixture_cycles_recorded": 5,
   "native_fixture_cycles_approved": 0,
-  "vod_native_before_after_approved": false
+  "vod_native_before_after_approved": false,
+  "complete_audit": {
+    "based_on_commit": "48404f1",
+    "evidence_run": 46492390103,
+    "read_only_audit_run": 46519267333,
+    "new_playback_executed": false,
+    "native_eof_cycles": 4,
+    "timeout_cycles": 1,
+    "main_observer_ended_notifications_captured": 2,
+    "original_ad_observer_callback_calls_captured": 0,
+    "complete_dispatches": 0,
+    "complete_urls_mapped_to_selected_creative": true,
+    "immediate_complete_branch_blocker_proven": true,
+    "rendering_all_600_frames_proven": false,
+    "callback_queue_runtime_inspected": false,
+    "live_only_fix_validated": false,
+    "report": "docs/NATIVE_COMPLETE_CALLBACK_AUDIT_46492390103.md"
+  }
 }

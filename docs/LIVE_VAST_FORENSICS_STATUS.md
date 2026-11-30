@@ -2,6 +2,10 @@
 
 **Nenhum APK foi modificado, recompilado, reassinado ou publicado nesta investigação. Nenhuma correção de produção foi aplicada.**
 
+## Auditoria posterior exclusiva de `complete`
+
+A [auditoria do callback](NATIVE_COMPLETE_CALLBACK_AUDIT_46492390103.md), baseada no commit `48404f1` e nos mesmos registros da execução 46492390103, encontrou **EOF nativo em quatro ciclos** e um timeout. O observador original não reconheceu término em nenhum ciclo, deixando inacessível a condição de envio de `complete`. A associação XML/URL do criativo foi verificada no parser do APK original, sem playback nem pixels. O código de despacho por thread do Kodi explica a divergência entre o observador principal e o worker; falta validar funcionalmente uma correção. Não houve nova reprodução nem alteração de aplicação nessa auditoria. A reprodução integral de todos os quadros e uma causa exclusiva de live não foram comprovadas.
+
 ## Escopo preservado
 
 Base aprovada para VOD: APK da execução 46466727859, SHA-256:
