@@ -6,7 +6,7 @@ stock bootstrap disabled in ephemeral profile to avoid production ad requests;
 original Python modules loaded by lab script; VAST download is a local fixture;
 extra keymap launches script. Not user's device/catalog/Clickadilla validation.
 """
-import base64,gzip,json,socket,subprocess,time,threading,hashlib,zipfile
+import base64,gzip,json,re,socket,subprocess,time,threading,hashlib,zipfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -15,7 +15,7 @@ def run_probe(adb,evidence,apk):
     evidence=Path(evidence);folder=Path('.cache/native-live-vast').resolve();folder.mkdir(parents=True,exist_ok=True)
     report={'kind':'native-Kodi-controlled-media-and-VAST-fixture; not user/catalog/provider validation',
             'apk_sha256':hashlib.sha256(Path(apk).read_bytes()).hexdigest(),'apk_modified':False,
-            'profile_lab_changes':['disable stock bootstrap service to prevent duplicate production requests',
+            'profile_lab_changes':['stop stock bootstrap script only in ephemeral lab; block production HTTP ad traffic for test UID',
                 'add F12 keymap and lab Python script; no VIP setting changes'],
             'status':'preparing','production_tracking_sent':False,'cycles':[]}
     def cmd(*args,timeout=30):
@@ -35,18 +35,21 @@ def run_probe(adb,evidence,apk):
     def save():
         (evidence/'native-live-vast.json').write_text(json.dumps(report,indent=2)+'\n')
         # Compact summary is not proof of completion; raw event log preserved too.
-        print('::notice title=Native live VAST lab status::'+json.dumps(report)[:3900])
+        print('::notice title=Native live VAST lab status::'+json.dumps({k:v for k,v in report.items() if k in ('kind','apk_sha256','apk_modified','status','error','rpc_probe','disable_stock_service','native','firewall','stop_stock_service_key')})[:3900])
     server=None;live=None
     try:
         cmd('root');cmd('wait-for-device');cmd('forward','tcp:19090','tcp:9090')
         report['rpc_probe']=rpc('JSONRPC.Ping')
         if report['rpc_probe'].get('result')!='pong':report['status']='blocked-native-rpc-unavailable';return report
-        # No synthetic requests may reach a production advertising endpoint.
+        # System service addons may reject disable via RPC. StopScript is a
+        # native supported builtin instead; independently block this app UID's
+        # production HTTP(S) traffic BEFORE any media fixture is requested.
         report['disable_stock_service']=rpc('Addons.SetAddonEnabled',{'addonid':'service.smarted.bootstrap','enabled':False})
-        if report['disable_stock_service'].get('result')!='OK':report['status']='blocked-cannot-isolate-production-ad-requests';return report
-        report['stock_addon_after_disable']=rpc('Addons.GetAddonDetails',{'addonid':'service.smarted.bootstrap','properties':['enabled']})
-        if report['stock_addon_after_disable'].get('result',{}).get('addon',{}).get('enabled') is not False:
-            report['status']='blocked-service-isolation-not-confirmed';return report
+        packages=cmd('shell','cmd','package','list','packages','-U','smartedtv.full')
+        match=re.search(r'uid:(\d+)',packages['output'])
+        if not match:report['status']='blocked-cannot-find-app-uid';return report
+        report['firewall']=cmd('shell','iptables','-I','OUTPUT','1','-m','owner','--uid-owner',match.group(1),'!','-d','10.0.2.2','-p','tcp','-m','multiport','--dports','80,443','-j','REJECT')
+        if report['firewall']['code']!=0:report['status']='blocked-cannot-isolate-production-http';return report
         ffmpeg=['ffmpeg','-hide_banner','-loglevel','error','-y']
         for name,seconds,color in [('ad.mp4',24,'blue'),('content.mp4',120,'green')]:
             subprocess.run(ffmpeg+['-f','lavfi','-i',f'color=c={color}:s=320x180:r=25','-f','lavfi','-i','sine=frequency=660:sample_rate=44100',
@@ -74,12 +77,12 @@ def run_probe(adb,evidence,apk):
         report['mkdir']=cmd('shell','mkdir','-p',remote)
         report['push_lib']=cmd('push',str(module_dir),remote+'/original')
         report['push_script']=cmd('push',str(script),remote+'/probe.py')
-        keymap=folder/'native-vast-lab.xml';keymap.write_text('<keymap><global><keyboard><f12>RunScript(/sdcard/SMARTEDVastLab/probe.py)</f12></keyboard></global></keymap>')
+        keymap=folder/'native-vast-lab.xml';keymap.write_text('<keymap><global><keyboard><f11>StopScript(service.smarted.bootstrap)</f11><f12>RunScript(/sdcard/SMARTEDVastLab/probe.py)</f12></keyboard></global></keymap>')
         profile='/sdcard/Android/data/smartedtv.full/files/.kodi/userdata/keymaps'
         cmd('shell','mkdir','-p',profile);report['keymap_push']=cmd('push',str(keymap),profile+'/native-vast-lab.xml')
         report['restart_stop']=cmd('shell','am','force-stop','smartedtv.full');report['restart_launch']=cmd('shell','am','start','-W','-n','smartedtv.full/smartedtv.full.Splash',timeout=60)
         # Native cold ARM interpreter restart is slow. F12 keymap is loaded at boot.
-        time.sleep(45);report['launch_lab_key']=cmd('shell','input','keyevent','142')
+        time.sleep(45);report['stop_stock_service_key']=cmd('shell','input','keyevent','141');time.sleep(5);report['launch_lab_key']=cmd('shell','input','keyevent','142')
         deadline=time.monotonic()+420;events=[]
         while time.monotonic()<deadline:
             out=cmd('exec-out','cat',remote+'/result.json')
@@ -91,7 +94,7 @@ def run_probe(adb,evidence,apk):
                 except (ValueError,subprocess.SubprocessError):pass
             started=cmd('shell','test','-f',remote+'/events.jsonl')
             if started['code']!=0 and deadline-time.monotonic()<350:
-                report['retry_lab_key']=cmd('shell','input','keyevent','142')
+                report['stop_stock_service_retry']=cmd('shell','input','keyevent','141');report['retry_lab_key']=cmd('shell','input','keyevent','142')
             time.sleep(8)
         else:report['status']='native-script-not-completed-before-deadline'
         for filename in ('events.jsonl','result.json'):
