@@ -23,3 +23,14 @@ SHA-256: `{r['apk_sha256']}`
 Tamanho: {r['apk_bytes']} bytes.
 '''
 (folder/'INSTALLATION.md').write_text(text)
+
+status_path=folder/'native-lab-status.json'
+if status_path.exists():
+    status=json.loads(status_path.read_text())
+    lines=['\n## Resultado nativo efetivamente observado\n', '| Ciclo | Resultado |', '|---|---|']
+    for cycle in status.get('cycles',[]):
+        lines.append('| '+str(cycle.get('cycle'))+' | '+str(cycle.get('receipt',{}).get('motivo','não finalizado'))+' |')
+    lines.append('\nNão houve aprovação integral 3/3 live nem 5/5 do ensaio. Dois ciclos live receberam Ended/complete e um atingiu o timeout original; VOD fixture antes travou e depois não finalizou. VOD não foi alterado. Sem TV física ou painel de provedor.')
+    if status.get('current_apk_repacked_with_every_application_entry_identical'):
+        lines.append('\nA execução nativa foi no run 46529591617, commit 495226a363dcc13b17c60c3263c4fe0a86fdd2fb, APK SHA-256 da8780d10b8ec51b97fff32c55c8ba75dc1a05988517222987a50fc530a91491. A publicação desse run falhou HTTP 403 ao criar a release. Este APK foi reempacotado: TODAS as '+str(status['all_application_entries_identical_count'])+' entradas de aplicação têm hashes idênticos ao binário executado, e o certificado é o mesmo. Não foi alegada nova execução nativa deste contêiner; o SHA do arquivo muda por metadados de empacotamento/assinatura. Prova em native-lab-status.json e all-entries.json.')
+    with (folder/'INSTALLATION.md').open('a') as f:f.write('\n'.join(lines)+'\n')
