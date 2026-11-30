@@ -1,0 +1,10 @@
+{
+  "before_commit": "a7d42550290c13785e2086993141bd8e5177c333",
+  "before_git_status": "clean",
+  "branch": "arena/16384c6f-smarted",
+  "base_build": 45992589750,
+  "base_source": "6b45630cf007191c22f8c74305c3321647527949",
+  "base_sha256": "f6ecfb6059bd1afbfadb9bd81065f45887781c1223e2d85b3bf19f748c7f44c6",
+  "authorized": ["per-content opportunity instead of 120-second cooldown", "same original VAST on live channel opening", "provided Clickadilla tracking without duplicate impressions"],
+  "later_runtime_patches_imported": false
+}

@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 npm test
+python3 tools/test_vast_three_changes.py
+bash -n tools/build_vast_three_changes.sh
+python3 -m py_compile tools/patch_vast_three_changes.py android-build/vast-three-changes/tracking_helpers.py
 python3 tools/test_content_network.py
 python3 tools/test_content_patch.py
 if python3 -c 'import requests' >/dev/null 2>&1; then
