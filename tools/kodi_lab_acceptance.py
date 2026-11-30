@@ -10,6 +10,11 @@ CYCLES=('vod-before','live-1','live-2','live-3','vod-after')
 TRACKS=('start','firstQuartile','midpoint','thirdQuartile','complete')
 
 
+def is_ad_snapshot(snapshot):
+    # Kodi can publish the new path while still exposing prior content timing.
+    return snapshot.get('file')=='lab-ad' and snapshot.get('playing') is True and 23.9<=snapshot.get('duration',0)<=24.1
+
+
 def evaluate(report,rows):
     results=[]
     receipts={c['cycle']:c for c in report.get('native',{}).get('cycles',[])}
@@ -21,7 +26,7 @@ def evaluate(report,rows):
         names=[r['name'] for r in tracks]
         restores=[r for r in events if r.get('event')=='restore-request']
         returns=[r for r in events if r.get('event')=='restore-return']
-        first_ad=next((r for r in events if r.get('snapshot',{}).get('file')=='lab-ad' and r['snapshot'].get('playing')),None)
+        first_ad=next((r for r in events if is_ad_snapshot(r.get('snapshot',{}))),None)
         complete=next((r for r in tracks if r.get('name')=='complete'),None)
         target='lab-live' if name.startswith('live-') else 'lab-vod'
         checks={
@@ -29,8 +34,8 @@ def evaluate(report,rows):
             'native_ad_identity_seen':first_ad is not None,
             'receipt_concluded':receipt.get('exibido') is True and receipt.get('motivo')=='concluido',
             'quartiles_in_order_once':names==list(TRACKS),
-            'start_belongs_to_ad':bool(tracks and tracks[0].get('snapshot',{}).get('file')=='lab-ad'),
-            'native_progress_18s_seen':any(r.get('snapshot',{}).get('file')=='lab-ad' and r['snapshot'].get('position',-1)>=18 for r in events),
+            'start_belongs_to_ad':bool(tracks and is_ad_snapshot(tracks[0].get('snapshot',{}))),
+            'native_progress_18s_seen':any(is_ad_snapshot(r.get('snapshot',{})) and r['snapshot'].get('position',-1)>=18 for r in events),
             # Creative is 24.000 seconds; allow only small timestamp jitter.
             'complete_not_premature':bool(first_ad and complete and complete['at']-first_ad['at']>=22),
             'one_restore_after_complete':bool(len(restores)==1 and complete and restores[0]['at']>=complete['at']),
