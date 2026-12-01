@@ -181,9 +181,32 @@ def recover(repo, out):
     return bool(matches)
 
 
+def read_existing(repo, run, out):
+    if not run.isdecimal():raise ValueError('Numeric audit run required')
+    out.mkdir(parents=True, exist_ok=True)
+    subprocess.run(['gh','run','download',run,'--repo',repo,'--name','tracking-f-exact-base-audit','--dir',str(out/'artifact')],check=True)
+    audit_path=next((out/'artifact').rglob('identity-audit.json'))
+    report=json.loads(audit_path.read_text())
+    if not accepted(report['identity']):raise ValueError('Unverified artifact')
+    root=audit_path.parent/'exact-sources'
+    sources={'status':'verified-exact-navigation-sources'}
+    for path in root.rglob('*'):
+        if not path.is_file():continue
+        name=str(path.relative_to(root))
+        if 'plugin.video.BrazucaPlay.Matrix/' in name and path.name=='default.decoded.txt':
+            sources[name]=path.read_text()
+        if 'plugin.video.smarted/' in name and path.name=='default.py':
+            sources[name]=path.read_text()
+    sources['available_source_index']=[str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()]
+    emit('Tracking F identity summary',report,out)
+    emit('Tracking F source summary',sources,out/'source-notices')
+    return True
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--repo', required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--read-run')
     args = p.parse_args()
-    raise SystemExit(0 if recover(args.repo, args.out) else 2)
+    raise SystemExit(0 if (read_existing(args.repo,args.read_run,args.out) if args.read_run else recover(args.repo,args.out)) else 2)
