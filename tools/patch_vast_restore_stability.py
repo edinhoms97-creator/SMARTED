@@ -19,15 +19,35 @@ def edit(s,name,fn):
     old=ast.get_source_segment(s,n);start=sum(map(len,s.splitlines(True)[:n.lineno-1]))+n.col_offset
     return s[:start]+fn(old)+s[start+len(old):]
 def smart(s):
-    # Preserve dispatch, reservation/registration, dedupe, five callbacks and
-    # original keyed return window. No new monitor, lock, token or worker.
+    # Work on the pinned function AST: the APK retains multiline Thread(...)
+    # formatting unlike the old local inspection cache. No unrelated function
+    # is unparsed or altered, and all original statements remain in order.
+    def render(tree):
+        lines=ast.unparse(ast.fix_missing_locations(tree)).splitlines(True)
+        return lines[0]+''.join('    '+line for line in lines[1:])
     def dispatch(t):
-        line="                threading.Thread(target=self._ciclo_vast, args=(atividade, log, caminho_atual), name='smarted-vast-preroll', daemon=True).start()"
-        return exact(t,line,"                try:\n    "+line+"\n                except Exception:\n                    self._em_vast = False\n                    return False")
-    s=edit(s,'_disparar',dispatch)
+        tree=ast.parse(t)
+        candidates=[n for n in ast.walk(tree) if isinstance(n,ast.Expr)
+                    and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Attribute)
+                    and n.value.func.attr=='start' and isinstance(n.value.func.value,ast.Call)
+                    and any(k.arg=='target' and isinstance(k.value,ast.Attribute) and k.value.attr=='_ciclo_vast' for k in n.value.func.value.keywords)]
+        if len(candidates)!=1:raise ValueError('Expected exactly original worker start')
+        target=candidates[0]
+        class Guard(ast.NodeTransformer):
+            def visit_Expr(self,node):
+                if node is not target:return node
+                recovery=ast.parse('self._em_vast = False\nreturn False').body
+                return ast.Try(body=[node],handlers=[ast.ExceptHandler(type=ast.Name(id='Exception',ctx=ast.Load()),name=None,body=recovery)],orelse=[],finalbody=[])
+        return render(Guard().visit(tree))
     def cycle(t):
-        return exact(t,"            finally:\n                if disparou:\n                    self._volta_vast_chave = _normalizar_caminho_chave(caminho_inicial)\n                    self._ate_ignorar_volta_vast = time.monotonic() + 18.0\n                self._em_vast = False", "            except Exception:\n                ads_regra.cancelar_anuncio()\n                raise\n            finally:\n                try:\n                    if disparou:\n                        self._volta_vast_chave = _normalizar_caminho_chave(caminho_inicial)\n                        self._ate_ignorar_volta_vast = time.monotonic() + 18.0\n                finally:\n                    self._em_vast = False")
-    return edit(s,'_ciclo_vast',cycle)
+        tree=ast.parse(t);guards=[n for n in ast.walk(tree) if isinstance(n,ast.Try) and n.finalbody and any(isinstance(x,ast.Assign) and any(isinstance(a,ast.Attribute) and a.attr=='_em_vast' for a in x.targets) for x in n.finalbody)]
+        if len(guards)!=1 or guards[0].handlers:raise ValueError('Unexpected original cycle guard')
+        guard=guards[0];cleanup=guard.finalbody
+        if not isinstance(cleanup[-1],ast.Assign):raise ValueError('Unknown original final flag')
+        guard.handlers=[ast.ExceptHandler(type=ast.Name(id='Exception',ctx=ast.Load()),name=None,body=ast.parse('ads_regra.cancelar_anuncio()\nraise').body)]
+        guard.finalbody=[ast.Try(body=cleanup[:-1],handlers=[],orelse=[],finalbody=[cleanup[-1]])]
+        return render(tree)
+    return edit(edit(s,'_disparar',dispatch),'_ciclo_vast',cycle)
 def vod_gate(s):
     def gate(t):
         a=t.index('    receipt = exibir(');tail=t[a:]
