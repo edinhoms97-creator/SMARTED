@@ -229,7 +229,11 @@ def run_diagnostic(adb, evidence, apk):
         # Compact annotations do NOT publish catalog credentials or full URLs.
         safe = {k: report[k] for k in ('apk_sha256', 'apk_modified', 'engine_modified',
                                       'runtime_injection', 'fixture_vast_used', 'blocker')}
-        safe['case_statuses'] = [{k: row[k] for k in ('phase', 'number', 'kind', 'status', 'reason')}
-                                 for row in report['cases']]
+        safe['case_counts'] = {status: sum(row['status'] == status for row in report['cases'])
+                               for status in {row['status'] for row in report['cases']}}
         print('::notice title=Protected trigger diagnostic status::' + json.dumps(safe))
+        for offset in range(0, len(report['cases']), 8):
+            cases = [{k: row[k] for k in ('phase', 'number', 'kind', 'status', 'reason')}
+                     for row in report['cases'][offset:offset + 8]]
+            print('::notice title=Protected trigger case status::' + json.dumps({'part': offset // 8, 'cases': cases}))
     return report

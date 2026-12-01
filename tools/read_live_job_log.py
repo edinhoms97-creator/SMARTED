@@ -45,6 +45,18 @@ if job['status']=='completed' and job['name']=='protected_trigger_investigation 
     for file in folder.rglob('rpc.json'):
         text=re.sub(r'(?:https?|plugin)://[^\"]*','<url-redacted>',file.read_text())
         bundle[str(file.relative_to(folder))]=json.loads(text)
+    # Verify whether the frozen candidate actually exposes the callback log
+    # markers required by the diagnostic driver; absence is a TOOL limit.
+    apkdir=Path('.cache/trigger-input-read');apkdir.mkdir(parents=True,exist_ok=True)
+    subprocess.run(['gh','release','download','smarted-external-vigia-46691361022-1','--pattern','SMARTEDTV-universal.apk','--dir',str(apkdir)],check=True)
+    import hashlib,zipfile,ast
+    apk=apkdir/'SMARTEDTV-universal.apk'
+    assert hashlib.sha256(apk.read_bytes()).hexdigest()=='1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414'
+    with zipfile.ZipFile(apk) as archive:
+        source=archive.read('assets/addons/script.smartedtv.welcome/default.py').decode()
+        tree=ast.parse(source)
+        callbacks={n.name:ast.get_source_segment(source,n) for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name in ('onClick','onAction')}
+        bundle['exact-welcome-callback-contract.json']={'source_sha256':hashlib.sha256(source.encode()).hexdigest(),'has_control_id_marker_literal':'control_id=' in source,'has_free_button_marker_literal':'Botao 312' in source,'callbacks':callbacks}
     payload=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
     for i in range(0,len(payload),3500):print('::notice title=Read-only trigger evidence bundle::'+json.dumps({'part':i//3500,'total':(len(payload)+3499)//3500,'data':payload[i:i+3500]}))
     subprocess.run(['python3','tools/read_android_monitor_logs.py',str(folder)],check=True)

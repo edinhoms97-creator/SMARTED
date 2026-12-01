@@ -63,6 +63,15 @@ class DiagnosticTests(unittest.TestCase):
         result = self.attempt(lambda *a, **k: {'transport_error': 'ConnectionRefusedError'})
         self.assertEqual(result['blocker'], 'existing-kodi-rpc-unavailable-no-settings-override')
 
+    def test_hidden_welcome_does_not_cause_blind_click(self):
+        def rpc(method, *args, **kwargs):
+            if method == 'JSONRPC.Ping':
+                return {'result': 'pong'}
+            return {'result': {}}
+        result = self.attempt(rpc)
+        self.assertEqual(result['blocker'], 'original-free-choice-not-visible-no-speculative-tap')
+        self.assertNotIn('free_choice_exact_geometry_tap', result)
+
     def test_empty_catalog_is_blocker_not_provider_no_fill(self):
         def rpc(method, *args, **kwargs):
             if method == 'JSONRPC.Ping':
