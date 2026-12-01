@@ -111,6 +111,35 @@ class Tests(unittest.TestCase):
         h.fetch_result('parse-error');self.assertEqual(h.classify({'motivo':'vast-sem-criativo'}),'failed')
         h.fetch_result('network-error');self.assertEqual(h.classify({'motivo':'tag-sem-resposta'}),'failed')
         h.fetch_result('timeout');self.assertEqual(h.classify({'motivo':'tag-sem-resposta'}),'timeout')
+    def test_async_eligibility_commits_after_native_start_not_worker_launch(self):
+        from test_vast_three_changes import Openings,PATCHES,SOURCES
+        from patch_vast_lifecycle import edit,exact
+        h=load_helper();opening=Openings();env=opening.env
+        source=PATCHES['smart_ads.py'](SOURCES['smart_ads.py'])
+        source=edit(source,'mostrar_preroll',lambda text:exact(text,'        if disparou and (not forcar):', '        if disparou and (not forcar) and not (usar_vast() and disparar is not None):'))
+        definitions(source,env,{'mostrar_preroll'})
+        env.update(usar_vast=lambda:True,android=lambda:True,_normalizar_caminho_chave=lambda p:p)
+        env['ads_regra'].concluir_anuncio=lambda:None
+        registrations=[];original=env['ads_regra'].registrar_anuncio
+        def register(*args):registrations.append(args);return original(*args)
+        env['ads_regra'].registrar_anuncio=register
+        m=types.SimpleNamespace(_em_vast=False,_vast_lock=threading.Lock())
+        for i in range(10):
+            native=threading.Event();fill=i%2==0
+            def ad(*args):
+                if not native.wait(2):raise AssertionError('controlled test timed out')
+                if fill:h.started()
+                h._LOCAL.attempt['receipt']={'exibido':fill,'motivo':'concluido' if fill else 'vast-sem-criativo'}
+                return fill
+            env['abrir_anuncio']=ad
+            before=len(registrations)
+            self.assertTrue(env['mostrar_preroll'](caminho='new:'+str(i),sessao=i,disparar=lambda *a:h.launch(m,env,*a,'new:'+str(i))))
+            worker=m._vast_worker
+            self.assertEqual(len(registrations),before)
+            native.set();worker.join(3);self.assertFalse(worker.is_alive())
+            self.assertEqual(len(registrations),before+int(fill));self.assertFalse(m._em_vast)
+        self.assertEqual(len(registrations),5)
+
     def test_patch_scope_and_last_delivered_transform_contract(self):
         if os.environ.get('VAST_LIFECYCLE_TEST_APK'):
             with zipfile.ZipFile(os.environ['VAST_LIFECYCLE_TEST_APK']) as z:
