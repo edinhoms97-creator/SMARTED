@@ -23,4 +23,4 @@ jobs:
       - name: Sources 3
         run: cat .cache/selection-flow/notices/2*.txt
       - name: Sources 4
-        run: cat .cache/selection-flow/notices/3*.txt
+        run: find .cache/selection-flow/notices -name '3*.txt' -exec cat {} +
