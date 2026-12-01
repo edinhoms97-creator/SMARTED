@@ -28,7 +28,7 @@ if job['status']=='completed':
     folder=Path('.cache/lifecycle-read');folder.mkdir(parents=True,exist_ok=True)
     subprocess.run(['gh','run','download',run,'--name','restored-vast-stability-candidate' if job['name']=='vast_restore_stability_release' else 'vast-lifecycle-candidate','--dir',str(folder)],check=True)
     bundle={}
-    for name in ('native-results.json','preservation.json','signature.txt','base-signature.txt'):
+    for name in ('native-results.json','preservation.json','signature.txt','base-signature.txt','history-comparison.json','INSTALLATION.md','controlled-tests.txt','native-lab-events.jsonl','native-lab-http.jsonl','smart_ads.py.diff','ads_vast.py.diff','vast_live.py.diff'):
         file=next(folder.rglob(name),None)
         if file:bundle[name]=json.loads(file.read_text()) if name.endswith('.json') else file.read_text()
     badging=next(folder.rglob('badging.txt'),None)
