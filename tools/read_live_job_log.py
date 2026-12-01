@@ -28,6 +28,27 @@ if job['status']=='completed' and job['name']=='protected_trigger_investigation 
     folder=Path('.cache/trigger-read');folder.mkdir(parents=True,exist_ok=True)
     subprocess.run(['gh','run','download',run,'--name','protected-trigger-investigation','--dir',str(folder)],check=True)
     bundle={}
+    native=next(folder.rglob('native-admob-bridge-redacted.txt'),None)
+    if native:
+        # Keep ad bridge classes in full. Kodi Main/XBMC and license classes
+        # can be huge: transfer only their ad-call references, without claiming
+        # this projection proves global reachability or runtime suspension.
+        text=native.read_text();sections=re.split(r'(?=  Class descriptor)',text)
+        kept=[];omitted=[]
+        for section in sections:
+            descriptor=section.splitlines()[0] if section else ''
+            if re.search(r'Lsmartedtv/full/(?:SmartAds|AdTela|AppOpenActivity|PreRollActivity|Splash)',descriptor):
+                kept.append(section)
+            else:
+                refs=[line for line in section.splitlines() if re.search(r'SmartAds|AppOpenActivity|PreRollActivity|AdTela|MobileAds|AdRequest|loadAd',line)]
+                if refs:kept.append(descriptor+'\n'+'\n'.join(refs))
+                omitted.append(descriptor[:200])
+        native_report=next(folder.rglob('native-admob-read.json'))
+        bundle['native-admob-read.json']=json.loads(native_report.read_text())
+        bundle['native-admob-projection.txt']='\n'.join(kept)
+        bundle['native-projection-limits.json']={'omitted_section_headers':omitted,'not_global_reachability_proof':True}
+    faults=next(folder.rglob('controlled-session-failures.json'),None)
+    if faults:bundle['controlled-session-failures.json']=json.loads(faults.read_text())
     # Full, unredacted native logs stay in the access-controlled artifact.
     # Read-only transfer omits media URLs/tokens, never logs account details.
     for name in ('input-inventory.json','report.json','catalog.json','result.json'):
