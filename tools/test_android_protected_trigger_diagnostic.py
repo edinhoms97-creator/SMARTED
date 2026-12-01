@@ -31,6 +31,24 @@ class DiagnosticTests(unittest.TestCase):
     def test_normalization_of_real_labels(self):
         self.assertEqual(diagnostic.normalize('[B]TV AO VÍVO[/B]'), 'tv ao vivo')
 
+    def test_home_is_observed_after_delayed_system_window_without_activation(self):
+        with patch.object(diagnostic, 'request', side_effect=[
+                {'result': {'currentwindow': {'id': 13000, 'label': 'Sistema'}}},
+                {'result': {'currentwindow': {'id': 10000, 'label': 'Home'}}}]) as rpc, \
+             patch.object(diagnostic.time, 'sleep'):
+            ready, observations = diagnostic.wait_original_home(attempts=3)
+        self.assertTrue(ready)
+        self.assertEqual(len(observations), 2)
+        self.assertTrue(all(c.args[0] == 'GUI.GetProperties' for c in rpc.call_args_list))
+
+    def test_unready_gui_never_becomes_home_from_ack_or_label(self):
+        with patch.object(diagnostic, 'request', return_value={
+                'result': {'currentwindow': {'id': 13000, 'label': 'Home'}}}), \
+             patch.object(diagnostic.time, 'sleep'):
+            ready, observations = diagnostic.wait_original_home(attempts=2)
+        self.assertFalse(ready)
+        self.assertEqual(len(observations), 2)
+
     def attempt(self, rpc):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

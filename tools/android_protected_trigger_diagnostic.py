@@ -59,6 +59,19 @@ def normalize(s):
                    if unicodedata.category(c) != 'Mn')
 
 
+def wait_original_home(attempts=30):
+    """Observe existing GUI readiness; never activate Home or write settings."""
+    observations = []
+    for _ in range(attempts):
+        gui = request('GUI.GetProperties', {'properties': ['currentwindow', 'currentcontrol']}, timeout=5)
+        observations.append(gui)
+        window = gui.get('result', {}).get('currentwindow', {})
+        if window.get('id') == 10000:
+            return True, observations
+        time.sleep(2)
+    return False, observations
+
+
 def run_diagnostic(adb, evidence, apk):
     out = Path(evidence) / 'protected-trigger'
     out.mkdir(parents=True, exist_ok=True)
@@ -173,13 +186,14 @@ def run_diagnostic(adb, evidence, apk):
             # Different laboratory entry path: ONE original Kodi Back action.
             # Never write VIP, ads settings or invoke the handler directly.
             report['original_back_action'] = request('Input.Back', timeout=5)
-            time.sleep(8)
-            gui = request('GUI.GetProperties', {'properties': ['currentwindow', 'currentcontrol']}, timeout=5)
-            report['after_original_back_gui'] = gui
-            label = normalize(gui.get('result', {}).get('currentwindow', {}).get('label', ''))
-            if label not in ('home', 'inicio', 'tela inicial'):
-                raise RuntimeError('original-back-did-not-establish-home-no-entry-override')
-            report['entry_method'] = 'original-Back-closed-welcome; not a confirmed free-button click'
+            ready, observations = wait_original_home()
+            report['after_original_back_gui'] = observations[-1]
+            report['home_readiness_observations'] = observations
+            report['home_after_back_confirmed'] = ready
+            if not ready:
+                raise RuntimeError('original-back-home-not-ready-after-observation-budget')
+            report['entry_method'] = 'original Back then observed Home id 10000; NOT a confirmed free-button click'
+            report['selection_eligibility'] = UNKNOWN
         else:
             time.sleep(3)
             report['continue_exact_geometry_tap'] = tap_original(906)
@@ -234,8 +248,17 @@ def run_diagnostic(adb, evidence, apk):
                 row['reason'] = 'profile-not-cleared; verify logs'
                 time.sleep(100)
                 cmd('forward', 'tcp:19090', 'tcp:9090')
+                ready, observations = wait_original_home(attempts=5)
+                if not ready:
+                    row['original_back_after_restart'] = request('Input.Back', timeout=5)
+                    ready, more = wait_original_home()
+                    observations.extend(more)
+                row['home_readiness_observations'] = observations
+                row['home_confirmed'] = ready
                 capture('p%d-restarted' % row['phase'])
                 save()
+                if not ready:
+                    raise RuntimeError('original-home-not-ready-after-actual-restart')
                 continue
             if operation.startswith('observe-'):
                 row['native_observation'] = capture('p%d-%02d-observe' % (row['phase'], row['number']))
