@@ -1,0 +1,52 @@
+{
+  "source_sha256": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c",
+  "apk_source_verified": true,
+  "application_edits_before_reproduction": false,
+  "results": [
+    {
+      "scenario": "channel",
+      "old_watcher_result": "reaberto",
+      "stale_reopen_observed": true,
+      "effects": [
+        "surface-setting",
+        "persist",
+        [
+          "play",
+          "original-channel-A"
+        ]
+      ],
+      "controlled": true,
+      "physical_cause_proven": false
+    },
+    {
+      "scenario": "vod",
+      "old_watcher_result": "reaberto",
+      "stale_reopen_observed": true,
+      "effects": [
+        "surface-setting",
+        "persist",
+        [
+          "play",
+          "original-channel-A"
+        ]
+      ],
+      "controlled": true,
+      "physical_cause_proven": false
+    },
+    {
+      "scenario": "ad",
+      "old_watcher_result": "reaberto",
+      "stale_reopen_observed": true,
+      "effects": [
+        "surface-setting",
+        "persist",
+        [
+          "play",
+          "original-channel-A"
+        ]
+      ],
+      "controlled": true,
+      "physical_cause_proven": false
+    }
+  ]
+}

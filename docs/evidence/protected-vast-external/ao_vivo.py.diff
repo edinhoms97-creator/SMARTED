@@ -1,0 +1,210 @@
+--- cd79319/ao_vivo.py
++++ external-only/ao_vivo.py
+@@ -204,9 +204,74 @@
+     return mudou
+ 
+ 
+-def _tocar_de_novo(caminho):
++# Ownership belongs only to the external image watcher, never to VAST.
++import threading as _vigia_threading
++_VIGIA_LOCK = _vigia_threading.RLock()
++_VIGIA_ATUAL = None
++
++class _SessaoVigia:
++    def __init__(self, player, caminho):
++        self.player = player
++        self.caminho = caminho
++        self.selo = _vigia_selo(player)
++        self.cancelado = _vigia_threading.Event()
++        self.abertura_pedida = False
++
++def _vigia_selo(player):
++    # Read-only original monitor indicators. No ad flags/globals are written.
++    return (getattr(player, 'sessao', None),
++            getattr(player, '_ate_ignorar_volta_vast', None),
++            getattr(player, '_volta_vast_chave', None))
++
++def _vigia_encerrar(vigia):
++    global _VIGIA_ATUAL
++    with _VIGIA_LOCK:
++        vigia.cancelado.set()
++        if _VIGIA_ATUAL is vigia:
++            _VIGIA_ATUAL = None
++
++def _vigia_novo(player, caminho):
++    global _VIGIA_ATUAL
++    if not caminho:
++        try:
++            caminho = player.getPlayingFile() or ''
++        except Exception:
++            caminho = ''
++    with _VIGIA_LOCK:
++        if _VIGIA_ATUAL is not None:
++            _VIGIA_ATUAL.cancelado.set()
++        vigia = _SessaoVigia(player, caminho)
++        _VIGIA_ATUAL = vigia
++        return vigia
++
++def _vigia_valido_sem_lock(vigia):
++    if vigia is None or vigia is not _VIGIA_ATUAL or vigia.cancelado.is_set():
++        return False
++    try:
++        player = vigia.player
++        valido = (not getattr(player, '_em_vast', False)
++                  and _vigia_selo(player) == vigia.selo
++                  and player.isPlayingVideo()
++                  and player.getPlayingFile() == vigia.caminho)
++    except Exception:
++        valido = False
++    if not valido:
++        vigia.cancelado.set()  # permanent, even if the same URL plays again
++    return bool(valido)
++
++def _vigia_valido(vigia):
++    with _VIGIA_LOCK:
++        return _vigia_valido_sem_lock(vigia)
++
++def _vigia_acao(vigia, acao):
++    with _VIGIA_LOCK:
++        if not _vigia_valido_sem_lock(vigia):
++            return False
++        return acao()
++
++def _tocar_de_novo(caminho, _vigia=None):
+     """Reabre o canal pelo proprio player (entra no ponto atual da transmissao)."""
+-    if not caminho:
++    if not caminho or (_vigia is not None and not _vigia_valido(_vigia)):
+         return False
+     alvo = caminho
+     # Se o proxy temporario do addon ja fechou, usa a URL real embutida em ?url=
+@@ -236,13 +301,20 @@
+     except Exception:
+         pass
+     try:
+-        xbmc.executebuiltin('PlayMedia("%s")' % alvo.replace('"', '%22'))
++        if _vigia is None:
++            xbmc.executebuiltin('PlayMedia("%s")' % alvo.replace('"', '%22'))
++            return True
++        with _VIGIA_LOCK:
++            if not _vigia_valido_sem_lock(_vigia) or _vigia.abertura_pedida:
++                return False
++            _vigia.abertura_pedida = True
++            xbmc.executebuiltin('PlayMedia("%s")' % alvo.replace('"', '%22'))
+         return True
+     except Exception:
+         return False
+ 
+ 
+-def vigiar(player, caminho='', log=None, espera=ESPERA_PADRAO):
++def vigiar(player, caminho='', log=None, espera=ESPERA_PADRAO, _vigia=None):
+     """Confere a imagem de um canal; se nao houver, escolhe o perfil que funciona.
+ 
+     Devolve ``'ok'`` (imagem apareceu), ``'reaberto'`` (fallback aplicado e
+@@ -250,58 +322,71 @@
+     ``'sem-imagem'`` (sem Surface e ainda sem imagem: nada mais a fazer aqui,
+     fica registrado no log para o proximo diagnostico).
+     """
+-    caminho = caminho or ''
+-    if not caminho:
+-        try:
+-            caminho = player.getPlayingFile()
+-        except Exception:
+-            caminho = ''
+-    if not eh_ao_vivo(caminho):
+-        return 'ignorado'
+-    limite = time.time() + max(2.0, espera)
+-    viu_audio = False
+-    while time.time() < limite:
+-        try:
+-            if not player.isPlayingVideo():
++    vigia = _vigia if _vigia is not None else _vigia_novo(player, caminho)
++    try:
++        if not _vigia_valido(vigia):
++            return 'ignorado'
++        caminho = caminho or ''
++        if not caminho:
++            try:
++                caminho = player.getPlayingFile()
++            except Exception:
++                caminho = ''
++        if not eh_ao_vivo(caminho):
++            return 'ignorado'
++        limite = time.time() + max(2.0, espera)
++        viu_audio = False
++        while time.time() < limite:
++            if not _vigia_valido(vigia):
+                 return 'ignorado'
+-        except Exception:
++            if tem_imagem():
++                if log:
++                    log('[AoVivo] imagem ok em %s' % caminho[-60:])
++                return 'ok'
++            viu_audio = viu_audio or tem_audio()
++            if vigia.cancelado.wait(PASSO):
++                return 'ignorado'
++        if not _vigia_valido(vigia):
+             return 'ignorado'
+-        if tem_imagem():
++        if log:
++            log('[AoVivo] canal sem imagem depois de %.0fs (audio=%s): %s'
++                % (espera, 'sim' if viu_audio else 'nao', caminho[-70:]),
++                xbmc.LOGWARNING)
++        if fallback_ligado():
+             if log:
+-                log('[AoVivo] imagem ok em %s' % caminho[-60:])
+-            return 'ok'
+-        viu_audio = viu_audio or tem_audio()
+-        time.sleep(PASSO)
+-    if log:
+-        log('[AoVivo] canal sem imagem depois de %.0fs (audio=%s): %s'
+-            % (espera, 'sim' if viu_audio else 'nao', caminho[-70:]),
+-            xbmc.LOGWARNING)
+-    if fallback_ligado():
+-        if log:
+-            log('[AoVivo] perfil sem Surface ja estava ativo: nada a reabrir',
+-                xbmc.LOGWARNING)
++                log('[AoVivo] perfil sem Surface ja estava ativo: nada a reabrir',
++                    xbmc.LOGWARNING)
++            return 'sem-imagem'
++        _vigia_acao(vigia, lambda: aplicar_fallback(log))
++        _vigia_acao(vigia, lambda: marcar_fallback(log))
++        if _tocar_de_novo(caminho, _vigia=vigia):
++            if log:
++                log('[AoVivo] canal reaberto com o perfil sem Surface')
++            return 'reaberto'
+         return 'sem-imagem'
+-    aplicar_fallback(log)
+-    marcar_fallback(log)
+-    if _tocar_de_novo(caminho):
+-        if log:
+-            log('[AoVivo] canal reaberto com o perfil sem Surface')
+-        return 'reaberto'
+-    return 'sem-imagem'
++    finally:
++        _vigia_encerrar(vigia)
+ 
+ 
+ def iniciar(player, caminho='', log=None, espera=ESPERA_PADRAO):
+     """Roda ``vigiar`` numa thread, para nao travar o player nem o anuncio."""
+     import threading
++    vigia = _vigia_novo(player, caminho)
+     def trabalho():
+         try:
+-            vigiar(player, caminho, log, espera)
++            vigiar(player, caminho, log, espera, _vigia=vigia)
+         except Exception as erro:  # nunca derrubar o servico
+             if log:
+                 log('[AoVivo] vigia falhou (%s)' % type(erro).__name__,
+                     xbmc.LOGWARNING)
++        finally:
++            _vigia_encerrar(vigia)
+ 
+     thread = threading.Thread(target=trabalho, name='ao-vivo-imagem',
+                               daemon=True)
+-    thread.start()
++    try:
++        thread.start()
++    except Exception:
++        _vigia_encerrar(vigia)
++        raise
+     return thread

@@ -1,0 +1,9 @@
+{
+  "original_monitor_ready_log_present": true,
+  "startup_lines": [
+    "2026-12-01 16:32:47.003 T:6123    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--",
+    "2026-12-01 16:32:55.509 T:6122     info <general>: [service.smarted.bootstrap] startup: preparando o Brazuca Play",
+    "2026-12-01 16:32:59.163 T:6122     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)"
+  ],
+  "limits": "Read-only boot observations, not proof of content/ad playback or later restart stability."
+}

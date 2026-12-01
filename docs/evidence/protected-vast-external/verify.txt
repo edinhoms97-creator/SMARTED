@@ -1,0 +1,277 @@
+
+> verify
+> bash tools/verify.sh
+
+
+> test
+> node tools/test-vast.js && node tools/test-vast-player.js && python3 tools/test_vast_py.py && python3 tools/test_vast_kodi.py
+
+ok   offset HH:MM:SS
+ok   offset percent
+ok   offset garbage -> null
+ok   clock MM:SS
+ok   clock HH:MM:SS.mmm
+ok   with-ad: not nofill
+ok   with-ad: 1 ad
+ok   with-ad: duration 30s
+ok   with-ad: skipoffset 5s
+ok   with-ad: 2 media files
+ok   with-ad: best media = 1280w mp4
+ok   with-ad: clickThrough
+ok   with-ad: impression
+ok   with-ad: tracking start
+ok   with-ad: tracking firstQuartile
+ok   with-ad: tracking midpoint
+ok   with-ad: tracking thirdQuartile
+ok   with-ad: tracking complete
+ok   with-ad: tracking error
+ok   nofill minimal: nofill=true
+ok   nofill minimal: reason no-ad
+ok   empty: nofill=true
+ok   vast-error: nofill=true
+ok   vast-error: code 303
+[xmldom error]	unexpected end of input 
+@#[line:1,col:11]
+[xmldom fatalError]	unclosed xml tag(s): VAST, Ad, oops 
+@#[line:1,col:11]
+ok   malformed: nofill, no throw
+ok   whitespace: nofill
+ok   choose: null on empty
+ok   choose: prefers mp4
+
+28 passed, 0 failed
+ok   inline Error URL is tracking, not no-fill
+ok   no-fill pauses and resumes exact original position without overlay
+ok   network rejection cleans up and resumes
+ok   timeout works without AbortController
+ok   timeout includes response body
+ok   skip blocked before offset; after skip exact seek is confirmed
+ok   completion emits each required playback beacon once
+ok   real end does not fabricate unobserved quartiles
+ok   mid-ad stall resumes content and fires error, not complete
+ok   unconfirmed seek is not reported as exact; originally paused VOD stays paused
+ok   AdMob feature flag prevents native calls
+
+11 lifecycle tests passed
+ok   clock MM:SS
+ok   offset percent
+ok   offset garbage
+ok   with-ad: not nofill
+ok   with-ad: 1 ad
+ok   with-ad: duration 30
+ok   with-ad: skip 5s
+ok   with-ad: best media 1280
+ok   with-ad: tracking start
+ok   with-ad: tracking firstQuartile
+ok   with-ad: tracking midpoint
+ok   with-ad: tracking thirdQuartile
+ok   with-ad: tracking complete
+ok   with-ad: tracking error
+ok   with-ad: impression
+ok   nofill minimal
+ok   empty
+ok   vast-error code 303
+ok   malformed no-throw
+ok   preroll nofill -> outcome nofill
+ok   preroll network error -> outcome error
+ok   preroll ad -> outcome ad
+ok   selection does not fire playback beacons
+
+23 passed, 0 failed
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.514s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.355s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.036s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.032s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.622s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 1.007s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.948s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK
+s.........
+----------------------------------------------------------------------
+Ran 10 tests in 0.675s
+
+OK (skipped=1)
+test_ads_only_patch_preserves_every_other_entry (test_apk_pipeline.Tests.test_ads_only_patch_preserves_every_other_entry) ... ok
+test_apk_link_patch_preserves_license_and_payment_ast (test_apk_pipeline.Tests.test_apk_link_patch_preserves_license_and_payment_ast) ... ok
+test_base_override_forbidden (test_apk_pipeline.Tests.test_base_override_forbidden) ... ok
+test_both_real_abis (test_apk_pipeline.Tests.test_both_real_abis) ... ok
+test_dropbox_block_hash (test_apk_pipeline.Tests.test_dropbox_block_hash) ... ok
+test_every_unrelated_change_is_rejected (test_apk_pipeline.Tests.test_every_unrelated_change_is_rejected) ... ok
+test_exact_base_hash (test_apk_pipeline.Tests.test_exact_base_hash) ... ok
+test_extra_startup_callback_patches_are_rejected_for_restored_base (test_apk_pipeline.Tests.test_extra_startup_callback_patches_are_rejected_for_restored_base) ... ok
+test_fake_abi_rejected (test_apk_pipeline.Tests.test_fake_abi_rejected) ... ok
+test_function_patch_leaves_non_ad_code_unchanged (test_apk_pipeline.Tests.test_function_patch_leaves_non_ad_code_unchanged) ... ok
+test_method_patch_preserves_other_monitor_methods (test_apk_pipeline.Tests.test_method_patch_preserves_other_monitor_methods) ... ok
+test_new_startup_cannot_masquerade_as_ad_config (test_apk_pipeline.Tests.test_new_startup_cannot_masquerade_as_ad_config) ... ok
+test_no_new_welcome_or_service (test_apk_pipeline.Tests.test_no_new_welcome_or_service) ... ok
+test_only_original_welcome_link_source_is_allowed_not_layout_or_new_services (test_apk_pipeline.Tests.test_only_original_welcome_link_source_is_allowed_not_layout_or_new_services) ... ok
+test_original_ad_hash_must_match (test_apk_pipeline.Tests.test_original_ad_hash_must_match) ... ok
+test_original_ad_player_function_is_preserved_verbatim (test_apk_pipeline.Tests.test_original_ad_player_function_is_preserved_verbatim) ... ok
+test_patch_fails_on_unexpected_function_contract (test_apk_pipeline.Tests.test_patch_fails_on_unexpected_function_contract) ... ok
+test_requires_reviewed_nonempty_plan (test_apk_pipeline.Tests.test_requires_reviewed_nonempty_plan) ... ok
+test_reviewed_vast_gate_and_monitor_install_preserve_original_aliases (test_apk_pipeline.Tests.test_reviewed_vast_gate_and_monitor_install_preserve_original_aliases) ... ok
+test_single_abi_rejected (test_apk_pipeline.Tests.test_single_abi_rejected) ... ok
+test_skin_changes_rejected_even_if_allowlisted (test_apk_pipeline.Tests.test_skin_changes_rejected_even_if_allowlisted) ... ok
+test_snapshot_wrapper_keeps_original_function_as_auditable_alias (test_apk_pipeline.Tests.test_snapshot_wrapper_keeps_original_function_as_auditable_alias) ... ok
+test_startup_manifest_and_resources_rejected (test_apk_pipeline.Tests.test_startup_manifest_and_resources_rejected) ... ok
+test_unreviewed_class_or_method_rejected (test_apk_pipeline.Tests.test_unreviewed_class_or_method_rejected) ... ok
+test_unsafe_repackaging_removed (test_apk_pipeline.Tests.test_unsafe_repackaging_removed) ... ok
+test_workflow_manual_and_no_automatic_publication (test_apk_pipeline.Tests.test_workflow_manual_and_no_automatic_publication) ... ok
+test_zip_traversal_rejected (test_apk_pipeline.Tests.test_zip_traversal_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.039s
+
+OK
+sss...ss...
+----------------------------------------------------------------------
+Ran 11 tests in 0.106s
+
+OK (skipped=5)
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.039s
+
+OK
+test_actual_completion_processed_once_and_tracking_kept (__main__.Tests.test_actual_completion_processed_once_and_tracking_kept) ... skipped 'native function doubles run against generated APK modules in runner'
+test_actual_full_module_retries_readiness_with_unmodified_native_path_getter (__main__.Tests.test_actual_full_module_retries_readiness_with_unmodified_native_path_getter) ... skipped 'full native module import runs against generated APK modules in runner'
+test_actual_modules_keep_tracking_and_nonlifecycle_ast (__main__.Tests.test_actual_modules_keep_tracking_and_nonlifecycle_ast) ... skipped 'full APK source audit executes in build runner'
+test_actual_pixel_http_receipt_is_distinct_from_impression_queue (__main__.Tests.test_actual_pixel_http_receipt_is_distinct_from_impression_queue) ... skipped 'native function doubles run against generated APK modules in runner'
+test_actual_seek_confirmation_allows_native_clock_to_keep_advancing (__main__.Tests.test_actual_seek_confirmation_allows_native_clock_to_keep_advancing) ... skipped 'native function doubles run against generated APK modules in runner'
+test_actual_zero_position_resume_has_no_seek_or_poll_delay (__main__.Tests.test_actual_zero_position_resume_has_no_seek_or_poll_delay) ... skipped 'native function doubles run against generated APK modules in runner'
+test_ad_stop_end_and_duplicate_complete_do_not_close_content (__main__.Tests.test_ad_stop_end_and_duplicate_complete_do_not_close_content) ... ok
+test_blocked_reason_distinguishes_vip_duplicate_pending_and_running (__main__.Tests.test_blocked_reason_distinguishes_vip_duplicate_pending_and_running) ... ok
+test_callback_lock_not_held_for_media_duration (__main__.Tests.test_callback_lock_not_held_for_media_duration) ... ok
+test_concurrent_av_callbacks_claim_once (__main__.Tests.test_concurrent_av_callbacks_claim_once) ... ok
+test_diagnostics_have_no_urls_and_propagate_opening (__main__.Tests.test_diagnostics_have_no_urls_and_propagate_opening) ... ok
+test_duplicate_callbacks_pause_seek_reconnect_and_ad_return (__main__.Tests.test_duplicate_callbacks_pause_seek_reconnect_and_ad_return) ... ok
+test_ended_reopens_even_inside_legacy_suppression (__main__.Tests.test_ended_reopens_even_inside_legacy_suppression) ... ok
+test_first_video_edge_with_temporarily_missing_metadata_is_retried_locally (__main__.Tests.test_first_video_edge_with_temporarily_missing_metadata_is_retried_locally) ... ok
+test_focus_wait_only_external_provider (__main__.Tests.test_focus_wait_only_external_provider) ... ok
+test_home_boundary_not_osd_or_pause (__main__.Tests.test_home_boundary_not_osd_or_pause) ... ok
+test_http_error_timeout_and_network_logs_do_not_leak_urls (__main__.Tests.test_http_error_timeout_and_network_logs_do_not_leak_urls) ... ok
+test_late_channel_metadata_binds_identity_without_extra_attempt (__main__.Tests.test_late_channel_metadata_binds_identity_without_extra_attempt) ... ok
+test_live_automatic_home_on_eof_is_not_a_user_home_return (__main__.Tests.test_live_automatic_home_on_eof_is_not_a_user_home_return) ... ok
+test_live_channel_token_refresh_not_new_opening_but_stop_is (__main__.Tests.test_live_channel_token_refresh_not_new_opening_but_stop_is) ... ok
+test_movie_episode_channel_switches_have_independent_generations (__main__.Tests.test_movie_episode_channel_switches_have_independent_generations) ... ok
+test_new_content_selected_during_nofill_gets_its_own_attempt (__main__.Tests.test_new_content_selected_during_nofill_gets_its_own_attempt) ... ok
+test_nofill_and_network_failure_are_attempts_not_impressions (__main__.Tests.test_nofill_and_network_failure_are_attempts_not_impressions) ... ok
+test_passive_native_observer_three_openings_without_any_av_callback (__main__.Tests.test_passive_native_observer_three_openings_without_any_av_callback) ... ok
+test_passive_observer_buffering_reconnect_is_not_close (__main__.Tests.test_passive_observer_buffering_reconnect_is_not_close) ... ok
+test_passive_observer_live_eof_reconnect_does_not_repeat (__main__.Tests.test_passive_observer_live_eof_reconnect_does_not_repeat) ... ok
+test_passive_observer_stale_stop_does_not_claim_closing_video (__main__.Tests.test_passive_observer_stale_stop_does_not_claim_closing_video) ... ok
+test_returned_resolved_url_is_same_opening (__main__.Tests.test_returned_resolved_url_is_same_opening) ... ok
+test_stop_then_switch_without_no_media_poll_is_not_permanently_fenced (__main__.Tests.test_stop_then_switch_without_no_media_poll_is_not_permanently_fenced) ... ok
+test_three_openings_first_reopen_same_different (__main__.Tests.test_three_openings_first_reopen_same_different) ... ok
+test_transient_native_read_does_not_create_extra_network_attempts (__main__.Tests.test_transient_native_read_does_not_create_extra_network_attempts) ... ok
+test_validation_stage_vast_even_on_admob_compatible_phone (__main__.Tests.test_validation_stage_vast_even_on_admob_compatible_phone) ... ok
+test_vip_exemption (__main__.Tests.test_vip_exemption) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.144s
+
+OK (skipped=6)
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.131s
+
+OK
+....s..
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK (skipped=1)
+s.....
+----------------------------------------------------------------------
+Ran 6 tests in 0.100s
+
+OK (skipped=1)
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 0.312s
+
+OK
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.004s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.275s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.046s
+
+OK
+OK: JS nested Wrapper impressions, duplicate XML nodes, macros, actual-browser UA, no-fill and cycle
+........s.....
+----------------------------------------------------------------------
+Ran 14 tests in 0.051s
+
+OK (skipped=1)
+s.....
+----------------------------------------------------------------------
+Ran 6 tests in 0.027s
+
+OK (skipped=1)
+OK: web download/update/share handlers, three device flows and clipboard fallback
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.605s
+
+OK

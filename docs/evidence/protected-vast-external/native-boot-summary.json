@@ -1,0 +1,19 @@
+{
+  "status": "apk-launch-attempted-content-cycles-not-executed",
+  "android_executed": true,
+  "apk_sha256": "1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414",
+  "install": {
+    "code": 0,
+    "output": "Performing Streamed Install\nSuccess\n"
+  },
+  "launch": {
+    "code": 0,
+    "output": "Starting: Intent { cmp=smartedtv.full/.Splash }\nStatus: ok\nLaunchState: COLD\nActivity: smartedtv.full/.Splash\nTotalTime: 2772\nWaitTime: 2800\nComplete\n"
+  },
+  "boot_completed": null,
+  "logcat_errors": null,
+  "native_vod_ad_cycle_tested": false,
+  "native_live_ad_cycle_tested": false,
+  "physical_tested": false,
+  "provider_accounting_verified": false
+}

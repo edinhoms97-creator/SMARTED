@@ -1,0 +1,351 @@
+{
+  "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py": {
+    "sha256": "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42",
+    "imports": [
+      "import sys",
+      "import threading, traceback, re, os, base64, codecs, time, requests, random",
+      "import sqlite3, ast, hashlib, zlib, datetime",
+      "from datetime import datetime, timedelta",
+      "import xml.etree.ElementTree as ET",
+      "from requests.adapters import HTTPAdapter"
+    ],
+    "playback_call_sites": [
+      {
+        "line": 2675,
+        "call": "check_player"
+      },
+      {
+        "line": 2704,
+        "call": "playlink.startswith"
+      },
+      {
+        "line": 4537,
+        "call": "check_player"
+      },
+      {
+        "line": 4741,
+        "call": "xbmc.PlayList"
+      },
+      {
+        "line": 1924,
+        "call": "'https://www.blogger.com/_/BloggerVideoPlayerUi/data/batchexecute?rpcids=WcwnYd&source-path=%2Fvideo.g&f.sid={}'.format"
+      },
+      {
+        "line": 2113,
+        "call": "'https://{}/api/videos/{}/embed/playback'.format"
+      },
+      {
+        "line": 2279,
+        "call": "'https://www.dailymotion.com/player/metadata/video/{}'.format"
+      },
+      {
+        "line": 2700,
+        "call": "playlink.replace"
+      },
+      {
+        "line": 2708,
+        "call": "playlink.startswith"
+      },
+      {
+        "line": 2749,
+        "call": "xbmc.PlayList"
+      },
+      {
+        "line": 2750,
+        "call": "playlist.clear"
+      },
+      {
+        "line": 3005,
+        "call": "re.compile('<div id=\"source-player[^\"]*\"[^>]*>.*?(?:<iframe[^>]*src=\"|<a[^>]*href=\")([^\"]+).*?</div>', re.IGNORECASE | re.DOTALL | re.MULTILINE).findall"
+      },
+      {
+        "line": 3263,
+        "call": "html.replace('class=\"icon-play_arrow\"></b> ', 'class=\"icon-play_arrow\"></b>').replace"
+      },
+      {
+        "line": 3363,
+        "call": "'https://{hostname}/index.php?app=videobox&module=video&controller=view&do=playerData&id={video_id}'.format"
+      },
+      {
+        "line": 3407,
+        "call": "players_base.items"
+      },
+      {
+        "line": 3967,
+        "call": "getMovieData('https://%s/player/index.php?data=%s&do=getVideo' % (host, data), origin='https://%s' % host, referer='https://%s' % host, post=params, replace_headers={'X-Requested-With': 'XMLHttpRequest'}).replace"
+      },
+      {
+        "line": 4335,
+        "call": "base64.b64decode(player_file).decode"
+      },
+      {
+        "line": 4763,
+        "call": "xbmcplugin.setResolvedUrl"
+      },
+      {
+        "line": 2313,
+        "call": "data.get('play', {}).get"
+      },
+      {
+        "line": 2693,
+        "call": "playlink.split"
+      },
+      {
+        "line": 3007,
+        "call": "re.compile('source-player-\\\\d.+?\"pframe\">(.*?)</div>', re.IGNORECASE | re.DOTALL | re.MULTILINE).findall"
+      },
+      {
+        "line": 3020,
+        "call": "player.startswith"
+      },
+      {
+        "line": 3445,
+        "call": "players_dict.items"
+      },
+      {
+        "line": 3458,
+        "call": "players_dict[servidor_escolhido]['idiomas'].get"
+      },
+      {
+        "line": 3746,
+        "call": "link.replace(stream_pkg, home + 'PlaylistTemp.m3u8').replace"
+      },
+      {
+        "line": 3747,
+        "call": "link.replace(stream_pkg, home + '\\\\PlaylistTemp.m3u8').replace"
+      },
+      {
+        "line": 4777,
+        "call": "xbmcplugin.setResolvedUrl"
+      },
+      {
+        "line": 5786,
+        "call": "'Brazuca Play {} {} - Update {}'.format"
+      },
+      {
+        "line": 2307,
+        "call": "data.get('play', {}).get"
+      },
+      {
+        "line": 2768,
+        "call": "playlist.add"
+      },
+      {
+        "line": 2769,
+        "call": "xbmc.Player().play"
+      },
+      {
+        "line": 3012,
+        "call": "base64.b64decode(player).decode"
+      },
+      {
+        "line": 3013,
+        "call": "json.loads(player).get"
+      },
+      {
+        "line": 3053,
+        "call": "player.startswith"
+      },
+      {
+        "line": 4025,
+        "call": "re.compile('FirePlayer\\\\(\"(.*?)\"', re.MULTILINE | re.DOTALL | re.IGNORECASE).findall"
+      },
+      {
+        "line": 2712,
+        "call": "playlink.split"
+      },
+      {
+        "line": 2791,
+        "call": "playlist.add"
+      },
+      {
+        "line": 2792,
+        "call": "xbmc.Player().play"
+      },
+      {
+        "line": 2797,
+        "call": "playlist.add"
+      },
+      {
+        "line": 2798,
+        "call": "xbmc.Player().play"
+      },
+      {
+        "line": 2805,
+        "call": "playlink.startswith"
+      },
+      {
+        "line": 3011,
+        "call": "player.split"
+      },
+      {
+        "line": 3016,
+        "call": "player.split"
+      },
+      {
+        "line": 3026,
+        "call": "player.startswith"
+      },
+      {
+        "line": 3063,
+        "call": "player.startswith"
+      },
+      {
+        "line": 3418,
+        "call": "players_dict.values"
+      },
+      {
+        "line": 3419,
+        "call": "players_dict.values"
+      },
+      {
+        "line": 4346,
+        "call": "player_file.replace"
+      },
+      {
+        "line": 4797,
+        "call": "xbmcplugin.setResolvedUrl"
+      },
+      {
+        "line": 4803,
+        "call": "xbmcplugin.setResolvedUrl"
+      },
+      {
+        "line": 2723,
+        "call": "playlink.split('chresolver1=')[1].split"
+      },
+      {
+        "line": 2731,
+        "call": "playlink.split"
+      },
+      {
+        "line": 2769,
+        "call": "xbmc.Player"
+      },
+      {
+        "line": 3019,
+        "call": "player.split"
+      },
+      {
+        "line": 3029,
+        "call": "player.startswith"
+      },
+      {
+        "line": 3056,
+        "call": "player.replace"
+      },
+      {
+        "line": 3081,
+        "call": "player.startswith"
+      },
+      {
+        "line": 4364,
+        "call": "player_file.replace"
+      },
+      {
+        "line": 4812,
+        "call": "xbmcplugin.setResolvedUrl"
+      },
+      {
+        "line": 4818,
+        "call": "xbmcplugin.setResolvedUrl"
+      },
+      {
+        "line": 2792,
+        "call": "xbmc.Player"
+      },
+      {
+        "line": 2798,
+        "call": "xbmc.Player"
+      },
+      {
+        "line": 3032,
+        "call": "player.startswith"
+      },
+      {
+        "line": 3092,
+        "call": "player.startswith"
+      },
+      {
+        "line": 2723,
+        "call": "playlink.split"
+      },
+      {
+        "line": 6416,
+        "call": "playlist"
+      },
+      {
+        "line": 3155,
+        "call": "player.replace"
+      },
+      {
+        "line": 3158,
+        "call": "resolvers.brplayer"
+      },
+      {
+        "line": 3161,
+        "call": "player.startswith"
+      },
+      {
+        "line": 3157,
+        "call": "player.split"
+      },
+      {
+        "line": 3170,
+        "call": "player.startswith"
+      },
+      {
+        "line": 3163,
+        "call": "player.replace('https://play.vidyard.com/', 'https://play.vidyard.com/player/').replace"
+      },
+      {
+        "line": 3179,
+        "call": "player.startswith"
+      },
+      {
+        "line": 6449,
+        "call": "player_normal"
+      },
+      {
+        "line": 3163,
+        "call": "player.replace"
+      },
+      {
+        "line": 3192,
+        "call": "player.endswith"
+      },
+      {
+        "line": 3204,
+        "call": "getMovieData(player, link).replace"
+      },
+      {
+        "line": 3200,
+        "call": "player.replace"
+      },
+      {
+        "line": 3227,
+        "call": "custom_proxy(player, link, cache={'format': 'minutes', 'limit': 10}).replace"
+      },
+      {
+        "line": 3198,
+        "call": "player.replace"
+      },
+      {
+        "line": 3202,
+        "call": "player.replace"
+      }
+    ]
+  },
+  "assets/addons/plugin.video.smarted/default.py": {
+    "sha256": "26282732ce87adf4206806a30cfd1cd9decf313ae8b5a9ed350a7e7aaf2376d5",
+    "imports": [
+      "import sys",
+      "import os",
+      "from urllib.parse import parse_qs",
+      "import xbmcgui",
+      "import xbmcplugin",
+      "from routes import items"
+    ],
+    "playback_call_sites": []
+  }
+}

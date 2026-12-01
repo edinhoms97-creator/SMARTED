@@ -99,4 +99,4 @@ Esses achados não são “corrigidos por fora” alterando globals, substituind
 
 ## Estado da entrega
 
-27 testes externos e 14 contratos estáticos aprovados antes da geração. APK final, comparação pós-assinatura e tentativa separada de instalação/boot Android ainda pendentes neste registro. Não declarar VOD/Live físico/provedor aprovado a partir de testes controlados.
+27 testes externos, 14 contratos estáticos e `npm run verify` aprovados antes da geração. Build 46691361022 concluído: APK SHA-256 `1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414`; somente `ao_vivo.py` mudou, 8053 entradas e os sete módulos protegidos preservados após assinatura; mesmo certificado. Android instalou e abriu a Activity Splash. Ciclos nativos VOD/Live/anúncios, reinícios reais, aparelho físico e contabilização do provedor NÃO foram homologados. [Entrega, diff e hashes completos](evidence/protected-vast-external/RESULTADO.md).

@@ -1,0 +1,32 @@
+test_ad_completion_stamp_invalidates_even_if_ad_started_between_polls (__main__.Tests.test_ad_completion_stamp_invalidates_even_if_ad_started_between_polls) ... ok
+test_ad_cycle_not_interrupted (__main__.Tests.test_ad_cycle_not_interrupted) ... ok
+test_after_restart_and_consecutive_recovery (__main__.Tests.test_after_restart_and_consecutive_recovery) ... ok
+test_delayed_old_callback_cannot_reopen_A_after_B_even_back_to_A (__main__.Tests.test_delayed_old_callback_cannot_reopen_A_after_B_even_back_to_A) ... ok
+test_existing_no_image_policy_not_replaced (__main__.Tests.test_existing_no_image_policy_not_replaced) ... ok
+test_failure_and_future_attempt_external_only (__main__.Tests.test_failure_and_future_attempt_external_only) ... ok
+test_final_native_dispatch_rechecks_token_after_proxy_preparation (__main__.Tests.test_final_native_dispatch_rechecks_token_after_proxy_preparation) ... ok
+test_frozen_vast_and_ad_return_legacy_calls_match_original_even_during_ad (__main__.Tests.test_frozen_vast_and_ad_return_legacy_calls_match_original_even_during_ad) ... ok
+test_invalidation_is_permanent_after_ad_flag_clears (__main__.Tests.test_invalidation_is_permanent_after_ad_flag_clears) ... ok
+test_legacy_call_allowed_but_retired_watch_callback_cannot_issue_native_play (__main__.Tests.test_legacy_call_allowed_but_retired_watch_callback_cannot_issue_native_play) ... ok
+test_new_channel_not_replaced (__main__.Tests.test_new_channel_not_replaced) ... ok
+test_new_normal_channel_return_after_ad_not_blocked_by_old_watch (__main__.Tests.test_new_normal_channel_return_after_ad_not_blocked_by_old_watch) ... ok
+test_normal_frozen_return_not_blocked_by_cancelled_watch_token (__main__.Tests.test_normal_frozen_return_not_blocked_by_cancelled_watch_token) ... ok
+test_old_finally_cannot_retire_new_watcher (__main__.Tests.test_old_finally_cannot_retire_new_watcher) ... ok
+test_proven_original_old_channel_reopens_over_new_channel (__main__.Tests.test_proven_original_old_channel_reopens_over_new_channel) ... ok
+test_proven_original_old_channel_reopens_over_vod (__main__.Tests.test_proven_original_old_channel_reopens_over_vod) ... ok
+test_proven_original_watcher_can_interrupt_ad (__main__.Tests.test_proven_original_watcher_can_interrupt_ad) ... ok
+test_real_python_waiting_worker_is_woken_without_join_on_caller (__main__.Tests.test_real_python_waiting_worker_is_woken_without_join_on_caller) ... ok
+test_repeated_current_callback_has_exactly_one_native_open (__main__.Tests.test_repeated_current_callback_has_exactly_one_native_open) ... ok
+test_scope_other_functions_exact_ast (__main__.Tests.test_scope_other_functions_exact_ast) ... ok
+test_stop_ends_watcher (__main__.Tests.test_stop_ends_watcher) ... ok
+test_thread_start_failure_releases_external_session_only (__main__.Tests.test_thread_start_failure_releases_external_session_only) ... ok
+test_twenty_consecutive_channels_invalidate_all_old_workers_and_callbacks (__main__.Tests.test_twenty_consecutive_channels_invalidate_all_old_workers_and_callbacks) ... ok
+test_twenty_real_python_workers_old_threads_exit_after_switches (__main__.Tests.test_twenty_real_python_workers_old_threads_exit_after_switches) ... ok
+test_visible_channel_never_reopened (__main__.Tests.test_visible_channel_never_reopened) ... ok
+test_vod_initial_ignored (__main__.Tests.test_vod_initial_ignored) ... ok
+test_vod_not_replaced (__main__.Tests.test_vod_not_replaced) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.166s
+
+OK
