@@ -1,0 +1,57 @@
+name: Publish the exact audited selection APK without rebuilding
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Recover exact artifact, verify identity and upload without overwrite
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/selection-publish
+          exec > >(tee .cache/selection-publish/publication.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/selection-publish/publication.log' ERR
+          tag=smarted-selection-flow-46738089934-1
+          source=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46738089934" --jq .head_sha)
+          test "$source" = "$(git rev-parse c2c585e)"
+          test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$source"
+          test "$(gh release view "$tag" --json isPrerelease --jq .isPrerelease)" = true
+          test "$(gh release view "$tag" --json assets --jq '.assets|length')" = 0
+          gh run download 46738089934 --name selection-flow-test-release-evidence --dir .cache/selection-publish/artifact
+          out=.cache/selection-publish/artifact/selection-flow/release
+          echo "e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6  $out/SMARTEDTV-universal.apk" | sha256sum -c
+          (cd "$out" && sha256sum -c SMARTEDTV-universal.apk.sha256)
+          grep -F "$source" "$out/INSTALLATION.md"
+          /usr/local/lib/android/sdk/build-tools/35.0.0/apksigner verify --verbose --print-certs "$out/SMARTEDTV-universal.apk" > .cache/selection-publish/signature-recheck.txt
+          grep -F 'ac9eaf691a3447276b2a27ea924c8da35eee711a170607c01a5347cfa5b1cf84' .cache/selection-publish/signature-recheck.txt
+          gh release upload "$tag" "$out/SMARTEDTV-universal.apk" "$out/SMARTEDTV-universal.apk.sha256" "$out/preservation.json" "$out/provider.py.diff" "$out/provider-package.py.diff" "$out/smart_ads.py.diff" "$out/ao_vivo.py.diff" "$out/repair.py.diff" "$out/selection-regressions.txt" "$out/upgrade-regressions.txt" "$out/session-regressions.txt" "$out/original-probe-tests.txt" "$out/driver-tests.txt" "$out/manifest-admob-gates.json" "$out/signature.txt" "$out/base-signature.txt" "$out/badging.txt" "$out/native-boot-summary.json" "$out/all-entries.json" "$out/INSTALLATION.md"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '{tag_name,target_commitish,draft,prerelease,assets:[.assets[]|{id,name,digest,size,browser_download_url}]}' > .cache/selection-publish/release.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('.cache/selection-publish/release.json').read_text())
+          a=next(a for a in r['assets'] if a['name']=='SMARTEDTV-universal.apk')
+          assert a['digest']=='sha256:e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6'
+          print('::notice title=Selection APK published without rebuild::'+json.dumps(r))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selection-flow-publication-evidence
+          path: |
+            .cache/selection-publish/publication.log
+            .cache/selection-publish/release.json
+            .cache/selection-publish/signature-recheck.txt
