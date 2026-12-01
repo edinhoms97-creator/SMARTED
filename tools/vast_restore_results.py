@@ -18,7 +18,7 @@ cases=[]
 for row in rows:
     if row.get('event')!='case-observed':continue
     c=dict(row['result']);name=c['case'];selected=[r for r in rows if r.get('case')==name and r['phase']==row['phase']];receipt=c.get('receipt',{});counts=dict(pixels.get(name,{}));good=c['mode']=='ok'
-    reason=receipt.get('motivo');terminal='completed' if reason=='concluido' else 'timeout' if 'timeout' in str(reason) or reason=='falha-callback' else 'no-fill' if reason=='vast-sem-criativo' and c['mode']=='nofill' else 'failed'
+    reason=receipt.get('motivo');terminal='completed' if reason=='concluido' else 'unresolved' if not reason else 'timeout' if 'timeout' in str(reason) else 'no-fill' if reason=='vast-sem-criativo' and c['mode']=='nofill' else 'failed'
     requests=[r for r in selected if r['event']=='vast-request'];responses=[r for r in selected if r['event']=='vast-response']
     live=[dict(at=r['at'],**r['data']) for r in selected if r['event']=='live-return'];dispatched=[r for r in selected if r['event']=='tracking-dispatch']
     expected=(terminal=='completed' and counts.get('impression')==1 and counts.get('complete')==1) if good else (terminal=='timeout' and counts.get('complete',0)==0) if c['mode']=='timeout' else (terminal in ('failed','no-fill') and counts.get('impression',0)==0 and counts.get('complete',0)==0)
