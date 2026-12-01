@@ -1,6 +1,7 @@
 name: Audit protected VAST and external flow only
 on:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
