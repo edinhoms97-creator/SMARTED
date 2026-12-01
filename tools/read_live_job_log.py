@@ -73,6 +73,20 @@ if job['status']=='completed' and job['name']=='protected_trigger_investigation 
     import hashlib,zipfile,ast
     apk=apkdir/'SMARTEDTV-universal.apk'
     assert hashlib.sha256(apk.read_bytes()).hexdigest()=='1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414'
+    tools=Path(os.environ.get('ANDROID_HOME','/usr/local/lib/android/sdk'))/'build-tools/35.0.0'
+    manifest=subprocess.check_output([str(tools/'aapt2'),'dump','xmltree',str(apk),'--file','AndroidManifest.xml'],text=True)
+    relevant=[];remaining=0
+    for line in manifest.splitlines():
+        if re.search(r'MobileAds|gms.ads|AppOpenActivity|PreRollActivity|AdActivity|AdServices|admob',line,re.I):remaining=8
+        if remaining:relevant.append(line);remaining-=1
+    bundle['native-admob-manifest-excerpt.txt']='\n'.join(relevant)
+    observed=[]
+    for path in folder.rglob('logcat.txt'):
+        if 'final' not in str(path) and path.parent.name!='android-validation':continue
+        for line in path.read_text(errors='replace').splitlines():
+            if re.search(r'\bAds\b|MobileAds|DynamiteModule|AppOpenActivity|PreRollActivity|AdMob',line,re.I):
+                observed.append(re.sub(r'(?:https?|plugin)://\S+','<url-redacted>',line))
+    bundle['native-admob-log-observations.json']={'lines':observed[-100:], 'limits':'Read-only matching log lines; absence is not packet capture or global SDK call proof.'}
     with zipfile.ZipFile(apk) as archive:
         source=archive.read('assets/addons/script.smartedtv.welcome/default.py').decode()
         tree=ast.parse(source)
