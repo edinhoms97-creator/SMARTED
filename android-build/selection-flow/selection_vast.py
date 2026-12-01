@@ -135,7 +135,11 @@ def _attempt(token):
 
     try:
         tag = vast.tag_configurada(smart_ads.VAST_TAG_PADRAO)
-        receipt = vast.exibir(log=_log, tag=tag, baixar_tag=download,
+        try:
+            height = int(float(xbmc.getInfoLabel('System.ScreenHeight') or 0))
+        except Exception:
+            height = 0
+        receipt = vast.exibir(log=_log, tag=tag, altura_tela=height, baixar_tag=download,
                               tocar=play, dormir=wait, _reproduzir_live=reproduce)
         _check(token)
         _log('selection=' + token + ' terminal=' + str(receipt.get('motivo')))
@@ -212,7 +216,7 @@ def resume_route(route):
     """
     if not route.startswith('plugin://'):
         return route
-    from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+    from urllib.parse import urlsplit, urlunsplit
     parts = urlsplit(route)
     token = _window().getProperty(CURRENT)
     if not token:
@@ -232,20 +236,31 @@ def install_provider():
     """
     import hashlib
     from pathlib import Path
-    payload = Path(__file__).with_name('selection-provider.bin').read_bytes()
-    expected = Path(__file__).with_name('selection-provider.sha256').read_text().strip()
-    if hashlib.sha256(payload).hexdigest() != expected:
-        raise ValueError('selection provider payload hash mismatch')
+    import json
+    import zipfile
+    manifest = json.loads(Path(__file__).with_name('selection-providers.json').read_text())
     target = Path(xbmcvfs.translatePath('special://home/addons/plugin.video.BrazucaPlay.Matrix/default.py'))
     if not target.exists():
         return  # Fresh extraction uses the patched seed/package.
     old = hashlib.sha256(target.read_bytes()).hexdigest()
-    if old == expected:
+    if old in manifest.values():
         return
-    if old != 'f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42':
+    if old not in manifest:
         _log('provider-upgrade-refused-unknown-hash', xbmc.LOGWARNING)
         return
+    with zipfile.ZipFile(str(Path(__file__).with_name('selection-providers.zip'))) as bundle:
+        payload = bundle.read(old + '.py')
+    if hashlib.sha256(payload).hexdigest() != manifest[old]:
+        raise ValueError('selection provider payload hash mismatch')
     temporary = target.with_name('default.py.selection-new')
     temporary.write_bytes(payload)
     os.replace(str(temporary), str(target))
     _log('provider-selection-upgrade-installed')
+
+
+def owned_action(token, action):
+    """Atomic against begin(): late automatic actions cannot touch a new selection."""
+    with _identity():
+        if not current(token):
+            return False
+        return action()

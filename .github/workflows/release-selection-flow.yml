@@ -95,7 +95,7 @@ jobs:
           tag="smarted-selection-flow-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           out=.cache/selection-flow/release
           (cd "$out" && sha256sum -c SMARTEDTV-universal.apk.sha256)
-          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV 1.0.161 — VAST por seleção explícita (teste controlado)' --notes-file "$out/INSTALLATION.md" "$out/SMARTEDTV-universal.apk" "$out/SMARTEDTV-universal.apk.sha256" "$out/preservation.json" "$out/smart_ads.py.diff" "$out/provider.py.diff" "$out/ao_vivo.py.diff" "$out/repair.py.diff" "$out/selection-regressions.txt" "$out/all-entries.json" "$out/manifest-admob-gates.json" "$out/session-regressions.txt" "$out/original-probe-tests.txt" "$out/signature.txt" "$out/base-signature.txt" "$out/badging.txt" "$out/native-boot-summary.json" "$out/INSTALLATION.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV 1.0.161 — VAST por seleção explícita (teste controlado)' --notes-file "$out/INSTALLATION.md" "$out/SMARTEDTV-universal.apk" "$out/SMARTEDTV-universal.apk.sha256" "$out/preservation.json" "$out/smart_ads.py.diff" "$out/provider.py.diff" "$out/provider-package.py.diff" "$out/upgrade-regressions.txt" "$out/ao_vivo.py.diff" "$out/repair.py.diff" "$out/selection-regressions.txt" "$out/all-entries.json" "$out/manifest-admob-gates.json" "$out/session-regressions.txt" "$out/original-probe-tests.txt" "$out/signature.txt" "$out/base-signature.txt" "$out/badging.txt" "$out/native-boot-summary.json" "$out/INSTALLATION.md"
           python3 - <<'PY'
           import os,json
           from pathlib import Path

@@ -44,7 +44,7 @@ Agora `player_normal` e `playlist` criam UUID por invocação. Os nove handoffs 
 
 É usado `ads_vast.exibir`, não captura/restauração do conteúdo ANTERIOR: o item novo ainda não começou. O item/playlist/URL/query de mídia/headers/subtítulos/inputstream originais são entregues à chamada Kodi original após o terminal, inclusive no-fill/erro/timeout. O observador nativo já existente em `vast_live.reproduzir_live` é reutilizado para ambos os tipos de seleção, sem outro player ou parser. Impressão exige AVStarted associado ao criativo; complete exige Ended nativo. HTTP/XML não é impressão.
 
-A reconexão interna de uma rota `plugin://` leva somente o parâmetro de proveniência `smarted_vast_resume`; parâmetros anteriores e bytes da query de mídia são preservados. Isso não é aplicado a URLs HTTP/mídia nem a seleções explícitas. Token antigo não pode retomar sobre seleção nova. O vigia externo também inclui a seleção no selo de posse. A instalação atualiza atomicamente o addon já semeado apenas quando seu hash é o original exato; versões locais desconhecidas não são sobrescritas. Reparo posterior reaplica o mesmo payload validado. Não se exige limpar dados/reinstalar.
+A reconexão interna de uma rota `plugin://` leva somente o parâmetro de proveniência `smarted_vast_resume`; parâmetros anteriores e bytes da query de mídia são preservados. Isso não é aplicado a URLs HTTP/mídia nem a seleções explícitas. Token antigo não pode retomar sobre seleção nova. O vigia externo também inclui a seleção no selo de posse. A instalação atualiza atomicamente o addon já semeado apenas quando seu hash é uma das duas variantes exatas do original (seed/pacote), preservando as diferenças preexistentes entre elas; versões locais desconhecidas não são sobrescritas. Reparo posterior reaplica o mesmo payload validado. Não se exige limpar dados/reinstalar.
 
 ## Preservação
 - {len(r['changed'])} entradas novas/alteradas; {r['preserved_entries']} existentes idênticas.
@@ -67,7 +67,7 @@ Selecionar filmes A/B, episódios 1/2, canais A/B/A e alternar VOD↔Live. Após
 Nova prerelease de teste, sem sobrescrever release anterior ou APK oficial. Não há alegação de reprodução nativa do defeito original nem aprovação de produção.
 '''
 (out/'INSTALLATION.md').write_text(notes)
-files=['preservation.json','native-boot-summary.json','INSTALLATION.md','selection-regressions.txt','signature.txt','provider.py.diff','smart_ads.py.diff','ao_vivo.py.diff','repair.py.diff']
+files=['preservation.json','native-boot-summary.json','INSTALLATION.md','selection-regressions.txt','signature.txt','upgrade-regressions.txt','provider.py.diff','provider-package.py.diff','smart_ads.py.diff','ao_vivo.py.diff','repair.py.diff']
 bundle={n:((json.loads((out/n).read_text())) if n.endswith('.json') else (out/n).read_text()) for n in files}
 blob=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode();parts=[blob[i:i+3500] for i in range(0,len(blob),3500)]
 assert len(parts)<=8,len(parts)

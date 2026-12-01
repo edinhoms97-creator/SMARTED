@@ -159,6 +159,29 @@ class Tests(unittest.TestCase):
         self.assertEqual(native,[True]);l.select('next');self.assertEqual(len(l.requests),1)
     def test_vip_never_requests(self):
         self.lab.mods['smart_ads'].vip_ativo=lambda:True;self.lab.select('VIP');self.assertFalse(self.lab.requests)
+    def test_old_image_watcher_cannot_reopen_same_path_after_new_selection(self):
+        l=self.lab
+        module=types.ModuleType('ao_vivo')
+        exec(compile(ao(SOURCES[PREFIX+'ao_vivo.py']['source']),'<patched-watcher>','exec'),module.__dict__)
+        l.gate.begin();l.path='https://fixture.invalid/live.ts';l.playing=True
+        player=l.xbmc.Player();watch=module._vigia_novo(player,l.path)
+        self.assertTrue(module._vigia_valido(watch))
+        l.gate.begin()  # Identical path/native flags, different explicit selection.
+        self.assertFalse(module._vigia_valido(watch))
+        actions=[]
+        self.assertFalse(module._vigia_acao(watch,lambda:actions.append(True)))
+        self.assertFalse(module._tocar_de_novo(l.path,_vigia=watch));self.assertFalse(actions)
+    def test_stale_resume_cannot_handoff_after_new_selection(self):
+        l=self.lab;old=l.select('channel-A');l.select('movie-B');count=len(l.requests)
+        with patch.object(sys,'argv',['plugin://addon','1','?smarted_vast_resume='+old]):
+            gate=l.load_gate('late-resume');token=gate.begin()
+            with self.assertRaises(SystemExit):gate.handoff(token,lambda:None)
+        self.assertEqual(len(l.requests),count)
+    def test_screen_height_media_choice_is_preserved(self):
+        l=self.lab;l.xbmc.getInfoLabel=lambda key:'720' if key=='System.ScreenHeight' else ''
+        select=l.vast.escolher_anuncio;heights=[]
+        def chosen(xml,height=0):heights.append(height);return select(xml,height)
+        l.vast.escolher_anuncio=chosen;l.select('movie-A');self.assertEqual(heights,[720])
     def test_provider_hooks_cover_all_nine_native_handoffs_only(self):
         source='\n\n'.join(SOURCES[ENTRY]['owners'].values());updated,counts=provider(source);self.assertEqual(sum(counts.values()),9)
         t=ast.parse(updated)

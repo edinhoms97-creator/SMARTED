@@ -18,7 +18,7 @@ SMART = PREFIX + 'smart_ads.py'
 AO = PREFIX + 'ao_vivo.py'
 REPAIR = PREFIX + 'repair.py'
 PROVIDER_SHA = 'f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42'
-ADDED = {PREFIX + n for n in ('selection_vast.py','selection-provider.bin','selection-provider.sha256')}
+ADDED = {PREFIX + n for n in ('selection_vast.py','selection-providers.zip','selection-providers.json')}
 ALLOWED = {ENTRY, PACKAGE, SMART, AO, REPAIR, 'AndroidManifest.xml'} | ADDED
 
 
@@ -107,6 +107,15 @@ def ao(source):
     anchor = "getattr(player, '_volta_vast_chave', None))"
     assert result.count(anchor) == 1
     result = result.replace(anchor, "getattr(player, '_volta_vast_chave', None), selection_vast.identity())")
+    anchor = "        return acao()"
+    assert result.count(anchor) == 1
+    result = result.replace(anchor, "        import selection_vast\n        return selection_vast.owned_action(vigia.selo[-1], acao)")
+    anchor = "            xbmc.executebuiltin('PlayMedia(\"%s\")' % alvo.replace('\"', '%22'))"
+    assert result.count(anchor) == 2
+    # The second invocation is the original token-aware image watcher branch.
+    offset = result.rindex(anchor)
+    guarded = "            return selection_vast.owned_action(_vigia.selo[-1], lambda: (xbmc.executebuiltin('PlayMedia(\"%s\")' % alvo.replace('\"', '%22')), True)[1])"
+    result = result[:offset] + result[offset:].replace(anchor, guarded, 1)
     compile(result,'<selection-live-reconnect>','exec')
     return result
 
@@ -127,16 +136,28 @@ def replacements(z):
     packed = repack(updated,layers).encode()
     nested = io.BytesIO()
     with zipfile.ZipFile(io.BytesIO(z.read(PACKAGE))) as a, zipfile.ZipFile(nested,'w') as b:
-        assert a.read(MEMBER) == raw
+        nested_raw = a.read(MEMBER)
+        assert sha(nested_raw) == 'e59e2e774fd7a81f6b264e276903c6a91c6175202789c560a69c005ac7b9979e'
+        nested_source, nested_layers = unpack(nested_raw.decode())
+        nested_updated, nested_counts = provider(nested_source)
+        nested_packed = repack(nested_updated, nested_layers).encode()
         b.comment = a.comment
         for info in a.infolist():
-            b.writestr(info, packed if info.filename == MEMBER else a.read(info.filename))
+            b.writestr(info, nested_packed if info.filename == MEMBER else a.read(info.filename))
+    upgrades = {sha(raw):packed, sha(nested_raw):nested_packed}
+    upgrade_manifest = {k:sha(v) for k,v in upgrades.items()}
+    upgrade_zip = io.BytesIO()
+    with zipfile.ZipFile(upgrade_zip,'w') as bundle:
+        for key,data in sorted(upgrades.items()):
+            info = zipfile.ZipInfo(key+'.py', (2020,1,1,0,0,0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            bundle.writestr(info,data)
     manifest, gates = manifest_components(z.read('AndroidManifest.xml'),True)
     payload = {ENTRY:packed, PACKAGE:nested.getvalue(), SMART:smart(z.read(SMART).decode()).encode(),
                AO:ao(z.read(AO).decode()).encode(), REPAIR:repair(z.read(REPAIR).decode()).encode(), 'AndroidManifest.xml':manifest,
                PREFIX+'selection_vast.py':(ROOT/'android-build/selection-flow/selection_vast.py').read_bytes(),
-               PREFIX+'selection-provider.bin':packed, PREFIX+'selection-provider.sha256':(sha(packed)+'\n').encode()}
-    return payload, {'owners':counts, 'provider_raw_before':sha(raw), 'provider_raw_after':sha(packed), 'admob_components_disabled':gates}, (source,updated)
+               PREFIX+'selection-providers.zip':upgrade_zip.getvalue(), PREFIX+'selection-providers.json':(json.dumps(upgrade_manifest,sort_keys=True)+'\n').encode()}
+    return payload, {'owners':counts, 'provider_raw_before':sha(raw), 'provider_raw_after':sha(packed), 'upgrade_variants':upgrade_manifest, 'nested_owners':nested_counts, 'admob_components_disabled':gates}, (source,updated)
 
 
 def compare(base, candidate, out):
@@ -176,6 +197,10 @@ def build(base, candidate, out):
                     b.writestr(info,payload.get(info.filename,a.read(info.filename)))
             for p in sorted(ADDED):
                 b.writestr(p,payload[p])
+    with zipfile.ZipFile(base) as a, zipfile.ZipFile(candidate) as b:
+        with zipfile.ZipFile(io.BytesIO(a.read(PACKAGE))) as x, zipfile.ZipFile(io.BytesIO(b.read(PACKAGE))) as y:
+            original,_ = unpack(x.read(MEMBER).decode()); updated,_ = unpack(y.read(MEMBER).decode())
+            (out/'provider-package.py.diff').write_text(''.join(difflib.unified_diff(original.splitlines(True),updated.splitlines(True),fromfile='base/provider-package',tofile='candidate/provider-package')))
     return compare(base,candidate,out)
 
 
