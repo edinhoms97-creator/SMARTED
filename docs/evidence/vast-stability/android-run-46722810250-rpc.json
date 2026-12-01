@@ -1,0 +1,76 @@
+{
+  "android-validation/protected-trigger/final/rpc.json": {
+    "GUI.GetProperties": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "Player.GetActivePlayers": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "Player.GetActivePlayers"
+    },
+    "XBMC.GetInfoLabels": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "XBMC.GetInfoLabels"
+    }
+  },
+  "android-validation/protected-trigger/after-free-choice-navigation/rpc.json": {
+    "GUI.GetProperties": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": "Favoritos"
+        },
+        "currentwindow": {
+          "id": 10000,
+          "label": "Home"
+        }
+      }
+    },
+    "Player.GetActivePlayers": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": []
+    },
+    "XBMC.GetInfoLabels": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "Player.FilenameAndPath": "",
+        "System.CurrentWindow": "Home",
+        "VideoPlayer.ChannelName": "",
+        "VideoPlayer.Title": ""
+      }
+    }
+  },
+  "android-validation/protected-trigger/initial/rpc.json": {
+    "GUI.GetProperties": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "Player.GetActivePlayers": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": []
+    },
+    "XBMC.GetInfoLabels": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "Player.FilenameAndPath": "",
+        "System.CurrentWindow": "Sistema",
+        "VideoPlayer.ChannelName": "",
+        "VideoPlayer.Title": ""
+      }
+    }
+  }
+}

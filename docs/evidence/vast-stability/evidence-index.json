@@ -1,0 +1,40 @@
+{
+  "base_apk_sha256": "1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414",
+  "base_origin_commit": "d2e11f12d2d15c5b1e8748146c0973813de345a7",
+  "final_diagnostic_tooling_commit": "c9c0a0bbcb249678e741dc392d7dd895da0972ef",
+  "native_runs": [
+    46720051409,
+    46722810250,
+    46724431159,
+    46725685284
+  ],
+  "final_read_only_transfer_run": 46727272325,
+  "production_vast_root_cause_confirmed": false,
+  "application_files_modified": [],
+  "new_apk_generated": false,
+  "release_published": false,
+  "files_sha256": {
+    "android-run-46722810250-catalog.json": "abc6cbb4a665c481904dc2601dfbce5c59a182e73c1ec369740cde5375835206",
+    "android-run-46722810250-input-inventory.json": "bb276756b3bca869240b9e3365a1f64a62ffe25b41894d28f508049be408c7b4",
+    "android-run-46722810250-monitor.txt": "535772ce2540c16ddbb0736c4d4302186a7d5d54af41aadcf25ac25319c7850a",
+    "android-run-46722810250-report.json": "ec445d63c456874824e09e45e295ef0f8042a4d70b16e1158aca55887085bd0d",
+    "android-run-46722810250-rpc.json": "1c0721c3be77bfe1542f84eaf6df492fc38f9c3efa6916a0bd6f98b823fe95cc",
+    "android-run-46724431159-report.json": "2a37cdafa6a45f79c5b3378b8c742c31dbe50c8cb8dc3a92599a901f0314416b",
+    "android-run-46725685284-catalog.json": "abc6cbb4a665c481904dc2601dfbce5c59a182e73c1ec369740cde5375835206",
+    "android-run-46725685284-input-inventory.json": "bb276756b3bca869240b9e3365a1f64a62ffe25b41894d28f508049be408c7b4",
+    "android-run-46725685284-report.json": "bf8e5e7259cfaed4aaa47bcdf78ce33b43588f9ec97791a0bfb18575441d2bd0",
+    "android-run-46725685284-rpc.json": "2ee890d1518d89555070cef9773b2ceb505f4db91401673f5afb5c09981623c5",
+    "application.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "base-signature.txt": "f11381dae6807f297a9b53ef28957165d9b9317c287be53f734b01304b2af1bb",
+    "controlled-session-failures.json": "901341f43b20f2eecfdcacc08863fc534205dc7a05ac30a943e504ddbb9b2187",
+    "controlled-tests-local.txt": "11416aa856aa71576030701e00a10e039b493aabc03bd2e0c0f0b4910a05d77f",
+    "driver-tests-local.txt": "f01dc82e46843acb631276eca8862f6eb8c5c9bf2b2cf065b4598a8f3f5654bb",
+    "native-admob-app-process-observations.json": "c6bee2eb61fa44e9f1e1208702d722841934d65efab564d81b940864736ae880",
+    "native-admob-manifest-excerpt.txt": "8afe1e3a110fac1e5672c06fa6336405826323b529af045d2042ecf09b345c07",
+    "native-admob-projection.txt": "6bf85af2659a3e84b9313366c62104ab78ef7d341e8955b92f9b45d9b15b1548",
+    "native-admob-read.json": "7ac966d67c03eb833d015989753d8e9e5818fb582a1c6994b9f6646ebee66cbd",
+    "original-callback-cycles.json": "3b6c6cc6c836084adcaa1b7dc9ae269c54ef2a27ce1daa35ed968734c7e94e23",
+    "protected-comparison.json": "5206b4d9f1bf3bde7f8acdc7b2fc392ee669d3ad89e86567960754a63395590b",
+    "tooling.diff": "c556dc42a00ffce69ad1ce198f208c28a09b5846434dbab88e8c264266986912"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "run": 46722810250,
+  "app_pid": "5444",
+  "lines": [
+    "12-01 19:10:15.641  5444  5469 I DynamiteModule: Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:21400",
+    "12-01 19:10:15.641  5444  5469 I DynamiteModule: Selected remote version of com.google.android.gms.ads.dynamite, version >= 21400",
+    "12-01 19:10:15.641  5444  5469 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils",
+    "12-01 19:10:15.671  5444  5475 W DynamiteModule: Local module descriptor class for com.google.android.gms.measurement.dynamite not found.",
+    "12-01 19:10:15.792  5444  5475 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:0 and remote module com.google.android.gms.measurement.dynamite:13",
+    "12-01 19:10:15.792  5444  5475 I DynamiteModule: Selected remote version of com.google.android.gms.measurement.dynamite, version >= 13",
+    "12-01 19:10:15.792  5444  5475 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils",
+    "12-01 19:10:16.307  5444  5475 W DynamiteModule: Local module descriptor class for com.google.android.gms.measurement.dynamite not found.",
+    "12-01 19:10:16.443  5444  5469 W smartedtv.full: Verification of void com.google.android.gms.ads.internal.util.s.o(android.content.Context) took 186.310ms (161.02 bytecodes/s) (2016B approximate peak alloc)",
+    "12-01 19:10:16.612  5444  5469 W smartedtv.full: Verification of void com.google.android.gms.ads.internal.util.client.d.a(android.content.Context, java.lang.String, java.lang.String, android.os.Bundle, boolean, com.google.android.gms.ads.internal.util.client.c) took 165.702ms (802.64 bytecodes/s) (3888B approximate peak alloc)",
+    "12-01 19:10:16.855  5444  5469 W smartedtv.full: Verification of java.lang.Object com.google.android.gms.ads.internal.config.n.a() took 136.453ms (1135.92 bytecodes/s) (6808B approximate peak alloc)",
+    "12-01 19:10:17.398  5444  5485 I FA-Ads  : App measurement initialized, version: 26016",
+    "12-01 19:10:17.398  5444  5485 I FA-Ads  : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE",
+    "12-01 19:10:20.365  5444  5485 I FA-Ads  : Tag Manager is not found and thus will not be used",
+    "12-01 19:12:13.139  5444  6330 I Kodi    : 2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)",
+    "12-01 19:12:13.321  5444  6330 I Kodi    : 2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)",
+    "12-01 19:12:23.920  5444  6370 I Kodi    : 2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home",
+    "12-01 19:12:23.923  5444  6370 I Kodi    : 2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)"
+  ],
+  "limits": "Baseline app process only. Ads module loading and FA-Ads measurement are observed; explicit SmartAds.init/MobileAds.initialize invocation and AdMob ad request/show are NOT established by these lines."
+}

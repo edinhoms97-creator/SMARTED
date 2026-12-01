@@ -1,0 +1,55 @@
+{
+  "apk_sha256": "1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414",
+  "apk_sha256_after_read": "1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414",
+  "dex": [
+    {
+      "dex": "classes.dex",
+      "dex_sha256": "fa9750ebb5d21e49095d7cbf025687ee0ea709e035829bf56831fd696b026fd2",
+      "selected_lines": 0
+    },
+    {
+      "dex": "classes2.dex",
+      "dex_sha256": "a1994bdbad8382abef38d140330784e2c8d24117b42846a1a0431c88e694380b",
+      "selected_lines": 0
+    },
+    {
+      "dex": "classes3.dex",
+      "dex_sha256": "69683fd9d9d9c609aaa2f392deebd2fe496b1b1a602f90d49f5ca4606ea3cff1",
+      "selected_lines": 0
+    },
+    {
+      "dex": "classes4.dex",
+      "dex_sha256": "cea1ed91c7959f93fd038ae89b1bbee15e45f845ceb84c2999ddbc4c6f4d29af",
+      "selected_lines": 17717
+    },
+    {
+      "dex": "classes5.dex",
+      "dex_sha256": "f39bb0f5fcbf30104691fca72822f30cbc4106824383231122390f1be8f5fa83",
+      "selected_lines": 0
+    },
+    {
+      "dex": "classes6.dex",
+      "dex_sha256": "cd261e847e9e0408f97e9fc900d8382de7bb146bb1ceb59b3d32751a3ce31019",
+      "selected_lines": 0
+    },
+    {
+      "dex": "classes7.dex",
+      "dex_sha256": "171ab2de8d98252eea096612c40c5e48b33c6decbf0af6e35bab59d58dc5d339",
+      "selected_lines": 0
+    },
+    {
+      "dex": "classes8.dex",
+      "dex_sha256": "3a486149018a8e0fc2d8e4862fc2d7945f7714df2bd649514c981bc4ed85cfe6",
+      "selected_lines": 0
+    },
+    {
+      "dex": "classes9.dex",
+      "dex_sha256": "accb391b5eff76a2d3c84180c726989feb89d084b6f80c6542c25e37a56afeb6",
+      "selected_lines": 0
+    }
+  ],
+  "app_files_changed": [],
+  "sdk_executed": false,
+  "global_no_admob_runtime_proven": false,
+  "method": "Original bridge DEX disassembly, literals redacted. Manual reachability review required."
+}
