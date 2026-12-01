@@ -5,7 +5,7 @@ Only re-emits already structured diagnostic notices, never raw URLs/credentials.
 import json,os,subprocess
 repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['RUN_ID']
 if not run.isdecimal():raise ValueError('numeric run required')
-def api(path):return subprocess.check_output(['gh','api','repos/'+repo+'/'+path])
+def api(path):return subprocess.check_output(['gh','api','--allow-escape-sequences','repos/'+repo+'/'+path])
 jobs=json.loads(api('actions/runs/'+run+'/jobs'))['jobs']
 job=next(j for j in jobs if j['name']=='vast_lifecycle_release')
 log=api('actions/jobs/'+str(job['id'])+'/logs').decode(errors='replace')
