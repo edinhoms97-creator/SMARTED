@@ -79,7 +79,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: smartedtv-apk-${{ github.ref }}-${{ inputs.android_probe }}
+  group: smartedtv-apk-${{ github.ref }}-${{ inputs.android_probe }}${{ inputs.read_publish_log != '' && format('-read-only-{0}', inputs.read_publish_log) || '' }}
   cancel-in-progress: false
 
 env:
