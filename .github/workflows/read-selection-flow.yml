@@ -1,0 +1,26 @@
+name: Read recovered selection flow
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/selection-flow/input
+          gh release download smarted-external-vigia-46691361022-1 --pattern SMARTEDTV-universal.apk --dir .cache/selection-flow/input
+          python3 tools/read_selection_flow.py
+      - name: Sources 1
+        run: cat .cache/selection-flow/notices/0*.txt
+      - name: Sources 2
+        run: cat .cache/selection-flow/notices/1*.txt
+      - name: Sources 3
+        run: cat .cache/selection-flow/notices/2*.txt
+      - name: Sources 4
+        run: cat .cache/selection-flow/notices/3*.txt
