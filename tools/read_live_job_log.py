@@ -29,7 +29,14 @@ if job['status']=='completed':
     subprocess.run(['gh','run','download',run,'--name','vast-lifecycle-candidate','--dir',str(folder)],check=True)
     kodi=next(folder.rglob('kodi.log'),None)
     if kodi:
-        lines=[re.sub(r'(?:https?|plugin)://\S+','<url>',line) for line in kodi.read_text(errors='replace').splitlines() if any(s.lower() in line.lower() for s in ('CVideoPlayer','CDVD','CCurl','error','warning','timeout','deadlock'))]
+        lines=[re.sub(r'(?:https?|plugin)://\S+',lambda m:m[0] if m[0].startswith('http://10.0.2.2:18765/') else '<url>',line) for line in kodi.read_text(errors='replace').splitlines() if any(s.lower() in line.lower() for s in ('CVideoPlayer','CDVD','CCurl','error','warning','timeout','deadlock'))]
         raw='\n'.join(lines).encode()[-40000:]
         encoded=base64.b64encode(gzip.compress(raw)).decode()
         for i in range(0,len(encoded),3000):print('::notice title=Read-only native log::'+json.dumps({'part':i//3000,'data':encoded[i:i+3000]}))
+
+    http=next(folder.rglob('native-lab-http.jsonl'),None)
+    if http:
+        entries=[json.loads(line) for line in http.read_text().splitlines()]
+        focus=[r for r in entries if not r.get('message','').startswith('PIXEL ')]
+        encoded=base64.b64encode(gzip.compress(json.dumps(focus).encode())).decode()
+        for i in range(0,len(encoded),3000):print('::notice title=Read-only fixture HTTP::'+json.dumps({'part':i//3000,'data':encoded[i:i+3000]}))
