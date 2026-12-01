@@ -4,7 +4,9 @@
 
 Base binária obrigatória: última entrega `cd79319d50581237db7629160b719a8317c3a9f8`, release `smarted-restored-ads-live-46548440171-1`, SHA-256 `d9f5317d3279c5a4e07a14ddd831d0a0bfd793e25325afe792471f0d45de521c`.
 
-Implementação candidata: `6490a5c8b4094fd4e64eee4560efa466227a869d`. Build/ensaio: https://github.com/edinhoms97-creator/SMARTED/actions/runs/46557166338 . **Resultado nativo e APK final ainda aguardando coleta nesta revisão.**
+Implementação de aplicação: `6490a5c8b4094fd4e64eee4560efa466227a869d`. Primeiro build/ensaio: https://github.com/edinhoms97-creator/SMARTED/actions/runs/46557166338 . Nove casos nativos inteiramente coletados passaram; a coleta do host terminou em 1200s durante o décimo anúncio, antes de seu terminal. Não houve fase após reinício. O teste não foi declarado integralmente aprovado. A publicação automática inicial falhou com HTTP 403 na criação da release; o APK ficou preservado no artefato do run.
+
+Repetição: https://github.com/edinhoms97-creator/SMARTED/actions/runs/46560884843 , commit `6eb48af214a7f7848fe29b09042f46764ba513ed`. Mesmas alterações de aplicação; somente coleta menos intrusiva, dez testes e ferramentas/relatório atualizados. Removidas consultas nativas de player dentro dos callbacks do observador diagnóstico e do hook de tracking; estes agora só gravam eventos/argumentos já recebidos. Aumentado somente o orçamento de coleta do host para 1800s por fase, **não** timeouts/watchdogs do anúncio. **Repetição ainda em andamento nesta revisão.**
 
 Não há rastreamento da TV física que permita atribuir uma causa única às falhas intermitentes relatadas. A inspeção identificou falhas concretas de ciclo; testes controlados demonstram os mecanismos abaixo, não sua incidência no aparelho.
 

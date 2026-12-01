@@ -19,7 +19,7 @@ def load_helper():
 def simulation(patched=True, mode='ended'):
     source=json.loads((ROOT/'docs/evidence/native-complete/source-contract.json').read_text())['modules']['ads_vast.py']['selected']['reproduzir']['source']
     source=playback(source) if patched else source
-    state={'now':0.,'path':'ad.mp4','playing':True,'observers':[],'callbacks':[]};sent=[]
+    state={'now':0.,'path':'other-content' if mode=='foreign' else 'ad.mp4','playing':True,'observers':[],'callbacks':[]};sent=[]
     class Player:
         def __init__(self):state['observers'].append(self)
     def sleep(seconds,pump):
@@ -65,9 +65,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(sent.count('impression'),1);self.assertEqual(sent.count('complete'),1)
         self.assertTrue(all(not o.active for o in state['observers']))
     def test_errors_stops_and_eof_without_ended_never_complete(self):
-        for mode in ('error','stopped','eof-only'):
+        for mode in ('error','stopped','eof-only','foreign'):
             receipt,sent,state=simulation(True,mode)
             self.assertNotEqual(receipt['motivo'],'concluido');self.assertNotIn('complete',sent)
+            if mode=='foreign':self.assertNotIn('impression',sent)
             self.assertLess(state['now'],13);self.assertTrue(all(not o.active for o in state['observers']))
     def test_30_sequential_mixed_outcomes_and_restart_reset_no_stuck_lock(self):
         for process in range(2):
@@ -86,6 +87,13 @@ class Tests(unittest.TestCase):
                 self.assertFalse(monitor._em_vast);self.assertFalse(monitor._vast_lock.locked());self.assertIsNone(h._LOCAL.attempt)
             self.assertEqual(calls.count('register'),5);self.assertEqual(len([l for l in logs if '"event": "released"' in l]),15)
     def test_thread_start_failure_cannot_leave_em_vast_or_lock_stuck(self):
+        from test_live_orchestration import original_monitor
+        previous,previous_env,_=original_monitor()
+        previous._caminho=lambda:'vod'
+        previous_env.update(usar_vast=lambda:True,android=lambda:True)
+        with patch.object(threading.Thread,'start',side_effect=RuntimeError('no thread')):
+            with self.assertRaises(RuntimeError):previous._disparar('preroll',None)
+        self.assertTrue(previous._em_vast, 'baseline must reproduce the stuck flag')
         h=load_helper();m=types.SimpleNamespace(_em_vast=False,_vast_lock=threading.Lock());logs=[]
         env={'android':lambda:True,'_chave_conteudo':lambda p:p,'ads_regra':types.SimpleNamespace(cancelar_anuncio=lambda:None)}
         with patch.object(h.threading.Thread,'start',side_effect=RuntimeError('no thread')):

@@ -347,8 +347,8 @@ jobs:
           RUN_ID: ${{ inputs.read_publish_log }}
         run: |
           [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          python3 tools/read_live_job_log.py
           if [[ "$(gh run view "$RUN_ID" --json status --jq .status)" != completed ]]; then
-            python3 tools/read_live_job_log.py
             exit 0
           fi
           gh run view "$RUN_ID" --log-failed > .cache-publish-error.txt

@@ -10,6 +10,6 @@ test_rule_exception_still_releases_and_next_attempt_runs (__main__.Tests.test_ru
 test_thread_start_failure_cannot_leave_em_vast_or_lock_stuck (__main__.Tests.test_thread_start_failure_cannot_leave_em_vast_or_lock_stuck) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.361s
+Ran 10 tests in 0.374s
 
 OK
