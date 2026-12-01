@@ -27,6 +27,14 @@ if job['status']=='completed':
     from pathlib import Path
     folder=Path('.cache/lifecycle-read');folder.mkdir(parents=True,exist_ok=True)
     subprocess.run(['gh','run','download',run,'--name','vast-lifecycle-candidate','--dir',str(folder)],check=True)
+    bundle={}
+    for name in ('native-results.json','preservation.json','signature.txt','base-signature.txt'):
+        file=next(folder.rglob(name),None)
+        if file:bundle[name]=json.loads(file.read_text()) if name.endswith('.json') else file.read_text()
+    badging=next(folder.rglob('badging.txt'),None)
+    if badging:bundle['badging_package_and_abis']=[line for line in badging.read_text().splitlines() if line.startswith(('package:','native-code:'))]
+    encoded=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
+    for i in range(0,len(encoded),3000):print('::notice title=Read-only native result bundle::'+json.dumps({'part':i//3000,'total':(len(encoded)+2999)//3000,'data':encoded[i:i+3000]}))
     kodi=next(folder.rglob('kodi.log'),None)
     if kodi:
         lines=[re.sub(r'(?:https?|plugin)://\S+',lambda m:m[0] if m[0].startswith('http://10.0.2.2:18765/') else '<url>',line) for line in kodi.read_text(errors='replace').splitlines() if any(s.lower() in line.lower() for s in ('CVideoPlayer','CDVD','CCurl','error','warning','timeout','deadlock'))]
