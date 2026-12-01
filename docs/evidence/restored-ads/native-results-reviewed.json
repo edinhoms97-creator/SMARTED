@@ -1,0 +1,284 @@
+{
+  "run": 46548440171,
+  "commit": "cd79319d50581237db7629160b719a8317c3a9f8",
+  "raw_gate_summary": {
+    "native_status": "native-lab-cycles-recorded",
+    "three_live_cycles_passed": true,
+    "later_different_channel_normal_ad_observed": true,
+    "vod_before_after_native_passed": false,
+    "all_observed_impressions_once": true,
+    "physical_device_tested": false,
+    "provider_dashboard_verified": false,
+    "production_pixels_sent_for_test": false
+  },
+  "cycles": [
+    {
+      "cycle": "vod-before",
+      "receipt": {
+        "exibido": true,
+        "motivo": "travamento",
+        "segundos": 6.3,
+        "eventos": [
+          "start"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": false,
+        "retomada_confirmada": false
+      },
+      "http_204_receipts": {
+        "start": 1,
+        "impression": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [],
+      "passed": false,
+      "entry_native_identity": "lab-vod",
+      "test_validity": "VOD entry confirmed but full cycle failed (travamento); does not validate complete/restore"
+    },
+    {
+      "cycle": "live-1",
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 40.3,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "http_204_receipts": {
+        "start": 1,
+        "impression": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 81.358,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "a6ad187ea8603d3b349ff90245b5d7db49c02e9cfd62a23a17939e3c551758d3",
+          "listitem_retained": true
+        },
+        {
+          "at": 124.781,
+          "event": "ad-released"
+        },
+        {
+          "at": 125.064,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 130.427,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.637
+        }
+      ],
+      "passed": true,
+      "entry_native_identity": "lab-live",
+      "test_validity": "Native fixture; no physical/device-catalog/provider-accounting validation"
+    },
+    {
+      "cycle": "live-2",
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 21.8,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "http_204_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 200.149,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "a85e239828e087c78b67dfb5dea27057edd9c7075055cf6324805b44bf7d1a80",
+          "listitem_retained": true
+        },
+        {
+          "at": 227.354,
+          "event": "ad-released"
+        },
+        {
+          "at": 227.921,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 233.172,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.618
+        }
+      ],
+      "passed": true,
+      "entry_native_identity": "lab-live",
+      "test_validity": "Native fixture; no physical/device-catalog/provider-accounting validation"
+    },
+    {
+      "cycle": "live-3",
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 42.6,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "http_204_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 303.448,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "a0fa00f8772214d435db32bd1bd2c091483cbc243880659d627e310b5341c9bf",
+          "listitem_retained": true
+        },
+        {
+          "at": 350.815,
+          "event": "ad-released"
+        },
+        {
+          "at": 351.516,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 356.993,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.598
+        }
+      ],
+      "passed": true,
+      "entry_native_identity": "lab-live",
+      "test_validity": "Native fixture; no physical/device-catalog/provider-accounting validation"
+    },
+    {
+      "cycle": "later-channel",
+      "receipt": {},
+      "http_204_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "skip": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 368.32,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "3cfd19bbc352b3c6304072ccc46655cc5fb30af186b0747da90501ca427dd04b",
+          "listitem_retained": true
+        }
+      ],
+      "passed": false,
+      "entry_native_identity": "lab-live-next",
+      "test_validity": "Native fixture; no physical/device-catalog/provider-accounting validation"
+    },
+    {
+      "cycle": "vod-after",
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.4,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": false,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "http_204_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 485.644,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "3cfd19bbc352b3c6304072ccc46655cc5fb30af186b0747da90501ca427dd04b",
+          "listitem_retained": true
+        }
+      ],
+      "passed": false,
+      "entry_native_identity": "lab-live-next",
+      "test_validity": "INVALID AS VOD: entered with lab-live-next after pending prior live recovery; this is not a VOD result"
+    }
+  ],
+  "vod_limitations": "VOD-before entered lab-vod but stalled; VOD-after is INVALID because native entry was lab-live-next, not VOD. No claim VOD fully passed or regression fixed. All shared VOD/ad source bytes match working base.",
+  "provider_limitation": "HTTP 204 are local fixture receipts only; no live Clickadilla accounting/dashboard proof."
+}
