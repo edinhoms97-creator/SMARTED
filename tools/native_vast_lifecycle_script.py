@@ -49,14 +49,14 @@ try:
     vast.baixar=fetch;smart._ads_vast=lambda:vast
     original_send=vast._vast_tracking_send
     def send(ad,event,urls,*a,**kw):
-        emit('tracking-dispatch',name=event,snapshot=snapshot())
+        emit('tracking-dispatch',name=event,position=kw.get('position'),creative_duration=ad.get('duracao'))
         return original_send(ad,event,urls,*a,**kw)
     vast._vast_tracking_send=send
     class NativeObserver(xbmc.Player):
-        def onAVStarted(self):emit('native-av',snapshot=snapshot())
-        def onPlayBackEnded(self):emit('native-ended',snapshot=snapshot())
-        def onPlayBackStopped(self):emit('native-stopped',snapshot=snapshot())
-        def onPlayBackError(self):emit('native-error',snapshot=snapshot())
+        def onAVStarted(self):emit('native-av')
+        def onPlayBackEnded(self):emit('native-ended')
+        def onPlayBackStopped(self):emit('native-stopped')
+        def onPlayBackError(self):emit('native-error')
     observer=NativeObserver()
     def log(message,*args):
         if message.startswith('[SmartAdsLifecycle] '):

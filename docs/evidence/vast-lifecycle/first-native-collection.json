@@ -1,0 +1,571 @@
+{
+  "native_attempts": 9,
+  "passed_attempts": 9,
+  "twenty_attempts_two_actual_app_sessions_passed": false,
+  "phases_finished": [],
+  "lab_errors": [],
+  "physical_device_tested": false,
+  "provider_dashboard_verified": false,
+  "production_pixels_sent": false,
+  "limits": "Native Kodi emulator with local VAST/media/failures. Not physical TV, real catalog, real no-inventory or Clickadilla proof. Timeout is controlled-test-only unless observed in trace.",
+  "cases": [
+    {
+      "case": "p1-01-ok",
+      "number": 1,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-01-ok/vod.mp4",
+        "time": 5.914,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "midpoint": 1,
+        "firstQuartile": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "terminal": [
+        {
+          "attempt": 1,
+          "event": "state",
+          "reason": "concluido",
+          "started": true,
+          "state": "completed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 1,
+          "em_vast": false,
+          "event": "released",
+          "final": "completed",
+          "lock_held": false,
+          "restore_requested": true,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": false,
+          "attempt": 1,
+          "event": "callback",
+          "name": "onAVStarted",
+          "thread": "smarted-vast-preroll"
+        },
+        {
+          "active": true,
+          "attempt": 1,
+          "event": "callback",
+          "name": "onPlayBackEnded",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [],
+      "passed": true
+    },
+    {
+      "case": "p1-02-ok",
+      "number": 2,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-02-ok/vod.mp4",
+        "time": 4.0440000000000005,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {
+        "impression": 1,
+        "thirdQuartile": 1,
+        "firstQuartile": 1,
+        "start": 1,
+        "midpoint": 1,
+        "complete": 1
+      },
+      "terminal": [
+        {
+          "attempt": 2,
+          "event": "state",
+          "reason": "concluido",
+          "started": true,
+          "state": "completed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 2,
+          "em_vast": false,
+          "event": "released",
+          "final": "completed",
+          "lock_held": false,
+          "restore_requested": true,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": false,
+          "attempt": 2,
+          "event": "callback",
+          "name": "onAVStarted",
+          "thread": "smarted-vast-preroll"
+        },
+        {
+          "active": true,
+          "attempt": 2,
+          "event": "callback",
+          "name": "onPlayBackEnded",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [],
+      "passed": true
+    },
+    {
+      "case": "p1-03-ok",
+      "number": 3,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-03-ok/live.m3u8",
+        "time": 4.886,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "thirdQuartile": 1,
+        "midpoint": 1,
+        "complete": 1
+      },
+      "terminal": [
+        {
+          "attempt": 3,
+          "event": "state",
+          "reason": "concluido",
+          "started": true,
+          "state": "completed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 3,
+          "em_vast": false,
+          "event": "released",
+          "final": "completed",
+          "lock_held": false,
+          "restore_requested": true,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": true,
+          "attempt": 3,
+          "event": "callback",
+          "name": "onAVStarted",
+          "thread": "smarted-vast-preroll"
+        },
+        {
+          "active": true,
+          "attempt": 3,
+          "event": "callback",
+          "name": "onPlayBackEnded",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [
+        {
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "699b24dd0ef165ffb5b478fa88b7c423f0dfecde733aebb56700dd3dbda2b0d9",
+          "listitem_retained": true
+        },
+        {
+          "event": "ad-released"
+        },
+        {
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.578
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "p1-04-ok",
+      "number": 4,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-04-ok/live.m3u8",
+        "time": 4.697,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "midpoint": 1,
+        "firstQuartile": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "terminal": [
+        {
+          "attempt": 4,
+          "event": "state",
+          "reason": "concluido",
+          "started": true,
+          "state": "completed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 4,
+          "em_vast": false,
+          "event": "released",
+          "final": "completed",
+          "lock_held": false,
+          "restore_requested": true,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": true,
+          "attempt": 4,
+          "event": "callback",
+          "name": "onAVStarted",
+          "thread": "smarted-vast-preroll"
+        },
+        {
+          "active": true,
+          "attempt": 4,
+          "event": "callback",
+          "name": "onPlayBackEnded",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [
+        {
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "6a0ef9c63c495bf80af3d0b3cdde12112f0ba65e02ff5b72b0bd63d0375acc35",
+          "listitem_retained": true
+        },
+        {
+          "event": "ad-released"
+        },
+        {
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.577
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "p1-05-ok",
+      "number": 5,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-05-ok/vod.mp4",
+        "time": 5.4030000000000005,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "thirdQuartile": 1,
+        "midpoint": 1,
+        "complete": 1
+      },
+      "terminal": [
+        {
+          "attempt": 5,
+          "event": "state",
+          "reason": "concluido",
+          "started": true,
+          "state": "completed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 5,
+          "em_vast": false,
+          "event": "released",
+          "final": "completed",
+          "lock_held": false,
+          "restore_requested": true,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": false,
+          "attempt": 5,
+          "event": "callback",
+          "name": "onAVStarted",
+          "thread": "smarted-vast-preroll"
+        },
+        {
+          "active": true,
+          "attempt": 5,
+          "event": "callback",
+          "name": "onPlayBackEnded",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [],
+      "passed": true
+    },
+    {
+      "case": "p1-06-player404",
+      "number": 6,
+      "kind": "vod",
+      "mode": "player404",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-06-player404/vod.mp4",
+        "time": 1.999,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {
+        "error": 1
+      },
+      "terminal": [
+        {
+          "attempt": 6,
+          "event": "state",
+          "reason": "nao-iniciou",
+          "started": false,
+          "state": "failed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 6,
+          "em_vast": false,
+          "event": "released",
+          "final": "failed",
+          "lock_held": false,
+          "restore_requested": true,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": false,
+          "attempt": 6,
+          "event": "callback",
+          "name": "onPlayBackStopped",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [],
+      "passed": true
+    },
+    {
+      "case": "p1-07-nofill",
+      "number": 7,
+      "kind": "live",
+      "mode": "nofill",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-07-nofill/live.m3u8",
+        "time": 4.751,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {},
+      "terminal": [
+        {
+          "attempt": 7,
+          "event": "state",
+          "reason": "vast-sem-criativo",
+          "started": false,
+          "state": "no-fill",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 7,
+          "em_vast": false,
+          "event": "released",
+          "final": "no-fill",
+          "lock_held": false,
+          "restore_requested": false,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [],
+      "live_return": [
+        {
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "a71f32d67bd4469a5e408eb4afff1d878546e8de27d47ecfd4f749014ace1b97",
+          "listitem_retained": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "p1-08-badxml",
+      "number": 8,
+      "kind": "vod",
+      "mode": "badxml",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-08-badxml/vod.mp4",
+        "time": 4.579,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {},
+      "terminal": [
+        {
+          "attempt": 8,
+          "event": "state",
+          "reason": "vast-sem-criativo",
+          "started": false,
+          "state": "failed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 8,
+          "em_vast": false,
+          "event": "released",
+          "final": "failed",
+          "lock_held": false,
+          "restore_requested": false,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [],
+      "live_return": [],
+      "passed": true
+    },
+    {
+      "case": "p1-09-http503",
+      "number": 9,
+      "kind": "live",
+      "mode": "http503",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-09-http503/live.m3u8",
+        "time": 3.33,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {},
+      "terminal": [
+        {
+          "attempt": 9,
+          "event": "state",
+          "reason": "tag-sem-resposta",
+          "started": false,
+          "state": "failed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 9,
+          "em_vast": false,
+          "event": "released",
+          "final": "failed",
+          "lock_held": false,
+          "restore_requested": false,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [],
+      "live_return": [
+        {
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "c850e667ceba9c9e8f30cc4c057e770b54fde9eaa49b943c0a3c3910ab4ff999",
+          "listitem_retained": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "collection_status": "host collection limit at 1200s; tenth ad started, terminal not collected; restart not executed",
+  "apk_sha256": "b886b87c4e3aeeaf5b2de6f35ba08171ae2389ac5095b1c5e7e2d81eb7ecf8bd"
+}

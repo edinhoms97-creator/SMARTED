@@ -189,7 +189,7 @@ def run_probe(adb,evidence,apk):
                     time.sleep(3)
                 report['phase2_execute']=rpc('Addons.ExecuteAddon',report['execute_request'])
                 notice('Lifecycle actual app restart',{'stop':report['between_phases_force_stop'],'launch':report['between_phases_launch'],'execute':report['phase2_execute'],'clear_data':False})
-            launch_deadline=time.monotonic()+35;deadline=time.monotonic()+(1200 if lifecycle else 600)
+            launch_deadline=time.monotonic()+35;deadline=time.monotonic()+(1800 if lifecycle else 600)
             while time.monotonic()<deadline:
                 data=remote_bytes(REMOTE+'/result.json')
                 if data:

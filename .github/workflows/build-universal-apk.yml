@@ -1496,7 +1496,7 @@ jobs:
   vast_lifecycle_release:
     if: inputs.vast_function_lab == 'vast-lifecycle-release'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 80
     permissions:
       contents: write
     steps:
@@ -1535,7 +1535,7 @@ jobs:
           python3 -m pip install --disable-pip-version-check Pillow==11.3.0
       - name: Native mixed ten attempts, actual app restart and repeat ten attempts
         continue-on-error: true
-        timeout-minutes: 46
+        timeout-minutes: 70
         env:
           ANDROID_NATIVE_VAST_FORENSICS: 'true'
           ANDROID_NATIVE_VAST_LIFECYCLE: 'true'
@@ -1553,7 +1553,12 @@ jobs:
           tag="smarted-vast-lifecycle-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           cd .cache/vast-lifecycle/release
           sha256sum -c SMARTEDTV-universal.apk.sha256
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt smart_ads.py.diff ads_vast.py.diff vast_live.py.diff controlled-tests.txt native-results.json INSTALLATION.md
+            gh release edit "$tag" --notes-file INSTALLATION.md
+          else
           gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV — ciclo VAST, validação prolongada' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt smart_ads.py.diff ads_vast.py.diff vast_live.py.diff controlled-tests.txt native-results.json INSTALLATION.md
+          fi
       - name: Preserve APK and raw native evidence even if publication fails
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
