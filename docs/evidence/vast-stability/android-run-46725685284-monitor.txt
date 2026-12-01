@@ -1,0 +1,31 @@
+PARTIAL EVIDENCE: original kodi_tail field from Android result for run 46725685284. This is NOT the complete kodi.log; full captures are in the CI artifact.
+
+1    error <general>: 2026-12-01 19:27:30,264 - INFO - [DoH CONNECT] gist.githubusercontent.com → 185.199.110.133:443
+                                                   
+2026-12-01 19:27:35.231 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:27:35.256 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:27:37.175 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:27:37.196 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:27:37.197 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:27:37.210 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:27:37.211 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:27:37.280 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:27:37.343 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:27:37.363 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:27:51.058 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:27:51.082 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:27:51.085 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:27:51.093 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:27:52.704 T:6096     info <general>: [script.smartedtv.welcome] Home ativa (ActivateWindow)
+2026-12-01 19:27:53.093 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:27:53.098 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:28:03.525 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:28:03.530 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:28:03.530 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:28:03.532 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:28:03.533 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:28:03.580 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:28:03.582 T:6094     info <general>: JSONRPC Server: New connection added
+2026-12-01 19:28:03.589 T:6094     info <general>: JSONRPC Server: Disconnection detected
+2026-12-01 19:28:03.590 T:6094     info <general>: JSONRPC Server: New connection added
+
