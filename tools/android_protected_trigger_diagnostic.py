@@ -177,22 +177,30 @@ def run_diagnostic(adb, evidence, apk):
             report['welcome_qr_bright_fractions'] = fractions
             if all(v > .12 for v in fractions):
                 report['free_choice_exact_geometry_tap'] = tap_original(312)
+            elif stability and navigation[-1].get('currentwindow', {}).get('id') == 10000:
+                # Original welcome watchdog can already have opened Home.
+                # No welcome cards + observed Home: do not tap or send Back.
+                report['home_already_observed_without_welcome_cards'] = True
             else:
                 raise RuntimeError('original-free-choice-not-visible-no-speculative-tap')
-        report['free_choice_callback_confirmed'] = clicked(312)
+        already_home = report.get('home_already_observed_without_welcome_cards', False)
+        report['free_choice_callback_confirmed'] = False if already_home else clicked(312)
         if not report['free_choice_callback_confirmed']:
             if not stability:
                 raise RuntimeError('original-free-choice-callback-not-confirmed')
-            # Different laboratory entry path: ONE original Kodi Back action.
-            # Never write VIP, ads settings or invoke the handler directly.
-            report['original_back_action'] = request('Input.Back', timeout=5)
-            ready, observations = wait_original_home()
-            report['after_original_back_gui'] = observations[-1]
-            report['home_readiness_observations'] = observations
-            report['home_after_back_confirmed'] = ready
-            if not ready:
-                raise RuntimeError('original-back-home-not-ready-after-observation-budget')
-            report['entry_method'] = 'original Back then observed Home id 10000; NOT a confirmed free-button click'
+            if already_home:
+                report['entry_method'] = 'original watchdog already opened observed Home; NO free-button click, tap or Back issued'
+            else:
+                # Different laboratory entry path: ONE original Kodi Back.
+                # Never write VIP, ads settings or invoke the handler directly.
+                report['original_back_action'] = request('Input.Back', timeout=5)
+                ready, observations = wait_original_home()
+                report['after_original_back_gui'] = observations[-1]
+                report['home_readiness_observations'] = observations
+                report['home_after_back_confirmed'] = ready
+                if not ready:
+                    raise RuntimeError('original-back-home-not-ready-after-observation-budget')
+                report['entry_method'] = 'original Back then observed Home id 10000; NOT a confirmed free-button click'
             report['selection_eligibility'] = UNKNOWN
         else:
             time.sleep(3)

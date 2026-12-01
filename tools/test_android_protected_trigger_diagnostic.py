@@ -90,6 +90,24 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(result['blocker'], 'original-free-choice-not-visible-no-speculative-tap')
         self.assertNotIn('free_choice_exact_geometry_tap', result)
 
+    def test_existing_watchdog_home_does_not_trigger_tap_or_back(self):
+        methods = []
+        def rpc(method, *args, **kwargs):
+            methods.append(method)
+            if method == 'JSONRPC.Ping':
+                return {'result': 'pong'}
+            if method == 'GUI.GetProperties':
+                return {'result': {'currentcontrol': {'label': 'Favoritos'},
+                                   'currentwindow': {'id': 10000, 'label': 'Home'}}}
+            return {'result': {}}
+        with patch.dict(diagnostic.os.environ, {'SMARTED_VAST_STABILITY_DIAGNOSTIC': 'true'}):
+            result = self.attempt(rpc)
+        self.assertTrue(result['home_already_observed_without_welcome_cards'])
+        self.assertFalse(result['free_choice_callback_confirmed'])
+        self.assertNotIn('free_choice_exact_geometry_tap', result)
+        self.assertFalse(any(m.startswith('Input.') for m in methods))
+        self.assertIn('Files.GetDirectory', methods)
+
     def test_catalog_transport_timeout_is_not_ad_timeout_or_no_fill(self):
         def rpc(method, *args, **kwargs):
             if method == 'JSONRPC.Ping':
