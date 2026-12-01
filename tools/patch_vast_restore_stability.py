@@ -98,7 +98,7 @@ def compare(base,out,folder=None):
         if b.read(PREFIX+'live_return.py')!=HELPER.read_bytes():raise ValueError('Unreviewed live return')
         if any(PREFIX+n in new for n in ('vast_lifecycle.py','live_reopen.py')):raise ValueError('Rejected engine dependency present')
         rows=[dict(path=k,before_sha256=old.get(k),after_sha256=new.get(k),identical=old.get(k)==new.get(k)) for k in sorted(old.keys()|new.keys())]
-        proof={n:dict(base_sha256=old[PREFIX+n],restored_sha256=new[PREFIX+n],identical=old[PREFIX+n]==new[PREFIX+n]) for n in ('ads_regra.py','ao_vivo.py','service.py','default.py')}
+        proof={n:dict(present=PREFIX+n in old,base_sha256=old.get(PREFIX+n),restored_sha256=new.get(PREFIX+n),identical=old.get(PREFIX+n)==new.get(PREFIX+n)) for n in ('ads_regra.py','ao_vivo.py','service.py','default.py')}
     report=dict(base_commit=BASE_COMMIT,base_sha256=BASE_SHA,apk_sha256=sha(Path(out).read_bytes()),changed=changed,preserved_entries=sum(r['identical'] for r in rows),protected=proof,
                 original_vod_and_live_playback_parser_tracking_sender_macros_constants_preserved=True,
                 original_admob_dispatch_and_five_monitor_callbacks_preserved=True,original_frequency_and_error_policy_preserved=True,
