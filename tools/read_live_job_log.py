@@ -31,6 +31,18 @@ if job['status']=='completed':
     for name in ('native-results.json','preservation.json','signature.txt','base-signature.txt','history-comparison.json','INSTALLATION.md','controlled-tests.txt','native-lab-events.jsonl','native-lab-http.jsonl','smart_ads.py.diff','ads_vast.py.diff','vast_live.py.diff','ao_vivo.py.diff','tests-before-apk.txt','native-boot-summary.json','verify.txt'):
         file=next(folder.rglob(name),None)
         if file:bundle[name]=json.loads(file.read_text()) if name.endswith('.json') else file.read_text()[-14000:] if name=='verify.txt' else file.read_text()
+    if job['name']=='protected_external_audit / snapshot':
+        contract=next(folder.rglob('frozen-contract.json'),None)
+        if contract:bundle['frozen-contract.json']=json.loads(contract.read_text())
+        runtime=next(folder.rglob('result.json'),None)
+        if runtime:
+            r=json.loads(runtime.read_text())
+            bundle['android-read-only-runtime.json']={k:r.get(k) for k in ('status','android_executed','apk_sha256','install','launch','apk_ad_module_sha256','runtime_ad_module_sha256','app_pid','startup_native_events')}
+        kodi=next(folder.rglob('kodi.log'),None)
+        if kodi:
+            text=kodi.read_text(errors='replace')
+            lines=[re.sub(r'(?:https?|plugin)://\S+','<url>',line) for line in text.splitlines() if any(x in line for x in ('gancho de intersticial ligado','nao foi possivel iniciar os gatilhos','PythonToCppException','preparando o Brazuca Play'))]
+            bundle['service-boot-observations.json']={'original_monitor_ready_log_present':'gancho de intersticial ligado' in text,'startup_lines':lines[-15:],'limits':'Read-only boot observations, not proof of content/ad playback or later restart stability.'}
     badging=next(folder.rglob('badging.txt'),None)
     if badging:bundle['badging_package_and_abis']=[line for line in badging.read_text().splitlines() if line.startswith(('package:','native-code:'))]
     encoded=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
