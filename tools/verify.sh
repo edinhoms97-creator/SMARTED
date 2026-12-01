@@ -54,3 +54,7 @@ node tools/test-apk-links.js
 bash -n tools/build-universal-apk.sh
 python3 -m py_compile tools/patch_original_ads.py tools/patch_minimal_clickadilla.py tools/probe_ad_delivery.py tools/restore_confirmed_tracking.py android-build/ads-patches/*.py android-build/clickadilla-minimal/*.py android-build/confirmed-tracking/*.py
 git diff --check
+
+python3 tools/test_vast_lifecycle.py
+bash -n tools/build_vast_lifecycle.sh
+python3 -m py_compile tools/patch_vast_lifecycle.py android-build/vast-lifecycle/vast_lifecycle.py tools/native_vast_lifecycle_script.py

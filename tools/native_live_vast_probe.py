@@ -50,7 +50,12 @@ def run_probe(adb,evidence,apk):
                 'manifest_as_app_uid':cmd('shell','su',uid,'cat',REMOTE+'/addon.xml'),
                 'stock_manifest_as_app_uid':cmd('shell','su',uid,'cat',paths[-1])}
     try:
-        if os.environ.get('ANDROID_NATIVE_LIVE_ORCHESTRATION')=='true':
+        if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true':
+            from patch_vast_lifecycle import compare
+            report['candidate_preservation']=compare(os.environ['VAST_LIFECYCLE_BASE_APK'],apk)
+            report['apk_modified']=True
+            report['candidate_applied']=True
+        elif os.environ.get('ANDROID_NATIVE_LIVE_ORCHESTRATION')=='true':
             from patch_live_orchestration import compare
             report['candidate_preservation']=compare(os.environ['LIVE_ORCHESTRATION_BASE_APK'],apk)
             report['apk_modified']=True
@@ -89,7 +94,7 @@ def run_probe(adb,evidence,apk):
         addon=folder/LAB_ID;addon.mkdir(exist_ok=True)
         manifest='<?xml version="1.0" encoding="UTF-8"?><addon id="'+LAB_ID+'" name="Native VAST lab" version="1.0.1" provider-name="local-test"><requires><import addon="xbmc.python" version="3.0.0"/></requires><extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension><extension point="xbmc.addon.metadata"><summary lang="en_GB">Disposable local test only</summary><description lang="en_GB">Native fixture runner, not production</description><platform>all</platform><license>MIT</license></extension></addon>'
         ET.fromstring(manifest);(addon/'addon.xml').write_text(manifest)
-        (addon/'default.py').write_bytes(Path('tools/native_live_orchestration_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_ORCHESTRATION')=='true' else ('tools/native_live_reopen_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_REOPEN')=='true' else 'tools/native_live_vast_script.py')).read_bytes())
+        (addon/'default.py').write_bytes(Path('tools/native_vast_lifecycle_script.py' if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true' else 'tools/native_live_orchestration_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_ORCHESTRATION')=='true' else ('tools/native_live_reopen_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_REOPEN')=='true' else 'tools/native_live_vast_script.py')).read_bytes())
         originals=addon/'original';originals.mkdir(exist_ok=True);original_hashes={}
         with zipfile.ZipFile(apk) as z:
             prefix='assets/addons/service.smarted.bootstrap/'
@@ -131,11 +136,31 @@ def run_probe(adb,evidence,apk):
             report['status']='blocked-addon-not-enabled';return report
         # Known-duration media. ffprobe duration is NOT playback proof.
         ffmpeg=['ffmpeg','-hide_banner','-loglevel','error','-y']
-        for name,seconds,color in [('ad.mp4',24,'blue'),('content.mp4',120,'green')]:
+        for name,seconds,color in [('ad.mp4',6 if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true' else 24,'blue'),('content.mp4',120,'green')]:
             subprocess.run(ffmpeg+['-f','lavfi','-i',f'color=c={color}:s=320x180:r=25','-f','lavfi','-i','sine=frequency=660:sample_rate=44100','-t',str(seconds),'-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-g','50','-c:a','aac','-movflags','+faststart',str(folder/name)],check=True,timeout=90)
         report['media_probe']=json.loads(subprocess.check_output(['ffprobe','-v','quiet','-show_format','-show_streams','-of','json',str(folder/'ad.mp4')]))
         class Handler(FixtureHandler):
             def do_GET(self):
+                if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true':
+                    from urllib.parse import urlsplit,parse_qs
+                    parsed=urlsplit(self.path)
+                    if parsed.path=='/fixture.vast':
+                        case=parse_qs(parsed.query).get('case',['unknown'])[0]
+                        if not re.fullmatch(r'p[12]-[0-9]{2}-[a-z0-9]+',case):
+                            self.send_error(400);return
+                        if case.endswith('http503'):
+                            self.send_error(503,'Controlled fixture failure');return
+                        base='http://10.0.2.2:18765'
+                        if case.endswith('nofill'):xml='<VAST version="3.0"/>'
+                        elif case.endswith('badxml'):xml='<VAST><broken'
+                        else:
+                            tracks=''.join('<Tracking event="%s">%s/pixel/%s?case=%s</Tracking>'%(event,base,event,case) for event in ('start','firstQuartile','midpoint','thirdQuartile','complete','skip'))
+                            media='missing-ad.mp4' if case.endswith('player404') else 'ad.mp4'
+                            xml=('<VAST version="3.0"><Ad id="lifecycle-local"><InLine><AdSystem>LOCAL FIXTURE</AdSystem><AdTitle>6 seconds</AdTitle><Impression>'+base+'/pixel/impression?case='+case+'</Impression><Error>'+base+'/pixel/error?case='+case+'</Error><Creatives><Creative><Linear><Duration>00:00:06</Duration><TrackingEvents>'+tracks+'</TrackingEvents><MediaFiles><MediaFile type="video/mp4" width="320" height="180">'+base+'/'+media+'?case='+case+'</MediaFile></MediaFiles></Linear></Creative></Creatives></InLine></Ad></VAST>')
+                        body=xml.encode();self.send_response(200);self.send_header('Content-Type','application/xml');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
+                    if parsed.path.startswith('/case/'):
+                        name=parsed.path.rsplit('/',1)[-1]
+                        self.path='/content.mp4' if name=='vod.mp4' else '/'+name
                 if (os.environ.get('ANDROID_NATIVE_LIVE_REOPEN')=='true' or os.environ.get('ANDROID_NATIVE_LIVE_ORCHESTRATION')=='true') and self.path.startswith('/next-live.m3u8'):
                     self.path=self.path.replace('/next-live.m3u8','/live.m3u8',1)
                 if self.path.startswith('/pixel/'):
@@ -151,18 +176,34 @@ def run_probe(adb,evidence,apk):
         report['execute']=rpc('Addons.ExecuteAddon',report['execute_request'])
         notice('Registered native lab execution',{'details':report['enabled_details'],'request':report['execute_request'],'response':report['execute']})
         if report['execute'].get('result')!='OK':report['status']='blocked-execute-rejected';return report
-        # Host evidence-collection window ONLY. No application playback timer changes.
-        launch_deadline=time.monotonic()+35;deadline=time.monotonic()+600
-        while time.monotonic()<deadline:
-            data=remote_bytes(REMOTE+'/result.json')
-            if data:
-                try:
-                    report['native']=json.loads(data);report['status']=report['native'].get('status','native-result');break
-                except ValueError:pass
-            if time.monotonic()>launch_deadline and cmd('shell','test','-f',REMOTE+'/events.jsonl')['code']!=0:
-                report['status']='blocked-native-script-not-launched';break
-            time.sleep(3)
-        else:report['status']='native-script-not-completed-before-deadline'
+        # Host evidence window ONLY, never an app ad/watchdog timeout.
+        lifecycle=os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true'
+        report['phases']=[]
+        for desired_phase in ((1,2) if lifecycle else (1,)):
+            if desired_phase==2:
+                report['between_phases_force_stop']=cmd('shell','am','force-stop','smartedtv.full')
+                report['between_phases_launch']=cmd('shell','am','start','-W','-n','smartedtv.full/smartedtv.full.Splash',timeout=60)
+                restart_deadline=time.monotonic()+100
+                while time.monotonic()<restart_deadline:
+                    if rpc('JSONRPC.Ping').get('result')=='pong':break
+                    time.sleep(3)
+                report['phase2_execute']=rpc('Addons.ExecuteAddon',report['execute_request'])
+                notice('Lifecycle actual app restart',{'stop':report['between_phases_force_stop'],'launch':report['between_phases_launch'],'execute':report['phase2_execute'],'clear_data':False})
+            launch_deadline=time.monotonic()+35;deadline=time.monotonic()+(1200 if lifecycle else 600)
+            while time.monotonic()<deadline:
+                data=remote_bytes(REMOTE+'/result.json')
+                if data:
+                    try:
+                        candidate=json.loads(data)
+                        if not lifecycle or candidate.get('phase')==desired_phase:
+                            report['native']=candidate;report['status']=candidate.get('status','native-result');report['phases'].append(candidate);break
+                    except ValueError:pass
+                if time.monotonic()>launch_deadline and cmd('shell','test','-f',REMOTE+'/events.jsonl')['code']!=0:
+                    report['status']='blocked-native-script-not-launched';break
+                time.sleep(3)
+            else:report['status']='native-script-not-completed-before-deadline'
+            if lifecycle and (not report['phases'] or report['phases'][-1].get('status')!='native-lifecycle-phase-recorded'):
+                break
     except Exception as error:
         report['status']='lab-driver-error';report['error']=type(error).__name__+': '+str(error)
     finally:
