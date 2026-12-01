@@ -1,0 +1,50 @@
+name: Audit protected VAST and external flow only
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Download user-selected reference and freeze copy, no application changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/vast-external-only/base
+          gh release download smarted-restored-ads-live-46548440171-1 --pattern SMARTEDTV-universal.apk --dir .cache/vast-external-only/base
+          python3 tools/audit_protected_vast_external.py .cache/vast-external-only/base/SMARTEDTV-universal.apk .cache/vast-external-only/audit
+      - name: Read-only external snapshot segment 1
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/vast-external-only/audit').glob('part-*.json'))[:9]:
+              print('::notice title=Protected external snapshot::'+p.read_text())
+          PY
+      - name: Read-only external snapshot segment 2
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/vast-external-only/audit').glob('part-*.json'))[9:18]:
+              print('::notice title=Protected external snapshot::'+p.read_text())
+          PY
+      - name: Read-only external snapshot segment 3
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          parts=sorted(Path('.cache/vast-external-only/audit').glob('part-*.json'))
+          assert len(parts)<=27
+          for p in parts[18:]:
+              print('::notice title=Protected external snapshot::'+p.read_text())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: protected-cd79319-reference-and-external-audit
+          compression-level: 0
+          retention-days: 30
+          path: .cache/vast-external-only/audit/
