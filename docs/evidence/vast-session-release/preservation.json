@@ -1,0 +1,163 @@
+{
+  "base_apk_sha256": "1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414",
+  "apk_sha256": "88cc54c436385eefcfe673b9b72cb6df14b3bdc629fc87b8b02f3323f1002d3e",
+  "changed": [
+    "AndroidManifest.xml",
+    "assets/addons/service.smarted.bootstrap/smart_ads.py"
+  ],
+  "preserved_entries": 8052,
+  "protected": {
+    "assets/addons/service.smarted.bootstrap/payload/cloudrequest-py3.zip": {
+      "before_sha256": "c718d0fce0c1e2e1c15b1cb194f8793dfdbd023dca76f7d3bad7a04964acbba5",
+      "after_sha256": "c718d0fce0c1e2e1c15b1cb194f8793dfdbd023dca76f7d3bad7a04964acbba5",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/repository.py": {
+      "before_sha256": "cee2d693b01da2d24ad9565850dc30d35cb4b8d0bf1ed99a1de0cf0d80523849",
+      "after_sha256": "cee2d693b01da2d24ad9565850dc30d35cb4b8d0bf1ed99a1de0cf0d80523849",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/retomar.py": {
+      "before_sha256": "523c1218d5639a703f3a492c429c58b612525b526a829b3c091618e036d3be30",
+      "after_sha256": "523c1218d5639a703f3a492c429c58b612525b526a829b3c091618e036d3be30",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/ad_return.py": {
+      "before_sha256": "e5e92999e9e200476e55ac9d4a6000fb9ad8afb2afd90a1650d79d52731ed112",
+      "after_sha256": "e5e92999e9e200476e55ac9d4a6000fb9ad8afb2afd90a1650d79d52731ed112",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/addon.xml": {
+      "before_sha256": "de02c87d2dec9d5f47149fa021800666eecc144824771f7b547851ac11e1e681",
+      "after_sha256": "de02c87d2dec9d5f47149fa021800666eecc144824771f7b547851ac11e1e681",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/ads_regra.py": {
+      "before_sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+      "after_sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/ads_vast.py": {
+      "before_sha256": "5dedb2b91543801991254ced38ca40093943961d7ef31e7be350aaceb44dbc2a",
+      "after_sha256": "5dedb2b91543801991254ced38ca40093943961d7ef31e7be350aaceb44dbc2a",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/ao_vivo.py": {
+      "before_sha256": "843feb2be24ec805da29f370346f5a7d46f37e22bdb638904f26fb03a2518c28",
+      "after_sha256": "843feb2be24ec805da29f370346f5a7d46f37e22bdb638904f26fb03a2518c28",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/check.py": {
+      "before_sha256": "99357d4c09d85e587782963b06a6dc6cbd0791f4147555cf036272c5a814eaaa",
+      "after_sha256": "99357d4c09d85e587782963b06a6dc6cbd0791f4147555cf036272c5a814eaaa",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/favourites.py": {
+      "before_sha256": "4880877fdd7ca447a9e33fde1bb31b9026b469fb7692defff2649d1d188bd8e7",
+      "after_sha256": "4880877fdd7ca447a9e33fde1bb31b9026b469fb7692defff2649d1d188bd8e7",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/menu_smarted.py": {
+      "before_sha256": "8349c135dab8491e91a1445cb286063dcc28fca9bdccaa30c6b285d7b2bab787",
+      "after_sha256": "8349c135dab8491e91a1445cb286063dcc28fca9bdccaa30c6b285d7b2bab787",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/performance.py": {
+      "before_sha256": "e79286e08a32086253822220f5064ec857de785622ceb8f3a75326680940ebd6",
+      "after_sha256": "e79286e08a32086253822220f5064ec857de785622ceb8f3a75326680940ebd6",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/repair.py": {
+      "before_sha256": "2a387829819342c94dfae1bdd99a3f7b5ae6428fead403679508d9e92734fb78",
+      "after_sha256": "2a387829819342c94dfae1bdd99a3f7b5ae6428fead403679508d9e92734fb78",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/service.py": {
+      "before_sha256": "d8784cc145e532ec6947c670a18e8edba0ad0da856180060f73c95cef4065233",
+      "after_sha256": "d8784cc145e532ec6947c670a18e8edba0ad0da856180060f73c95cef4065233",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/skin_setup.py": {
+      "before_sha256": "686e00d32b41fccb9b49bd3991b8760ef18306b4de14a4f01c1fd14db0ce2412",
+      "after_sha256": "686e00d32b41fccb9b49bd3991b8760ef18306b4de14a4f01c1fd14db0ce2412",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/smart_ads.py": {
+      "before_sha256": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+      "after_sha256": "c7950a14955c6d1aab32750bcf2cdf2295de2de7ab730d05ad55ef3b3a004ccd",
+      "identical": false
+    },
+    "assets/addons/service.smarted.bootstrap/smarted_release.py": {
+      "before_sha256": "ef611b2e3bcc989cdbd8aceeb96b7532b34afc599c70701e115dbfecd629221a",
+      "after_sha256": "ef611b2e3bcc989cdbd8aceeb96b7532b34afc599c70701e115dbfecd629221a",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/variante.py": {
+      "before_sha256": "5e544594ce6a33e80208546013ab31080991636b682d2740714985216ee84fe5",
+      "after_sha256": "5e544594ce6a33e80208546013ab31080991636b682d2740714985216ee84fe5",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/vip.py": {
+      "before_sha256": "f219873a6557c75775a98c6a048242fc486427b61c6c09a6ca3322ae0af21d99",
+      "after_sha256": "f219873a6557c75775a98c6a048242fc486427b61c6c09a6ca3322ae0af21d99",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/ads_admob.py": {
+      "before_sha256": "6a5281b10d12487f81f18045836506e6fe1851565d4cedf1baed5019f989a05a",
+      "after_sha256": "6a5281b10d12487f81f18045836506e6fe1851565d4cedf1baed5019f989a05a",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/vast_live.py": {
+      "before_sha256": "22aed0a4147f53732c8c98c4f116d77c35b55644c5fff4e1fa695092c4f6c9f2",
+      "after_sha256": "22aed0a4147f53732c8c98c4f116d77c35b55644c5fff4e1fa695092c4f6c9f2",
+      "identical": true
+    },
+    "assets/addons/service.smarted.bootstrap/live_return.py": {
+      "before_sha256": "a6f2e38ee0c08d0bd7c16f56f6a342e18c7a96966575b8082318fd3920cc62ec",
+      "after_sha256": "a6f2e38ee0c08d0bd7c16f56f6a342e18c7a96966575b8082318fd3920cc62ec",
+      "identical": true
+    }
+  },
+  "admob_components_disabled": {
+    "smartedtv.full.AppOpenActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "smartedtv.full.PreRollActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.AdActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.MobileAdsInitProvider": {
+      "tag": "provider",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.AdService": {
+      "tag": "service",
+      "enabled_before": 4294967295,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.OutOfContextTestingActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.NotificationHandlerActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    }
+  },
+  "all_dex_byte_identical": true,
+  "engine_tracking_player_helpers_unchanged": true,
+  "native_ad_cycles_tested": false,
+  "physical_device_tested": false,
+  "real_inventory_tested": false
+}

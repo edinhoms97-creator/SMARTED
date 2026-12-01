@@ -1,0 +1,20 @@
+test_add_disabled_attribute_without_rebuilding_other_chunks (__main__.ManifestTests.test_add_disabled_attribute_without_rebuilding_other_chunks) ... ok
+test_existing_enabled_attributes_are_replaced_not_duplicated (__main__.ManifestTests.test_existing_enabled_attributes_are_replaced_not_duplicated) ... ok
+test_wrong_xml_rejected (__main__.ManifestTests.test_wrong_xml_rejected) ... ok
+test_all_engine_terminal_doubles_release_without_fake_tracking (__main__.SessionTests.test_all_engine_terminal_doubles_release_without_fake_tracking) ... ok
+test_before_finally_error_is_reproduced (__main__.SessionTests.test_before_finally_error_is_reproduced) ... ok
+test_before_start_error_is_reproduced (__main__.SessionTests.test_before_start_error_is_reproduced) ... ok
+test_changed_or_already_patched_source_fails_closed (__main__.SessionTests.test_changed_or_already_patched_source_fails_closed) ... ok
+test_completed_worker_token_cannot_replay (__main__.SessionTests.test_completed_worker_token_cannot_replay) ... ok
+test_duplicate_callbacks_during_worker_do_not_open_another (__main__.SessionTests.test_duplicate_callbacks_during_worker_do_not_open_another) ... ok
+test_normal_return_and_alternation_after_monitor_reinstantiation (__main__.SessionTests.test_normal_return_and_alternation_after_monitor_reinstantiation) ... ok
+test_normalization_failure_releases_and_same_channel_not_duplicated (__main__.SessionTests.test_normalization_failure_releases_and_same_channel_not_duplicated) ... ok
+test_old_start_error_cannot_clear_new_session (__main__.SessionTests.test_old_start_error_cannot_clear_new_session) ... ok
+test_old_worker_cannot_mutate_new_session (__main__.SessionTests.test_old_worker_cannot_mutate_new_session) ... ok
+test_start_failure_releases_and_next_movie_and_channel_try (__main__.SessionTests.test_start_failure_releases_and_next_movie_and_channel_try) ... ok
+test_unexpected_normalization_fallback_error_also_releases (__main__.SessionTests.test_unexpected_normalization_fallback_error_also_releases) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.169s
+
+OK

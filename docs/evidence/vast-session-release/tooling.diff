@@ -1,0 +1,667 @@
+diff --git a/.github/workflows/build-universal-apk.yml b/.github/workflows/build-universal-apk.yml
+index 0ec4de7..1d6b785 100644
+--- a/.github/workflows/build-universal-apk.yml
++++ b/.github/workflows/build-universal-apk.yml
+@@ -431,7 +431,7 @@ jobs:
+           fi
+ 
+   vast_function_lab:
+-    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && !startsWith(inputs.vast_function_lab, 'tracking-f-read-') && inputs.vast_function_lab != 'vast-stability-diagnostic' && inputs.vast_function_lab != 'universal-routing-audit' && inputs.vast_function_lab != 'tracking-f-identity' && inputs.vast_function_lab != 'protected-trigger-investigate' && inputs.vast_function_lab != 'protected-external-build' && inputs.vast_function_lab != 'protected-external-audit' && inputs.vast_function_lab != 'vast-restore-release' && inputs.vast_function_lab != 'vast-lifecycle-release' && inputs.vast_function_lab != 'live-orchestration-release' && inputs.vast_function_lab != 'live-reopen-release' && inputs.vast_function_lab != 'live-callback-release' && inputs.vast_function_lab != 'live-callback-repack-46529591617' && !startsWith(inputs.vast_function_lab, 'live-callback-evidence-') && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
++    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && !startsWith(inputs.vast_function_lab, 'tracking-f-read-') && inputs.vast_function_lab != 'vast-session-test-release' && inputs.vast_function_lab != 'vast-stability-diagnostic' && inputs.vast_function_lab != 'universal-routing-audit' && inputs.vast_function_lab != 'tracking-f-identity' && inputs.vast_function_lab != 'protected-trigger-investigate' && inputs.vast_function_lab != 'protected-external-build' && inputs.vast_function_lab != 'protected-external-audit' && inputs.vast_function_lab != 'vast-restore-release' && inputs.vast_function_lab != 'vast-lifecycle-release' && inputs.vast_function_lab != 'live-orchestration-release' && inputs.vast_function_lab != 'live-reopen-release' && inputs.vast_function_lab != 'live-callback-release' && inputs.vast_function_lab != 'live-callback-repack-46529591617' && !startsWith(inputs.vast_function_lab, 'live-callback-evidence-') && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
+     runs-on: ubuntu-24.04
+     timeout-minutes: 15
+     permissions:
+@@ -1713,3 +1713,9 @@ jobs:
+     permissions:
+       contents: read
+     uses: ./.github/workflows/audit-universal-ad-routing.yml
++
++  vast_session_test_release:
++    if: inputs.vast_function_lab == 'vast-session-test-release'
++    permissions:
++      contents: write
++    uses: ./.github/workflows/release-vast-session-cleanup.yml
+diff --git a/.github/workflows/release-vast-session-cleanup.yml b/.github/workflows/release-vast-session-cleanup.yml
+new file mode 100644
+index 0000000..9feaaad
+--- /dev/null
++++ b/.github/workflows/release-vast-session-cleanup.yml
+@@ -0,0 +1,111 @@
++name: Recovered 1.0.161 - surgical VAST session test release
++on:
++  workflow_call:
++permissions:
++  contents: read
++jobs:
++  release:
++    runs-on: ubuntu-24.04
++    timeout-minutes: 40
++    permissions:
++      contents: write
++    env:
++      ANDROID_HOME: /usr/local/lib/android/sdk
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++          fetch-depth: 0
++      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
++        with:
++          distribution: temurin
++          java-version: '17'
++      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
++        with:
++          path: .cache/smartedtv-signing
++          key: smartedtv-test-debug-key-v1
++      - name: Download and verify ONLY the recovered original, never rebuild from another base
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -Eeuo pipefail
++          mkdir -p .cache/vast-session/input .cache/vast-session/release .cache/vast-session/work .cache/vast-external-only/reference
++          gh release download smarted-external-vigia-46691361022-1 --pattern SMARTEDTV-universal.apk --dir .cache/vast-session/input
++          echo '1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414  .cache/vast-session/input/SMARTEDTV-universal.apk' | sha256sum -c
++          test -f .cache/smartedtv-signing/debug.keystore
++          python3 - <<'PY'
++          import zipfile
++          from pathlib import Path
++          with zipfile.ZipFile('.cache/vast-session/input/SMARTEDTV-universal.apk') as z:
++              for name in ('smart_ads.py','ads_regra.py'):
++                  Path('.cache/vast-external-only/reference',name).write_bytes(z.read('assets/addons/service.smarted.bootstrap/'+name))
++          PY
++      - name: Reproduce original faults and test corrected callbacks BEFORE creating any candidate APK
++        run: |
++          set -Eeuo pipefail
++          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt Pillow==11.3.0
++          npm ci --ignore-scripts --no-audit --no-fund
++          python3 tools/probe_vast_session_failures.py .cache/vast-external-only/reference .cache/vast-session/release > .cache/vast-session/release/original-fault-probe.txt
++          python3 tools/probe_vast_callback_cycles.py .cache/vast-external-only/reference .cache/vast-session/release > .cache/vast-session/release/original-callback-probe.txt
++          python3 tools/test_vast_session_cleanup.py 2>&1 | tee .cache/vast-session/release/session-regressions.txt
++          python3 tools/test_probe_vast_session_failures.py 2>&1 | tee .cache/vast-session/release/original-probe-tests.txt
++          python3 tools/test_android_protected_trigger_diagnostic.py > .cache/vast-session/release/driver-tests.txt 2>&1
++          npm run verify > .cache/vast-session/release/verify.txt 2>&1 || { python3 tools/report_build_diagnostics.py .cache/vast-session/release/verify.txt; exit 1; }
++      - name: Patch two entries only, retain the original key, verify every signed payload entry
++        run: |
++          set -Eeuo pipefail
++          tools="$ANDROID_HOME/build-tools/35.0.0"
++          base=.cache/vast-session/input/SMARTEDTV-universal.apk
++          work=.cache/vast-session/work
++          out=.cache/vast-session/release
++          python3 tools/patch_vast_session_cleanup.py "$base" "$work/unsigned.apk" "$out" > "$out/unsigned-audit.txt"
++          "$tools/zipalign" -P 16 -f 4 "$work/unsigned.apk" "$work/aligned.apk"
++          "$tools/apksigner" sign --ks .cache/smartedtv-signing/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$out/SMARTEDTV-universal.apk" "$work/aligned.apk"
++          "$tools/apksigner" verify --verbose --print-certs "$base" > "$out/base-signature.txt"
++          "$tools/apksigner" verify --verbose --print-certs "$out/SMARTEDTV-universal.apk" > "$out/signature.txt"
++          diff <(grep 'Signer #1 certificate SHA-256 digest:' "$out/base-signature.txt") <(grep 'Signer #1 certificate SHA-256 digest:' "$out/signature.txt")
++          "$tools/zipalign" -P 16 -c -v 4 "$out/SMARTEDTV-universal.apk" > "$out/zipalign.txt"
++          "$tools/aapt2" dump badging "$base" > "$out/base-badging.txt"
++          "$tools/aapt2" dump badging "$out/SMARTEDTV-universal.apk" > "$out/badging.txt"
++          diff <(grep -E '^package:|^native-code:' "$out/base-badging.txt") <(grep -E '^package:|^native-code:' "$out/badging.txt")
++          "$tools/aapt2" dump xmltree "$out/SMARTEDTV-universal.apk" --file AndroidManifest.xml > "$out/manifest-tree.txt"
++          python3 tools/patch_vast_session_cleanup.py "$base" "$out/SMARTEDTV-universal.apk" "$out" --compare > "$out/signed-audit.txt"
++          (cd "$out" && sha256sum SMARTEDTV-universal.apk > SMARTEDTV-universal.apk.sha256)
++          python3 - <<'PY'
++          import json
++          from pathlib import Path
++          r=json.loads(Path('.cache/vast-session/release/preservation.json').read_text())
++          print('::notice title=VAST session signed candidate::'+json.dumps(r))
++          PY
++      - name: Attempt native install and boot only - not VOD/Live playback approval
++        id: boot
++        continue-on-error: true
++        timeout-minutes: 16
++        run: |
++          sudo chmod a+rw /dev/kvm
++          python3 tools/android_validation_environment.py --prepare --apk .cache/vast-session/release/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
++      - name: Record honest native limits, reject observed AdMob startup, publish a NEW prerelease
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -Eeuo pipefail
++          python3 tools/vast_session_release_notes.py .cache/vast-session/release .cache/android-validation
++          tag="smarted-vast-session-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
++          out=.cache/vast-session/release
++          (cd "$out" && sha256sum -c SMARTEDTV-universal.apk.sha256)
++          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV 1.0.161 — VAST session cleanup (teste controlado)' --notes-file "$out/INSTALLATION.md" "$out/SMARTEDTV-universal.apk" "$out/SMARTEDTV-universal.apk.sha256" "$out/preservation.json" "$out/smart_ads.py.diff" "$out/manifest-admob-gates.json" "$out/session-regressions.txt" "$out/original-probe-tests.txt" "$out/signature.txt" "$out/base-signature.txt" "$out/badging.txt" "$out/native-boot-summary.json" "$out/INSTALLATION.md"
++          python3 - <<'PY'
++          import os,json
++          from pathlib import Path
++          r=json.loads(Path('.cache/vast-session/release/preservation.json').read_text())
++          print('::notice title=VAST session test release::'+json.dumps({'tag':'smarted-vast-session-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'],'commit':os.environ['GITHUB_SHA'],'apk_sha256':r['apk_sha256'],'native_ad_cycles_tested':False}))
++          PY
++      - if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: vast-session-test-release-evidence
++          compression-level: 0
++          retention-days: 30
++          path: |
++            .cache/vast-session/release/
++            .cache/android-validation/
+diff --git a/tools/patch_vast_session_cleanup.py b/tools/patch_vast_session_cleanup.py
+new file mode 100644
+index 0000000..6d63030
+--- /dev/null
++++ b/tools/patch_vast_session_cleanup.py
+@@ -0,0 +1,267 @@
++#!/usr/bin/env python3
++"""Surgical patch of recovered 1757ac89 APK: monitor cleanup + AdMob entry gates.
++No engine/helper/DEX/resource rebuild. Original binary XML is edited in place
++at component enabled attributes only; SDK classes and all other entries remain.
++"""
++import argparse
++import ast
++import difflib
++import hashlib
++import json
++from pathlib import Path
++import struct
++import zipfile
++from apk_preservation import SIGNATURE, inventory
++
++BASE_SHA = '1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414'
++SOURCE_SHA = '7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36'
++ENTRY = 'assets/addons/service.smarted.bootstrap/smart_ads.py'
++DISABLED = {
++    'smartedtv.full.AppOpenActivity', 'smartedtv.full.PreRollActivity',
++    'com.google.android.gms.ads.MobileAdsInitProvider',
++    'com.google.android.gms.ads.AdService', 'com.google.android.gms.ads.AdActivity',
++    'com.google.android.gms.ads.OutOfContextTestingActivity',
++    'com.google.android.gms.ads.NotificationHandlerActivity',
++}
++CYCLE = '''    def _ciclo_vast(self, atividade, log, caminho_inicial='', token=None):
++        with self._vast_lock:
++            # A delayed worker may not acquire or release a newer opportunity.
++            if token is not None and (token is not self._vast_token or not self._em_vast):
++                return False
++            if token is None:
++                if self._em_vast:
++                    return False
++                token = object()
++                self._vast_token = token
++            self._em_vast = True
++            disparou = False
++            try:
++                disparou = abrir_anuncio(atividade, log)
++                if disparou:
++                    try:
++                        self._volta_vast_chave = _normalizar_caminho_chave(caminho_inicial)
++                    except Exception:
++                        # Keep the captured content identity, not a wildcard
++                        # that could suppress a different movie/channel.
++                        self._volta_vast_chave = str(caminho_inicial or '').split('|', 1)[0].strip()
++                    self._ate_ignorar_volta_vast = time.monotonic() + 18.0
++                    self._garantir_player_tela_cheia()
++                    try:
++                        ads_regra.concluir_anuncio()
++                    except Exception:
++                        pass
++                else:
++                    try:
++                        ads_regra.cancelar_anuncio()
++                    except Exception:
++                        pass
++            except Exception:
++                # Same existing failure bookkeeping, not a completion pixel.
++                try:
++                    ads_regra.cancelar_anuncio()
++                except Exception:
++                    pass
++                raise
++            finally:
++                # Every terminal path releases only its own session. No timer
++                # clears a live worker and no stale callback clears a new one.
++                if token is self._vast_token:
++                    self._em_vast = False
++            alvo_vigia = self._caminho() or caminho_inicial
++            if alvo_vigia and token is self._vast_token:
++                self._vigiar_imagem(alvo_vigia)
++            return disparou
++'''
++DISPATCH = '''            if android():
++                # Reuse the existing lock without ever blocking Kodi callbacks.
++                if not self._vast_lock.acquire(False):
++                    return False
++                try:
++                    if self._em_vast:
++                        return False
++                    token = object()
++                    self._vast_token = token
++                    self._em_vast = True
++                finally:
++                    self._vast_lock.release()
++                try:
++                    threading.Thread(
++                        target=self._ciclo_vast,
++                        args=(atividade, log, caminho_atual, token),
++                        name='smarted-vast-preroll',
++                        daemon=True,
++                    ).start()
++                except Exception:
++                    with self._vast_lock:
++                        if token is self._vast_token:
++                            self._em_vast = False
++                    # Original mostrar_preroll(False) cancels the reservation;
++                    # only the next real content selection may try again.
++                    return False
++                return True
++'''
++
++
++def patch_source(source):
++    if hashlib.sha256(source.encode()).hexdigest() != SOURCE_SHA:
++        raise ValueError('Not the exact recovered smart_ads.py')
++    tree = ast.parse(source)
++    cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == 'MonitorPreRoll')
++    cycle = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == '_ciclo_vast')
++    lines = source.splitlines(True)
++    result = ''.join(lines[:cycle.lineno-1]) + CYCLE + ''.join(lines[cycle.end_lineno:])
++    old = '''            if android():
++                if self._em_vast:
++                    return False
++                self._em_vast = True
++                threading.Thread(
++                    target=self._ciclo_vast,
++                    args=(atividade, log, caminho_atual),
++                    name='smarted-vast-preroll',
++                    daemon=True,
++                ).start()
++                return True
++'''
++    if result.count(old) != 1:
++        raise ValueError('Dispatcher differs from reviewed original')
++    result = result.replace(old, DISPATCH, 1)
++    old_init = '        self._vast_lock = threading.Lock()\n'
++    if result.count(old_init) != 1:
++        raise ValueError('Monitor init differs')
++    result = result.replace(old_init, old_init+'        self._vast_token = None\n', 1)
++    compile(result, '<session-cleanup-candidate>', 'exec')
++    before, after = ast.parse(source), ast.parse(result)
++    allowed = {'__init__', '_ciclo_vast', '_disparar'}
++    def frozen(tree):
++        for node in tree.body:
++            if isinstance(node, ast.ClassDef) and node.name == 'MonitorPreRoll':
++                node.body = [n for n in node.body if not (isinstance(n, ast.FunctionDef) and n.name in allowed)]
++        return ast.dump(tree, include_attributes=False)
++    if frozen(before) != frozen(after):
++        raise ValueError('Unrelated smart_ads functions changed')
++    return result
++
++
++def strings(pool):
++    _, header, size, count, styles, flags, start, style_start = struct.unpack_from('<HHIIIIII', pool)
++    utf8 = bool(flags & 0x100)
++    def length(pos, wide=False):
++        if wide:
++            n = struct.unpack_from('<H', pool, pos)[0];pos += 2
++            if n & 0x8000:
++                n = ((n & 0x7fff) << 16) | struct.unpack_from('<H', pool, pos)[0];pos += 2
++        else:
++            n = pool[pos];pos += 1
++            if n & 0x80:
++                n = ((n & 0x7f) << 8) | pool[pos];pos += 1
++        return n, pos
++    result = []
++    for i in range(count):
++        p = start + struct.unpack_from('<I', pool, header + i*4)[0]
++        n, p = length(p, not utf8)
++        if utf8:
++            n, p = length(p)
++        result.append(pool[p:p+n*(1 if utf8 else 2)].decode('utf-8' if utf8 else 'utf-16le'))
++    return result
++
++
++def manifest_components(data, disable=False):
++    if struct.unpack_from('<H', data)[0] != 3:
++        raise ValueError('Not binary Android XML')
++    chunks = [];names = None;resource_ids = [];records = {}
++    pos = struct.unpack_from('<H', data, 2)[0]
++    while pos < len(data):
++        kind, header, size = struct.unpack_from('<HHI', data, pos)
++        if size < header or pos+size > len(data):
++            raise ValueError('Invalid XML chunk')
++        chunk = bytearray(data[pos:pos+size]);pos += size
++        if kind == 1:
++            names = strings(chunk)
++        elif kind == 0x180:
++            resource_ids = list(struct.unpack_from('<'+'I'*((size-header)//4), chunk, header))
++        elif kind == 0x102:
++            tag = names[struct.unpack_from('<I', chunk, 20)[0]]
++            attr_start, attr_size, count = struct.unpack_from('<HHH', chunk, 24)
++            if attr_size != 20:
++                raise ValueError('Unexpected manifest attribute format')
++            start = 16+attr_start
++            attrs = [bytes(chunk[start+i*20:start+(i+1)*20]) for i in range(count)]
++            decoded = {}
++            for a in attrs:
++                ns, key, raw, typed_size, zero, typ, value = struct.unpack('<IIIHBBI', a)
++                decoded[names[key]] = names[value] if typ == 3 else value
++            name = decoded.get('name')
++            if tag in ('activity', 'provider', 'service') and name in DISABLED:
++                records[name] = {'tag': tag, 'enabled_before': decoded.get('enabled', True)}
++                if disable:
++                    idx = names.index('enabled');ns = names.index('http://schemas.android.com/apk/res/android')
++                    if idx >= len(resource_ids) or resource_ids[idx] != 0x0101000e:
++                        raise ValueError('enabled resource ID differs')
++                    attr = struct.pack('<IIIHBBI', ns, idx, 0xffffffff, 8, 0, 0x12, 0)
++                    old = next((i for i,a in enumerate(attrs) if struct.unpack_from('<I', a, 4)[0] == idx), None)
++                    if old is not None:
++                        attrs[old] = attr
++                    else:
++                        # Keep compiled Android attribute resource-ID ordering.
++                        insert = next((i for i,a in enumerate(attrs) if resource_ids[struct.unpack_from('<I',a,4)[0]] > 0x0101000e), len(attrs))
++                        attrs.insert(insert, attr)
++                        for off in (30, 32, 34):
++                            n = struct.unpack_from('<H', chunk, off)[0]
++                            if n and n > insert:struct.pack_into('<H', chunk, off, n+1)
++                    tail = bytes(chunk[start+count*20:])
++                    chunk = chunk[:start]+b''.join(attrs)+tail
++                    struct.pack_into('<H', chunk, 28, len(attrs))
++                    struct.pack_into('<I', chunk, 4, len(chunk))
++                    records[name]['enabled_after'] = False
++        chunks.append(bytes(chunk))
++    if set(records) != DISABLED:
++        raise ValueError('Expected original AdMob components missing: '+str(DISABLED-set(records)))
++    output = bytearray(data[:8]+b''.join(chunks))
++    struct.pack_into('<I', output, 4, len(output))
++    return bytes(output), records
++
++
++def compare(base, candidate, out):
++    with zipfile.ZipFile(base) as a, zipfile.ZipFile(candidate) as b:
++        before, after = inventory(a), inventory(b)
++        changed = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
++        if changed != sorted([ENTRY, 'AndroidManifest.xml']):
++            raise ValueError('Unexpected payload changes: '+str(changed))
++        assert b.read(ENTRY).decode() == patch_source(a.read(ENTRY).decode())
++        expected, gates = manifest_components(a.read('AndroidManifest.xml'), True)
++        assert b.read('AndroidManifest.xml') == expected
++        _, enabled = manifest_components(expected)
++        assert all(not r['enabled_before'] for r in enabled.values())
++        protected = json.loads(Path('docs/evidence/universal-ad-routing/audit.json').read_text())['protected']
++        preserved = {p: {'before_sha256':before[p], 'after_sha256':after[p], 'identical':before[p]==after[p]} for p in protected}
++        assert all(r['identical'] for p,r in preserved.items() if p != ENTRY)
++        report = {'base_apk_sha256':BASE_SHA, 'apk_sha256':hashlib.sha256(Path(candidate).read_bytes()).hexdigest(),
++                  'changed':changed, 'preserved_entries':len(before)-2, 'protected':preserved,
++                  'admob_components_disabled':gates, 'all_dex_byte_identical':all(before[p]==after[p] for p in before if p.endswith('.dex')),
++                  'engine_tracking_player_helpers_unchanged':True, 'native_ad_cycles_tested':False,
++                  'physical_device_tested':False, 'real_inventory_tested':False}
++    Path(out,'preservation.json').write_text(json.dumps(report,indent=2)+'\n')
++    return report
++
++
++def build(base, output, out):
++    if hashlib.sha256(Path(base).read_bytes()).hexdigest() != BASE_SHA:
++        raise ValueError('Wrong recovered APK SHA-256')
++    out=Path(out);out.mkdir(parents=True, exist_ok=True)
++    with zipfile.ZipFile(base) as src:
++        original=src.read(ENTRY).decode();patched=patch_source(original)
++        manifest,gates=manifest_components(src.read('AndroidManifest.xml'),True)
++        (out/'smart_ads.py.diff').write_text(''.join(difflib.unified_diff(original.splitlines(True),patched.splitlines(True),fromfile='base/'+ENTRY,tofile='candidate/'+ENTRY)))
++        (out/'manifest-admob-gates.json').write_text(json.dumps(gates,indent=2)+'\n')
++        with zipfile.ZipFile(output,'w') as dst:
++            dst.comment=src.comment
++            for info in src.infolist():
++                if SIGNATURE.fullmatch(info.filename):continue
++                data=patched.encode() if info.filename==ENTRY else manifest if info.filename=='AndroidManifest.xml' else src.read(info.filename)
++                dst.writestr(info,data)
++    return compare(base,output,out)
++
++
++if __name__ == '__main__':
++    p=argparse.ArgumentParser();p.add_argument('base');p.add_argument('output');p.add_argument('out');p.add_argument('--compare',action='store_true');a=p.parse_args()
++    print(json.dumps(compare(a.base,a.output,a.out) if a.compare else build(a.base,a.output,a.out),indent=2))
+diff --git a/tools/test_vast_session_cleanup.py b/tools/test_vast_session_cleanup.py
+new file mode 100644
+index 0000000..ce7a37a
+--- /dev/null
++++ b/tools/test_vast_session_cleanup.py
+@@ -0,0 +1,152 @@
++#!/usr/bin/env python3
++"""Regression of exact monitor before/after patch. No real ad events or pixels."""
++import hashlib
++import json
++from pathlib import Path
++import struct
++import threading
++import types
++import unittest
++from unittest.mock import patch
++import probe_vast_callback_cycles as callbacks
++from probe_vast_session_failures import reproduce
++from patch_vast_session_cleanup import patch_source, manifest_components, DISABLED, ENTRY
++
++ROOT=Path('.cache/vast-external-only/reference')
++
++
++class SessionTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.original=(ROOT/'smart_ads.py').read_text()
++        cls.rules=(ROOT/'ads_regra.py').read_text()
++        cls.candidate=patch_source(cls.original)
++
++    def harness(self, fault=None):
++        # Only the test harness's provenance constant is replaced; no runtime
++        # source, app module, engine or APK is monkeypatched.
++        with patch.object(callbacks,'SMART_SHA',hashlib.sha256(self.candidate.encode()).hexdigest()):
++            return callbacks.Harness(self.candidate,self.rules,fault)
++
++    def test_before_start_error_is_reproduced(self):
++        r=reproduce(self.original,'thread-start-failure')
++        self.assertTrue(r['em_vast_after_failure']);self.assertFalse(r['next_content_dispatch_result'])
++
++    def test_before_finally_error_is_reproduced(self):
++        r=reproduce(self.original,'return-key-failure')
++        self.assertTrue(r['em_vast_after_failure']);self.assertFalse(r['next_content_dispatch_result'])
++
++    def test_start_failure_releases_and_next_movie_and_channel_try(self):
++        h=self.harness('thread-start-failure')
++        first=h.select('movie-A');self.assertFalse(first['em_vast_after_worker']);self.assertEqual(first['engine_calls_delta'],0)
++        h.fault=None
++        for content in ('movie-B','channel-B'):
++            r=h.select(content);self.assertEqual(r['engine_calls_delta'],1);self.assertFalse(r['em_vast_after_worker'])
++
++    def test_normalization_failure_releases_and_same_channel_not_duplicated(self):
++        h=self.harness('return-key-failure')
++        r=h.select('channel-A');self.assertFalse(r['em_vast_after_worker']);self.assertEqual(r['engine_calls_delta'],1)
++        self.assertFalse(r['worker_exceptions'])
++        h.fault=None
++        r=h.select('channel-A',observe_only=True);self.assertEqual(r['engine_calls_delta'],0)
++        for content in ('channel-B','movie-B'):
++            r=h.select(content);self.assertEqual(r['engine_calls_delta'],1);self.assertFalse(r['em_vast_after_worker'])
++
++    def test_all_engine_terminal_doubles_release_without_fake_tracking(self):
++        h=self.harness()
++        for mode in ('success-result-double','timeout-false-result-double','failure-false-result-double','cancel-false-result-double','interrupted-false-result-double','engine-exception-double'):
++            for kind in ('movie','channel'):
++                r=h.select(kind+'-'+mode,mode)
++                self.assertFalse(r['em_vast_after_worker']);self.assertFalse(r['vast_lock_held']);self.assertEqual(r['tracking_pixels_sent'],0)
++                r=h.select(kind+'-next-'+mode);self.assertEqual(r['engine_calls_delta'],1)
++
++    def test_duplicate_callbacks_during_worker_do_not_open_another(self):
++        h=self.harness();r=h.select('channel-A')
++        self.assertEqual(r['engine_calls_delta'],1);self.assertEqual(r['worker_starts_delta'],1)
++
++    def test_normal_return_and_alternation_after_monitor_reinstantiation(self):
++        h=self.harness()
++        for phase in (1,2):
++            if phase==2:h.restart_monitor()
++            for content in ('movie-A','movie-B','movie-C','channel-A'):
++                self.assertEqual(h.select(content)['engine_calls_delta'],1)
++            self.assertEqual(h.select('channel-A',observe_only=True)['engine_calls_delta'],0)
++            for content in ('channel-B','channel-C','movie-D'):
++                self.assertEqual(h.select(content)['engine_calls_delta'],1)
++
++    def test_completed_worker_token_cannot_replay(self):
++        h=self.harness();h.select('channel-A');token=h.monitor._vast_token;before=h.opens
++        self.assertFalse(h.monitor._ciclo_vast('unused',None,'channel-A',token))
++        self.assertEqual(h.opens,before);self.assertFalse(h.monitor._em_vast)
++
++    def test_old_worker_cannot_mutate_new_session(self):
++        h=self.harness();h.select('channel-A');old=h.monitor._vast_token
++        new=object();h.monitor._vast_token=new;h.monitor._em_vast=True
++        h.monitor._volta_vast_chave='channel-B';before=h.opens
++        self.assertFalse(h.monitor._ciclo_vast('unused',None,'channel-A',old))
++        self.assertIs(h.monitor._vast_token,new);self.assertTrue(h.monitor._em_vast)
++        self.assertEqual(h.monitor._volta_vast_chave,'channel-B');self.assertEqual(h.opens,before)
++
++    def test_old_start_error_cannot_clear_new_session(self):
++        h=self.harness();new=object()
++        class LateFailure:
++            def __init__(self,**kwargs):pass
++            def start(self):
++                h.monitor._vast_token=new;h.monitor._em_vast=True
++                raise RuntimeError('controlled late old start error')
++        h.env['threading']=types.SimpleNamespace(Lock=threading.Lock,Thread=LateFailure)
++        self.assertFalse(h.monitor._disparar('unused',None))
++        self.assertTrue(h.monitor._em_vast);self.assertIs(h.monitor._vast_token,new)
++
++    def test_unexpected_normalization_fallback_error_also_releases(self):
++        h=self.harness('return-key-failure')
++        class InvalidPath:
++            def __str__(self):raise ValueError('controlled str failure')
++        h.path=InvalidPath();h.release.set()
++        # Direct synchronous monitor path, no fictitious native playback.
++        with self.assertRaises(ValueError):h.monitor._ciclo_vast('unused',None,h.path)
++        self.assertFalse(h.monitor._em_vast);self.assertFalse(h.monitor._vast_lock.locked())
++
++    def test_changed_or_already_patched_source_fails_closed(self):
++        with self.assertRaises(ValueError):patch_source(self.original+'\n')
++        with self.assertRaises(ValueError):patch_source(self.candidate)
++
++
++class ManifestTests(unittest.TestCase):
++    def fixture(self, existing=False):
++        names=['enabled','name','http://schemas.android.com/apk/res/android','activity','provider','service']+sorted(DISABLED)
++        encoded=[];offsets=[];position=0
++        for s in names:
++            b=s.encode();v=bytes([len(s),len(b)])+b+b'\0';offsets.append(position);encoded.append(v);position+=len(v)
++        raw=b''.join(encoded);raw+=b'\0'*((-len(raw))%4)
++        start=28+4*len(names);size=start+len(raw)
++        pool=struct.pack('<HHIIIIII',1,28,size,len(names),0,0x100,start,0)+struct.pack('<'+'I'*len(offsets),*offsets)+raw
++        resource=struct.pack('<HHIII',0x180,8,16,0x0101000e,0x01010003)
++        nodes=[]
++        for name in sorted(DISABLED):
++            tag='provider' if name.endswith('Provider') else 'service' if name.endswith('Service') else 'activity'
++            attrs=struct.pack('<IIIHBBI',2,1,0xffffffff,8,0,3,names.index(name))
++            if existing:attrs+=struct.pack('<IIIHBBI',2,0,0xffffffff,8,0,0x12,0xffffffff)
++            count=2 if existing else 1
++            nodes.append(struct.pack('<HHIII',0x102,16,36+len(attrs),1,0xffffffff)+struct.pack('<IIHHHHHH',0xffffffff,names.index(tag),20,20,count,0,0,0)+attrs)
++            nodes.append(struct.pack('<HHIIIII',0x103,16,24,1,0xffffffff,0xffffffff,names.index(tag)))
++        body=pool+resource+b''.join(nodes)
++        return struct.pack('<HHI',3,8,8+len(body))+body
++
++    def test_add_disabled_attribute_without_rebuilding_other_chunks(self):
++        before=self.fixture();after,report=manifest_components(before,True)
++        _,parsed=manifest_components(after)
++        self.assertEqual(set(report),DISABLED)
++        self.assertTrue(all(not v['enabled_before'] for v in parsed.values()))
++        self.assertEqual(len(after)-len(before),20*len(DISABLED))
++
++    def test_existing_enabled_attributes_are_replaced_not_duplicated(self):
++        before=self.fixture(existing=True);after,_=manifest_components(before,True)
++        self.assertEqual(len(after),len(before))
++        self.assertEqual(manifest_components(after,True)[0],after)
++
++    def test_wrong_xml_rejected(self):
++        with self.assertRaises(ValueError):manifest_components(b'not Android binary XML')
++
++
++if __name__=='__main__':unittest.main(verbosity=2)
+diff --git a/tools/vast_session_release_notes.py b/tools/vast_session_release_notes.py
+new file mode 100644
+index 0000000..10b0991
+--- /dev/null
++++ b/tools/vast_session_release_notes.py
+@@ -0,0 +1,90 @@
++#!/usr/bin/env python3
++"""Describe a controlled-test release, never assert unexecuted native ad cycles."""
++import base64
++import gzip
++import json
++import os
++from pathlib import Path
++import re
++import sys
++
++out, native = map(Path, sys.argv[1:3])
++preservation = json.loads((out/'preservation.json').read_text())
++p = native/'result.json'
++raw = json.loads(p.read_text()) if p.exists() else {}
++pid = str(raw.get('app_pid', {}).get('output', '')).strip()
++lines = []
++log = native/'logcat.txt'
++if log.exists() and pid.isdecimal():
++    for line in log.read_text(errors='replace').splitlines():
++        m = re.match(r'\S+\s+\S+\s+(\d+)\s+\d+\s+', line)
++        if m and m[1] == pid and any(s in line for s in ('com.google.android.gms.ads.dynamite', 'App measurement initialized', 'Initializing the Google Mobile Ads SDK', 'MobileAds.initialize')):
++            lines.append(line)
++summary = {k:raw.get(k) for k in ('status','android_executed','apk_sha256','install','launch','app_pid')}
++summary.update(native_vod_ad_cycle_tested=False, native_live_ad_cycle_tested=False,
++               physical_device_tested=False, real_inventory_tested=False,
++               native_tracking_verified=False, admob_component_gates_verified=True,
++               app_process_log_observed=log.exists() and pid.isdecimal(),
++               admob_or_measurement_startup_lines=lines,
++               global_zero_admob_calls_proven=False)
++(out/'native-boot-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
++if lines:
++    raise RuntimeError('Candidate still shows ads/measurement startup in app PID; do not publish')
++if raw.get('apk_sha256') and raw['apk_sha256'] != preservation['apk_sha256']:
++    raise RuntimeError('Native boot used a different APK')
++commit = os.environ.get('GITHUB_SHA','local-unpublished')
++notes = f'''# SMARTEDTV 1.0.161 — correção de sessão VAST, release de TESTE
++
++**Validação controlada; NÃO homologação de anúncios em dispositivo real.**
++
++## Identidade
++- Base exclusiva: `smarted-external-vigia-46691361022-1`.
++- Base SHA-256: `{preservation['base_apk_sha256']}`.
++- Origem da base: `d2e11f12d2d15c5b1e8748146c0973813de345a7`.
++- Commit da correção/ferramentas: `{commit}`.
++- APK: `SMARTEDTV-universal.apk`.
++- SHA-256 desta release: `{preservation['apk_sha256']}`.
++- Pacote/versão/code/ARM64+ARMv7 preservados, certificado original idêntico, v1/v2/v3 verificadas.
++- Certificado SHA-256: `ac9eaf691a3447276b2a27ea924c8da35eee711a170607c01a5347cfa5b1cf84`.
++
++## Causa controlada e correção mínima
++1. `_disparar` marcava `_em_vast=True` antes de `Thread.start`; erro de construção/start não liberava a flag. Agora devolve `False`, libera somente a posse correspondente e usa o cancelamento já existente de `mostrar_preroll`.
++2. `_ciclo_vast` normalizava a identidade no `finally` ANTES de liberar a flag; exceção pulava a liberação. Agora a identidade capturada é preservada como fallback e a liberação fica num `finally` externo também para exceção inesperada. O cancelamento original é reutilizado; não há complete artificial.
++3. Token de posse no MESMO monitor/lock impede worker antigo, worker já encerrado ou erro atrasado de start de alterar a sessão nova. Não há segundo player, novo timer para limpar flag ativa ou engine paralelo.
++4. Guard de retorno de 18 s e regras originais preservados. Chave fallback não é wildcard, para não suprimir conteúdo diferente. Normalização por proxy continua pelo helper original no caminho normal.
++
++## Payload alterado — somente duas entradas
++- `{preservation['changed'][1] if preservation['changed'][0]=='AndroidManifest.xml' else preservation['changed'][0]}`: `MonitorPreRoll.__init__`, `_disparar`, `_ciclo_vast`.
++- `AndroidManifest.xml`: somente `android:enabled=false` em sete componentes AdMob. Necessário porque a base original carregava módulos ads/measurement apesar do roteador Python VAST. SDK/classes/IDs são preservados para futura reativação; os entry points permanecem desabilitados nesta release.
++- `{preservation['preserved_entries']}` entradas preservadas byte a byte. Todos os DEX, recursos, ABIs, engine `ads_vast.py`, tracking, macros, tag Clickadilla/SpotID, `ads_regra.py`, retorno/player/helpers, vigia Live recuperado, VOD, VIP, checkout e layout sem alteração.
++- A mudança foi aplicada sobre o APK recuperado, sem recompilar o app do zero ou reconstruir recursos. Assinatura refeita com a MESMA chave para manter identidade de atualização; assinatura criptográfica de um APK modificado necessariamente muda, certificado não.
++
++## Testes ANTES da geração
++- 15 testes de regressão: dois defeitos originais reproduzidos antes; depois falha de start e de normalização liberam a sessão; próxima seleção VOD/Live; retorno ao mesmo canal sem abertura duplicada; terminais modelados por retorno/exception; reentrada concorrente; worker antigo/encerrado; erro atrasado de start; fallback excepcional; gates binários do manifesto.
++- 7 testes do probe original e 10 testes do driver; `npm run verify` concluído sem falhas. A suíte legada pode conter skips internos declarados em `verify.txt` no artefato; skips não são testes aprovados nem reprodução nativa.
++- São doubles de Kodi/engine com workers Python reais, sem rede/pixels. Sucesso booleano NÃO é conclusão real. Timeout/falha/cancelamento modelados NÃO são timeout/falha/cancelamento de inventário real. Reinstanciar monitor NÃO é reiniciar Android.
++- `apksigner`, `zipalign`, `aapt2`, identidade de pacote/versão/ABIs e comparação de TODAS as entradas do APK assinado executados após geração; somente as duas entradas autorizadas diferem.
++
++## Android e limites
++- Resultado de instalação/boot: `{summary.get('status')}`. Consulte `native-boot-summary.json` para falhas/limites.
++- Logs do processo do app disponíveis para triagem de bootstrap: `{summary['app_process_log_observed']}`; linhas de ads/measurement detectadas nessa triagem: `{len(lines)}`. Ausência nesse recorte NÃO prova zero chamadas globalmente. Gates estáticos dos sete componentes conferidos no APK final.
++- NÃO executados: ciclo real VOD/Live com anúncio, request/HTTP/XML/mídia reais, impressão/quartis/complete, retorno real sem duplicação, falha/timeout de anúncio seguido de outra seleção, alternância e reinício com repetição desses fluxos; TV física e contabilização do provedor.
++- Limitações anteriores: catálogo Kodi expirou em 25 e 120 s, sem permitir seleção real. Não classificamos esse timeout RPC como falta de inventário ou defeito VAST.
++- Esta release corrige defeitos comprovados em testes controlados; NÃO afirma que sejam a causa do relato Android original, ainda não reproduzida no catálogo real.
++
++## Teste solicitado no aparelho
++1. Filmes A/B/C; observar anúncio quando houver inventário e continuação do filme após fim/falha/timeout.
++2. Canal A e retorno automático A SEM novo anúncio; canais B/C; depois outro filme.
++3. Após cada falha/interrupção, selecionar outro filme e outro canal; repetir após reiniciar.
++4. Registrar kodi.log/logcat e horários dos eventos; não presumir complete só porque o conteúdo voltou. Não há garantia de fill.
++
++Nova prerelease autorizada para teste; nenhuma release anterior ou APK oficial foi sobrescrito.
++'''
++(out/'INSTALLATION.md').write_text(notes)
++bundle = {name:(json.loads((out/name).read_text()) if name.endswith('.json') else (out/name).read_text()) for name in
++          ('preservation.json','smart_ads.py.diff','manifest-admob-gates.json','session-regressions.txt','signature.txt','native-boot-summary.json','INSTALLATION.md')}
++payload=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
++parts=[payload[i:i+3500] for i in range(0,len(payload),3500)]
++if len(parts)>8:raise ValueError('Evidence preview too large; segment workflow steps first')
++for i,data in enumerate(parts):
++    print('::notice title=VAST session release evidence::'+json.dumps({'part':i,'total':len(parts),'data':data}))

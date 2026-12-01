@@ -1,0 +1,16 @@
+{
+  "release_commit": "4411c3788fa14a05d3e74db401b3d0ea4b60f166",
+  "tag": "smarted-vast-session-46730412689-1",
+  "apk_sha256": "88cc54c436385eefcfe673b9b72cb6df14b3bdc629fc87b8b02f3323f1002d3e",
+  "files_sha256": {
+    "INSTALLATION.md": "1e74cb525ba8009c94d5455714225aa0691b66ee0a5608b0ab7927d4ee474fb8",
+    "manifest-admob-gates.json": "489265dfcf170ffb694aef8323a9cccba2869917c51140ab19d974f646754f5e",
+    "native-boot-summary.json": "267b7b47f2bb65c4cead83a2da4427ea27147c8d011d956efe9977f5c5a58e8f",
+    "preservation.json": "02f70d12283bc4909a0776fd3618ca2b21815f7ed906eff67af77aecb2d4601e",
+    "release-identity.json": "0acfe4cc63cf595d95900dc9c67c3cc83e3557dd575c2f05d42bd650d78949a8",
+    "session-regressions.txt": "e1013bc1c54dc7c11a831135a5d3d425a1657002e8f2653049f5a8ec9c50818e",
+    "signature.txt": "f11381dae6807f297a9b53ef28957165d9b9317c287be53f734b01304b2af1bb",
+    "smart_ads.py.diff": "97e5cfed70798a509f405bde2f979346350762be60ba7e949b8781b253cdc4d8",
+    "tooling.diff": "d2b532f87f196095daaf1887601845e07d644f42828e0865641f2c1c627169fe"
+  }
+}
