@@ -37,11 +37,19 @@ class DiagnosticTests(unittest.TestCase):
             apk = root / 'candidate.apk'
             with zipfile.ZipFile(apk, 'w') as z:
                 z.writestr('assets/addons/script.smartedtv.welcome/a/1080i/DialogWelcome.xml',
-                           '<window><control id="312"><label>Assistir grátis</label></control></window>')
+                           '<window><control id="312"><label>Assistir grátis</label><left>0</left><top>0</top><width>10</width><height>10</height></control>'
+                           '<control id="906"><left>0</left><top>0</top><width>10</width><height>10</height></control></window>')
             digest = hashlib.sha256(apk.read_bytes()).hexdigest()
+            import io
+            from PIL import Image
+            image = io.BytesIO()
+            Image.new('RGB', (1920, 1080)).save(image, format='PNG')
+            def adb(args, **kwargs):
+                raw = image.getvalue() if 'screencap' in args else b'control_id=312 control_id=906'
+                return subprocess.CompletedProcess(args, 0, raw, b'')
             with patch.object(diagnostic, 'APK_SHA', digest), \
                  patch.object(diagnostic, 'request', side_effect=rpc) as requests, \
-                 patch.object(diagnostic.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, b'', b'')), \
+                 patch.object(diagnostic.subprocess, 'run', side_effect=adb), \
                  patch.object(diagnostic.time, 'sleep'):
                 result = diagnostic.run_diagnostic('fake-adb', root, apk)
             self.assertEqual(hashlib.sha256(apk.read_bytes()).hexdigest(), digest)
@@ -59,6 +67,8 @@ class DiagnosticTests(unittest.TestCase):
         def rpc(method, *args, **kwargs):
             if method == 'JSONRPC.Ping':
                 return {'result': 'pong'}
+            if method == 'GUI.GetProperties':
+                return {'result': {'currentcontrol': {'label': 'Assistir grátis'}}}
             return {'result': {}}
         result = self.attempt(rpc)
         self.assertEqual(result['blocker'], 'five-distinct-playable-catalog-items-per-kind-not-discovered')

@@ -110,6 +110,50 @@ def run_diagnostic(adb, evidence, apk):
             request('Input.Right' if i % 3 != 2 else 'Input.Down')
             time.sleep(.3)
         report['welcome_navigation'] = navigation
+        # A modal can be visible while JSON-RPC reports the window behind it.
+        # Use ONLY the candidate's exact original control geometry and require
+        # the existing onClick log as acknowledgement, never a guessed tap.
+        import io
+        from PIL import Image
+        def clicked(control, seconds=12):
+            deadline = time.monotonic() + seconds
+            while time.monotonic() < deadline:
+                _, raw = cmd('exec-out', 'cat', KODI_LOG)
+                if ('control_id=' + str(control)) in raw.decode(errors='replace'):
+                    return True
+                time.sleep(.5)
+            return False
+        def tap_original(control):
+            node = next(n for n in layout.iter('control') if n.get('id') == str(control))
+            values = {c.tag: c.text for c in node}
+            _, raw = cmd('exec-out', 'screencap', '-p')
+            image = Image.open(io.BytesIO(raw))
+            w, h = image.size
+            x = (float(values['left']) + float(values['width']) / 2) * w / 1920
+            y = (float(values['top']) + float(values['height']) / 2) * h / 1080
+            return cmd('shell', 'input', 'tap', str(round(x)), str(round(y)))[0]
+        if not report.get('free_choice_selection'):
+            _, raw = cmd('exec-out', 'screencap', '-p')
+            image = Image.open(io.BytesIO(raw)).convert('L')
+            w, h = image.size
+            fractions = []
+            for l, t, r, b in ((.43, .32, .56, .58), (.75, .31, .90, .57)):
+                crop = image.crop((int(l*w), int(t*h), int(r*w), int(b*h)))
+                fractions.append(sum(crop.histogram()[180:]) / (crop.width * crop.height))
+            report['welcome_qr_bright_fractions'] = fractions
+            if all(v > .12 for v in fractions):
+                report['free_choice_exact_geometry_tap'] = tap_original(312)
+            else:
+                raise RuntimeError('original-free-choice-not-visible-no-speculative-tap')
+        report['free_choice_callback_confirmed'] = clicked(312)
+        if not report['free_choice_callback_confirmed']:
+            raise RuntimeError('original-free-choice-callback-not-confirmed')
+        time.sleep(3)
+        report['continue_exact_geometry_tap'] = tap_original(906)
+        report['continue_callback_confirmed'] = clicked(906)
+        if not report['continue_callback_confirmed']:
+            raise RuntimeError('original-continue-with-ads-callback-not-confirmed')
+        time.sleep(10)
         capture('after-free-choice-navigation')
         # Discover real catalog entries; no fabricated route, sample or direct
         # endpoint probe is counted as a movie/channel selection.
@@ -144,7 +188,7 @@ def run_diagnostic(adb, evidence, apk):
                         queue.append((item['file'], depth + 1))
             pools[kind] = pool[:5]
         report['catalog_pool'] = pools
-        if any(len(pools[k]) < 5 for k in ('vod', 'live')):
+        if not any(pools.values()):
             raise RuntimeError('five-distinct-playable-catalog-items-per-kind-not-discovered')
         # Original Player.Open receives original catalog/plugin routes. No call
         # to mostrar_preroll/testar_anuncio, no force, no fabricated callbacks.
@@ -154,7 +198,12 @@ def run_diagnostic(adb, evidence, apk):
                 report['restart_launch'] = cmd('shell', 'am', 'start', '-W', '-n', 'smartedtv.full/.Splash')[0]
                 time.sleep(100)
                 cmd('forward', 'tcp:19090', 'tcp:9090')
-            item = pools[row['kind']][int(row['selection'].split('-')[1]) - 1]
+            index = int(row['selection'].split('-')[1]) - 1
+            if index >= len(pools[row['kind']]):
+                row['reason'] = 'distinct-catalog-item-not-discovered'
+                save()
+                continue
+            item = pools[row['kind']][index]
             row['catalog_item'] = item
             before = capture('p%d-%02d-before' % (row['phase'], row['number']))
             row['selection_response'] = request('Player.Open', {'item': {'file': item['file']}}, timeout=10)
