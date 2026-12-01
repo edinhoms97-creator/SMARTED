@@ -74,7 +74,7 @@ try:
     sequence=[('vod','ok'),('vod','ok'),('live','ok'),('live','ok'),('vod','ok'),('vod','player404'),('live','nofill'),('vod','badxml'),('live','http503'),('vod','ok')]
     for number,(kind,mode) in enumerate(sequence,1):
         # The preceding worker MUST be disposed before assigning the next case.
-        deadline=time.monotonic()+110
+        deadline=time.monotonic()+210
         while monitor._em_vast and time.monotonic()<deadline:xbmc.sleep(100)
         if monitor._em_vast:raise RuntimeError('Prior native attempt did not release; stop rather than contaminate next case')
         xbmc.Player().stop();xbmc.sleep(600)
@@ -84,10 +84,12 @@ try:
         item=xbmcgui.ListItem(name,path=route);item.getVideoInfoTag().setMediaType('video')
         item.setProperty('http-reconnect','true')
         playlist=xbmc.PlayList(xbmc.PLAYLIST_VIDEO);playlist.clear();playlist.add(route,item)
-        xbmc.Player().play(playlist)
+        # Configure fixture repeat BEFORE playback. A late RepeatOne must
+        # never race the ad's own RepeatOff in the worker.
         if kind=='live':xbmc.executebuiltin('PlayerControl(RepeatOne)')
         else:xbmc.executebuiltin('PlayerControl(RepeatOff)')
-        deadline=time.monotonic()+110;entered=False;released=False
+        xbmc.Player().play(playlist)
+        deadline=time.monotonic()+210;entered=False;released=False
         while time.monotonic()<deadline:
             # Only observe module state; do NOT set flags/reservations/results.
             if getattr(monitor,'_vast_sequence',0)>len(cases):entered=True

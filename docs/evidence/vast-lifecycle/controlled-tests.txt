@@ -2,6 +2,7 @@ test_30_sequential_mixed_outcomes_and_restart_reset_no_stuck_lock (__main__.Test
 test_async_eligibility_commits_after_native_start_not_worker_launch (__main__.Tests.test_async_eligibility_commits_after_native_start_not_worker_launch) ... ok
 test_duplicate_requests_nonblocking_and_no_second_ad (__main__.Tests.test_duplicate_requests_nonblocking_and_no_second_ad) ... ok
 test_errors_stops_and_eof_without_ended_never_complete (__main__.Tests.test_errors_stops_and_eof_without_ended_never_complete) ... ok
+test_native_fixture_head_get_and_ranges_identical_for_each_content_alias (__main__.Tests.test_native_fixture_head_get_and_ranges_identical_for_each_content_alias) ... ok
 test_no_fill_network_parse_and_timeout_are_distinct (__main__.Tests.test_no_fill_network_parse_and_timeout_are_distinct) ... ok
 test_patch_scope_and_last_delivered_transform_contract (__main__.Tests.test_patch_scope_and_last_delivered_transform_contract) ... ok
 test_reproduce_worker_callback_loss_before_and_genuine_end_after (__main__.Tests.test_reproduce_worker_callback_loss_before_and_genuine_end_after) ... ok
@@ -10,6 +11,6 @@ test_rule_exception_still_releases_and_next_attempt_runs (__main__.Tests.test_ru
 test_thread_start_failure_cannot_leave_em_vast_or_lock_stuck (__main__.Tests.test_thread_start_failure_cannot_leave_em_vast_or_lock_stuck) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.374s
+Ran 11 tests in 0.892s
 
 OK

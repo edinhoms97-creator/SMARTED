@@ -1,0 +1,109 @@
+{
+  "kind": "LAB DEFECT, not user network/provider proof",
+  "head_alias_responses": [
+    {
+      "at": 1796092266.0555625,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092266.688163,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092279.0760896,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092279.884017,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092341.0873923,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092341.1449542,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092350.2331693,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092350.3616035,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092387.675074,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092388.6958537,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092389.312661,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092394.2659948,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092394.703016,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092394.9210565,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092425.2975008,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092443.785718,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092443.9109645,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092481.311187,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/vod.mp4 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092482.3912244,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/live.m3u8 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092512.5018568,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/live.m3u8 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092521.0150151,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/live.m3u8 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092521.0868392,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/live.m3u8 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092581.5436747,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/live.m3u8 HTTP/1.1\" 404 -"
+    },
+    {
+      "at": 1796092581.5550127,
+      "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/live.m3u8 HTTP/1.1\" 404 -"
+    }
+  ],
+  "native_log_excerpt": [
+    "2026-12-01 02:33:06.914 T:6342    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/case/p1-01-ok/vod.mp4> Failed: Timeout was reached(28)",
+    "2026-12-01 02:33:44.371 T:6173    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/case/p1-02-ok/vod.mp4> Failed: Timeout was reached(28)",
+    "2026-12-01 02:34:40.526 T:6817    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/case/p1-02-ok/vod.mp4> Failed: Timeout was reached(28)",
+    "2026-12-01 02:35:11.722 T:6173    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/case/p1-03-ok/live.m3u8> Failed: Timeout was reached(28)",
+    "2026-12-01 02:35:50.592 T:6173    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/case/p1-03-ok/live.m3u8> Failed: Timeout was reached(28)",
+    "2026-12-01 02:36:20.601 T:6173    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/case/p1-03-ok/live.m3u8> Failed: Timeout was reached(28)"
+  ]
+}

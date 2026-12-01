@@ -148,6 +148,27 @@ class Tests(unittest.TestCase):
             self.assertEqual(len(registrations),before+int(fill));self.assertFalse(m._em_vast)
         self.assertEqual(len(registrations),5)
 
+    def test_native_fixture_head_get_and_ranges_identical_for_each_content_alias(self):
+        import functools,tempfile,urllib.request
+        from http.server import ThreadingHTTPServer
+        from kodi_lifecycle_http import LifecycleFixtureHandler
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ('content.mp4','live.m3u8','live0.ts'):Path(folder,name).write_bytes(b'known fixture bytes')
+            class Quiet(LifecycleFixtureHandler):
+                def log_message(self,*args):pass
+            server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=folder))
+            thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+            try:
+                for name in ('vod.mp4','live.m3u8','live0.ts'):
+                    url='http://127.0.0.1:%d/case/p1-03-ok/%s'%(server.server_port,name)
+                    with urllib.request.urlopen(urllib.request.Request(url,method='HEAD')) as head:
+                        self.assertEqual(head.status,200);self.assertEqual(int(head.headers['Content-Length']),19)
+                        self.assertEqual(head.read(),b'')
+                    with urllib.request.urlopen(url) as get:self.assertEqual(get.read(),b'known fixture bytes')
+                    with urllib.request.urlopen(urllib.request.Request(url,headers={'Range':'bytes=2-5'})) as part:
+                        self.assertEqual(part.status,206);self.assertEqual(part.read(),b'own ')
+            finally:server.shutdown();server.server_close();thread.join(2)
+
     def test_patch_scope_and_last_delivered_transform_contract(self):
         if os.environ.get('VAST_LIFECYCLE_TEST_APK'):
             with zipfile.ZipFile(os.environ['VAST_LIFECYCLE_TEST_APK']) as z:

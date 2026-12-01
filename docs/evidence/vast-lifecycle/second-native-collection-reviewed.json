@@ -1,0 +1,196 @@
+{
+  "native_attempts": 3,
+  "passed_attempts": 2,
+  "twenty_attempts_two_actual_app_sessions_passed": false,
+  "phases_finished": [],
+  "lab_errors": [
+    {
+      "phase": 1,
+      "case": "p1-03-ok",
+      "event": "lab-error",
+      "at": 367.405,
+      "thread": "MainThread",
+      "error": "RuntimeError",
+      "trace": "Traceback (most recent call last):\n  File \"/data/user/0/smartedtv.full/cache/apk/assets/addons/script.smartedtv.vastlab/default.py\", line 100, in <module>\n    if not released:raise RuntimeError('Native cycle not released; no next case executed')\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Native cycle not released; no next case executed\n"
+    }
+  ],
+  "physical_device_tested": false,
+  "provider_dashboard_verified": false,
+  "production_pixels_sent": false,
+  "limits": "Native Kodi emulator with local VAST/media/failures. Not physical TV, real catalog, real no-inventory or Clickadilla proof. Timeout is controlled-test-only unless observed in trace.",
+  "cases": [
+    {
+      "case": "p1-01-ok",
+      "number": 1,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-01-ok/vod.mp4",
+        "time": 4.711,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "terminal": [
+        {
+          "attempt": 1,
+          "event": "state",
+          "reason": "concluido",
+          "started": true,
+          "state": "completed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 1,
+          "em_vast": false,
+          "event": "released",
+          "final": "completed",
+          "lock_held": false,
+          "restore_requested": true,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": false,
+          "attempt": 1,
+          "event": "callback",
+          "name": "onAVStarted",
+          "thread": "smarted-vast-preroll"
+        },
+        {
+          "active": true,
+          "attempt": 1,
+          "event": "callback",
+          "name": "onPlayBackEnded",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [],
+      "passed": true
+    },
+    {
+      "case": "p1-02-ok",
+      "number": 2,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "released": true,
+      "final_snapshot": {
+        "playing": true,
+        "file": "p1-02-ok/vod.mp4",
+        "time": 4.412,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "terminal": [
+        {
+          "attempt": 2,
+          "event": "state",
+          "reason": "concluido",
+          "started": true,
+          "state": "completed",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "release": [
+        {
+          "attempt": 2,
+          "em_vast": false,
+          "event": "released",
+          "final": "completed",
+          "lock_held": false,
+          "restore_requested": true,
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": false,
+          "attempt": 2,
+          "event": "callback",
+          "name": "onAVStarted",
+          "thread": "smarted-vast-preroll"
+        },
+        {
+          "active": true,
+          "attempt": 2,
+          "event": "callback",
+          "name": "onPlayBackEnded",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [],
+      "passed": true
+    },
+    {
+      "case": "p1-03-ok",
+      "number": 3,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "released": false,
+      "final_snapshot": {
+        "playing": true,
+        "file": "ad",
+        "time": 70.96900000000001,
+        "duration": 6.0
+      },
+      "em_vast": true,
+      "lock_held": true,
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "midpoint": 1,
+        "firstQuartile": 1,
+        "thirdQuartile": 1
+      },
+      "terminal": [],
+      "release": [],
+      "request_count": 1,
+      "callbacks": [
+        {
+          "active": true,
+          "attempt": 3,
+          "event": "callback",
+          "name": "onAVStarted",
+          "thread": "smarted-vast-preroll"
+        }
+      ],
+      "live_return": [
+        {
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "699b24dd0ef165ffb5b478fa88b7c423f0dfecde733aebb56700dd3dbda2b0d9",
+          "listitem_retained": true
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "review": "Third attempt incomplete, not proven stuck: native ad started at 326.315s, fixture aborted at 367.405s (~41.09s), before existing 45s playback limit plus recovery. No post-restart phase. Fixture HEAD aliases returned 404 and Kodi logged matching 30s Stat timeouts. Gates are raw observation, not full lifecycle approval."
+}

@@ -23,7 +23,7 @@ APK: smart_ads.py, ads_vast.py, vast_live.py e novo vast_lifecycle.py; {audit['p
 
 ## Evidência efetivamente obtida
 
-Testes controlados: suíte de regressão + 10 testes novos, incluindo 30 tentativas em duas sessões simuladas, falha Thread.start, falha de persistência, duplicatas, rede/XML/no-fill/timeout, callbacks ended/error/stop/EOF e restauração única. Simulação NÃO é playback nativo.
+Testes controlados: suíte de regressão + 11 testes novos, incluindo 30 tentativas em duas sessões simuladas, falha Thread.start, falha de persistência, duplicatas, rede/XML/no-fill/timeout, callbacks ended/error/stop/EOF e restauração única. Simulação NÃO é playback nativo.
 
 Kodi nativo em emulador, servidor local, criativo de 6s, sequência de 10 tentativas por sessão com VOD/VOD/live/retorno/troca/mais conteúdos, falhas controladas; host tenta stop+restart real do app sem limpar dados e repetir. Resultado coletado: {native['passed_attempts']}/{native['native_attempts']} gates aprovados; duas sessões completas: {native['twenty_attempts_two_actual_app_sessions_passed']}; fases terminadas: {native['phases_finished']}.
 

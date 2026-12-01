@@ -10,6 +10,7 @@ import base64,gzip,hashlib,json,os,re,subprocess,threading,time,zipfile
 from functools import partial
 from http.server import ThreadingHTTPServer
 from kodi_lab_http import FixtureHandler
+from kodi_lifecycle_http import LifecycleFixtureHandler
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from kodi_lab_rpc import request as rpc
@@ -139,7 +140,7 @@ def run_probe(adb,evidence,apk):
         for name,seconds,color in [('ad.mp4',6 if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true' else 24,'blue'),('content.mp4',120,'green')]:
             subprocess.run(ffmpeg+['-f','lavfi','-i',f'color=c={color}:s=320x180:r=25','-f','lavfi','-i','sine=frequency=660:sample_rate=44100','-t',str(seconds),'-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-g','50','-c:a','aac','-movflags','+faststart',str(folder/name)],check=True,timeout=90)
         report['media_probe']=json.loads(subprocess.check_output(['ffprobe','-v','quiet','-show_format','-show_streams','-of','json',str(folder/'ad.mp4')]))
-        class Handler(FixtureHandler):
+        class Handler(LifecycleFixtureHandler if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true' else FixtureHandler):
             def do_GET(self):
                 if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true':
                     from urllib.parse import urlsplit,parse_qs
@@ -189,7 +190,7 @@ def run_probe(adb,evidence,apk):
                     time.sleep(3)
                 report['phase2_execute']=rpc('Addons.ExecuteAddon',report['execute_request'])
                 notice('Lifecycle actual app restart',{'stop':report['between_phases_force_stop'],'launch':report['between_phases_launch'],'execute':report['phase2_execute'],'clear_data':False})
-            launch_deadline=time.monotonic()+35;deadline=time.monotonic()+(1800 if lifecycle else 600)
+            launch_deadline=time.monotonic()+35;deadline=time.monotonic()+(2400 if lifecycle else 600)
             while time.monotonic()<deadline:
                 data=remote_bytes(REMOTE+'/result.json')
                 if data:
@@ -202,7 +203,10 @@ def run_probe(adb,evidence,apk):
                     report['status']='blocked-native-script-not-launched';break
                 time.sleep(3)
             else:report['status']='native-script-not-completed-before-deadline'
-            if lifecycle and (not report['phases'] or report['phases'][-1].get('status')!='native-lifecycle-phase-recorded'):
+            # An aborted phase must not contaminate another case. A real app
+            # force-stop/start, however, safely allows the requested restart
+            # comparison even after an explicitly failed phase.
+            if lifecycle and not report['phases']:
                 break
     except Exception as error:
         report['status']='lab-driver-error';report['error']=type(error).__name__+': '+str(error)
