@@ -20,8 +20,10 @@ with zipfile.ZipFile(p) as z:
                     if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)) and any(isinstance(c, ast.Call) and (ast.unparse(c.func).endswith('.play') or ast.unparse(c.func).endswith('.setResolvedUrl')) for c in ast.walk(f)):
                         owners[f.name] = ast.get_source_segment(text, f)
                 record.update(owners=owners, router=text[-22000:], imports=[ast.unparse(x) for x in tree.body if isinstance(x,(ast.Import,ast.ImportFrom))])
-            else:
+            elif n.rsplit('/',1)[-1] in ('smart_ads.py','ads_vast.py','ads_regra.py','ao_vivo.py','ad_return.py','vast_live.py','live_return.py','vast_lifecycle.py','live_reopen.py'):
                 record['source'] = text
+            else:
+                record['functions'] = [x.name for x in ast.parse(text).body if isinstance(x,ast.FunctionDef)]
             result[n] = record
     import io
     with zipfile.ZipFile(io.BytesIO(z.read(PACKAGE))) as inner:

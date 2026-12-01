@@ -15,7 +15,7 @@ jobs:
         run: |
           mkdir -p .cache/selection-flow/input
           gh release download smarted-external-vigia-46691361022-1 --pattern SMARTEDTV-universal.apk --dir .cache/selection-flow/input
-          python3 tools/read_selection_flow.py
+          python3 tools/read_selection_flow.py > .cache/selection-flow/read-log.txt 2>&1 || { python3 tools/report_build_diagnostics.py .cache/selection-flow/read-log.txt; exit 1; }
       - name: Sources 1
         run: cat .cache/selection-flow/notices/0*.txt
       - name: Sources 2
