@@ -1,0 +1,107 @@
+--- base/provider
++++ candidate/provider
+@@ -2671,6 +2671,14 @@
+ 
+ 
+ def playlist(name, url, iconimage, description):
++    # Selection identity is independent of media URL and native callbacks.
++    import sys as _smarted_sys
++    import xbmcvfs as _smarted_vfs
++    _smarted_bootstrap = _smarted_vfs.translatePath('special://xbmc/addons/service.smarted.bootstrap')
++    if _smarted_bootstrap not in _smarted_sys.path:
++        _smarted_sys.path.insert(0, _smarted_bootstrap)
++    import selection_vast as _smarted_selection_vast
++    _smarted_selection = _smarted_selection_vast.begin()
+     CheckUpdate()
+     check_player()
+     channel_mode, channel_proxy = False, ''
+@@ -2766,7 +2774,7 @@
+                 li.setPath(url)
+                 codec.code().init()
+                 playlist.add(url, li)
+-                xbmc.Player().play(playlist)
++                _smarted_selection_vast.handoff(_smarted_selection, xbmc.Player().play, playlist)
+                 xbmc.executebuiltin('PlayerControl(RepeatOne)')
+             elif ffmpeg_opt == "false" and ffmpeg_input == "false":
+                 #TESTES
+@@ -2789,13 +2797,13 @@
+                 li.setProperty('inputstream.ffmpegdirect.default_programme_duration','19')
+                 #TESTES
+                 playlist.add(url, li)
+-                xbmc.Player().play(playlist)
++                _smarted_selection_vast.handoff(_smarted_selection, xbmc.Player().play, playlist)
+                 if repeat_opt == 'false':
+                     xbmc.executebuiltin('PlayerControl(RepeatOne)')
+                 #xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, li)
+             else:
+                 playlist.add(url, li)
+-                xbmc.Player().play(playlist)
++                _smarted_selection_vast.handoff(_smarted_selection, xbmc.Player().play, playlist)
+                 if repeat_opt == 'false':
+                     xbmc.executebuiltin('PlayerControl(RepeatOne)')
+         except:
+@@ -4532,6 +4540,14 @@
+     return 'inputstream_adaptive={}'.format(novo_link + helpers.append_headers(headers))
+ 
+ def player_normal(name, url, iconimage, description):
++    # Selection identity is independent of media URL and native callbacks.
++    import sys as _smarted_sys
++    import xbmcvfs as _smarted_vfs
++    _smarted_bootstrap = _smarted_vfs.translatePath('special://xbmc/addons/service.smarted.bootstrap')
++    if _smarted_bootstrap not in _smarted_sys.path:
++        _smarted_sys.path.insert(0, _smarted_bootstrap)
++    import selection_vast as _smarted_selection_vast
++    _smarted_selection = _smarted_selection_vast.begin()
+     CheckUpdate()
+     CheckPlugin()
+     check_player()
+@@ -4760,7 +4776,7 @@
+         url = codec.URL_PROXY + string_encoder(url)
+         li.setPath(url)
+         codec.code().init()
+-        xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, li)
++        _smarted_selection_vast.handoff(_smarted_selection, xbmcplugin.setResolvedUrl, int(sys.argv[1]), True, li, _smarted_repeat=is_livechannel)
+     elif url.startswith('inputstream_adaptive='):
+         url = url.split('inputstream_adaptive=')[1]
+         li = xbmcgui.ListItem(name, path=url)
+@@ -4774,7 +4790,7 @@
+         li.setProperty('inputstream.adaptive.manifest_update_parameter', 'full')
+         li.setProperty('inputstream.adaptive.is_realtime_stream', 'true')
+         li.setProperty('inputstream.adaptive.original_audio_language', 'pt')
+-        xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, li)
++        _smarted_selection_vast.handoff(_smarted_selection, xbmcplugin.setResolvedUrl, int(sys.argv[1]), True, li, _smarted_repeat=is_livechannel)
+     elif (not url == '') and (not url == None) and (not '.mp4' in url) and (not playtemp1 == url) and (not playtemp2 == url) and (notffmpeg == ''):
+         if ffmpeg_opt == "false" and ffmpeg_input == "false":
+             li.setContentLookup(True)
+@@ -4794,13 +4810,13 @@
+             li.setProperty('inputstream.ffmpegdirect.catchup_buffer_start_time','1')
+             li.setProperty('inputstream.ffmpegdirect.catchup_buffer_offset','1') 
+             li.setProperty('inputstream.ffmpegdirect.default_programme_duration','19')
+-            xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, li)
++            _smarted_selection_vast.handoff(_smarted_selection, xbmcplugin.setResolvedUrl, int(sys.argv[1]), True, li, _smarted_repeat=is_livechannel)
+         else:
+             if sub_off:
+                 li.setSubtitles([sub.replace('\x2f\x70\x74\x2f','\x2f\x66\x6f\x72\x63\x65\x64\x2f'),sub])
+             elif sub:
+                 li.setSubtitles([sub])
+-            xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, li)
++            _smarted_selection_vast.handoff(_smarted_selection, xbmcplugin.setResolvedUrl, int(sys.argv[1]), True, li, _smarted_repeat=is_livechannel)
+     elif not url == '' and not url == None:
+         if ffmpeg_opt == "false" and ffmpeg_input == "false":
+             li.setProperty('inputstream', 'inputstream.ffmpegdirect')
+@@ -4809,13 +4825,13 @@
+                 li.setSubtitles([sub.replace('\x2f\x70\x74\x2f','\x2f\x66\x6f\x72\x63\x65\x64\x2f'),sub])
+             elif sub:
+                 li.setSubtitles([sub])
+-            xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, li)
++            _smarted_selection_vast.handoff(_smarted_selection, xbmcplugin.setResolvedUrl, int(sys.argv[1]), True, li, _smarted_repeat=is_livechannel)
+         else:
+             if sub_off:
+                 li.setSubtitles([sub.replace('\x2f\x70\x74\x2f','\x2f\x66\x6f\x72\x63\x65\x64\x2f'),sub])
+             elif sub:
+                 li.setSubtitles([sub])
+-            xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, li)
++            _smarted_selection_vast.handoff(_smarted_selection, xbmcplugin.setResolvedUrl, int(sys.argv[1]), True, li, _smarted_repeat=is_livechannel)
+     else:
+         xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False, updateListing=False, cacheToDisc=False)
+     if hls == 'run':
