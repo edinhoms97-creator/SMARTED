@@ -84,9 +84,9 @@ def transform(source):
         t=t.replace('def _tocar_de_novo(caminho):','def _tocar_de_novo(caminho, _vigia=None):',1)
         anchor='    if not caminho:\n        return False'
         assert t.count(anchor)==1
-        t=t.replace(anchor,'    if not caminho or not _vigia_valido(_vigia):\n        return False',1)
+        t=t.replace(anchor,'    if not caminho or (_vigia is not None and not _vigia_valido(_vigia)):\n        return False',1)
         line=next(line for line in t.splitlines() if "xbmc.executebuiltin('PlayMedia(" in line)
-        t=t.replace(line,"        with _VIGIA_LOCK:\n            if not _vigia_valido_sem_lock(_vigia) or _vigia.abertura_pedida:\n                return False\n            _vigia.abertura_pedida = True\n    "+line,1)
+        t=t.replace(line,"        if _vigia is None:\n    "+line+"\n            return True\n        with _VIGIA_LOCK:\n            if not _vigia_valido_sem_lock(_vigia) or _vigia.abertura_pedida:\n                return False\n            _vigia.abertura_pedida = True\n    "+line,1)
         return t
     def watch(t):
         t=t.replace('espera=ESPERA_PADRAO):','espera=ESPERA_PADRAO, _vigia=None):',1)

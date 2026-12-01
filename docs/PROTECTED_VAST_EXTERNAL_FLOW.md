@@ -30,6 +30,7 @@ Somente `ao_vivo.py` pode diferir no APK. Alteram-se três funções externas (`
 - O token capturado pelo worker/callback nunca é substituído pelo atual. Ações atrasadas não podem adotar outra sessão, mesmo que a URL volte a ser A depois de A→B→A.
 - Verifica-se o stream nativo, vídeo ativo e os indicadores originais `sessao`, `_em_vast`, `_ate_ignorar_volta_vast`, `_volta_vast_chave`. Esses atributos são somente LIDOS. Uma conclusão de anúncio entre duas amostragens muda o selo e também invalida o vigia anterior.
 - Checagem sob lock EXTERNO antes de efeitos de recuperação e uma checagem final imediatamente no despacho de `PlayMedia`, depois da preparação de proxy original. A preparação de rede não segura o lock de despacho. Não há lock novo dentro do motor, alteração de callbacks, monkeypatch ou outro player.
+- Compatibilidade obrigatória: `ads_vast._smarted_restaurar_original` e `ad_return` já chamam `ao_vivo._tocar_de_novo(rota)` SEM token. Essa chamada legada mantém exatamente os comandos/resultados da referência; o cercamento só vale para chamadas do vigia com `_vigia` explícito. Não se usa o token externo para autorizar/bloquear o motor. Os testes comparam esse caminho antes/depois, inclusive durante anúncio.
 - Uma abertura por token: a permissão é consumida antes do comando nativo. Repetição do mesmo callback não emite outra abertura. Um `finally` antigo não apaga uma sessão nova. Falha ao iniciar thread revoga apenas a sessão externa.
 - Classificação live/VOD, URL completa/parâmetros/headers, seleção de proxy, tempo de observação, política existente de Surface/marcador e rotina de retomada dos anúncios são preservados. Não se introduz política de fallback.
 
@@ -37,7 +38,7 @@ Somente `ao_vivo.py` pode diferir no APK. Alteram-se três funções externas (`
 
 ## Demonstração antes de gerar APK
 
-25 testes aprovados em 0,141s localmente; relatório `tests-before-apk.txt`. Player e relógio são doubles; os ensaios de threads identificados abaixo usam threads Python reais, não Android.
+27 testes aprovados em 0,147s localmente; relatório `tests-before-apk.txt`. Player e relógio são doubles; os ensaios de threads identificados abaixo usam threads Python reais, não Android.
 
 | Exigência | Demonstração |
 |---|---|
@@ -57,7 +58,7 @@ A fonte exata dos sete módulos foi lida da cópia de referência, com hashes co
 
 ### Caminho de acionamento e dependências
 
-1. **Bootstrap:** o `addon.xml` declara `xbmc.service` com `library=service.py`. Kodi precisa extrair/registrar/habilitar o addon, executar seu serviço e manter o interpretador vivo. `service.main` chama `smart_ads.publicar_perfil`, a informação de TV, `smart_ads.iniciar_monitor(log)` e a thread de abertura. Chamadas/argumentos públicos existem na referência; 12 checagens AST passaram. Não foi comprovada falha de chamada do serviço que justifique alterá-lo.
+1. **Bootstrap:** o `addon.xml` declara `xbmc.service` com `library=service.py`. Kodi precisa extrair/registrar/habilitar o addon, executar seu serviço e manter o interpretador vivo. `service.main` chama `smart_ads.publicar_perfil`, a informação de TV, `smart_ads.iniciar_monitor(log)` e a thread de abertura. Chamadas/argumentos públicos existem na referência; 14 checagens AST passaram. Não foi comprovada falha de chamada do serviço que justifique alterá-lo.
 2. **Entradas de reprodução:** `plugin.video.smarted/default.py` é de navegação; delega itens/rotas. O Brazuca possui rotas que abrem playlist/Player nativo e rotas que usam `xbmcplugin.setResolvedUrl`. O inventário estático registra ambas; elas não devem chamar VAST diretamente. A conexão normal com anúncios é o `xbmc.Player` observador registrado pelo serviço. Não acrescentei chamada direta de anúncio às rotas nem segunda inscrição do monitor. Selecionar/resolver um item ainda não prova AVStarted ou quadro real.
 3. **Monitor protegido:** `iniciar_monitor` só cria o singleton no Android. Depende de `xbmc`, `xbmcvfs`, do perfil e de `ads_regra`; `variante` é opcional na importação. VIP e ramos de integração devem continuar disponíveis conforme o pacote. `onPlayBackStarted` atualiza sessão, `onAVStarted`/`onPlay` encaminham à decisão original. Enquanto `_em_vast` está ativo, os callbacks originais não iniciam outro ciclo. A janela de retorno existente é de 18s vinculada à chave; não foi alterada.
 4. **Decisão:** `mostrar_preroll` aplica VIP, chave/sessão e a reserva de `ads_regra`; `_disparar` usa o worker original no Android. A corrente normal é `abrir_anuncio` → `tocar_anuncio` → `tocar_anuncio_de_video` → `ads_vast.exibir_e_devolver`. O serviço não precisa chamar `exibir` diretamente. `motor_anuncio` seleciona VAST; o ramo de abertura na Home não despacha vídeo. AdMob não é reativado.
@@ -98,4 +99,4 @@ Esses achados não são “corrigidos por fora” alterando globals, substituind
 
 ## Estado da entrega
 
-25 testes externos e 12 contratos estáticos aprovados antes da geração. APK final, comparação pós-assinatura e tentativa separada de instalação/boot Android ainda pendentes neste registro. Não declarar VOD/Live físico/provedor aprovado a partir de testes controlados.
+27 testes externos e 14 contratos estáticos aprovados antes da geração. APK final, comparação pós-assinatura e tentativa separada de instalação/boot Android ainda pendentes neste registro. Não declarar VOD/Live físico/provedor aprovado a partir de testes controlados.

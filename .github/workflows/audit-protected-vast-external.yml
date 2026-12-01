@@ -70,9 +70,9 @@ jobs:
           mkdir -p .cache/vast-external-only/release
           python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
           npm ci --ignore-scripts --no-audit --no-fund
-          npm run verify > .cache/vast-external-only/release/verify.txt 2>&1
+          npm run verify > .cache/vast-external-only/release/verify.txt 2>&1 || { python3 tools/report_build_diagnostics.py .cache/vast-external-only/release/verify.txt; exit 1; }
           EXTERNAL_REFERENCE_SOURCE=.cache/vast-external-only/audit/reference/ao_vivo.py python3 tools/test_external_live_ownership.py 2>&1 | tee .cache/vast-external-only/release/tests-before-apk.txt
-          echo '::notice title=External watcher tests BEFORE APK::25 controlled tests passed; 20 real Python workers terminated; no VAST modules imported or patched by these tests'
+          echo '::notice title=External watcher tests BEFORE APK::27 controlled tests passed; 20 real Python workers terminated; no VAST modules imported or patched by these tests'
       - name: Generate candidate with only ao_vivo.py changed, sign and compare every ZIP entry
         if: inputs.build_candidate
         run: |

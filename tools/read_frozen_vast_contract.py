@@ -26,6 +26,8 @@ check('completed live return uses existing external helper','reopen' in calls(na
 check('live return opens one native player call',sum(isinstance(n,ast.Call) and ast.unparse(n.func)=='player.play' for n in ast.walk(named(ret,'reopen')))==1)
 check('live return reads original monitor instead of replacing it','_monitor' in calls(named(ret,'reopen')))
 check('external image checker does not request ads',not any(any(t in c for t in ('ads_vast','mostrar_preroll','exibir_e_devolver')) for c in calls(named(ao,'vigiar'))))
+check('frozen VAST uses legacy ao_vivo open without watcher token','ao_vivo._tocar_de_novo' in calls(named(v,'_smarted_restaurar_original')))
+check('frozen ad_return also uses legacy ao_vivo open','ao_vivo._tocar_de_novo' in calls(trees['ad_return.py']))
 constants={}
 for file in ('ads_regra.py','ads_vast.py','smart_ads.py'):
     constants[file]={}

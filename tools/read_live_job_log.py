@@ -7,7 +7,7 @@ repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['RUN_ID']
 if not run.isdecimal():raise ValueError('numeric run required')
 def api(path):return subprocess.check_output(['gh','api','--allow-escape-sequences','repos/'+repo+'/'+path])
 jobs=json.loads(api('actions/runs/'+run+'/jobs'))['jobs']
-job=next(j for j in jobs if j['name'] in ('vast_lifecycle_release','vast_restore_stability_release') and j.get('conclusion')!='skipped')
+job=next(j for j in jobs if j['name'] in ('vast_lifecycle_release','vast_restore_stability_release','protected_external_audit / snapshot') and j.get('conclusion')!='skipped')
 log=api('actions/jobs/'+str(job['id'])+'/logs').decode(errors='replace')
 rows=[]
 for line in log.splitlines():
@@ -26,11 +26,11 @@ if job['status']=='completed':
     import base64,gzip,re
     from pathlib import Path
     folder=Path('.cache/lifecycle-read');folder.mkdir(parents=True,exist_ok=True)
-    subprocess.run(['gh','run','download',run,'--name','restored-vast-stability-candidate' if job['name']=='vast_restore_stability_release' else 'vast-lifecycle-candidate','--dir',str(folder)],check=True)
+    subprocess.run(['gh','run','download',run,'--name','protected-cd79319-reference-and-external-audit' if job['name']=='protected_external_audit / snapshot' else 'restored-vast-stability-candidate' if job['name']=='vast_restore_stability_release' else 'vast-lifecycle-candidate','--dir',str(folder)],check=True)
     bundle={}
-    for name in ('native-results.json','preservation.json','signature.txt','base-signature.txt','history-comparison.json','INSTALLATION.md','controlled-tests.txt','native-lab-events.jsonl','native-lab-http.jsonl','smart_ads.py.diff','ads_vast.py.diff','vast_live.py.diff'):
+    for name in ('native-results.json','preservation.json','signature.txt','base-signature.txt','history-comparison.json','INSTALLATION.md','controlled-tests.txt','native-lab-events.jsonl','native-lab-http.jsonl','smart_ads.py.diff','ads_vast.py.diff','vast_live.py.diff','ao_vivo.py.diff','tests-before-apk.txt','native-boot-summary.json','verify.txt'):
         file=next(folder.rglob(name),None)
-        if file:bundle[name]=json.loads(file.read_text()) if name.endswith('.json') else file.read_text()
+        if file:bundle[name]=json.loads(file.read_text()) if name.endswith('.json') else file.read_text()[-14000:] if name=='verify.txt' else file.read_text()
     badging=next(folder.rglob('badging.txt'),None)
     if badging:bundle['badging_package_and_abis']=[line for line in badging.read_text().splitlines() if line.startswith(('package:','native-code:'))]
     encoded=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()

@@ -157,8 +157,8 @@ class Tests(unittest.TestCase):
         with patch.dict(sys.modules,{'socket':types.SimpleNamespace(create_connection=connect)}):
             self.assertFalse(env['_real_tocar_de_novo'](state['path'],_vigia=old))
         self.assertEqual(state['effects'],[])
-    def test_unscoped_or_retired_callback_cannot_issue_native_play(self):
-        env,p,state=load(self.fixed);self.assertFalse(env['_real_tocar_de_novo'](state['path']))
+    def test_legacy_call_allowed_but_retired_watch_callback_cannot_issue_native_play(self):
+        env,p,state=load(self.fixed);self.assertTrue(env['_real_tocar_de_novo'](state['path']));state['effects'].clear()
         old=env['_vigia_novo'](p,state['path']);env['_vigia_encerrar'](old)
         self.assertFalse(env['_real_tocar_de_novo'](state['path'],_vigia=old));self.assertEqual(state['effects'],[])
 
@@ -177,5 +177,19 @@ class Tests(unittest.TestCase):
         current=env['_VIGIA_ATUAL']
         if current is not None:env['_vigia_encerrar'](current)
         threads[-1].join(1);self.assertFalse(threads[-1].is_alive());self.assertEqual(state['effects'],[])
+
+    def test_frozen_vast_and_ad_return_legacy_calls_match_original_even_during_ad(self):
+        for initial_ad in (False,True):
+            effects=[]
+            for source in (self.original,self.fixed):
+                env,p,state=load(source,initial_ad=initial_ad)
+                self.assertTrue(env['_real_tocar_de_novo'](state['path']))
+                effects.append(list(state['effects']))
+            self.assertEqual(effects[0],effects[1]);self.assertEqual(len(effects[1]),1)
+    def test_normal_frozen_return_not_blocked_by_cancelled_watch_token(self):
+        env,p,state=load(self.fixed);old=env['_vigia_novo'](p,state['path']);state['ad']=True
+        self.assertFalse(env['_real_tocar_de_novo'](state['path'],_vigia=old))
+        self.assertTrue(env['_real_tocar_de_novo'](state['path']))
+        self.assertEqual(sum(isinstance(e,tuple) and e[0]=='native' for e in state['effects']),1)
 
 if __name__=='__main__':unittest.main(verbosity=2)
