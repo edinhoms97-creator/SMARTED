@@ -74,6 +74,8 @@ if job['status']=='completed' and job['name']=='protected_trigger_investigation 
     apk=apkdir/'SMARTEDTV-universal.apk'
     assert hashlib.sha256(apk.read_bytes()).hexdigest()=='1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414'
     tools=Path(os.environ.get('ANDROID_HOME','/usr/local/lib/android/sdk'))/'build-tools/35.0.0'
+    signature=subprocess.check_output([str(tools/'apksigner'),'verify','--verbose','--print-certs',str(apk)],text=True)
+    bundle['original-apk-signature.txt']=signature
     manifest=subprocess.check_output([str(tools/'aapt2'),'dump','xmltree',str(apk),'--file','AndroidManifest.xml'],text=True)
     relevant=[];remaining=0
     for line in manifest.splitlines():
