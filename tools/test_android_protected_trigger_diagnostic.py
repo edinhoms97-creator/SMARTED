@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Harness tests only: never import or execute any protected ad module."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+import android_protected_trigger_diagnostic as diagnostic
+
+
+class DiagnosticTests(unittest.TestCase):
+    def test_matrix_has_five_distinct_items_and_both_restart_phases(self):
+        rows = diagnostic.plan()
+        self.assertEqual(len(rows), 32)
+        for phase in (1, 2):
+            group = [r for r in rows if r['phase'] == phase]
+            self.assertEqual([r['selection'] for r in group[:5]], ['movie-%d' % n for n in range(1, 6)])
+            self.assertEqual([r['selection'] for r in group[5:10]], ['channel-%d' % n for n in range(1, 6)])
+            self.assertEqual([r['kind'] for r in group[10:13]], ['vod', 'live', 'vod'])
+            self.assertEqual([r['selection'] for r in group[13:]], ['channel-1', 'channel-2', 'channel-1'])
+
+    def test_no_observation_never_means_no_fill_or_completed(self):
+        for row in diagnostic.plan():
+            for field in ('vast_request', 'vast_response', 'no_fill', 'http_error', 'xml_error',
+                          'creative_loaded', 'ad_started', 'impression', 'complete', 'content_opened'):
+                self.assertEqual(row[field], diagnostic.UNKNOWN)
+
+    def test_normalization_of_real_labels(self):
+        self.assertEqual(diagnostic.normalize('[B]TV AO VÍVO[/B]'), 'tv ao vivo')
+
+    def attempt(self, rpc):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            apk = root / 'candidate.apk'
+            with zipfile.ZipFile(apk, 'w') as z:
+                z.writestr('assets/addons/script.smartedtv.welcome/a/1080i/DialogWelcome.xml',
+                           '<window><control id="312"><label>Assistir grátis</label></control></window>')
+            digest = hashlib.sha256(apk.read_bytes()).hexdigest()
+            with patch.object(diagnostic, 'APK_SHA', digest), \
+                 patch.object(diagnostic, 'request', side_effect=rpc) as requests, \
+                 patch.object(diagnostic.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, b'', b'')), \
+                 patch.object(diagnostic.time, 'sleep'):
+                result = diagnostic.run_diagnostic('fake-adb', root, apk)
+            self.assertEqual(hashlib.sha256(apk.read_bytes()).hexdigest(), digest)
+            saved = json.loads((root / 'protected-trigger/report.json').read_text())
+            self.assertEqual(saved['blocker'], result['blocker'])
+            self.assertTrue(all(r['status'] == 'not-run' for r in result['cases']))
+            self.assertFalse(any(c.args[0] == 'Player.Open' for c in requests.call_args_list))
+            return result
+
+    def test_rpc_failure_stops_without_synthetic_playback(self):
+        result = self.attempt(lambda *a, **k: {'transport_error': 'ConnectionRefusedError'})
+        self.assertEqual(result['blocker'], 'existing-kodi-rpc-unavailable-no-settings-override')
+
+    def test_empty_catalog_is_blocker_not_provider_no_fill(self):
+        def rpc(method, *args, **kwargs):
+            if method == 'JSONRPC.Ping':
+                return {'result': 'pong'}
+            return {'result': {}}
+        result = self.attempt(rpc)
+        self.assertEqual(result['blocker'], 'five-distinct-playable-catalog-items-per-kind-not-discovered')
+        self.assertTrue(all(r['no_fill'] == diagnostic.UNKNOWN for r in result['cases']))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

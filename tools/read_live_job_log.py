@@ -7,7 +7,7 @@ repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['RUN_ID']
 if not run.isdecimal():raise ValueError('numeric run required')
 def api(path):return subprocess.check_output(['gh','api','--allow-escape-sequences','repos/'+repo+'/'+path])
 jobs=json.loads(api('actions/runs/'+run+'/jobs'))['jobs']
-job=next(j for j in jobs if j['name'] in ('vast_lifecycle_release','vast_restore_stability_release','protected_external_audit / snapshot') and j.get('conclusion')!='skipped')
+job=next(j for j in jobs if j['name'] in ('vast_lifecycle_release','vast_restore_stability_release','protected_external_audit / snapshot','protected_trigger_investigation / diagnose') and j.get('conclusion')!='skipped')
 log=api('actions/jobs/'+str(job['id'])+'/logs').decode(errors='replace')
 rows=[]
 for line in log.splitlines():
@@ -22,6 +22,33 @@ for line in log.splitlines():
         rows.append((title,obj))
 print('::notice title=Live job log read::'+json.dumps({'job':job['id'],'status':job['status'],'log_bytes':len(log),'structured_notices':len(rows),'read_only':True}))
 for title,obj in rows[-5:]:print('::notice title=Read-only '+title+'::'+json.dumps(obj))
+if job['status']=='completed' and job['name']=='protected_trigger_investigation / diagnose':
+    import base64,gzip,re
+    from pathlib import Path
+    folder=Path('.cache/trigger-read');folder.mkdir(parents=True,exist_ok=True)
+    subprocess.run(['gh','run','download',run,'--name','protected-trigger-investigation','--dir',str(folder)],check=True)
+    bundle={}
+    # Full, unredacted native logs stay in the access-controlled artifact.
+    # Read-only transfer omits media URLs/tokens, never logs account details.
+    for name in ('input-inventory.json','report.json','catalog.json','result.json'):
+        file=next(folder.rglob(name),None)
+        if not file:continue
+        obj=json.loads(file.read_text())
+        if name=='catalog.json':
+            obj=[{'route_sha256':__import__('hashlib').sha256(r['route'].encode()).hexdigest(),
+                  'error':r['response'].get('error'), 'transport_error':r['response'].get('transport_error'),
+                  'items':[{'label':f.get('label'),'filetype':f.get('filetype')} for f in r['response'].get('result',{}).get('files',[])]} for r in obj]
+        if name=='result.json':obj={k:obj.get(k) for k in ('status','android_executed','install','launch','app_pid','startup_native_events')}
+        # Replace complete quoted URLs, including query/header values.
+        text=json.dumps(obj,ensure_ascii=False)
+        bundle[name]=json.loads(re.sub(r'(?:https?|plugin)://[^\"]*','<url-redacted>',text))
+    for file in folder.rglob('rpc.json'):
+        text=re.sub(r'(?:https?|plugin)://[^\"]*','<url-redacted>',file.read_text())
+        bundle[str(file.relative_to(folder))]=json.loads(text)
+    payload=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
+    for i in range(0,len(payload),3500):print('::notice title=Read-only trigger evidence bundle::'+json.dumps({'part':i//3500,'total':(len(payload)+3499)//3500,'data':payload[i:i+3500]}))
+    subprocess.run(['python3','tools/read_android_monitor_logs.py',str(folder)],check=True)
+    raise SystemExit(0)
 if job['status']=='completed':
     import base64,gzip,re
     from pathlib import Path
