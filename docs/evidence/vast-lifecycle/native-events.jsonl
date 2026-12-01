@@ -1,0 +1,487 @@
+{"phase": 1, "case": "setup", "event": "lab-start", "at": 0.0, "thread": "MainThread", "fixture": true, "production_requests": false, "real_app_restart_phase": 1}
+{"phase": 1, "case": "setup", "event": "module-hashes", "at": 10.6, "thread": "MainThread", "hashes": {"smart_ads.py": "d47a6d2fcb1acc245749fe5668d99cec1082e02af6a6122d3ec52745d89b70fe", "ads_vast.py": "4f78cc55be64d3e2d8c2bc0920939b1f975603b47e660e196a98a2848c308b90", "vast_live.py": "b6af7a2732578d9553c8a3881306e4928bab3b5ee77c853c6832e9a62a7f7532", "live_return.py": "a6f2e38ee0c08d0bd7c16f56f6a342e18c7a96966575b8082318fd3920cc62ec", "vast_lifecycle.py": "78b1224bd99391782d6c3faefeffd50acd3f715bf5f7ca200e4db60e5adf01b2"}}
+{"phase": 1, "case": "p1-01-ok", "event": "content-request", "at": 12.394, "thread": "MainThread", "number": 1, "kind": "vod", "fixture_mode": "ok", "route": "p1-01-ok/vod.mp4"}
+{"phase": 1, "case": "p1-01-ok", "event": "native-av", "at": 21.045, "thread": "MainThread"}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 21.448, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 23.292, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "vast-request", "at": 23.318, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-01-ok"}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 23.324, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 26.498, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 26.508, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "vast-response", "at": 26.509, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 26.678, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "native-av", "at": 30.557, "thread": "MainThread"}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 30.561, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 1, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 30.564, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "tracking-dispatch", "at": 30.566, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-01-ok", "event": "tracking-dispatch", "at": 30.578, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-01-ok", "event": "tracking-dispatch", "at": 30.594, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-01-ok", "event": "tracking-dispatch", "at": 32.189, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.5070000000000001, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-01-ok", "event": "tracking-dispatch", "at": 33.822, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.15, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-01-ok", "event": "tracking-dispatch", "at": 35.307, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.609, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-01-ok", "event": "native-ended", "at": 39.914, "thread": "MainThread"}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 39.92, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 1, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "tracking-dispatch", "at": 39.924, "thread": "smarted-vast-preroll", "name": "complete", "position": 7.666, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 40.003, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "native-av", "at": 44.117, "thread": "MainThread"}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 44.76, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "lifecycle", "at": 47.506, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-01-ok", "event": "case-observed", "at": 49.02, "thread": "MainThread", "result": {"case": "p1-01-ok", "number": 1, "kind": "vod", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-01-ok/vod.mp4", "time": 6.099, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-01-ok", "event": "native-stopped", "at": 79.527, "thread": "MainThread"}
+{"phase": 1, "case": "p1-02-ok", "event": "content-request", "at": 79.916, "thread": "MainThread", "number": 2, "kind": "vod", "fixture_mode": "ok", "route": "p1-02-ok/vod.mp4"}
+{"phase": 1, "case": "p1-02-ok", "event": "native-av", "at": 82.83, "thread": "MainThread"}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 83.064, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 83.508, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "vast-request", "at": 83.601, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-02-ok"}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 83.608, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 84.531, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 84.535, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "vast-response", "at": 84.542, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 84.576, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "native-av", "at": 87.58, "thread": "MainThread"}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 87.582, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 2, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 87.589, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "tracking-dispatch", "at": 87.59, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-02-ok", "event": "tracking-dispatch", "at": 87.631, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-02-ok", "event": "tracking-dispatch", "at": 87.692, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-02-ok", "event": "tracking-dispatch", "at": 89.399, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.7, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-02-ok", "event": "tracking-dispatch", "at": 90.952, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.073, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-02-ok", "event": "tracking-dispatch", "at": 92.292, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.516, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 104.0, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 2, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "native-ended", "at": 104.003, "thread": "MainThread"}
+{"phase": 1, "case": "p1-02-ok", "event": "tracking-dispatch", "at": 104.005, "thread": "smarted-vast-preroll", "name": "complete", "position": 14.846, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 104.039, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "native-av", "at": 106.557, "thread": "MainThread"}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 107.121, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "lifecycle", "at": 109.783, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-02-ok", "event": "case-observed", "at": 111.371, "thread": "MainThread", "result": {"case": "p1-02-ok", "number": 2, "kind": "vod", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-02-ok/vod.mp4", "time": 4.05, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-02-ok", "event": "native-stopped", "at": 141.871, "thread": "MainThread"}
+{"phase": 1, "case": "p1-03-ok", "event": "content-request", "at": 142.239, "thread": "MainThread", "number": 3, "kind": "live", "fixture_mode": "ok", "route": "p1-03-ok/live.m3u8"}
+{"phase": 1, "case": "p1-03-ok", "event": "native-av", "at": 180.631, "thread": "MainThread"}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 180.717, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 181.288, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "live-return", "at": 181.423, "thread": "smarted-vast-preroll", "data": {"event": "channel-captured", "source": "selected-listitem", "route_sha256": "699b24dd0ef165ffb5b478fa88b7c423f0dfecde733aebb56700dd3dbda2b0d9", "listitem_retained": true}}
+{"phase": 1, "case": "p1-03-ok", "event": "vast-request", "at": 181.429, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-03-ok"}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 181.438, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 181.695, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 181.698, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "vast-response", "at": 181.699, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 181.712, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "native-av", "at": 184.248, "thread": "MainThread"}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 184.251, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 3, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "live-observer", "at": 184.255, "thread": "smarted-vast-preroll", "data": {"event": "ad-bound", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 184.258, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "tracking-dispatch", "at": 184.259, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-03-ok", "event": "tracking-dispatch", "at": 184.283, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-03-ok", "event": "tracking-dispatch", "at": 184.301, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-03-ok", "event": "tracking-dispatch", "at": 185.999, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.5170000000000001, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-03-ok", "event": "tracking-dispatch", "at": 187.698, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.1710000000000003, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-03-ok", "event": "tracking-dispatch", "at": 189.058, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.64, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 202.51, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 3, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "live-observer", "at": 202.513, "thread": "smarted-vast-preroll", "data": {"event": "ad-native-ended", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "tracking-dispatch", "at": 202.515, "thread": "smarted-vast-preroll", "name": "complete", "position": 17.384, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-03-ok", "event": "live-observer", "at": 202.525, "thread": "smarted-vast-preroll", "data": {"event": "ad-terminal", "thread": "smarted-vast-preroll", "reason": "concluido", "native_ended": true}}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 202.528, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "native-ended", "at": 202.587, "thread": "MainThread"}
+{"phase": 1, "case": "p1-03-ok", "event": "live-return", "at": 202.818, "thread": "smarted-vast-preroll", "data": {"event": "ad-released"}}
+{"phase": 1, "case": "p1-03-ok", "event": "live-return", "at": 202.887, "thread": "smarted-vast-preroll", "data": {"event": "new-play-request", "entries": 1, "mechanism": "Player.play(new-playlist)"}}
+{"phase": 1, "case": "p1-03-ok", "event": "native-av", "at": 207.774, "thread": "MainThread"}
+{"phase": 1, "case": "p1-03-ok", "event": "live-return", "at": 208.311, "thread": "smarted-vast-preroll", "data": {"event": "channel-video-confirmed", "native_av_started": true, "width": 320.0, "codec": "h264", "progress": 0.617}}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 208.315, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "lifecycle", "at": 210.901, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-03-ok", "event": "case-observed", "at": 212.536, "thread": "MainThread", "result": {"case": "p1-03-ok", "number": 3, "kind": "live", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-03-ok/live.m3u8", "time": 4.593, "duration": 0.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-03-ok", "event": "native-stopped", "at": 243.126, "thread": "MainThread"}
+{"phase": 1, "case": "p1-04-ok", "event": "content-request", "at": 243.488, "thread": "MainThread", "number": 4, "kind": "live", "fixture_mode": "ok", "route": "p1-04-ok/live.m3u8"}
+{"phase": 1, "case": "p1-04-ok", "event": "native-av", "at": 278.756, "thread": "MainThread"}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 278.86, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 279.311, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "live-return", "at": 279.316, "thread": "smarted-vast-preroll", "data": {"event": "channel-captured", "source": "selected-listitem", "route_sha256": "6a0ef9c63c495bf80af3d0b3cdde12112f0ba65e02ff5b72b0bd63d0375acc35", "listitem_retained": true}}
+{"phase": 1, "case": "p1-04-ok", "event": "vast-request", "at": 279.317, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-04-ok"}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 279.319, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 279.418, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 279.42, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "vast-response", "at": 279.421, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 279.574, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 283.033, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 4, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "native-av", "at": 283.034, "thread": "MainThread"}
+{"phase": 1, "case": "p1-04-ok", "event": "live-observer", "at": 283.039, "thread": "smarted-vast-preroll", "data": {"event": "ad-bound", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 283.042, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "tracking-dispatch", "at": 283.043, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-04-ok", "event": "tracking-dispatch", "at": 283.051, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-04-ok", "event": "tracking-dispatch", "at": 283.068, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-04-ok", "event": "tracking-dispatch", "at": 284.655, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.566, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-04-ok", "event": "tracking-dispatch", "at": 286.448, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.116, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-04-ok", "event": "tracking-dispatch", "at": 287.862, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.58, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 306.764, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 4, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "native-ended", "at": 306.77, "thread": "MainThread"}
+{"phase": 1, "case": "p1-04-ok", "event": "live-observer", "at": 306.775, "thread": "smarted-vast-preroll", "data": {"event": "ad-native-ended", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "tracking-dispatch", "at": 306.778, "thread": "smarted-vast-preroll", "name": "complete", "position": 22.477, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-04-ok", "event": "live-observer", "at": 306.783, "thread": "smarted-vast-preroll", "data": {"event": "ad-terminal", "thread": "smarted-vast-preroll", "reason": "concluido", "native_ended": true}}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 306.785, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "live-return", "at": 307.304, "thread": "smarted-vast-preroll", "data": {"event": "ad-released"}}
+{"phase": 1, "case": "p1-04-ok", "event": "live-return", "at": 307.38, "thread": "smarted-vast-preroll", "data": {"event": "new-play-request", "entries": 1, "mechanism": "Player.play(new-playlist)"}}
+{"phase": 1, "case": "p1-04-ok", "event": "native-av", "at": 312.327, "thread": "MainThread"}
+{"phase": 1, "case": "p1-04-ok", "event": "live-return", "at": 312.765, "thread": "smarted-vast-preroll", "data": {"event": "channel-video-confirmed", "native_av_started": true, "width": 320.0, "codec": "h264", "progress": 0.559}}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 312.768, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "lifecycle", "at": 315.509, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-04-ok", "event": "case-observed", "at": 317.015, "thread": "MainThread", "result": {"case": "p1-04-ok", "number": 4, "kind": "live", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-04-ok/live.m3u8", "time": 4.574, "duration": 0.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-04-ok", "event": "native-stopped", "at": 347.849, "thread": "MainThread"}
+{"phase": 1, "case": "p1-05-ok", "event": "content-request", "at": 347.968, "thread": "MainThread", "number": 5, "kind": "vod", "fixture_mode": "ok", "route": "p1-05-ok/vod.mp4"}
+{"phase": 1, "case": "p1-05-ok", "event": "native-av", "at": 379.564, "thread": "MainThread"}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 379.706, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 380.325, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "vast-request", "at": 380.328, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-05-ok"}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 380.336, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 381.052, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 381.064, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "vast-response", "at": 381.067, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 381.083, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "native-av", "at": 384.258, "thread": "MainThread"}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 384.261, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 5, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 384.264, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "tracking-dispatch", "at": 384.265, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-05-ok", "event": "tracking-dispatch", "at": 384.275, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-05-ok", "event": "tracking-dispatch", "at": 384.289, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-05-ok", "event": "tracking-dispatch", "at": 386.012, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.58, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-05-ok", "event": "tracking-dispatch", "at": 387.726, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.1870000000000003, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-05-ok", "event": "tracking-dispatch", "at": 389.172, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.676, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-05-ok", "event": "native-ended", "at": 415.017, "thread": "MainThread"}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 415.026, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 5, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "tracking-dispatch", "at": 415.028, "thread": "smarted-vast-preroll", "name": "complete", "position": 29.433, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 415.043, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "native-av", "at": 418.152, "thread": "MainThread"}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 418.591, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "lifecycle", "at": 421.605, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-05-ok", "event": "case-observed", "at": 423.166, "thread": "MainThread", "result": {"case": "p1-05-ok", "number": 5, "kind": "vod", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-05-ok/vod.mp4", "time": 4.698, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-05-ok", "event": "native-stopped", "at": 454.524, "thread": "MainThread"}
+{"phase": 1, "case": "p1-06-player404", "event": "content-request", "at": 454.534, "thread": "MainThread", "number": 6, "kind": "vod", "fixture_mode": "player404", "route": "p1-06-player404/vod.mp4"}
+{"phase": 1, "case": "p1-06-player404", "event": "native-av", "at": 487.075, "thread": "MainThread"}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 487.248, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 487.448, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "vast-request", "at": 487.452, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-06-player404"}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 487.454, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 488.065, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 488.069, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "bytes": 1135, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "vast-response", "at": 488.071, "thread": "smarted-vast-preroll", "bytes": 1135}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 488.14, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "native-stopped", "at": 490.397, "thread": "MainThread"}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 490.404, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 6, "event": "callback", "name": "onPlayBackStopped", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "tracking-dispatch", "at": 499.489, "thread": "smarted-vast-preroll", "name": "error", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 499.498, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "native-av", "at": 502.695, "thread": "MainThread"}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 502.705, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "reason": "nao-iniciou", "started": false, "state": "failed", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "lifecycle", "at": 502.736, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "em_vast": false, "event": "released", "final": "failed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-06-player404", "event": "case-observed", "at": 504.307, "thread": "MainThread", "result": {"case": "p1-06-player404", "number": 6, "kind": "vod", "mode": "player404", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-06-player404/vod.mp4", "time": 1.227, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-06-player404", "event": "native-stopped", "at": 535.214, "thread": "MainThread"}
+{"phase": 1, "case": "p1-07-nofill", "event": "content-request", "at": 535.311, "thread": "MainThread", "number": 7, "kind": "live", "fixture_mode": "nofill", "route": "p1-07-nofill/live.m3u8"}
+{"phase": 1, "case": "p1-07-nofill", "event": "native-av", "at": 570.268, "thread": "MainThread"}
+{"phase": 1, "case": "p1-07-nofill", "event": "lifecycle", "at": 570.524, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-07-nofill", "event": "lifecycle", "at": 572.019, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-07-nofill", "event": "live-return", "at": 572.025, "thread": "smarted-vast-preroll", "data": {"event": "channel-captured", "source": "selected-listitem", "route_sha256": "a71f32d67bd4469a5e408eb4afff1d878546e8de27d47ecfd4f749014ace1b97", "listitem_retained": true}}
+{"phase": 1, "case": "p1-07-nofill", "event": "vast-request", "at": 572.026, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-07-nofill"}
+{"phase": 1, "case": "p1-07-nofill", "event": "lifecycle", "at": 572.028, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-07-nofill", "event": "lifecycle", "at": 572.698, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-07-nofill", "event": "lifecycle", "at": 572.701, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "bytes": 21, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-07-nofill", "event": "vast-response", "at": 572.702, "thread": "smarted-vast-preroll", "bytes": 21}
+{"phase": 1, "case": "p1-07-nofill", "event": "lifecycle", "at": 572.708, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "category": "no-linear-creative", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-07-nofill", "event": "lifecycle", "at": 572.71, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "event": "state", "reason": "vast-sem-criativo", "started": false, "state": "no-fill", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-07-nofill", "event": "lifecycle", "at": 572.713, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "em_vast": false, "event": "released", "final": "no-fill", "lock_held": false, "restore_requested": false, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-07-nofill", "event": "case-observed", "at": 574.322, "thread": "MainThread", "result": {"case": "p1-07-nofill", "number": 7, "kind": "live", "mode": "nofill", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-07-nofill/live.m3u8", "time": 3.854, "duration": 0.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-07-nofill", "event": "native-stopped", "at": 635.196, "thread": "MainThread"}
+{"phase": 1, "case": "p1-08-badxml", "event": "content-request", "at": 635.381, "thread": "MainThread", "number": 8, "kind": "vod", "fixture_mode": "badxml", "route": "p1-08-badxml/vod.mp4"}
+{"phase": 1, "case": "p1-08-badxml", "event": "native-av", "at": 668.337, "thread": "MainThread"}
+{"phase": 1, "case": "p1-08-badxml", "event": "lifecycle", "at": 668.615, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-08-badxml", "event": "lifecycle", "at": 669.082, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-08-badxml", "event": "vast-request", "at": 669.084, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-08-badxml"}
+{"phase": 1, "case": "p1-08-badxml", "event": "lifecycle", "at": 669.086, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-08-badxml", "event": "lifecycle", "at": 669.684, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-08-badxml", "event": "lifecycle", "at": 669.687, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "bytes": 13, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-08-badxml", "event": "vast-response", "at": 669.688, "thread": "smarted-vast-preroll", "bytes": 13}
+{"phase": 1, "case": "p1-08-badxml", "event": "lifecycle", "at": 669.697, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "category": "parse-error", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-08-badxml", "event": "lifecycle", "at": 669.699, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "event": "state", "reason": "vast-sem-criativo", "started": false, "state": "failed", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-08-badxml", "event": "lifecycle", "at": 669.702, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "em_vast": false, "event": "released", "final": "failed", "lock_held": false, "restore_requested": false, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-08-badxml", "event": "case-observed", "at": 671.28, "thread": "MainThread", "result": {"case": "p1-08-badxml", "number": 8, "kind": "vod", "mode": "badxml", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-08-badxml/vod.mp4", "time": 2.957, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-08-badxml", "event": "native-stopped", "at": 732.24, "thread": "MainThread"}
+{"phase": 1, "case": "p1-09-http503", "event": "content-request", "at": 732.376, "thread": "MainThread", "number": 9, "kind": "live", "fixture_mode": "http503", "route": "p1-09-http503/live.m3u8"}
+{"phase": 1, "case": "p1-09-http503", "event": "native-av", "at": 767.718, "thread": "MainThread"}
+{"phase": 1, "case": "p1-09-http503", "event": "lifecycle", "at": 767.937, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-09-http503", "event": "lifecycle", "at": 768.784, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-09-http503", "event": "live-return", "at": 768.788, "thread": "smarted-vast-preroll", "data": {"event": "channel-captured", "source": "selected-listitem", "route_sha256": "c850e667ceba9c9e8f30cc4c057e770b54fde9eaa49b943c0a3c3910ab4ff999", "listitem_retained": true}}
+{"phase": 1, "case": "p1-09-http503", "event": "vast-request", "at": 768.789, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-09-http503"}
+{"phase": 1, "case": "p1-09-http503", "event": "lifecycle", "at": 768.791, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-09-http503", "event": "lifecycle", "at": 769.491, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "category": "http-error", "event": "fetch", "exception": "HTTPError", "status": 503, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-09-http503", "event": "vast-response", "at": 770.028, "thread": "smarted-vast-preroll", "bytes": null}
+{"phase": 1, "case": "p1-09-http503", "event": "lifecycle", "at": 770.031, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "event": "state", "reason": "tag-sem-resposta", "started": false, "state": "failed", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-09-http503", "event": "lifecycle", "at": 770.034, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "em_vast": false, "event": "released", "final": "failed", "lock_held": false, "restore_requested": false, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-09-http503", "event": "case-observed", "at": 771.646, "thread": "MainThread", "result": {"case": "p1-09-http503", "number": 9, "kind": "live", "mode": "http503", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-09-http503/live.m3u8", "time": 1.407, "duration": 0.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-09-http503", "event": "native-stopped", "at": 832.694, "thread": "MainThread"}
+{"phase": 1, "case": "p1-10-ok", "event": "content-request", "at": 832.805, "thread": "MainThread", "number": 10, "kind": "vod", "fixture_mode": "ok", "route": "p1-10-ok/vod.mp4"}
+{"phase": 1, "case": "p1-10-ok", "event": "native-av", "at": 866.437, "thread": "MainThread"}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 866.696, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 867.505, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "vast-request", "at": 867.778, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p1-10-ok"}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 867.78, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 868.434, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 868.443, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "vast-response", "at": 868.447, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 868.469, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "native-av", "at": 871.617, "thread": "MainThread"}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 871.622, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 10, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 871.625, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "tracking-dispatch", "at": 871.627, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-10-ok", "event": "tracking-dispatch", "at": 871.669, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-10-ok", "event": "tracking-dispatch", "at": 871.681, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-10-ok", "event": "tracking-dispatch", "at": 873.731, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.549, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-10-ok", "event": "tracking-dispatch", "at": 875.237, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.0, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-10-ok", "event": "tracking-dispatch", "at": 877.022, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.809, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-10-ok", "event": "tracking-dispatch", "at": 916.767, "thread": "smarted-vast-preroll", "name": "error", "position": null, "creative_duration": 6.0}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 916.778, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "native-ended", "at": 917.08, "thread": "MainThread"}
+{"phase": 1, "case": "p1-10-ok", "event": "native-av", "at": 920.326, "thread": "MainThread"}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 920.609, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "reason": "timeout-anuncio", "started": true, "state": "timeout", "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "lifecycle", "at": 923.46, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "em_vast": false, "event": "released", "final": "timeout", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 1, "case": "p1-10-ok", "event": "case-observed", "at": 925.037, "thread": "MainThread", "result": {"case": "p1-10-ok", "number": 10, "kind": "vod", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p1-10-ok/vod.mp4", "time": 4.466, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 1, "case": "p1-10-ok", "event": "phase-finished", "at": 925.039, "thread": "MainThread", "cases": 10}
+{"phase": 2, "case": "setup", "event": "lab-start", "at": 0.0, "thread": "MainThread", "fixture": true, "production_requests": false, "real_app_restart_phase": 2}
+{"phase": 2, "case": "setup", "event": "module-hashes", "at": 8.337, "thread": "MainThread", "hashes": {"smart_ads.py": "d47a6d2fcb1acc245749fe5668d99cec1082e02af6a6122d3ec52745d89b70fe", "ads_vast.py": "4f78cc55be64d3e2d8c2bc0920939b1f975603b47e660e196a98a2848c308b90", "vast_live.py": "b6af7a2732578d9553c8a3881306e4928bab3b5ee77c853c6832e9a62a7f7532", "live_return.py": "a6f2e38ee0c08d0bd7c16f56f6a342e18c7a96966575b8082318fd3920cc62ec", "vast_lifecycle.py": "78b1224bd99391782d6c3faefeffd50acd3f715bf5f7ca200e4db60e5adf01b2"}}
+{"phase": 2, "case": "p2-01-ok", "event": "content-request", "at": 9.143, "thread": "MainThread", "number": 1, "kind": "vod", "fixture_mode": "ok", "route": "p2-01-ok/vod.mp4"}
+{"phase": 2, "case": "p2-01-ok", "event": "native-av", "at": 14.119, "thread": "MainThread"}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 14.345, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 15.601, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "vast-request", "at": 15.621, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-01-ok"}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 15.625, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 18.293, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 18.299, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "vast-response", "at": 18.301, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 18.469, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "native-av", "at": 22.223, "thread": "MainThread"}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 22.321, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 1, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 22.329, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "tracking-dispatch", "at": 22.333, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-01-ok", "event": "tracking-dispatch", "at": 22.387, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-01-ok", "event": "tracking-dispatch", "at": 22.443, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-01-ok", "event": "tracking-dispatch", "at": 24.665, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.675, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-01-ok", "event": "tracking-dispatch", "at": 26.109, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.125, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-01-ok", "event": "tracking-dispatch", "at": 27.513, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.5920000000000005, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-01-ok", "event": "native-ended", "at": 31.903, "thread": "MainThread"}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 31.906, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 1, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "tracking-dispatch", "at": 31.912, "thread": "smarted-vast-preroll", "name": "complete", "position": 7.699, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 31.926, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "native-av", "at": 34.622, "thread": "MainThread"}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 34.961, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "lifecycle", "at": 37.728, "thread": "smarted-vast-preroll", "data": {"attempt": 1, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-01-ok", "event": "case-observed", "at": 39.251, "thread": "MainThread", "result": {"case": "p2-01-ok", "number": 1, "kind": "vod", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-01-ok/vod.mp4", "time": 4.708, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-01-ok", "event": "native-stopped", "at": 69.663, "thread": "MainThread"}
+{"phase": 2, "case": "p2-02-ok", "event": "content-request", "at": 70.137, "thread": "MainThread", "number": 2, "kind": "vod", "fixture_mode": "ok", "route": "p2-02-ok/vod.mp4"}
+{"phase": 2, "case": "p2-02-ok", "event": "native-av", "at": 102.471, "thread": "MainThread"}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 102.682, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 103.027, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "vast-request", "at": 103.032, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-02-ok"}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 103.034, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 103.207, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 103.209, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "vast-response", "at": 103.211, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 103.221, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 105.991, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 2, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 105.994, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "tracking-dispatch", "at": 105.995, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-02-ok", "event": "tracking-dispatch", "at": 105.999, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-02-ok", "event": "native-av", "at": 106.004, "thread": "MainThread"}
+{"phase": 2, "case": "p2-02-ok", "event": "tracking-dispatch", "at": 106.01, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-02-ok", "event": "tracking-dispatch", "at": 108.385, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.696, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-02-ok", "event": "tracking-dispatch", "at": 109.816, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.165, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-02-ok", "event": "tracking-dispatch", "at": 111.431, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.605, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 122.291, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 2, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "tracking-dispatch", "at": 122.295, "thread": "smarted-vast-preroll", "name": "complete", "position": 14.436, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 122.309, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "native-ended", "at": 122.316, "thread": "MainThread"}
+{"phase": 2, "case": "p2-02-ok", "event": "native-av", "at": 124.346, "thread": "MainThread"}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 124.838, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "lifecycle", "at": 127.769, "thread": "smarted-vast-preroll", "data": {"attempt": 2, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-02-ok", "event": "case-observed", "at": 129.341, "thread": "MainThread", "result": {"case": "p2-02-ok", "number": 2, "kind": "vod", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-02-ok/vod.mp4", "time": 4.497, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-02-ok", "event": "native-stopped", "at": 159.9, "thread": "MainThread"}
+{"phase": 2, "case": "p2-03-ok", "event": "content-request", "at": 160.379, "thread": "MainThread", "number": 3, "kind": "live", "fixture_mode": "ok", "route": "p2-03-ok/live.m3u8"}
+{"phase": 2, "case": "p2-03-ok", "event": "native-av", "at": 195.563, "thread": "MainThread"}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 195.682, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 195.952, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "live-return", "at": 196.146, "thread": "smarted-vast-preroll", "data": {"event": "channel-captured", "source": "selected-listitem", "route_sha256": "48ce9ef03bfcb6ea5f64794404e15282646129eea36d9ec4e130b59c467c3bb6", "listitem_retained": true}}
+{"phase": 2, "case": "p2-03-ok", "event": "vast-request", "at": 196.148, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-03-ok"}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 196.15, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 196.36, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 196.362, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "vast-response", "at": 196.363, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 196.374, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "native-av", "at": 200.784, "thread": "MainThread"}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 200.789, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 3, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "live-observer", "at": 200.791, "thread": "smarted-vast-preroll", "data": {"event": "ad-bound", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 200.8, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "tracking-dispatch", "at": 200.802, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-03-ok", "event": "tracking-dispatch", "at": 200.807, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-03-ok", "event": "tracking-dispatch", "at": 200.817, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-03-ok", "event": "tracking-dispatch", "at": 203.202, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.546, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-03-ok", "event": "tracking-dispatch", "at": 204.747, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.164, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-03-ok", "event": "tracking-dispatch", "at": 206.277, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.681, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-03-ok", "event": "native-ended", "at": 221.694, "thread": "MainThread"}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 221.754, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 3, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "live-observer", "at": 221.757, "thread": "smarted-vast-preroll", "data": {"event": "ad-native-ended", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "tracking-dispatch", "at": 221.759, "thread": "smarted-vast-preroll", "name": "complete", "position": 19.107, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-03-ok", "event": "live-observer", "at": 221.766, "thread": "smarted-vast-preroll", "data": {"event": "ad-terminal", "thread": "smarted-vast-preroll", "reason": "concluido", "native_ended": true}}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 221.842, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "live-return", "at": 222.242, "thread": "smarted-vast-preroll", "data": {"event": "ad-released"}}
+{"phase": 2, "case": "p2-03-ok", "event": "live-return", "at": 222.76, "thread": "smarted-vast-preroll", "data": {"event": "new-play-request", "entries": 1, "mechanism": "Player.play(new-playlist)"}}
+{"phase": 2, "case": "p2-03-ok", "event": "native-av", "at": 227.057, "thread": "MainThread"}
+{"phase": 2, "case": "p2-03-ok", "event": "live-return", "at": 227.535, "thread": "smarted-vast-preroll", "data": {"event": "channel-video-confirmed", "native_av_started": true, "width": 320.0, "codec": "h264", "progress": 0.608}}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 227.538, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "lifecycle", "at": 230.252, "thread": "smarted-vast-preroll", "data": {"attempt": 3, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-03-ok", "event": "case-observed", "at": 231.806, "thread": "MainThread", "result": {"case": "p2-03-ok", "number": 3, "kind": "live", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-03-ok/live.m3u8", "time": 4.62, "duration": 0.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-03-ok", "event": "native-stopped", "at": 262.706, "thread": "MainThread"}
+{"phase": 2, "case": "p2-04-ok", "event": "content-request", "at": 262.822, "thread": "MainThread", "number": 4, "kind": "live", "fixture_mode": "ok", "route": "p2-04-ok/live.m3u8"}
+{"phase": 2, "case": "p2-04-ok", "event": "native-av", "at": 297.62, "thread": "MainThread"}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 297.758, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 298.287, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "live-return", "at": 298.291, "thread": "smarted-vast-preroll", "data": {"event": "channel-captured", "source": "selected-listitem", "route_sha256": "0ac322149a7ec1c4cc35ded4a5ec40b8505b970a5f90e12d668c81798f9ab13b", "listitem_retained": true}}
+{"phase": 2, "case": "p2-04-ok", "event": "vast-request", "at": 298.293, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-04-ok"}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 298.299, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 298.547, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 298.554, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "vast-response", "at": 298.557, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 298.579, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "native-av", "at": 302.929, "thread": "MainThread"}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 302.999, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 4, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "live-observer", "at": 303.002, "thread": "smarted-vast-preroll", "data": {"event": "ad-bound", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 303.004, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "tracking-dispatch", "at": 303.005, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-04-ok", "event": "tracking-dispatch", "at": 303.009, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-04-ok", "event": "tracking-dispatch", "at": 303.021, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-04-ok", "event": "tracking-dispatch", "at": 305.439, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.6520000000000001, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-04-ok", "event": "tracking-dispatch", "at": 306.868, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.117, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-04-ok", "event": "tracking-dispatch", "at": 308.31, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.588, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-04-ok", "event": "native-ended", "at": 327.242, "thread": "MainThread"}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 327.261, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 4, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "live-observer", "at": 327.264, "thread": "smarted-vast-preroll", "data": {"event": "ad-native-ended", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "tracking-dispatch", "at": 327.265, "thread": "smarted-vast-preroll", "name": "complete", "position": 22.614, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-04-ok", "event": "live-observer", "at": 327.305, "thread": "smarted-vast-preroll", "data": {"event": "ad-terminal", "thread": "smarted-vast-preroll", "reason": "concluido", "native_ended": true}}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 327.307, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "live-return", "at": 327.802, "thread": "smarted-vast-preroll", "data": {"event": "ad-released"}}
+{"phase": 2, "case": "p2-04-ok", "event": "live-return", "at": 327.906, "thread": "smarted-vast-preroll", "data": {"event": "new-play-request", "entries": 1, "mechanism": "Player.play(new-playlist)"}}
+{"phase": 2, "case": "p2-04-ok", "event": "native-av", "at": 332.844, "thread": "MainThread"}
+{"phase": 2, "case": "p2-04-ok", "event": "live-return", "at": 333.288, "thread": "smarted-vast-preroll", "data": {"event": "channel-video-confirmed", "native_av_started": true, "width": 320.0, "codec": "h264", "progress": 0.554}}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 333.291, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "lifecycle", "at": 336.042, "thread": "smarted-vast-preroll", "data": {"attempt": 4, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-04-ok", "event": "case-observed", "at": 337.636, "thread": "MainThread", "result": {"case": "p2-04-ok", "number": 4, "kind": "live", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-04-ok/live.m3u8", "time": 4.721, "duration": 0.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-04-ok", "event": "native-stopped", "at": 368.344, "thread": "MainThread"}
+{"phase": 2, "case": "p2-05-ok", "event": "content-request", "at": 368.606, "thread": "MainThread", "number": 5, "kind": "vod", "fixture_mode": "ok", "route": "p2-05-ok/vod.mp4"}
+{"phase": 2, "case": "p2-05-ok", "event": "native-av", "at": 401.083, "thread": "MainThread"}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 401.228, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 401.803, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "vast-request", "at": 401.999, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-05-ok"}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 402.006, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 402.636, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 402.641, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "vast-response", "at": 402.642, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 402.654, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 405.741, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 5, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "native-av", "at": 405.743, "thread": "MainThread"}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 405.749, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "tracking-dispatch", "at": 405.751, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-05-ok", "event": "tracking-dispatch", "at": 405.764, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-05-ok", "event": "tracking-dispatch", "at": 405.775, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-05-ok", "event": "tracking-dispatch", "at": 408.01, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.57, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-05-ok", "event": "tracking-dispatch", "at": 409.741, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.1830000000000003, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-05-ok", "event": "tracking-dispatch", "at": 411.147, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.595, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-05-ok", "event": "tracking-dispatch", "at": 450.82, "thread": "smarted-vast-preroll", "name": "error", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 450.831, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "native-av", "at": 453.059, "thread": "MainThread"}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 454.492, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "event": "state", "reason": "timeout-anuncio", "started": true, "state": "timeout", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "lifecycle", "at": 457.248, "thread": "smarted-vast-preroll", "data": {"attempt": 5, "em_vast": false, "event": "released", "final": "timeout", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-05-ok", "event": "case-observed", "at": 458.75, "thread": "MainThread", "result": {"case": "p2-05-ok", "number": 5, "kind": "vod", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-05-ok/vod.mp4", "time": 4.72, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-05-ok", "event": "native-stopped", "at": 489.287, "thread": "MainThread"}
+{"phase": 2, "case": "p2-06-player404", "event": "content-request", "at": 489.606, "thread": "MainThread", "number": 6, "kind": "vod", "fixture_mode": "player404", "route": "p2-06-player404/vod.mp4"}
+{"phase": 2, "case": "p2-06-player404", "event": "native-av", "at": 522.644, "thread": "MainThread"}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 522.836, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 523.355, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "vast-request", "at": 523.568, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-06-player404"}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 523.572, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 524.283, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 524.295, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "bytes": 1135, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "vast-response", "at": 524.296, "thread": "smarted-vast-preroll", "bytes": 1135}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 524.312, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "native-stopped", "at": 526.846, "thread": "MainThread"}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 526.851, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 6, "event": "callback", "name": "onPlayBackStopped", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "tracking-dispatch", "at": 534.528, "thread": "smarted-vast-preroll", "name": "error", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 534.537, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "native-av", "at": 537.111, "thread": "MainThread"}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 537.449, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "event": "state", "reason": "nao-iniciou", "started": false, "state": "failed", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "lifecycle", "at": 537.469, "thread": "smarted-vast-preroll", "data": {"attempt": 6, "em_vast": false, "event": "released", "final": "failed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-06-player404", "event": "case-observed", "at": 539.053, "thread": "MainThread", "result": {"case": "p2-06-player404", "number": 6, "kind": "vod", "mode": "player404", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-06-player404/vod.mp4", "time": 1.73, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-06-player404", "event": "native-stopped", "at": 570.073, "thread": "MainThread"}
+{"phase": 2, "case": "p2-07-nofill", "event": "content-request", "at": 570.315, "thread": "MainThread", "number": 7, "kind": "live", "fixture_mode": "nofill", "route": "p2-07-nofill/live.m3u8"}
+{"phase": 2, "case": "p2-07-nofill", "event": "native-av", "at": 605.09, "thread": "MainThread"}
+{"phase": 2, "case": "p2-07-nofill", "event": "lifecycle", "at": 605.269, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-07-nofill", "event": "lifecycle", "at": 606.264, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-07-nofill", "event": "live-return", "at": 606.508, "thread": "smarted-vast-preroll", "data": {"event": "channel-captured", "source": "selected-listitem", "route_sha256": "a26c58025b604fbfbce338620ef51706bb70ed6715eca33ad91805b233c7df59", "listitem_retained": true}}
+{"phase": 2, "case": "p2-07-nofill", "event": "vast-request", "at": 606.518, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-07-nofill"}
+{"phase": 2, "case": "p2-07-nofill", "event": "lifecycle", "at": 606.524, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-07-nofill", "event": "lifecycle", "at": 607.153, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-07-nofill", "event": "lifecycle", "at": 607.16, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "bytes": 21, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-07-nofill", "event": "vast-response", "at": 607.161, "thread": "smarted-vast-preroll", "bytes": 21}
+{"phase": 2, "case": "p2-07-nofill", "event": "lifecycle", "at": 607.167, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "category": "no-linear-creative", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-07-nofill", "event": "lifecycle", "at": 607.173, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "event": "state", "reason": "vast-sem-criativo", "started": false, "state": "no-fill", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-07-nofill", "event": "lifecycle", "at": 607.176, "thread": "smarted-vast-preroll", "data": {"attempt": 7, "em_vast": false, "event": "released", "final": "no-fill", "lock_held": false, "restore_requested": false, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-07-nofill", "event": "case-observed", "at": 608.727, "thread": "MainThread", "result": {"case": "p2-07-nofill", "number": 7, "kind": "live", "mode": "nofill", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-07-nofill/live.m3u8", "time": 1.671, "duration": 0.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-07-nofill", "event": "native-stopped", "at": 669.631, "thread": "MainThread"}
+{"phase": 2, "case": "p2-08-badxml", "event": "content-request", "at": 669.655, "thread": "MainThread", "number": 8, "kind": "vod", "fixture_mode": "badxml", "route": "p2-08-badxml/vod.mp4"}
+{"phase": 2, "case": "p2-08-badxml", "event": "native-av", "at": 702.366, "thread": "MainThread"}
+{"phase": 2, "case": "p2-08-badxml", "event": "lifecycle", "at": 702.586, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-08-badxml", "event": "lifecycle", "at": 703.623, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-08-badxml", "event": "vast-request", "at": 703.628, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-08-badxml"}
+{"phase": 2, "case": "p2-08-badxml", "event": "lifecycle", "at": 703.633, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-08-badxml", "event": "lifecycle", "at": 704.245, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-08-badxml", "event": "lifecycle", "at": 704.249, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "bytes": 13, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-08-badxml", "event": "vast-response", "at": 704.25, "thread": "smarted-vast-preroll", "bytes": 13}
+{"phase": 2, "case": "p2-08-badxml", "event": "lifecycle", "at": 704.258, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "category": "parse-error", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-08-badxml", "event": "lifecycle", "at": 704.26, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "event": "state", "reason": "vast-sem-criativo", "started": false, "state": "failed", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-08-badxml", "event": "lifecycle", "at": 704.263, "thread": "smarted-vast-preroll", "data": {"attempt": 8, "em_vast": false, "event": "released", "final": "failed", "lock_held": false, "restore_requested": false, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-08-badxml", "event": "case-observed", "at": 705.883, "thread": "MainThread", "result": {"case": "p2-08-badxml", "number": 8, "kind": "vod", "mode": "badxml", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-08-badxml/vod.mp4", "time": 3.593, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-08-badxml", "event": "native-stopped", "at": 766.749, "thread": "MainThread"}
+{"phase": 2, "case": "p2-09-http503", "event": "content-request", "at": 766.782, "thread": "MainThread", "number": 9, "kind": "live", "fixture_mode": "http503", "route": "p2-09-http503/live.m3u8"}
+{"phase": 2, "case": "p2-09-http503", "event": "native-av", "at": 801.764, "thread": "MainThread"}
+{"phase": 2, "case": "p2-09-http503", "event": "lifecycle", "at": 801.99, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-09-http503", "event": "lifecycle", "at": 802.796, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-09-http503", "event": "live-return", "at": 802.801, "thread": "smarted-vast-preroll", "data": {"event": "channel-captured", "source": "selected-listitem", "route_sha256": "68a717d92bf66d18d3f4690cbc9ebb943a56cc79520ed1589e2dffeb4fe0ce98", "listitem_retained": true}}
+{"phase": 2, "case": "p2-09-http503", "event": "vast-request", "at": 802.803, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-09-http503"}
+{"phase": 2, "case": "p2-09-http503", "event": "lifecycle", "at": 802.804, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-09-http503", "event": "lifecycle", "at": 803.695, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "category": "http-error", "event": "fetch", "exception": "HTTPError", "status": 503, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-09-http503", "event": "vast-response", "at": 803.696, "thread": "smarted-vast-preroll", "bytes": null}
+{"phase": 2, "case": "p2-09-http503", "event": "lifecycle", "at": 803.699, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "event": "state", "reason": "tag-sem-resposta", "started": false, "state": "failed", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-09-http503", "event": "lifecycle", "at": 803.702, "thread": "smarted-vast-preroll", "data": {"attempt": 9, "em_vast": false, "event": "released", "final": "failed", "lock_held": false, "restore_requested": false, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-09-http503", "event": "case-observed", "at": 805.308, "thread": "MainThread", "result": {"case": "p2-09-http503", "number": 9, "kind": "live", "mode": "http503", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-09-http503/live.m3u8", "time": 1.264, "duration": 0.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-09-http503", "event": "native-stopped", "at": 866.271, "thread": "MainThread"}
+{"phase": 2, "case": "p2-10-ok", "event": "content-request", "at": 866.406, "thread": "MainThread", "number": 10, "kind": "vod", "fixture_mode": "ok", "route": "p2-10-ok/vod.mp4"}
+{"phase": 2, "case": "p2-10-ok", "event": "native-av", "at": 899.728, "thread": "MainThread"}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 899.986, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "state": "reserved", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 900.831, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "state": "requesting", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "vast-request", "at": 900.834, "thread": "smarted-vast-preroll", "server": "local-fixture", "case_id": "p2-10-ok"}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 900.836, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "category": "request", "event": "fetch", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 901.457, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 901.463, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "bytes": 1064, "category": "response", "event": "fetch", "status": 200, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "vast-response", "at": 901.464, "thread": "smarted-vast-preroll", "bytes": 1064}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 901.473, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "state": "creative-selected", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "native-av", "at": 904.717, "thread": "MainThread"}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 904.74, "thread": "smarted-vast-preroll", "data": {"active": false, "attempt": 10, "event": "callback", "name": "onAVStarted", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 904.743, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "native_started": true, "state": "playing", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "tracking-dispatch", "at": 904.745, "thread": "smarted-vast-preroll", "name": "impression", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-10-ok", "event": "tracking-dispatch", "at": 904.749, "thread": "smarted-vast-preroll", "name": "start", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-10-ok", "event": "tracking-dispatch", "at": 904.76, "thread": "smarted-vast-preroll", "name": "creativeView", "position": null, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-10-ok", "event": "tracking-dispatch", "at": 906.497, "thread": "smarted-vast-preroll", "name": "firstQuartile", "position": 1.844, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-10-ok", "event": "tracking-dispatch", "at": 907.924, "thread": "smarted-vast-preroll", "name": "midpoint", "position": 3.16, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-10-ok", "event": "tracking-dispatch", "at": 909.381, "thread": "smarted-vast-preroll", "name": "thirdQuartile", "position": 4.6080000000000005, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-10-ok", "event": "native-ended", "at": 947.377, "thread": "MainThread"}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 947.379, "thread": "smarted-vast-preroll", "data": {"active": true, "attempt": 10, "event": "callback", "name": "onPlayBackEnded", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "tracking-dispatch", "at": 947.383, "thread": "smarted-vast-preroll", "name": "complete", "position": 41.356, "creative_duration": 6.0}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 947.4, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "state": "restoring", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 950.655, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "event": "state", "reason": "concluido", "started": true, "state": "completed", "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "native-av", "at": 950.96, "thread": "MainThread"}
+{"phase": 2, "case": "p2-10-ok", "event": "lifecycle", "at": 953.565, "thread": "smarted-vast-preroll", "data": {"attempt": 10, "em_vast": false, "event": "released", "final": "completed", "lock_held": false, "restore_requested": true, "thread": "smarted-vast-preroll"}}
+{"phase": 2, "case": "p2-10-ok", "event": "case-observed", "at": 955.165, "thread": "MainThread", "result": {"case": "p2-10-ok", "number": 10, "kind": "vod", "mode": "ok", "entered": true, "released": true, "final_snapshot": {"playing": true, "file": "p2-10-ok/vod.mp4", "time": 4.487, "duration": 120.0}, "em_vast": false, "lock_held": false}}
+{"phase": 2, "case": "p2-10-ok", "event": "phase-finished", "at": 955.168, "thread": "MainThread", "cases": 10}
