@@ -7,6 +7,7 @@ Unobserved HTTP bodies/flags are UNKNOWN, never inferred as no-fill or success.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -34,6 +35,25 @@ def plan():
             for p in (1, 2) for i, (k, s) in enumerate(sequence, 1)]
 
 
+def stability_plan():
+    sequence = [
+        ('vod', 'movie-1', 'select'), ('vod', 'movie-2', 'select'),
+        ('vod', 'movie-3', 'select'), ('live', 'channel-1', 'select'),
+        ('live', 'channel-1', 'observe-return-no-selection'),
+        ('live', 'channel-2', 'select'), ('live', 'channel-3', 'select'),
+        ('vod', 'movie-4', 'observe-live-vod-transition'),
+        ('vod', 'movie-4', 'select'), ('vod', 'movie-4', 'restart'),
+    ]
+    return [dict(phase=p, number=i, kind=k, selection=name, operation=op,
+                 status='not-run', reason='prerequisites-not-established',
+                 vast_request=UNKNOWN, http_response=UNKNOWN, xml_result=UNKNOWN,
+                 no_fill=UNKNOWN, http_error=UNKNOWN, xml_error=UNKNOWN,
+                 media_available=UNKNOWN, ad_started=UNKNOWN, impression=UNKNOWN,
+                 quartiles=UNKNOWN, complete=UNKNOWN, player_released=UNKNOWN,
+                 content_opened=UNKNOWN)
+            for p in (1, 2) for i, (k, name, op) in enumerate(sequence, 1)]
+
+
 def normalize(s):
     return ''.join(c for c in unicodedata.normalize('NFD', re.sub(r'\[[^]]*\]', '', s).lower())
                    if unicodedata.category(c) != 'Mn')
@@ -42,11 +62,12 @@ def normalize(s):
 def run_diagnostic(adb, evidence, apk):
     out = Path(evidence) / 'protected-trigger'
     out.mkdir(parents=True, exist_ok=True)
+    stability = os.environ.get('SMARTED_VAST_STABILITY_DIAGNOSTIC') == 'true'
     report = dict(apk_sha256=hashlib.sha256(Path(apk).read_bytes()).hexdigest(),
                   apk_modified=False, engine_modified=False, runtime_injection=False,
                   method='existing native Kodi catalog RPC; original service remains running',
                   fixture_vast_used=False, production_provider='original tag only, if original engine calls it',
-                  cases=plan(), retry_after_failure=dict(status='not-run', reason='no-observed-failure-yet'),
+                  cases=stability_plan() if stability else plan(), retry_after_failure=dict(status='not-run', reason='no-observed-failure-yet'),
                   private_flags=UNKNOWN, vast_http_body=UNKNOWN, blocker=None)
     def save():
         (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
@@ -147,12 +168,24 @@ def run_diagnostic(adb, evidence, apk):
                 raise RuntimeError('original-free-choice-not-visible-no-speculative-tap')
         report['free_choice_callback_confirmed'] = clicked(312)
         if not report['free_choice_callback_confirmed']:
-            raise RuntimeError('original-free-choice-callback-not-confirmed')
-        time.sleep(3)
-        report['continue_exact_geometry_tap'] = tap_original(906)
-        report['continue_callback_confirmed'] = clicked(906)
-        if not report['continue_callback_confirmed']:
-            raise RuntimeError('original-continue-with-ads-callback-not-confirmed')
+            if not stability:
+                raise RuntimeError('original-free-choice-callback-not-confirmed')
+            # Different laboratory entry path: ONE original Kodi Back action.
+            # Never write VIP, ads settings or invoke the handler directly.
+            report['original_back_action'] = request('Input.Back', timeout=5)
+            time.sleep(8)
+            gui = request('GUI.GetProperties', {'properties': ['currentwindow', 'currentcontrol']}, timeout=5)
+            report['after_original_back_gui'] = gui
+            label = normalize(gui.get('result', {}).get('currentwindow', {}).get('label', ''))
+            if label not in ('home', 'inicio', 'tela inicial'):
+                raise RuntimeError('original-back-did-not-establish-home-no-entry-override')
+            report['entry_method'] = 'original-Back-closed-welcome; not a confirmed free-button click'
+        else:
+            time.sleep(3)
+            report['continue_exact_geometry_tap'] = tap_original(906)
+            report['continue_callback_confirmed'] = clicked(906)
+            if not report['continue_callback_confirmed']:
+                raise RuntimeError('original-continue-with-ads-callback-not-confirmed')
         time.sleep(10)
         capture('after-free-choice-navigation')
         # Discover real catalog entries; no fabricated route, sample or direct
@@ -193,7 +226,24 @@ def run_diagnostic(adb, evidence, apk):
         # Original Player.Open receives original catalog/plugin routes. No call
         # to mostrar_preroll/testar_anuncio, no force, no fabricated callbacks.
         for row in report['cases']:
-            if row['phase'] == 2 and row['number'] == 1:
+            operation = row.get('operation', 'select')
+            if operation == 'restart':
+                row['stop_code'] = cmd('shell', 'am', 'force-stop', 'smartedtv.full')[0]
+                row['launch_code'] = cmd('shell', 'am', 'start', '-W', '-n', 'smartedtv.full/.Splash')[0]
+                row['status'] = 'restart-attempted-not-playback-proof'
+                row['reason'] = 'profile-not-cleared; verify logs'
+                time.sleep(100)
+                cmd('forward', 'tcp:19090', 'tcp:9090')
+                capture('p%d-restarted' % row['phase'])
+                save()
+                continue
+            if operation.startswith('observe-'):
+                row['native_observation'] = capture('p%d-%02d-observe' % (row['phase'], row['number']))
+                row['status'] = 'observation-only-no-selection-issued'
+                row['reason'] = 'not a playback or tracking approval; correlate with original preceding/next content logs'
+                save()
+                continue
+            if not stability and row['phase'] == 2 and row['number'] == 1:
                 report['restart_stop'] = cmd('shell', 'am', 'force-stop', 'smartedtv.full')[0]
                 report['restart_launch'] = cmd('shell', 'am', 'start', '-W', '-n', 'smartedtv.full/.Splash')[0]
                 time.sleep(100)

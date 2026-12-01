@@ -414,7 +414,7 @@ jobs:
           fi
 
   vast_function_lab:
-    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && !startsWith(inputs.vast_function_lab, 'tracking-f-read-') && inputs.vast_function_lab != 'universal-routing-audit' && inputs.vast_function_lab != 'tracking-f-identity' && inputs.vast_function_lab != 'protected-trigger-investigate' && inputs.vast_function_lab != 'protected-external-build' && inputs.vast_function_lab != 'protected-external-audit' && inputs.vast_function_lab != 'vast-restore-release' && inputs.vast_function_lab != 'vast-lifecycle-release' && inputs.vast_function_lab != 'live-orchestration-release' && inputs.vast_function_lab != 'live-reopen-release' && inputs.vast_function_lab != 'live-callback-release' && inputs.vast_function_lab != 'live-callback-repack-46529591617' && !startsWith(inputs.vast_function_lab, 'live-callback-evidence-') && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
+    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && !startsWith(inputs.vast_function_lab, 'tracking-f-read-') && inputs.vast_function_lab != 'vast-stability-diagnostic' && inputs.vast_function_lab != 'universal-routing-audit' && inputs.vast_function_lab != 'tracking-f-identity' && inputs.vast_function_lab != 'protected-trigger-investigate' && inputs.vast_function_lab != 'protected-external-build' && inputs.vast_function_lab != 'protected-external-audit' && inputs.vast_function_lab != 'vast-restore-release' && inputs.vast_function_lab != 'vast-lifecycle-release' && inputs.vast_function_lab != 'live-orchestration-release' && inputs.vast_function_lab != 'live-reopen-release' && inputs.vast_function_lab != 'live-callback-release' && inputs.vast_function_lab != 'live-callback-repack-46529591617' && !startsWith(inputs.vast_function_lab, 'live-callback-evidence-') && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -1675,10 +1675,12 @@ jobs:
       build_candidate: ${{ inputs.vast_function_lab == 'protected-external-build' }}
 
   protected_trigger_investigation:
-    if: inputs.vast_function_lab == 'protected-trigger-investigate'
+    if: inputs.vast_function_lab == 'protected-trigger-investigate' || inputs.vast_function_lab == 'vast-stability-diagnostic'
     permissions:
       contents: read
     uses: ./.github/workflows/investigate-protected-ad-trigger.yml
+    with:
+      stability: ${{ inputs.vast_function_lab == 'vast-stability-diagnostic' }}
 
   tracking_f_identity:
     if: inputs.vast_function_lab == 'tracking-f-identity' || startsWith(inputs.vast_function_lab, 'tracking-f-read-')

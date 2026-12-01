@@ -1,6 +1,10 @@
 name: Exact protected candidate - read-only Android trigger investigation
 on:
   workflow_call:
+    inputs:
+      stability:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -39,10 +43,53 @@ jobs:
           Path('.cache/protected-trigger/input-inventory.json').write_text(json.dumps(dict(apk_sha256='1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414',protected=actual,ao_vivo_sha256=watcher),indent=2))
           print('::notice title=Exact trigger investigation input::'+Path('.cache/protected-trigger/input-inventory.json').read_text().replace('\n',''))
           PY
+      - name: Controlled monitor failures BEFORE any application change
+        if: inputs.stability
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          out=Path('.cache/vast-external-only/reference');out.mkdir(parents=True,exist_ok=True)
+          with zipfile.ZipFile('.cache/protected-trigger/SMARTEDTV-universal.apk') as z:
+              for name in ('smart_ads.py','ads_regra.py'):
+                  (out/name).write_bytes(z.read('assets/addons/service.smarted.bootstrap/'+name))
+          PY
+          python3 tools/test_probe_vast_session_failures.py
+          python3 tools/probe_vast_session_failures.py .cache/vast-external-only/reference .cache/protected-trigger/fault-evidence
+      - name: Inspect original native AdMob bridge without execution or mutation
+        if: inputs.stability
+        run: python3 tools/inspect_native_admob_suspension.py .cache/protected-trigger/SMARTEDTV-universal.apk "$ANDROID_HOME/build-tools/35.0.0/dexdump" .cache/protected-trigger/native-evidence
+      - name: Native bridge evidence segment 1
+        if: inputs.stability
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))[:9]:
+              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
+          PY
+      - name: Native bridge evidence segment 2
+        if: inputs.stability
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))[9:18]:
+              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
+          PY
+      - name: Native bridge evidence segment 3
+        if: inputs.stability
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          parts=sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))
+          for p in parts[18:27]:
+              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
+          if len(parts)>27:print('::warning::Full native read-only evidence retained in artifact; annotation preview partial')
+          PY
       - name: Android controlled environment and original UI/catalog only
         timeout-minutes: 65
         env:
           ANDROID_PROTECTED_TRIGGER_DIAGNOSTIC: true
+          SMARTED_VAST_STABILITY_DIAGNOSTIC: ${{ inputs.stability }}
         run: |
           set -Eeuo pipefail
           sudo chmod a+rw /dev/kvm
@@ -66,5 +113,7 @@ jobs:
           retention-days: 14
           path: |
             .cache/protected-trigger/input-inventory.json
+            .cache/protected-trigger/fault-evidence/
+            .cache/protected-trigger/native-evidence/
             .cache/android-validation/
             .cache/android-emulator.log
