@@ -1725,3 +1725,9 @@ jobs:
     uses: ./.github/workflows/read-selection-flow.yml
     permissions:
       contents: read
+
+  selection_flow_release:
+    if: inputs.vast_function_lab == 'selection-flow-release'
+    uses: ./.github/workflows/release-selection-flow.yml
+    permissions:
+      contents: write
