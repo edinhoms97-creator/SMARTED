@@ -350,7 +350,9 @@ jobs:
           RUN_ID: ${{ inputs.read_publish_log }}
         run: |
           [[ "$RUN_ID" =~ ^[0-9]+$ ]]
-          python3 tools/read_live_job_log.py
+          if ! python3 tools/read_live_job_log.py; then
+            echo "::warning::Structured evidence read unavailable; collecting target failure log instead"
+          fi
           if [[ "$(gh run view "$RUN_ID" --json status --jq .status)" != completed ]]; then
             exit 0
           fi
