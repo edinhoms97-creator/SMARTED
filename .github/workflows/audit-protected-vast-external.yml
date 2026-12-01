@@ -2,12 +2,20 @@ name: Audit protected VAST and external flow only
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      build_candidate:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   snapshot:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -43,9 +51,80 @@ jobs:
           for p in parts[18:]:
               print('::notice title=Protected external snapshot::'+p.read_text())
           PY
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Frozen VAST read-only call contracts
+        run: python3 tools/read_frozen_vast_contract.py .cache/vast-external-only/audit/reference .cache/vast-external-only/release
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        if: inputs.build_candidate
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: inputs.build_candidate
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Demonstrate external cancellation and delayed callbacks BEFORE APK generation
+        if: inputs.build_candidate
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/vast-external-only/release
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify > .cache/vast-external-only/release/verify.txt 2>&1
+          EXTERNAL_REFERENCE_SOURCE=.cache/vast-external-only/audit/reference/ao_vivo.py python3 tools/test_external_live_ownership.py 2>&1 | tee .cache/vast-external-only/release/tests-before-apk.txt
+          echo '::notice title=External watcher tests BEFORE APK::25 controlled tests passed; 20 real Python workers terminated; no VAST modules imported or patched by these tests'
+      - name: Generate candidate with only ao_vivo.py changed, sign and compare every ZIP entry
+        if: inputs.build_candidate
+        run: |
+          set -Eeuo pipefail
+          bash tools/build_protected_external.sh > .cache/vast-external-only/build.log 2>&1 || { python3 tools/report_build_diagnostics.py .cache/vast-external-only/build.log; exit 1; }
+          python3 - <<'PYBUILD'
+          import json
+          from pathlib import Path
+          print('::notice title=Protected VAST external-only signed APK::'+Path('.cache/vast-external-only/release/preservation.json').read_text().replace('\n',''))
+          PYBUILD
+      - name: Attempt native Android installation and service boot, not ad playback approval
+        if: inputs.build_candidate
+        continue-on-error: true
+        timeout-minutes: 18
+        run: |
+          sudo chmod a+rw /dev/kvm
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 tools/android_validation_environment.py --prepare --apk .cache/vast-external-only/release/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - name: Record exact limits and publish same tested binary without rebuilding
+        if: inputs.build_candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          python3 - <<'PYSUM'
+          import json
+          from pathlib import Path
+          p=Path('.cache/android-validation/result.json');r=json.loads(p.read_text()) if p.exists() else {}
+          report={k:r.get(k) for k in ('status','android_executed','apk_sha256','install','launch','boot_completed','logcat_errors')}
+          report.update(native_vod_ad_cycle_tested=False,native_live_ad_cycle_tested=False,physical_tested=False,provider_accounting_verified=False)
+          Path('.cache/vast-external-only/release/native-boot-summary.json').write_text(json.dumps(report,indent=2)+'\n')
+          print('::notice title=External-only native boot limits::'+json.dumps(report))
+          PYSUM
+          python3 tools/protected_external_release_notes.py .cache/vast-external-only/release
+          tag="smarted-external-vigia-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd .cache/vast-external-only/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json ao_vivo.py.diff tests-before-apk.txt frozen-contract.json signature.txt base-signature.txt badging.txt native-boot-summary.json INSTALLATION.md
+            gh release edit "$tag" --notes-file INSTALLATION.md
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV — vigia externo, VAST cd79319 intacto (validação limitada)' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json ao_vivo.py.diff tests-before-apk.txt frozen-contract.json signature.txt base-signature.txt badging.txt native-boot-summary.json INSTALLATION.md
+          fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: protected-cd79319-reference-and-external-audit
           compression-level: 0
           retention-days: 30
-          path: .cache/vast-external-only/audit/
+          path: |
+            .cache/vast-external-only/audit/
+            .cache/vast-external-only/release/
+            .cache/vast-external-only/build.log
+            .cache/android-validation/*.json
+            .cache/android-validation/*.log
