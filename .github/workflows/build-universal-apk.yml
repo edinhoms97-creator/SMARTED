@@ -335,6 +335,9 @@ jobs:
 
   publish_diagnostic:
     if: inputs.read_publish_log != ''
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
