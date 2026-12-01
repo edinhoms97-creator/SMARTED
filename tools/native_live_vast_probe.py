@@ -32,6 +32,8 @@ def run_probe(adb,evidence,apk):
                 'owner/SELinux context of NEW lab files only','stop original service during isolated playback',
                 'app-UID production HTTP(S) rejection; fixture download injected only in lab interpreter']}
     server=None;live=None
+    restored=os.environ.get('ANDROID_NATIVE_RESTORED_STABILITY')=='true'
+    extended_lab=restored or os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true'
     def cmd(*args,timeout=30):
         try:
             r=subprocess.run([adb,'-s','emulator-5554',*args],capture_output=True,timeout=timeout)
@@ -51,7 +53,12 @@ def run_probe(adb,evidence,apk):
                 'manifest_as_app_uid':cmd('shell','su',uid,'cat',REMOTE+'/addon.xml'),
                 'stock_manifest_as_app_uid':cmd('shell','su',uid,'cat',paths[-1])}
     try:
-        if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true':
+        if restored:
+            from patch_vast_restore_stability import compare
+            report['candidate_preservation']=compare(os.environ['RESTORED_VAST_BASE_APK'],apk)
+            report['apk_modified']=True
+            report['candidate_applied']=True
+        elif os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true':
             from patch_vast_lifecycle import compare
             report['candidate_preservation']=compare(os.environ['VAST_LIFECYCLE_BASE_APK'],apk)
             report['apk_modified']=True
@@ -95,7 +102,7 @@ def run_probe(adb,evidence,apk):
         addon=folder/LAB_ID;addon.mkdir(exist_ok=True)
         manifest='<?xml version="1.0" encoding="UTF-8"?><addon id="'+LAB_ID+'" name="Native VAST lab" version="1.0.1" provider-name="local-test"><requires><import addon="xbmc.python" version="3.0.0"/></requires><extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension><extension point="xbmc.addon.metadata"><summary lang="en_GB">Disposable local test only</summary><description lang="en_GB">Native fixture runner, not production</description><platform>all</platform><license>MIT</license></extension></addon>'
         ET.fromstring(manifest);(addon/'addon.xml').write_text(manifest)
-        (addon/'default.py').write_bytes(Path('tools/native_vast_lifecycle_script.py' if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true' else 'tools/native_live_orchestration_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_ORCHESTRATION')=='true' else ('tools/native_live_reopen_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_REOPEN')=='true' else 'tools/native_live_vast_script.py')).read_bytes())
+        (addon/'default.py').write_bytes(Path('tools/native_vast_restore_script.py' if restored else 'tools/native_vast_lifecycle_script.py' if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true' else 'tools/native_live_orchestration_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_ORCHESTRATION')=='true' else ('tools/native_live_reopen_script.py' if os.environ.get('ANDROID_NATIVE_LIVE_REOPEN')=='true' else 'tools/native_live_vast_script.py')).read_bytes())
         originals=addon/'original';originals.mkdir(exist_ok=True);original_hashes={}
         with zipfile.ZipFile(apk) as z:
             prefix='assets/addons/service.smarted.bootstrap/'
@@ -137,12 +144,12 @@ def run_probe(adb,evidence,apk):
             report['status']='blocked-addon-not-enabled';return report
         # Known-duration media. ffprobe duration is NOT playback proof.
         ffmpeg=['ffmpeg','-hide_banner','-loglevel','error','-y']
-        for name,seconds,color in [('ad.mp4',6 if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true' else 24,'blue'),('content.mp4',120,'green')]:
+        for name,seconds,color in ([('ad.mp4',6 if extended_lab else 24,'blue'),('content.mp4',120,'green')]+([('long-ad.mp4',55,'blue')] if restored else [])):
             subprocess.run(ffmpeg+['-f','lavfi','-i',f'color=c={color}:s=320x180:r=25','-f','lavfi','-i','sine=frequency=660:sample_rate=44100','-t',str(seconds),'-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-g','50','-c:a','aac','-movflags','+faststart',str(folder/name)],check=True,timeout=90)
         report['media_probe']=json.loads(subprocess.check_output(['ffprobe','-v','quiet','-show_format','-show_streams','-of','json',str(folder/'ad.mp4')]))
-        class Handler(LifecycleFixtureHandler if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true' else FixtureHandler):
+        class Handler(LifecycleFixtureHandler if extended_lab else FixtureHandler):
             def do_GET(self):
-                if os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true':
+                if extended_lab:
                     from urllib.parse import urlsplit,parse_qs
                     parsed=urlsplit(self.path)
                     if parsed.path=='/fixture.vast':
@@ -156,8 +163,9 @@ def run_probe(adb,evidence,apk):
                         elif case.endswith('badxml'):xml='<VAST><broken'
                         else:
                             tracks=''.join('<Tracking event="%s">%s/pixel/%s?case=%s</Tracking>'%(event,base,event,case) for event in ('start','firstQuartile','midpoint','thirdQuartile','complete','skip'))
-                            media='missing-ad.mp4' if case.endswith('player404') else 'ad.mp4'
-                            xml=('<VAST version="3.0"><Ad id="lifecycle-local"><InLine><AdSystem>LOCAL FIXTURE</AdSystem><AdTitle>6 seconds</AdTitle><Impression>'+base+'/pixel/impression?case='+case+'</Impression><Error>'+base+'/pixel/error?case='+case+'</Error><Creatives><Creative><Linear><Duration>00:00:06</Duration><TrackingEvents>'+tracks+'</TrackingEvents><MediaFiles><MediaFile type="video/mp4" width="320" height="180">'+base+'/'+media+'?case='+case+'</MediaFile></MediaFiles></Linear></Creative></Creatives></InLine></Ad></VAST>')
+                            media='missing-ad.mp4' if case.endswith('player404') else 'long-ad.mp4' if case.endswith('timeout') else 'ad.mp4'
+                            duration='00:00:55' if case.endswith('timeout') else '00:00:06'
+                            xml=('<VAST version="3.0"><Ad id="lifecycle-local"><InLine><AdSystem>LOCAL FIXTURE</AdSystem><AdTitle>6 seconds</AdTitle><Impression>'+base+'/pixel/impression?case='+case+'</Impression><Error>'+base+'/pixel/error?case='+case+'</Error><Creatives><Creative><Linear><Duration>'+duration+'</Duration><TrackingEvents>'+tracks+'</TrackingEvents><MediaFiles><MediaFile type="video/mp4" width="320" height="180">'+base+'/'+media+'?case='+case+'</MediaFile></MediaFiles></Linear></Creative></Creatives></InLine></Ad></VAST>')
                         body=xml.encode();self.send_response(200);self.send_header('Content-Type','application/xml');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
                     if parsed.path.startswith('/case/'):
                         name=parsed.path.rsplit('/',1)[-1]
@@ -178,7 +186,7 @@ def run_probe(adb,evidence,apk):
         notice('Registered native lab execution',{'details':report['enabled_details'],'request':report['execute_request'],'response':report['execute']})
         if report['execute'].get('result')!='OK':report['status']='blocked-execute-rejected';return report
         # Host evidence window ONLY, never an app ad/watchdog timeout.
-        lifecycle=os.environ.get('ANDROID_NATIVE_VAST_LIFECYCLE')=='true'
+        lifecycle=extended_lab
         report['phases']=[]
         for desired_phase in ((1,2) if lifecycle else (1,)):
             if desired_phase==2:

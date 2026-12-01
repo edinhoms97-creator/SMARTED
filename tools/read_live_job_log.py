@@ -7,7 +7,7 @@ repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['RUN_ID']
 if not run.isdecimal():raise ValueError('numeric run required')
 def api(path):return subprocess.check_output(['gh','api','--allow-escape-sequences','repos/'+repo+'/'+path])
 jobs=json.loads(api('actions/runs/'+run+'/jobs'))['jobs']
-job=next(j for j in jobs if j['name']=='vast_lifecycle_release')
+job=next(j for j in jobs if j['name'] in ('vast_lifecycle_release','vast_restore_stability_release') and j.get('conclusion')!='skipped')
 log=api('actions/jobs/'+str(job['id'])+'/logs').decode(errors='replace')
 rows=[]
 for line in log.splitlines():
@@ -18,7 +18,7 @@ for line in log.splitlines():
     try:obj=json.loads(payload)
     except ValueError:continue
     # Never publish arbitrary raw job output.
-    if title in ('VAST lifecycle signed APK','Native live VAST lab status','Registered native lab execution','Lifecycle actual app restart'):
+    if title in ('Selective restore signed APK','VAST lifecycle signed APK','Native live VAST lab status','Registered native lab execution','Lifecycle actual app restart'):
         rows.append((title,obj))
 print('::notice title=Live job log read::'+json.dumps({'job':job['id'],'status':job['status'],'log_bytes':len(log),'structured_notices':len(rows),'read_only':True}))
 for title,obj in rows[-5:]:print('::notice title=Read-only '+title+'::'+json.dumps(obj))
@@ -26,7 +26,7 @@ if job['status']=='completed':
     import base64,gzip,re
     from pathlib import Path
     folder=Path('.cache/lifecycle-read');folder.mkdir(parents=True,exist_ok=True)
-    subprocess.run(['gh','run','download',run,'--name','vast-lifecycle-candidate','--dir',str(folder)],check=True)
+    subprocess.run(['gh','run','download',run,'--name','restored-vast-stability-candidate' if job['name']=='vast_restore_stability_release' else 'vast-lifecycle-candidate','--dir',str(folder)],check=True)
     bundle={}
     for name in ('native-results.json','preservation.json','signature.txt','base-signature.txt'):
         file=next(folder.rglob(name),None)

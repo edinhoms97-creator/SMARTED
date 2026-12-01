@@ -58,3 +58,7 @@ git diff --check
 python3 tools/test_vast_lifecycle.py
 bash -n tools/build_vast_lifecycle.sh
 python3 -m py_compile tools/patch_vast_lifecycle.py android-build/vast-lifecycle/vast_lifecycle.py tools/native_vast_lifecycle_script.py
+
+# Pinned-binary selective restoration tests run with RESTORE_TEST_APK in CI.
+bash -n tools/build_vast_restore_stability.sh
+python3 -m py_compile tools/patch_vast_restore_stability.py tools/test_vast_restore_stability.py tools/audit_vast_selective_restore.py tools/native_vast_restore_script.py tools/vast_restore_results.py tools/vast_restore_notes.py
