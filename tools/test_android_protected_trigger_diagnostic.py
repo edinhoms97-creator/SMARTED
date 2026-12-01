@@ -90,6 +90,20 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(result['blocker'], 'original-free-choice-not-visible-no-speculative-tap')
         self.assertNotIn('free_choice_exact_geometry_tap', result)
 
+    def test_catalog_transport_timeout_is_not_ad_timeout_or_no_fill(self):
+        def rpc(method, *args, **kwargs):
+            if method == 'JSONRPC.Ping':
+                return {'result': 'pong'}
+            if method == 'GUI.GetProperties':
+                return {'result': {'currentcontrol': {'label': 'Assistir grátis'}}}
+            if method == 'Files.GetDirectory':
+                return {'transport_error': 'TimeoutError: timed out'}
+            return {'result': {}}
+        result = self.attempt(rpc)
+        self.assertEqual(result['blocker'], 'original-catalog-rpc-transport-error; not a VAST timeout or no-fill')
+        self.assertTrue(all(r['vast_request'] == diagnostic.UNKNOWN for r in result['cases']))
+        self.assertTrue(all(r['no_fill'] == diagnostic.UNKNOWN for r in result['cases']))
+
     def test_empty_catalog_is_blocker_not_provider_no_fill(self):
         def rpc(method, *args, **kwargs):
             if method == 'JSONRPC.Ping':

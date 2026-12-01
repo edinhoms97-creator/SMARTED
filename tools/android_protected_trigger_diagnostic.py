@@ -205,12 +205,20 @@ def run_diagnostic(adb, evidence, apk):
         # Discover real catalog entries; no fabricated route, sample or direct
         # endpoint probe is counted as a movie/channel selection.
         root = 'plugin://plugin.video.BrazucaPlay.Matrix/'
+        report['original_catalog_addon'] = request('Addons.GetAddonDetails', {
+            'addonid': 'plugin.video.BrazucaPlay.Matrix',
+            'properties': ['version', 'enabled', 'path']}, timeout=10)
+        report['catalog_rpc_wait_seconds'] = 120 if stability else 25
         directories = []
         def listing(route):
             r = request('Files.GetDirectory', {'directory': route, 'media': 'video',
-                        'properties': ['title']}, timeout=25)
+                        'properties': ['title']}, timeout=report['catalog_rpc_wait_seconds'])
             directories.append(dict(route=route, response=r))
             (out / 'catalog.json').write_text(json.dumps(directories, ensure_ascii=False, indent=2))
+            if r.get('transport_error'):
+                raise RuntimeError('original-catalog-rpc-transport-error; not a VAST timeout or no-fill')
+            if r.get('error'):
+                raise RuntimeError('original-catalog-rpc-error; not a VAST response')
             return r.get('result', {}).get('files', [])
         top = listing(root)
         pools = {}
