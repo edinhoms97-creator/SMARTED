@@ -1,0 +1,15 @@
+{
+  "native_attempts": 20,
+  "passed_attempts": 8,
+  "five_vod_and_five_live_before_restart_executed": true,
+  "phases_finished": [
+    1,
+    2
+  ],
+  "lab_errors": [],
+  "all_required_gates_passed": false,
+  "physical_device_tested": false,
+  "provider_dashboard_verified": false,
+  "production_pixels_sent": false,
+  "limits": "Native Android/Kodi and local fixture; not real catalog, real inventory, physical TV or Clickadilla accounting proof. Original request/parser/player/sender/observer functions execute, no fake callbacks. App candidate built for native testing before final publication; tests cannot precede existence of an installable lab artifact."
+}

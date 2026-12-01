@@ -1,0 +1,794 @@
+{"at": 1796103193.6634507, "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103194.418334, "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103195.451494, "message": "\"GET http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103197.4923458, "message": "\"GET http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103198.4842958, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103198.484385, "message": "\"GET http://10.0.2.2:18765/case/p1-01-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103210.1123781, "message": "\"GET /fixture.vast?case=p1-01-ok HTTP/1.1\" 200 -"}
+{"at": 1796103212.22533, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-01-ok HTTP/1.1\" 200 -"}
+{"at": 1796103212.6745074, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-01-ok HTTP/1.1\" 200 -"}
+{"at": 1796103213.445175, "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103213.4492478, "message": "\"GET http://10.0.2.2:18765/ad.mp4?case=p1-01-ok HTTP/1.1\" 206 -"}
+{"at": 1796103213.7182617, "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103214.2384598, "message": "\"GET http://10.0.2.2:18765/ad.mp4?case=p1-01-ok HTTP/1.1\" 206 -"}
+{"at": 1796103214.8430579, "message": "\"GET /pixel/impression?case=p1-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796103214.8432274, "message": "PIXEL /pixel/impression?case=p1-01-ok"}
+{"at": 1796103214.8440902, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103214.8441556, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796103214.848062, "message": "\"GET /pixel/start?case=p1-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796103214.848175, "message": "PIXEL /pixel/start?case=p1-01-ok"}
+{"at": 1796103217.836732, "message": "\"GET /pixel/firstQuartile?case=p1-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796103217.8369534, "message": "PIXEL /pixel/firstQuartile?case=p1-01-ok"}
+{"at": 1796103219.2353477, "message": "\"GET /pixel/midpoint?case=p1-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796103219.2355406, "message": "PIXEL /pixel/midpoint?case=p1-01-ok"}
+{"at": 1796103220.6629026, "message": "\"GET /pixel/error?case=p1-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796103220.663101, "message": "PIXEL /pixel/error?case=p1-01-ok"}
+{"at": 1796103220.837939, "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103221.399004, "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103222.0461717, "message": "\"GET http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103222.0529046, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-01-ok HTTP/1.1\" 200 -"}
+{"at": 1796103222.2372723, "message": "\"GET http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103222.7124534, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-01-ok HTTP/1.1\" 200 -"}
+{"at": 1796103222.9473438, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103222.9474483, "message": "\"GET http://10.0.2.2:18765/case/p1-01-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103258.782266, "message": "\"HEAD http://10.0.2.2:18765/case/p1-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103259.7581737, "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103289.581339, "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103290.1377723, "message": "\"GET http://10.0.2.2:18765/case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103290.63229, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103290.6323547, "message": "\"GET http://10.0.2.2:18765/case/p1-02-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103291.1823316, "message": "\"GET /case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103291.7195497, "message": "\"GET /case/p1-02-ok/live55.ts HTTP/1.1\" 206 -"}
+{"at": 1796103292.2810435, "message": "\"GET /case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103292.784708, "message": "\"GET /case/p1-02-ok/live55.ts HTTP/1.1\" 206 -"}
+{"at": 1796103293.5666726, "message": "\"GET /case/p1-02-ok/live56.ts HTTP/1.1\" 206 -"}
+{"at": 1796103294.1780276, "message": "\"GET /case/p1-02-ok/live57.ts HTTP/1.1\" 206 -"}
+{"at": 1796103294.8123412, "message": "\"GET /case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103295.3134224, "message": "\"GET /case/p1-02-ok/live58.ts HTTP/1.1\" 206 -"}
+{"at": 1796103295.336362, "message": "\"GET /fixture.vast?case=p1-02-ok HTTP/1.1\" 200 -"}
+{"at": 1796103295.428297, "message": "\"GET /case/p1-02-ok/live59.ts HTTP/1.1\" 206 -"}
+{"at": 1796103295.794669, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103296.3603945, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103296.9351301, "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103297.036605, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103297.0475466, "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103297.3894315, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103297.9334142, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103297.9335172, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796103299.0640705, "message": "\"GET /pixel/impression?case=p1-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796103299.0642421, "message": "PIXEL /pixel/impression?case=p1-02-ok"}
+{"at": 1796103299.2471852, "message": "\"GET /pixel/start?case=p1-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796103299.247319, "message": "PIXEL /pixel/start?case=p1-02-ok"}
+{"at": 1796103300.8015115, "message": "\"GET /pixel/firstQuartile?case=p1-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796103300.8016655, "message": "PIXEL /pixel/firstQuartile?case=p1-02-ok"}
+{"at": 1796103302.2341406, "message": "\"GET /pixel/midpoint?case=p1-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796103302.234341, "message": "PIXEL /pixel/midpoint?case=p1-02-ok"}
+{"at": 1796103303.5608683, "message": "\"GET /pixel/thirdQuartile?case=p1-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796103303.5610278, "message": "PIXEL /pixel/thirdQuartile?case=p1-02-ok"}
+{"at": 1796103314.9101384, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-02-ok HTTP/1.1\" 200 -"}
+{"at": 1796103316.2016425, "message": "\"GET /pixel/complete?case=p1-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796103316.201816, "message": "PIXEL /pixel/complete?case=p1-02-ok"}
+{"at": 1796103316.827202, "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103317.3759804, "message": "\"GET http://10.0.2.2:18765/case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103317.9133015, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103317.9134123, "message": "\"GET http://10.0.2.2:18765/case/p1-02-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103318.4194865, "message": "\"GET /case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103318.9286315, "message": "\"GET /case/p1-02-ok/live68.ts HTTP/1.1\" 206 -"}
+{"at": 1796103319.4424803, "message": "\"GET /case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103319.9466326, "message": "\"GET /case/p1-02-ok/live69.ts HTTP/1.1\" 206 -"}
+{"at": 1796103320.5871997, "message": "\"GET /case/p1-02-ok/live70.ts HTTP/1.1\" 206 -"}
+{"at": 1796103321.1393037, "message": "\"GET /case/p1-02-ok/live71.ts HTTP/1.1\" 206 -"}
+{"at": 1796103321.9922261, "message": "\"GET /case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103322.508227, "message": "\"GET /case/p1-02-ok/live72.ts HTTP/1.1\" 206 -"}
+{"at": 1796103324.581304, "message": "\"GET /case/p1-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103325.0975323, "message": "\"GET /case/p1-02-ok/live73.ts HTTP/1.1\" 206 -"}
+{"at": 1796103357.0032275, "message": "\"HEAD http://10.0.2.2:18765/case/p1-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103357.7598672, "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103387.8376343, "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103388.3711913, "message": "\"GET http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103388.8995042, "message": "\"GET http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103389.4412856, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103389.441392, "message": "\"GET http://10.0.2.2:18765/case/p1-03-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103391.704804, "message": "\"GET /fixture.vast?case=p1-03-ok HTTP/1.1\" 200 -"}
+{"at": 1796103392.4469643, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103393.0216317, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103393.6537335, "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103393.6553628, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103394.236238, "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103394.3209267, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103394.5807118, "message": "\"GET /pixel/impression?case=p1-03-ok HTTP/1.1\" 204 -"}
+{"at": 1796103394.580903, "message": "PIXEL /pixel/impression?case=p1-03-ok"}
+{"at": 1796103394.595797, "message": "\"GET /pixel/start?case=p1-03-ok HTTP/1.1\" 204 -"}
+{"at": 1796103394.5959737, "message": "PIXEL /pixel/start?case=p1-03-ok"}
+{"at": 1796103394.6210876, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103394.6211975, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796103397.5273435, "message": "\"GET /pixel/firstQuartile?case=p1-03-ok HTTP/1.1\" 204 -"}
+{"at": 1796103397.5275202, "message": "PIXEL /pixel/firstQuartile?case=p1-03-ok"}
+{"at": 1796103398.965083, "message": "\"GET /pixel/midpoint?case=p1-03-ok HTTP/1.1\" 204 -"}
+{"at": 1796103398.9652274, "message": "PIXEL /pixel/midpoint?case=p1-03-ok"}
+{"at": 1796103400.2745597, "message": "\"GET /pixel/thirdQuartile?case=p1-03-ok HTTP/1.1\" 204 -"}
+{"at": 1796103400.2747257, "message": "PIXEL /pixel/thirdQuartile?case=p1-03-ok"}
+{"at": 1796103417.072463, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-03-ok HTTP/1.1\" 200 -"}
+{"at": 1796103417.2883399, "message": "\"GET /pixel/error?case=p1-03-ok HTTP/1.1\" 204 -"}
+{"at": 1796103417.2885113, "message": "PIXEL /pixel/error?case=p1-03-ok"}
+{"at": 1796103417.419749, "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103418.0380266, "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103418.5780907, "message": "\"GET http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103419.0943856, "message": "\"GET http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103419.659046, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103419.6591518, "message": "\"GET http://10.0.2.2:18765/case/p1-03-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103456.044314, "message": "\"HEAD http://10.0.2.2:18765/case/p1-03-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103457.133336, "message": "\"HEAD http://10.0.2.2:18765/case/p1-04-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103487.2681212, "message": "\"HEAD http://10.0.2.2:18765/case/p1-04-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103487.7989032, "message": "\"GET http://10.0.2.2:18765/case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103488.3221881, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103488.322298, "message": "\"GET http://10.0.2.2:18765/case/p1-04-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103488.83619, "message": "\"GET /case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103489.3477027, "message": "\"GET /case/p1-04-ok/live154.ts HTTP/1.1\" 206 -"}
+{"at": 1796103489.872344, "message": "\"GET /case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103490.3735263, "message": "\"GET /case/p1-04-ok/live154.ts HTTP/1.1\" 206 -"}
+{"at": 1796103491.020177, "message": "\"GET /case/p1-04-ok/live155.ts HTTP/1.1\" 206 -"}
+{"at": 1796103491.5028844, "message": "\"GET /case/p1-04-ok/live156.ts HTTP/1.1\" 206 -"}
+{"at": 1796103492.3932393, "message": "\"GET /case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103492.393739, "message": "\"GET /fixture.vast?case=p1-04-ok HTTP/1.1\" 200 -"}
+{"at": 1796103492.9202712, "message": "\"GET /case/p1-04-ok/live157.ts HTTP/1.1\" 206 -"}
+{"at": 1796103493.3790157, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103493.9401226, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103494.9217181, "message": "\"GET /case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103495.4284031, "message": "\"GET /case/p1-04-ok/live158.ts HTTP/1.1\" 206 -"}
+{"at": 1796103496.0192523, "message": "\"HEAD http://10.0.2.2:18765/case/p1-04-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103496.0619671, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103496.0664494, "message": "\"HEAD http://10.0.2.2:18765/case/p1-04-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103496.090088, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103496.6198492, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103496.620006, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796103497.5206106, "message": "\"GET /pixel/impression?case=p1-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796103497.5207937, "message": "PIXEL /pixel/impression?case=p1-04-ok"}
+{"at": 1796103497.524099, "message": "\"GET /pixel/start?case=p1-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796103497.524227, "message": "PIXEL /pixel/start?case=p1-04-ok"}
+{"at": 1796103499.632554, "message": "\"GET /pixel/firstQuartile?case=p1-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796103499.6327088, "message": "PIXEL /pixel/firstQuartile?case=p1-04-ok"}
+{"at": 1796103500.9862595, "message": "\"GET /pixel/midpoint?case=p1-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796103500.9864476, "message": "PIXEL /pixel/midpoint?case=p1-04-ok"}
+{"at": 1796103502.745993, "message": "\"GET /pixel/thirdQuartile?case=p1-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796103502.746189, "message": "PIXEL /pixel/thirdQuartile?case=p1-04-ok"}
+{"at": 1796103525.7592077, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-04-ok HTTP/1.1\" 200 -"}
+{"at": 1796103527.0270143, "message": "\"GET /pixel/complete?case=p1-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796103527.0271685, "message": "PIXEL /pixel/complete?case=p1-04-ok"}
+{"at": 1796103527.6318107, "message": "\"HEAD http://10.0.2.2:18765/case/p1-04-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103528.1291263, "message": "\"GET http://10.0.2.2:18765/case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103528.6681907, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103528.6683724, "message": "\"GET http://10.0.2.2:18765/case/p1-04-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103529.1802583, "message": "\"GET /case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103529.6836033, "message": "\"GET /case/p1-04-ok/live174.ts HTTP/1.1\" 206 -"}
+{"at": 1796103530.2134042, "message": "\"GET /case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103530.7170117, "message": "\"GET /case/p1-04-ok/live174.ts HTTP/1.1\" 206 -"}
+{"at": 1796103531.3688352, "message": "\"GET /case/p1-04-ok/live175.ts HTTP/1.1\" 206 -"}
+{"at": 1796103531.9250965, "message": "\"GET /case/p1-04-ok/live176.ts HTTP/1.1\" 206 -"}
+{"at": 1796103532.7455723, "message": "\"GET /case/p1-04-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103533.3134272, "message": "\"GET /case/p1-04-ok/live177.ts HTTP/1.1\" 206 -"}
+{"at": 1796103533.8491945, "message": "\"GET /case/p1-04-ok/live178.ts HTTP/1.1\" 206 -"}
+{"at": 1796103568.2620723, "message": "\"HEAD http://10.0.2.2:18765/case/p1-04-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103569.3373659, "message": "\"HEAD http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103599.4384015, "message": "\"HEAD http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103599.9590015, "message": "\"GET http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103600.4992652, "message": "\"GET http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103601.0533419, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103601.0534613, "message": "\"GET http://10.0.2.2:18765/case/p1-05-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103603.8199422, "message": "\"GET /fixture.vast?case=p1-05-ok HTTP/1.1\" 200 -"}
+{"at": 1796103604.6703427, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103605.2421236, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103605.8888392, "message": "\"HEAD http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103605.9060595, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103605.9388196, "message": "\"HEAD http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103606.0354168, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103606.586225, "message": "\"GET /pixel/impression?case=p1-05-ok HTTP/1.1\" 204 -"}
+{"at": 1796103606.586399, "message": "PIXEL /pixel/impression?case=p1-05-ok"}
+{"at": 1796103606.5954978, "message": "\"GET /pixel/start?case=p1-05-ok HTTP/1.1\" 204 -"}
+{"at": 1796103606.5959644, "message": "PIXEL /pixel/start?case=p1-05-ok"}
+{"at": 1796103606.6157455, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103606.6158762, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796103609.4277403, "message": "\"GET /pixel/firstQuartile?case=p1-05-ok HTTP/1.1\" 204 -"}
+{"at": 1796103609.4279327, "message": "PIXEL /pixel/firstQuartile?case=p1-05-ok"}
+{"at": 1796103611.155644, "message": "\"GET /pixel/midpoint?case=p1-05-ok HTTP/1.1\" 204 -"}
+{"at": 1796103611.1560016, "message": "PIXEL /pixel/midpoint?case=p1-05-ok"}
+{"at": 1796103612.3965144, "message": "\"GET /pixel/thirdQuartile?case=p1-05-ok HTTP/1.1\" 204 -"}
+{"at": 1796103612.396705, "message": "PIXEL /pixel/thirdQuartile?case=p1-05-ok"}
+{"at": 1796103641.5531764, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-05-ok HTTP/1.1\" 200 -"}
+{"at": 1796103641.7971811, "message": "\"GET /pixel/error?case=p1-05-ok HTTP/1.1\" 204 -"}
+{"at": 1796103641.797329, "message": "PIXEL /pixel/error?case=p1-05-ok"}
+{"at": 1796103641.8721697, "message": "\"HEAD http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103642.5135264, "message": "\"HEAD http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103643.0813103, "message": "\"GET http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103643.5985012, "message": "\"GET http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103644.1408002, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103644.1410987, "message": "\"GET http://10.0.2.2:18765/case/p1-05-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103680.5676506, "message": "\"HEAD http://10.0.2.2:18765/case/p1-05-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103711.994115, "message": "\"HEAD http://10.0.2.2:18765/case/p1-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103711.9993215, "message": "\"HEAD http://10.0.2.2:18765/case/p1-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103712.0353167, "message": "\"GET http://10.0.2.2:18765/case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103712.5731902, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103712.5733101, "message": "\"GET http://10.0.2.2:18765/case/p1-06-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103713.0824838, "message": "\"GET /case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103713.5895462, "message": "\"GET /case/p1-06-ok/live266.ts HTTP/1.1\" 206 -"}
+{"at": 1796103714.1052666, "message": "\"GET /case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103714.6117768, "message": "\"GET /case/p1-06-ok/live266.ts HTTP/1.1\" 206 -"}
+{"at": 1796103715.4086673, "message": "\"GET /case/p1-06-ok/live267.ts HTTP/1.1\" 206 -"}
+{"at": 1796103715.948027, "message": "\"GET /case/p1-06-ok/live268.ts HTTP/1.1\" 206 -"}
+{"at": 1796103716.6293023, "message": "\"GET /case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103717.2042856, "message": "\"GET /case/p1-06-ok/live269.ts HTTP/1.1\" 206 -"}
+{"at": 1796103717.3192656, "message": "\"GET /fixture.vast?case=p1-06-ok HTTP/1.1\" 200 -"}
+{"at": 1796103717.356486, "message": "\"GET /case/p1-06-ok/live270.ts HTTP/1.1\" 206 -"}
+{"at": 1796103717.907259, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103718.4691434, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103719.0383117, "message": "\"HEAD http://10.0.2.2:18765/case/p1-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103719.164882, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103719.4553258, "message": "\"HEAD http://10.0.2.2:18765/case/p1-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103719.4850361, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103720.0215771, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103720.0216868, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796103721.210982, "message": "\"GET /pixel/impression?case=p1-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796103721.2111785, "message": "PIXEL /pixel/impression?case=p1-06-ok"}
+{"at": 1796103721.3000321, "message": "\"GET /pixel/start?case=p1-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796103721.3001857, "message": "PIXEL /pixel/start?case=p1-06-ok"}
+{"at": 1796103723.3161383, "message": "\"GET /pixel/firstQuartile?case=p1-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796103723.31631, "message": "PIXEL /pixel/firstQuartile?case=p1-06-ok"}
+{"at": 1796103724.780706, "message": "\"GET /pixel/midpoint?case=p1-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796103724.7808864, "message": "PIXEL /pixel/midpoint?case=p1-06-ok"}
+{"at": 1796103726.4856722, "message": "\"GET /pixel/thirdQuartile?case=p1-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796103726.4858494, "message": "PIXEL /pixel/thirdQuartile?case=p1-06-ok"}
+{"at": 1796103761.8635638, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-06-ok HTTP/1.1\" 200 -"}
+{"at": 1796103763.2223475, "message": "\"GET /pixel/complete?case=p1-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796103763.2225373, "message": "PIXEL /pixel/complete?case=p1-06-ok"}
+{"at": 1796103764.26328, "message": "\"HEAD http://10.0.2.2:18765/case/p1-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103764.7779398, "message": "\"GET http://10.0.2.2:18765/case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103765.3052201, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103765.3053234, "message": "\"GET http://10.0.2.2:18765/case/p1-06-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103765.8337357, "message": "\"GET /case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103766.3361752, "message": "\"GET /case/p1-06-ok/live292.ts HTTP/1.1\" 206 -"}
+{"at": 1796103766.8448982, "message": "\"GET /case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103767.3477175, "message": "\"GET /case/p1-06-ok/live293.ts HTTP/1.1\" 206 -"}
+{"at": 1796103768.185043, "message": "\"GET /case/p1-06-ok/live294.ts HTTP/1.1\" 206 -"}
+{"at": 1796103768.7662153, "message": "\"GET /case/p1-06-ok/live295.ts HTTP/1.1\" 206 -"}
+{"at": 1796103769.4343889, "message": "\"GET /case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103769.9426095, "message": "\"GET /case/p1-06-ok/live296.ts HTTP/1.1\" 206 -"}
+{"at": 1796103772.0453193, "message": "\"GET /case/p1-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103772.4955156, "message": "\"GET /case/p1-06-ok/live297.ts HTTP/1.1\" 206 -"}
+{"at": 1796103805.6956568, "message": "\"HEAD http://10.0.2.2:18765/case/p1-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103836.9786253, "message": "\"HEAD http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103836.9788845, "message": "\"HEAD http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103837.522328, "message": "\"GET http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103838.044654, "message": "\"GET http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103838.5999103, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103838.6000583, "message": "\"GET http://10.0.2.2:18765/case/p1-07-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103841.6887653, "message": "\"GET /fixture.vast?case=p1-07-ok HTTP/1.1\" 200 -"}
+{"at": 1796103842.8217254, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103843.3828678, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103844.0200512, "message": "\"HEAD http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103844.0225232, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103844.0692384, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103844.1089451, "message": "\"HEAD http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103844.1377778, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103844.1378942, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796103844.6443467, "message": "\"GET /pixel/impression?case=p1-07-ok HTTP/1.1\" 204 -"}
+{"at": 1796103844.644534, "message": "PIXEL /pixel/impression?case=p1-07-ok"}
+{"at": 1796103844.66945, "message": "\"GET /pixel/start?case=p1-07-ok HTTP/1.1\" 204 -"}
+{"at": 1796103844.6696813, "message": "PIXEL /pixel/start?case=p1-07-ok"}
+{"at": 1796103847.513029, "message": "\"GET /pixel/firstQuartile?case=p1-07-ok HTTP/1.1\" 204 -"}
+{"at": 1796103847.513191, "message": "PIXEL /pixel/firstQuartile?case=p1-07-ok"}
+{"at": 1796103848.766743, "message": "\"GET /pixel/midpoint?case=p1-07-ok HTTP/1.1\" 204 -"}
+{"at": 1796103848.7669399, "message": "PIXEL /pixel/midpoint?case=p1-07-ok"}
+{"at": 1796103850.661154, "message": "\"GET /pixel/thirdQuartile?case=p1-07-ok HTTP/1.1\" 204 -"}
+{"at": 1796103850.6613417, "message": "PIXEL /pixel/thirdQuartile?case=p1-07-ok"}
+{"at": 1796103889.6258068, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-07-ok HTTP/1.1\" 200 -"}
+{"at": 1796103890.0091786, "message": "\"GET /pixel/error?case=p1-07-ok HTTP/1.1\" 204 -"}
+{"at": 1796103890.009358, "message": "PIXEL /pixel/error?case=p1-07-ok"}
+{"at": 1796103890.2162654, "message": "\"HEAD http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103890.8123436, "message": "\"HEAD http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103891.3218493, "message": "\"GET http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103891.8486354, "message": "\"GET http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103892.3945804, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103892.3946621, "message": "\"GET http://10.0.2.2:18765/case/p1-07-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103929.9806406, "message": "\"HEAD http://10.0.2.2:18765/case/p1-07-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103961.4196098, "message": "\"HEAD http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103961.4227865, "message": "\"HEAD http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103961.4432697, "message": "\"GET http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103961.959553, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103961.9596603, "message": "\"GET http://10.0.2.2:18765/case/p1-08-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796103962.4689305, "message": "\"GET /case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103962.9726975, "message": "\"GET /case/p1-08-ok/live390.ts HTTP/1.1\" 206 -"}
+{"at": 1796103963.47959, "message": "\"GET /case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103963.993461, "message": "\"GET /case/p1-08-ok/live391.ts HTTP/1.1\" 206 -"}
+{"at": 1796103964.6838448, "message": "\"GET /case/p1-08-ok/live392.ts HTTP/1.1\" 206 -"}
+{"at": 1796103965.2921195, "message": "\"GET /case/p1-08-ok/live393.ts HTTP/1.1\" 206 -"}
+{"at": 1796103966.0853288, "message": "\"GET /case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103966.594315, "message": "\"GET /case/p1-08-ok/live394.ts HTTP/1.1\" 206 -"}
+{"at": 1796103967.2262602, "message": "\"GET /fixture.vast?case=p1-08-ok HTTP/1.1\" 200 -"}
+{"at": 1796103968.5247838, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103968.6152554, "message": "\"GET /case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796103968.8822515, "message": "\"GET /case/p1-08-ok/live395.ts HTTP/1.1\" 206 -"}
+{"at": 1796103968.8875015, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796103969.0172608, "message": "\"HEAD http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103969.051611, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103969.1020088, "message": "\"HEAD http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796103969.1383991, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796103969.8842237, "message": "code 403, message No fixture directory listings"}
+{"at": 1796103969.8842952, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796103970.8821812, "message": "\"GET /pixel/impression?case=p1-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796103970.882316, "message": "PIXEL /pixel/impression?case=p1-08-ok"}
+{"at": 1796103970.922723, "message": "\"GET /pixel/start?case=p1-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796103970.9228714, "message": "PIXEL /pixel/start?case=p1-08-ok"}
+{"at": 1796103973.2881527, "message": "\"GET /pixel/firstQuartile?case=p1-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796103973.288334, "message": "PIXEL /pixel/firstQuartile?case=p1-08-ok"}
+{"at": 1796103974.77903, "message": "\"GET /pixel/midpoint?case=p1-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796103974.7791634, "message": "PIXEL /pixel/midpoint?case=p1-08-ok"}
+{"at": 1796103976.6556225, "message": "\"GET /pixel/thirdQuartile?case=p1-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796103976.6557958, "message": "PIXEL /pixel/thirdQuartile?case=p1-08-ok"}
+{"at": 1796104016.0649772, "message": "\"GET /pixel/error?case=p1-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796104016.0651531, "message": "PIXEL /pixel/error?case=p1-08-ok"}
+{"at": 1796104016.4266133, "message": "\"HEAD http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104016.6913295, "message": "\"HEAD http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104017.2675145, "message": "\"GET http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104017.3528285, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-08-ok HTTP/1.1\" 200 -"}
+{"at": 1796104017.6476138, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104017.6477191, "message": "\"GET http://10.0.2.2:18765/case/p1-08-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104017.8940675, "message": "\"GET /case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104018.402761, "message": "\"GET /case/p1-08-ok/live418.ts HTTP/1.1\" 206 -"}
+{"at": 1796104018.9281259, "message": "\"GET /case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104019.430983, "message": "\"GET /case/p1-08-ok/live419.ts HTTP/1.1\" 206 -"}
+{"at": 1796104020.2792814, "message": "\"GET /case/p1-08-ok/live420.ts HTTP/1.1\" 206 -"}
+{"at": 1796104020.815404, "message": "\"GET /case/p1-08-ok/live421.ts HTTP/1.1\" 206 -"}
+{"at": 1796104021.4399126, "message": "\"GET /case/p1-08-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104022.000878, "message": "\"GET /case/p1-08-ok/live422.ts HTTP/1.1\" 206 -"}
+{"at": 1796104053.6873653, "message": "\"HEAD http://10.0.2.2:18765/case/p1-08-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104085.1869273, "message": "\"HEAD http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104085.1882107, "message": "\"HEAD http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104085.2069547, "message": "\"GET http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104085.720976, "message": "\"GET http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104086.280961, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104086.2810826, "message": "\"GET http://10.0.2.2:18765/case/p1-09-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104088.9642382, "message": "\"GET /fixture.vast?case=p1-09-ok HTTP/1.1\" 200 -"}
+{"at": 1796104090.170996, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104090.738681, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104091.3622696, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104091.4321883, "message": "\"HEAD http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104091.4785883, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104091.785887, "message": "\"HEAD http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104091.8207066, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104091.8208044, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796104092.6235266, "message": "\"GET /pixel/start?case=p1-09-ok HTTP/1.1\" 204 -"}
+{"at": 1796104092.6237342, "message": "PIXEL /pixel/start?case=p1-09-ok"}
+{"at": 1796104092.6607811, "message": "\"GET /pixel/impression?case=p1-09-ok HTTP/1.1\" 204 -"}
+{"at": 1796104092.6609745, "message": "PIXEL /pixel/impression?case=p1-09-ok"}
+{"at": 1796104095.138478, "message": "\"GET /pixel/firstQuartile?case=p1-09-ok HTTP/1.1\" 204 -"}
+{"at": 1796104095.1386487, "message": "PIXEL /pixel/firstQuartile?case=p1-09-ok"}
+{"at": 1796104096.4766815, "message": "\"GET /pixel/midpoint?case=p1-09-ok HTTP/1.1\" 204 -"}
+{"at": 1796104096.4768426, "message": "PIXEL /pixel/midpoint?case=p1-09-ok"}
+{"at": 1796104098.0139105, "message": "\"GET /pixel/thirdQuartile?case=p1-09-ok HTTP/1.1\" 204 -"}
+{"at": 1796104098.014047, "message": "PIXEL /pixel/thirdQuartile?case=p1-09-ok"}
+{"at": 1796104137.859677, "message": "\"GET /pixel/error?case=p1-09-ok HTTP/1.1\" 204 -"}
+{"at": 1796104137.8599246, "message": "PIXEL /pixel/error?case=p1-09-ok"}
+{"at": 1796104138.0893548, "message": "\"HEAD http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104138.647926, "message": "\"HEAD http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104139.2975168, "message": "\"GET http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104139.3105707, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-09-ok HTTP/1.1\" 200 -"}
+{"at": 1796104139.6833682, "message": "\"GET http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104140.3137507, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104140.3138697, "message": "\"GET http://10.0.2.2:18765/case/p1-09-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104176.8857057, "message": "\"HEAD http://10.0.2.2:18765/case/p1-09-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104208.7646961, "message": "\"HEAD http://10.0.2.2:18765/case/p1-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104208.7674227, "message": "\"HEAD http://10.0.2.2:18765/case/p1-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104208.7933273, "message": "\"GET http://10.0.2.2:18765/case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104209.3084326, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104209.3085146, "message": "\"GET http://10.0.2.2:18765/case/p1-10-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104209.8235965, "message": "\"GET /case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104210.3251963, "message": "\"GET /case/p1-10-ok/live514.ts HTTP/1.1\" 206 -"}
+{"at": 1796104210.8694253, "message": "\"GET /case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104211.3703284, "message": "\"GET /case/p1-10-ok/live515.ts HTTP/1.1\" 206 -"}
+{"at": 1796104212.1419322, "message": "\"GET /case/p1-10-ok/live516.ts HTTP/1.1\" 206 -"}
+{"at": 1796104212.703452, "message": "\"GET /case/p1-10-ok/live517.ts HTTP/1.1\" 206 -"}
+{"at": 1796104213.452357, "message": "\"GET /case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104213.9543276, "message": "\"GET /case/p1-10-ok/live518.ts HTTP/1.1\" 206 -"}
+{"at": 1796104214.3785746, "message": "\"GET /fixture.vast?case=p1-10-ok HTTP/1.1\" 200 -"}
+{"at": 1796104215.768839, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104216.0183616, "message": "\"GET /case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104216.1581023, "message": "\"GET /case/p1-10-ok/live519.ts HTTP/1.1\" 206 -"}
+{"at": 1796104216.1581535, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104216.2619667, "message": "\"HEAD http://10.0.2.2:18765/case/p1-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104216.391188, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104216.6999695, "message": "\"HEAD http://10.0.2.2:18765/case/p1-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104216.7242727, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104217.3471422, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104217.347225, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796104218.6294277, "message": "\"GET /pixel/impression?case=p1-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796104218.629649, "message": "PIXEL /pixel/impression?case=p1-10-ok"}
+{"at": 1796104218.677483, "message": "\"GET /pixel/start?case=p1-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796104218.6776695, "message": "PIXEL /pixel/start?case=p1-10-ok"}
+{"at": 1796104220.863047, "message": "\"GET /pixel/firstQuartile?case=p1-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796104220.8631928, "message": "PIXEL /pixel/firstQuartile?case=p1-10-ok"}
+{"at": 1796104222.8338034, "message": "\"GET /pixel/midpoint?case=p1-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796104222.8339887, "message": "PIXEL /pixel/midpoint?case=p1-10-ok"}
+{"at": 1796104223.9907265, "message": "\"GET /pixel/thirdQuartile?case=p1-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796104223.9909298, "message": "PIXEL /pixel/thirdQuartile?case=p1-10-ok"}
+{"at": 1796104263.8460398, "message": "\"GET /pixel/error?case=p1-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796104263.846222, "message": "PIXEL /pixel/error?case=p1-10-ok"}
+{"at": 1796104264.2544532, "message": "\"HEAD http://10.0.2.2:18765/case/p1-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104264.8153374, "message": "\"HEAD http://10.0.2.2:18765/case/p1-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104265.7457001, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p1-10-ok HTTP/1.1\" 200 -"}
+{"at": 1796104265.752314, "message": "\"GET http://10.0.2.2:18765/case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104266.477754, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104266.4778736, "message": "\"GET http://10.0.2.2:18765/case/p1-10-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104266.4837246, "message": "\"GET /case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104266.99073, "message": "\"GET /case/p1-10-ok/live542.ts HTTP/1.1\" 206 -"}
+{"at": 1796104267.5061657, "message": "\"GET /case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104268.0212772, "message": "\"GET /case/p1-10-ok/live543.ts HTTP/1.1\" 206 -"}
+{"at": 1796104268.739099, "message": "\"GET /case/p1-10-ok/live544.ts HTTP/1.1\" 206 -"}
+{"at": 1796104269.2836833, "message": "\"GET /case/p1-10-ok/live545.ts HTTP/1.1\" 206 -"}
+{"at": 1796104270.1706245, "message": "\"GET /case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104270.6658835, "message": "\"GET /case/p1-10-ok/live546.ts HTTP/1.1\" 206 -"}
+{"at": 1796104272.885931, "message": "\"GET /case/p1-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104303.2741416, "message": "\"HEAD http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104303.867136, "message": "\"HEAD http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104304.5204732, "message": "\"GET http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104305.1275766, "message": "\"GET http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104305.805884, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104305.8059874, "message": "\"GET http://10.0.2.2:18765/case/p2-01-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104310.0862005, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-01-ok HTTP/1.1\" 200 -"}
+{"at": 1796104311.265742, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104311.8430598, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104312.6454313, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104312.6553385, "message": "\"HEAD http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104314.0631962, "message": "\"HEAD http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104314.1282961, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104314.9106512, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104314.9107702, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796104314.9402125, "message": "\"GET http://10.0.2.2:18765/pixel/start?case=p2-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796104314.9403834, "message": "PIXEL /pixel/start?case=p2-01-ok"}
+{"at": 1796104314.9863253, "message": "\"GET http://10.0.2.2:18765/pixel/impression?case=p2-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796104314.9865682, "message": "PIXEL /pixel/impression?case=p2-01-ok"}
+{"at": 1796104318.2863576, "message": "\"GET http://10.0.2.2:18765/pixel/firstQuartile?case=p2-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796104318.2865353, "message": "PIXEL /pixel/firstQuartile?case=p2-01-ok"}
+{"at": 1796104319.3383682, "message": "\"GET http://10.0.2.2:18765/pixel/midpoint?case=p2-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796104319.3385339, "message": "PIXEL /pixel/midpoint?case=p2-01-ok"}
+{"at": 1796104320.9193885, "message": "\"GET http://10.0.2.2:18765/pixel/thirdQuartile?case=p2-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796104320.9196033, "message": "PIXEL /pixel/thirdQuartile?case=p2-01-ok"}
+{"at": 1796104327.7612731, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p2-01-ok HTTP/1.1\" 200 -"}
+{"at": 1796104328.083957, "message": "\"HEAD http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104328.08475, "message": "\"GET http://10.0.2.2:18765/pixel/error?case=p2-01-ok HTTP/1.1\" 204 -"}
+{"at": 1796104328.0849366, "message": "PIXEL /pixel/error?case=p2-01-ok"}
+{"at": 1796104328.3858159, "message": "\"HEAD http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104328.983322, "message": "\"GET http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104329.546205, "message": "\"GET http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104330.1144257, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104330.11454, "message": "\"GET http://10.0.2.2:18765/case/p2-01-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104366.0800412, "message": "\"HEAD http://10.0.2.2:18765/case/p2-01-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104366.7246747, "message": "\"HEAD http://10.0.2.2:18765/case/p2-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104367.3126318, "message": "\"HEAD http://10.0.2.2:18765/case/p2-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104367.847409, "message": "\"GET http://10.0.2.2:18765/case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104368.3955944, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104368.395711, "message": "\"GET http://10.0.2.2:18765/case/p2-02-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104368.9232428, "message": "\"GET /case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104369.477416, "message": "\"GET /case/p2-02-ok/live594.ts HTTP/1.1\" 206 -"}
+{"at": 1796104370.0366714, "message": "\"GET /case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104370.5602775, "message": "\"GET /case/p2-02-ok/live594.ts HTTP/1.1\" 206 -"}
+{"at": 1796104371.277604, "message": "\"GET /case/p2-02-ok/live595.ts HTTP/1.1\" 206 -"}
+{"at": 1796104371.8478205, "message": "\"GET /case/p2-02-ok/live596.ts HTTP/1.1\" 206 -"}
+{"at": 1796104372.5792062, "message": "\"GET /case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104372.6118155, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-02-ok HTTP/1.1\" 200 -"}
+{"at": 1796104372.6273715, "message": "\"GET /case/p2-02-ok/live597.ts HTTP/1.1\" 206 -"}
+{"at": 1796104373.0311577, "message": "\"GET /case/p2-02-ok/live598.ts HTTP/1.1\" 206 -"}
+{"at": 1796104373.0575547, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104373.2903683, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104373.9099267, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104373.9103854, "message": "\"HEAD http://10.0.2.2:18765/case/p2-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104374.47871, "message": "\"HEAD http://10.0.2.2:18765/case/p2-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104374.4974408, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104375.043689, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104375.0438187, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796104375.9772503, "message": "\"GET http://10.0.2.2:18765/pixel/impression?case=p2-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796104375.9774249, "message": "PIXEL /pixel/impression?case=p2-02-ok"}
+{"at": 1796104376.0238433, "message": "\"GET http://10.0.2.2:18765/pixel/start?case=p2-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796104376.0240262, "message": "PIXEL /pixel/start?case=p2-02-ok"}
+{"at": 1796104378.3475919, "message": "\"GET http://10.0.2.2:18765/pixel/firstQuartile?case=p2-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796104378.3477669, "message": "PIXEL /pixel/firstQuartile?case=p2-02-ok"}
+{"at": 1796104379.8282337, "message": "\"GET http://10.0.2.2:18765/pixel/midpoint?case=p2-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796104379.8284185, "message": "PIXEL /pixel/midpoint?case=p2-02-ok"}
+{"at": 1796104381.2942247, "message": "\"GET http://10.0.2.2:18765/pixel/thirdQuartile?case=p2-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796104381.2943995, "message": "PIXEL /pixel/thirdQuartile?case=p2-02-ok"}
+{"at": 1796104392.086472, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p2-02-ok HTTP/1.1\" 200 -"}
+{"at": 1796104393.7007518, "message": "\"HEAD http://10.0.2.2:18765/case/p2-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104393.704382, "message": "\"GET http://10.0.2.2:18765/pixel/complete?case=p2-02-ok HTTP/1.1\" 204 -"}
+{"at": 1796104393.7044988, "message": "PIXEL /pixel/complete?case=p2-02-ok"}
+{"at": 1796104393.732563, "message": "\"GET http://10.0.2.2:18765/case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104394.2579656, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104394.2580664, "message": "\"GET http://10.0.2.2:18765/case/p2-02-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104394.7629807, "message": "\"GET /case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104395.2757995, "message": "\"GET /case/p2-02-ok/live607.ts HTTP/1.1\" 206 -"}
+{"at": 1796104395.8052206, "message": "\"GET /case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104396.311805, "message": "\"GET /case/p2-02-ok/live607.ts HTTP/1.1\" 206 -"}
+{"at": 1796104397.0564995, "message": "\"GET /case/p2-02-ok/live608.ts HTTP/1.1\" 206 -"}
+{"at": 1796104397.6660116, "message": "\"GET /case/p2-02-ok/live609.ts HTTP/1.1\" 206 -"}
+{"at": 1796104398.3303754, "message": "\"GET /case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104398.8659136, "message": "\"GET /case/p2-02-ok/live610.ts HTTP/1.1\" 206 -"}
+{"at": 1796104400.8717015, "message": "\"GET /case/p2-02-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104401.3695076, "message": "\"GET /case/p2-02-ok/live611.ts HTTP/1.1\" 206 -"}
+{"at": 1796104402.251403, "message": "\"GET /case/p2-02-ok/live612.ts HTTP/1.1\" 206 -"}
+{"at": 1796104433.22838, "message": "\"HEAD http://10.0.2.2:18765/case/p2-02-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104434.2379453, "message": "\"HEAD http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104464.1599154, "message": "\"HEAD http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104464.7254148, "message": "\"GET http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104465.2673323, "message": "\"GET http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104465.818448, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104465.8185227, "message": "\"GET http://10.0.2.2:18765/case/p2-03-player404/ HTTP/1.1\" 403 -"}
+{"at": 1796104467.5523653, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-03-player404 HTTP/1.1\" 200 -"}
+{"at": 1796104468.3613567, "message": "code 404, message File not found"}
+{"at": 1796104468.3614593, "message": "\"HEAD http://10.0.2.2:18765/missing-ad.mp4?case=p2-03-player404 HTTP/1.1\" 404 -"}
+{"at": 1796104468.9036872, "message": "code 404, message File not found"}
+{"at": 1796104468.9037616, "message": "\"HEAD http://10.0.2.2:18765/missing-ad.mp4?case=p2-03-player404 HTTP/1.1\" 404 -"}
+{"at": 1796104469.5354378, "message": "code 404, message File not found"}
+{"at": 1796104469.5355384, "message": "\"GET http://10.0.2.2:18765/missing-ad.mp4?case=p2-03-player404 HTTP/1.1\" 404 -"}
+{"at": 1796104469.555101, "message": "\"HEAD http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104469.6183572, "message": "code 404, message File not found"}
+{"at": 1796104469.6184626, "message": "\"GET http://10.0.2.2:18765/missing-ad.mp4?case=p2-03-player404 HTTP/1.1\" 404 -"}
+{"at": 1796104469.8620105, "message": "\"HEAD http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104479.7273574, "message": "\"GET http://10.0.2.2:18765/pixel/error?case=p2-03-player404 HTTP/1.1\" 204 -"}
+{"at": 1796104479.7275963, "message": "PIXEL /pixel/error?case=p2-03-player404"}
+{"at": 1796104479.7538164, "message": "\"HEAD http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104480.3164902, "message": "\"HEAD http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104480.856779, "message": "\"GET http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104481.3959298, "message": "\"GET http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104481.9202664, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104481.92034, "message": "\"GET http://10.0.2.2:18765/case/p2-03-player404/ HTTP/1.1\" 403 -"}
+{"at": 1796104515.4787323, "message": "\"HEAD http://10.0.2.2:18765/case/p2-03-player404/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104516.2929096, "message": "\"HEAD http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104546.4043686, "message": "\"HEAD http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104546.9302056, "message": "\"GET http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104547.4722288, "message": "\"GET http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104548.0345356, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104548.0346556, "message": "\"GET http://10.0.2.2:18765/case/p2-04-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104549.805994, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-04-ok HTTP/1.1\" 200 -"}
+{"at": 1796104550.6306932, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104551.2101774, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104551.8702633, "message": "\"HEAD http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104551.8899555, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104551.9915442, "message": "\"HEAD http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104552.0034199, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104552.4684474, "message": "\"GET http://10.0.2.2:18765/pixel/start?case=p2-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796104552.4686236, "message": "PIXEL /pixel/start?case=p2-04-ok"}
+{"at": 1796104552.5414855, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104552.5415907, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796104552.5554802, "message": "\"GET http://10.0.2.2:18765/pixel/impression?case=p2-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796104552.555679, "message": "PIXEL /pixel/impression?case=p2-04-ok"}
+{"at": 1796104555.1355069, "message": "\"GET http://10.0.2.2:18765/pixel/firstQuartile?case=p2-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796104555.1356685, "message": "PIXEL /pixel/firstQuartile?case=p2-04-ok"}
+{"at": 1796104556.6742709, "message": "\"GET http://10.0.2.2:18765/pixel/midpoint?case=p2-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796104556.6744456, "message": "PIXEL /pixel/midpoint?case=p2-04-ok"}
+{"at": 1796104558.0892873, "message": "\"GET http://10.0.2.2:18765/pixel/thirdQuartile?case=p2-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796104558.0895133, "message": "PIXEL /pixel/thirdQuartile?case=p2-04-ok"}
+{"at": 1796104576.3944538, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p2-04-ok HTTP/1.1\" 200 -"}
+{"at": 1796104576.6187768, "message": "\"GET http://10.0.2.2:18765/pixel/error?case=p2-04-ok HTTP/1.1\" 204 -"}
+{"at": 1796104576.6194477, "message": "PIXEL /pixel/error?case=p2-04-ok"}
+{"at": 1796104576.7640166, "message": "\"HEAD http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104577.326005, "message": "\"HEAD http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104577.8851614, "message": "\"GET http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104578.4145985, "message": "\"GET http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104578.982131, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104578.982235, "message": "\"GET http://10.0.2.2:18765/case/p2-04-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104615.342144, "message": "\"HEAD http://10.0.2.2:18765/case/p2-04-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104616.2471957, "message": "\"HEAD http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104646.3670442, "message": "\"HEAD http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104646.8885376, "message": "\"GET http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104647.4099402, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104647.4100487, "message": "\"GET http://10.0.2.2:18765/case/p2-05-timeout/ HTTP/1.1\" 403 -"}
+{"at": 1796104647.9138794, "message": "\"GET /case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104648.4163816, "message": "\"GET /case/p2-05-timeout/live733.ts HTTP/1.1\" 206 -"}
+{"at": 1796104648.9292943, "message": "\"GET /case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104649.4381788, "message": "\"GET /case/p2-05-timeout/live734.ts HTTP/1.1\" 206 -"}
+{"at": 1796104650.1254258, "message": "\"GET /case/p2-05-timeout/live735.ts HTTP/1.1\" 206 -"}
+{"at": 1796104650.5955524, "message": "\"GET /case/p2-05-timeout/live736.ts HTTP/1.1\" 206 -"}
+{"at": 1796104651.5662909, "message": "\"GET /case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104651.576133, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-05-timeout HTTP/1.1\" 200 -"}
+{"at": 1796104651.5821517, "message": "\"GET /case/p2-05-timeout/live737.ts HTTP/1.1\" 206 -"}
+{"at": 1796104652.1499083, "message": "\"HEAD http://10.0.2.2:18765/long-ad.mp4?case=p2-05-timeout HTTP/1.1\" 200 -"}
+{"at": 1796104652.6906025, "message": "\"HEAD http://10.0.2.2:18765/long-ad.mp4?case=p2-05-timeout HTTP/1.1\" 200 -"}
+{"at": 1796104653.6136618, "message": "\"GET /case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104654.1278884, "message": "\"GET /case/p2-05-timeout/live738.ts HTTP/1.1\" 206 -"}
+{"at": 1796104654.6860032, "message": "\"HEAD http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104654.7537448, "message": "\"GET http://10.0.2.2:18765/long-ad.mp4?case=p2-05-timeout HTTP/1.1\" 206 -"}
+{"at": 1796104654.774644, "message": "\"HEAD http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104654.8136318, "message": "\"GET http://10.0.2.2:18765/long-ad.mp4?case=p2-05-timeout HTTP/1.1\" 206 -"}
+{"at": 1796104655.3720443, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104655.3721535, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796104656.1477048, "message": "\"GET http://10.0.2.2:18765/pixel/start?case=p2-05-timeout HTTP/1.1\" 204 -"}
+{"at": 1796104656.1479259, "message": "PIXEL /pixel/start?case=p2-05-timeout"}
+{"at": 1796104656.1493816, "message": "\"GET http://10.0.2.2:18765/pixel/impression?case=p2-05-timeout HTTP/1.1\" 204 -"}
+{"at": 1796104656.1494823, "message": "PIXEL /pixel/impression?case=p2-05-timeout"}
+{"at": 1796104668.7693217, "message": "\"GET http://10.0.2.2:18765/pixel/firstQuartile?case=p2-05-timeout HTTP/1.1\" 204 -"}
+{"at": 1796104668.7695112, "message": "PIXEL /pixel/firstQuartile?case=p2-05-timeout"}
+{"at": 1796104682.594753, "message": "\"GET http://10.0.2.2:18765/pixel/midpoint?case=p2-05-timeout HTTP/1.1\" 204 -"}
+{"at": 1796104682.595104, "message": "PIXEL /pixel/midpoint?case=p2-05-timeout"}
+{"at": 1796104696.5852916, "message": "\"GET http://10.0.2.2:18765/pixel/thirdQuartile?case=p2-05-timeout HTTP/1.1\" 204 -"}
+{"at": 1796104696.5854547, "message": "PIXEL /pixel/thirdQuartile?case=p2-05-timeout"}
+{"at": 1796104701.3322291, "message": "\"GET http://10.0.2.2:18765/pixel/error?case=p2-05-timeout HTTP/1.1\" 204 -"}
+{"at": 1796104701.3324094, "message": "PIXEL /pixel/error?case=p2-05-timeout"}
+{"at": 1796104701.4523573, "message": "\"HEAD http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104702.0123103, "message": "\"HEAD http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104702.5990736, "message": "\"HEAD http://10.0.2.2:18765/long-ad.mp4?case=p2-05-timeout HTTP/1.1\" 200 -"}
+{"at": 1796104702.6134121, "message": "\"GET http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104702.6439278, "message": "\"HEAD http://10.0.2.2:18765/long-ad.mp4?case=p2-05-timeout HTTP/1.1\" 200 -"}
+{"at": 1796104702.7248893, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104702.7250044, "message": "\"GET http://10.0.2.2:18765/case/p2-05-timeout/ HTTP/1.1\" 403 -"}
+{"at": 1796104703.2237046, "message": "\"GET /case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104703.7225053, "message": "\"GET /case/p2-05-timeout/live761.ts HTTP/1.1\" 206 -"}
+{"at": 1796104703.7472577, "message": "\"GET /case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104704.2419903, "message": "\"GET /case/p2-05-timeout/live761.ts HTTP/1.1\" 206 -"}
+{"at": 1796104705.0228748, "message": "\"GET /case/p2-05-timeout/live762.ts HTTP/1.1\" 206 -"}
+{"at": 1796104705.5647912, "message": "\"GET /case/p2-05-timeout/live763.ts HTTP/1.1\" 206 -"}
+{"at": 1796104706.2610772, "message": "\"GET /case/p2-05-timeout/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104706.8210106, "message": "\"GET /case/p2-05-timeout/live764.ts HTTP/1.1\" 206 -"}
+{"at": 1796104739.1691663, "message": "\"HEAD http://10.0.2.2:18765/case/p2-05-timeout/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104740.2541316, "message": "\"HEAD http://10.0.2.2:18765/case/p2-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104770.3664494, "message": "\"HEAD http://10.0.2.2:18765/case/p2-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104770.912244, "message": "\"GET http://10.0.2.2:18765/case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104771.437064, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104771.4371488, "message": "\"GET http://10.0.2.2:18765/case/p2-06-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104771.940304, "message": "\"GET /case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104772.4480698, "message": "\"GET /case/p2-06-ok/live795.ts HTTP/1.1\" 206 -"}
+{"at": 1796104772.9530134, "message": "\"GET /case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104773.4627526, "message": "\"GET /case/p2-06-ok/live796.ts HTTP/1.1\" 206 -"}
+{"at": 1796104774.1222436, "message": "\"GET /case/p2-06-ok/live797.ts HTTP/1.1\" 206 -"}
+{"at": 1796104774.634248, "message": "\"GET /case/p2-06-ok/live798.ts HTTP/1.1\" 206 -"}
+{"at": 1796104775.5123634, "message": "\"GET /case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104776.022329, "message": "\"GET /case/p2-06-ok/live799.ts HTTP/1.1\" 206 -"}
+{"at": 1796104776.6034243, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-06-ok HTTP/1.1\" 200 -"}
+{"at": 1796104777.740066, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104778.005535, "message": "\"GET /case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104778.110379, "message": "\"GET /case/p2-06-ok/live800.ts HTTP/1.1\" 206 -"}
+{"at": 1796104778.1115696, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104778.2416441, "message": "\"HEAD http://10.0.2.2:18765/case/p2-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104778.3762372, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104778.485287, "message": "\"HEAD http://10.0.2.2:18765/case/p2-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104778.5051157, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104779.0523994, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104779.0525072, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796104780.406296, "message": "\"GET http://10.0.2.2:18765/pixel/start?case=p2-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796104780.4063542, "message": "\"GET http://10.0.2.2:18765/pixel/impression?case=p2-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796104780.4065871, "message": "PIXEL /pixel/start?case=p2-06-ok"}
+{"at": 1796104780.4066603, "message": "PIXEL /pixel/impression?case=p2-06-ok"}
+{"at": 1796104783.2872996, "message": "\"GET http://10.0.2.2:18765/pixel/firstQuartile?case=p2-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796104783.2874596, "message": "PIXEL /pixel/firstQuartile?case=p2-06-ok"}
+{"at": 1796104784.0018072, "message": "\"GET http://10.0.2.2:18765/pixel/midpoint?case=p2-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796104784.0019774, "message": "PIXEL /pixel/midpoint?case=p2-06-ok"}
+{"at": 1796104786.1265962, "message": "\"GET http://10.0.2.2:18765/pixel/thirdQuartile?case=p2-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796104786.126749, "message": "PIXEL /pixel/thirdQuartile?case=p2-06-ok"}
+{"at": 1796104816.2205954, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p2-06-ok HTTP/1.1\" 200 -"}
+{"at": 1796104817.2886124, "message": "\"GET http://10.0.2.2:18765/pixel/complete?case=p2-06-ok HTTP/1.1\" 204 -"}
+{"at": 1796104817.2887928, "message": "PIXEL /pixel/complete?case=p2-06-ok"}
+{"at": 1796104817.7419007, "message": "\"HEAD http://10.0.2.2:18765/case/p2-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104818.3145545, "message": "\"GET http://10.0.2.2:18765/case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104818.8224638, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104818.8225389, "message": "\"GET http://10.0.2.2:18765/case/p2-06-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104819.3349698, "message": "\"GET /case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104819.8416705, "message": "\"GET /case/p2-06-ok/live819.ts HTTP/1.1\" 206 -"}
+{"at": 1796104820.3614864, "message": "\"GET /case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104820.863338, "message": "\"GET /case/p2-06-ok/live819.ts HTTP/1.1\" 206 -"}
+{"at": 1796104821.6272943, "message": "\"GET /case/p2-06-ok/live820.ts HTTP/1.1\" 206 -"}
+{"at": 1796104822.2503202, "message": "\"GET /case/p2-06-ok/live821.ts HTTP/1.1\" 206 -"}
+{"at": 1796104822.9296985, "message": "\"GET /case/p2-06-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796104823.479324, "message": "\"GET /case/p2-06-ok/live822.ts HTTP/1.1\" 206 -"}
+{"at": 1796104824.1345792, "message": "\"GET /case/p2-06-ok/live823.ts HTTP/1.1\" 206 -"}
+{"at": 1796104858.3283489, "message": "\"HEAD http://10.0.2.2:18765/case/p2-06-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796104859.8038087, "message": "\"HEAD http://10.0.2.2:18765/case/p2-07-nofill/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104860.3481443, "message": "\"HEAD http://10.0.2.2:18765/case/p2-07-nofill/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104860.8803098, "message": "\"GET http://10.0.2.2:18765/case/p2-07-nofill/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104861.405983, "message": "\"GET http://10.0.2.2:18765/case/p2-07-nofill/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104861.9474158, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104861.9475372, "message": "\"GET http://10.0.2.2:18765/case/p2-07-nofill/ HTTP/1.1\" 403 -"}
+{"at": 1796104864.8604503, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-07-nofill HTTP/1.1\" 200 -"}
+{"at": 1796104928.650586, "message": "\"HEAD http://10.0.2.2:18765/case/p2-07-nofill/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104928.6889336, "message": "\"HEAD http://10.0.2.2:18765/case/p2-07-nofill/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104960.1979773, "message": "\"HEAD http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104960.200451, "message": "\"HEAD http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104960.2240589, "message": "\"GET http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104960.7510157, "message": "\"GET http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104961.3274941, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104961.3276129, "message": "\"GET http://10.0.2.2:18765/case/p2-08-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796104963.8470454, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-08-ok HTTP/1.1\" 200 -"}
+{"at": 1796104964.8341966, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104965.401499, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104966.0195858, "message": "\"HEAD http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104966.0534484, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104966.3561254, "message": "\"HEAD http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796104966.3898978, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796104966.6369207, "message": "\"GET http://10.0.2.2:18765/pixel/start?case=p2-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796104966.63708, "message": "PIXEL /pixel/start?case=p2-08-ok"}
+{"at": 1796104966.6638632, "message": "\"GET http://10.0.2.2:18765/pixel/impression?case=p2-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796104966.6640735, "message": "PIXEL /pixel/impression?case=p2-08-ok"}
+{"at": 1796104966.69712, "message": "code 403, message No fixture directory listings"}
+{"at": 1796104966.6972547, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796104969.8964891, "message": "\"GET http://10.0.2.2:18765/pixel/firstQuartile?case=p2-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796104969.896668, "message": "PIXEL /pixel/firstQuartile?case=p2-08-ok"}
+{"at": 1796104971.4988093, "message": "\"GET http://10.0.2.2:18765/pixel/midpoint?case=p2-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796104971.4989963, "message": "PIXEL /pixel/midpoint?case=p2-08-ok"}
+{"at": 1796104972.8905377, "message": "\"GET http://10.0.2.2:18765/pixel/thirdQuartile?case=p2-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796104972.8907156, "message": "PIXEL /pixel/thirdQuartile?case=p2-08-ok"}
+{"at": 1796105011.554058, "message": "\"GET http://10.0.2.2:18765/pixel/error?case=p2-08-ok HTTP/1.1\" 204 -"}
+{"at": 1796105011.5543337, "message": "PIXEL /pixel/error?case=p2-08-ok"}
+{"at": 1796105011.7206628, "message": "\"HEAD http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796105012.2813914, "message": "\"HEAD http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796105013.1846273, "message": "\"GET http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796105013.1927748, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p2-08-ok HTTP/1.1\" 200 -"}
+{"at": 1796105013.2703428, "message": "\"GET http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796105013.8086772, "message": "code 403, message No fixture directory listings"}
+{"at": 1796105013.8088021, "message": "\"GET http://10.0.2.2:18765/case/p2-08-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796105051.7407355, "message": "\"HEAD http://10.0.2.2:18765/case/p2-08-ok/vod.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796105053.3297868, "message": "\"HEAD http://10.0.2.2:18765/case/p2-09-http503/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105053.8801937, "message": "\"HEAD http://10.0.2.2:18765/case/p2-09-http503/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105054.4074829, "message": "\"GET http://10.0.2.2:18765/case/p2-09-http503/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105054.932269, "message": "code 403, message No fixture directory listings"}
+{"at": 1796105054.9323566, "message": "\"GET http://10.0.2.2:18765/case/p2-09-http503/ HTTP/1.1\" 403 -"}
+{"at": 1796105055.444345, "message": "\"GET /case/p2-09-http503/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105055.9500265, "message": "\"GET /case/p2-09-http503/live937.ts HTTP/1.1\" 206 -"}
+{"at": 1796105056.4567516, "message": "\"GET /case/p2-09-http503/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105056.9627693, "message": "\"GET /case/p2-09-http503/live937.ts HTTP/1.1\" 206 -"}
+{"at": 1796105057.6187594, "message": "\"GET /case/p2-09-http503/live938.ts HTTP/1.1\" 206 -"}
+{"at": 1796105058.3194823, "message": "\"GET /case/p2-09-http503/live939.ts HTTP/1.1\" 206 -"}
+{"at": 1796105059.3253942, "message": "\"GET /case/p2-09-http503/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105059.794584, "message": "code 503, message Controlled fixture failure"}
+{"at": 1796105059.7946768, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-09-http503 HTTP/1.1\" 503 -"}
+{"at": 1796105059.7958841, "message": "\"GET /case/p2-09-http503/live940.ts HTTP/1.1\" 206 -"}
+{"at": 1796105059.8385222, "message": "\"GET /case/p2-09-http503/live941.ts HTTP/1.1\" 206 -"}
+{"at": 1796105122.9021425, "message": "\"HEAD http://10.0.2.2:18765/case/p2-09-http503/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105122.9933069, "message": "\"HEAD http://10.0.2.2:18765/case/p2-09-http503/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105154.332575, "message": "\"HEAD http://10.0.2.2:18765/case/p2-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105154.333816, "message": "\"HEAD http://10.0.2.2:18765/case/p2-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105154.8614078, "message": "\"GET http://10.0.2.2:18765/case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105155.3956587, "message": "code 403, message No fixture directory listings"}
+{"at": 1796105155.395749, "message": "\"GET http://10.0.2.2:18765/case/p2-10-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796105155.9039657, "message": "\"GET /case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105156.4032366, "message": "\"GET /case/p2-10-ok/live987.ts HTTP/1.1\" 206 -"}
+{"at": 1796105156.942461, "message": "\"GET /case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105157.4534717, "message": "\"GET /case/p2-10-ok/live988.ts HTTP/1.1\" 206 -"}
+{"at": 1796105158.0876746, "message": "\"GET /case/p2-10-ok/live989.ts HTTP/1.1\" 206 -"}
+{"at": 1796105158.7176836, "message": "\"GET /case/p2-10-ok/live990.ts HTTP/1.1\" 206 -"}
+{"at": 1796105159.5157027, "message": "\"GET /case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105160.0150583, "message": "\"GET /case/p2-10-ok/live991.ts HTTP/1.1\" 206 -"}
+{"at": 1796105161.006154, "message": "\"GET http://10.0.2.2:18765/fixture.vast?case=p2-10-ok HTTP/1.1\" 200 -"}
+{"at": 1796105162.0758326, "message": "\"GET /case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105162.5399196, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796105162.5413165, "message": "\"GET /case/p2-10-ok/live992.ts HTTP/1.1\" 206 -"}
+{"at": 1796105162.8247874, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 200 -"}
+{"at": 1796105163.3821378, "message": "\"HEAD http://10.0.2.2:18765/case/p2-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105163.4518228, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796105163.7164123, "message": "\"HEAD http://10.0.2.2:18765/case/p2-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105163.7709951, "message": "\"GET http://10.0.2.2:18765/ad.mp4 HTTP/1.1\" 206 -"}
+{"at": 1796105164.4185026, "message": "code 403, message No fixture directory listings"}
+{"at": 1796105164.4186094, "message": "\"GET http://10.0.2.2:18765/ HTTP/1.1\" 403 -"}
+{"at": 1796105165.4239519, "message": "\"GET http://10.0.2.2:18765/pixel/impression?case=p2-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796105165.4241972, "message": "PIXEL /pixel/impression?case=p2-10-ok"}
+{"at": 1796105165.4246523, "message": "\"GET http://10.0.2.2:18765/pixel/start?case=p2-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796105165.424843, "message": "PIXEL /pixel/start?case=p2-10-ok"}
+{"at": 1796105168.3159428, "message": "\"GET http://10.0.2.2:18765/pixel/firstQuartile?case=p2-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796105168.3161263, "message": "PIXEL /pixel/firstQuartile?case=p2-10-ok"}
+{"at": 1796105169.8374498, "message": "\"GET http://10.0.2.2:18765/pixel/midpoint?case=p2-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796105169.8376496, "message": "PIXEL /pixel/midpoint?case=p2-10-ok"}
+{"at": 1796105171.3690856, "message": "\"GET http://10.0.2.2:18765/pixel/thirdQuartile?case=p2-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796105171.36926, "message": "PIXEL /pixel/thirdQuartile?case=p2-10-ok"}
+{"at": 1796105210.5285764, "message": "\"GET http://10.0.2.2:18765/pixel/error?case=p2-10-ok HTTP/1.1\" 204 -"}
+{"at": 1796105210.5287251, "message": "PIXEL /pixel/error?case=p2-10-ok"}
+{"at": 1796105210.9167447, "message": "\"HEAD http://10.0.2.2:18765/case/p2-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105211.4751573, "message": "\"HEAD http://10.0.2.2:18765/case/p2-10-ok/live.m3u8 HTTP/1.1\" 200 -"}
+{"at": 1796105212.1119492, "message": "\"GET http://10.0.2.2:18765/case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105212.140205, "message": "\"HEAD http://10.0.2.2:18765/ad.mp4?case=p2-10-ok HTTP/1.1\" 200 -"}
+{"at": 1796105212.516099, "message": "code 403, message No fixture directory listings"}
+{"at": 1796105212.5162115, "message": "\"GET http://10.0.2.2:18765/case/p2-10-ok/ HTTP/1.1\" 403 -"}
+{"at": 1796105212.5243638, "message": "\"GET /case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105213.0255048, "message": "\"GET /case/p2-10-ok/live1015.ts HTTP/1.1\" 206 -"}
+{"at": 1796105213.535044, "message": "\"GET /case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105214.0425828, "message": "\"GET /case/p2-10-ok/live1016.ts HTTP/1.1\" 206 -"}
+{"at": 1796105214.6679401, "message": "\"GET /case/p2-10-ok/live1017.ts HTTP/1.1\" 206 -"}
+{"at": 1796105215.2077003, "message": "\"GET /case/p2-10-ok/live1018.ts HTTP/1.1\" 206 -"}
+{"at": 1796105216.0712392, "message": "\"GET /case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105216.5721624, "message": "\"GET /case/p2-10-ok/live1019.ts HTTP/1.1\" 206 -"}
+{"at": 1796105218.742821, "message": "\"GET /case/p2-10-ok/live.m3u8 HTTP/1.1\" 206 -"}
+{"at": 1796105219.1963882, "message": "\"GET /case/p2-10-ok/live1020.ts HTTP/1.1\" 206 -"}

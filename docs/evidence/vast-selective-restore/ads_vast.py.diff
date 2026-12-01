@@ -1,0 +1,39 @@
+--- b9cf4f135ea1577553f7cc51d64329860192d9be/ads_vast.py
++++ selective-restore/ads_vast.py
+@@ -1021,13 +1021,29 @@
+         return exibir_e_devolver_live(sys.modules[__name__], estado, log=log, tag=tag,
+                                      altura_tela=altura_tela, tempo_maximo=tempo_maximo,
+                                      baixar_tag=baixar_tag, tocar=tocar, dormir=dormir)
+-    receipt = exibir(log=log, tag=tag, altura_tela=altura_tela, tempo_maximo=tempo_maximo,
+-                     baixar_tag=baixar_tag, tocar=tocar, dormir=dormir)
+-    if estado and (receipt.get('exibido') or receipt.get('precisa_restaurar') or not _player_tocando_video()):
+-        confirmed = restaurar(estado, log=log, dormir=dormir, url_anuncio=receipt.get('url_anuncio', ''))
+-        receipt['conteudo_devolvido'] = confirmed
+-        receipt['retomada_confirmada'] = confirmed
+-    return receipt
++    # Hold only this VOD while the ORIGINAL request/play/recovery resolves.
++    # Preserve the captured pause state for original restoration. No new
++    # no-fill/error policy: undo our pause only on that same original stream.
++    paused_by_request = False
++    if estado and not estado.get('ao_vivo') and not estado.get('smarted_estava_pausado'):
++        xbmc.Player().pause()
++        paused_by_request = True
++    try:
++        receipt = exibir(log=log, tag=tag, altura_tela=altura_tela, tempo_maximo=tempo_maximo,
++                         baixar_tag=baixar_tag, tocar=tocar, dormir=dormir)
++        if estado and (receipt.get('exibido') or receipt.get('precisa_restaurar') or not _player_tocando_video()):
++            confirmed = restaurar(estado, log=log, dormir=dormir, url_anuncio=receipt.get('url_anuncio', ''))
++            receipt['conteudo_devolvido'] = confirmed
++            receipt['retomada_confirmada'] = confirmed
++        return receipt
++    finally:
++        if paused_by_request:
++            try:
++                if _player_tocando_video() and _arquivo_atual() == estado.get('caminho') and xbmc.getCondVisibility('Player.Paused'):
++                    xbmc.Player().pause()
++            except Exception:
++                pass
++
+ 
+ 
+ def resumo(recibo):

@@ -1,0 +1,13 @@
+test_exact_scope_no_lifecycle_module_or_new_observer_tracking_rules (__main__.Tests.test_exact_scope_no_lifecycle_module_or_new_observer_tracking_rules) ... ok
+test_exception_cleans_only_own_pause (__main__.Tests.test_exception_cleans_only_own_pause) ... ok
+test_existing_worker_exception_cancels_and_releases_original_lock (__main__.Tests.test_existing_worker_exception_cancels_and_releases_original_lock) ... ok
+test_live_does_not_use_vod_pause (__main__.Tests.test_live_does_not_use_vod_pause) ... ok
+test_original_success_recovery_used_no_new_content_open (__main__.Tests.test_original_success_recovery_used_no_new_content_open) ... ok
+test_original_thread_start_failure_reproduced_then_cleaned (__main__.Tests.test_original_thread_start_failure_reproduced_then_cleaned) ... ok
+test_user_new_stream_and_initial_pause_preserved (__main__.Tests.test_user_new_stream_and_initial_pause_preserved) ... ok
+test_vod_held_until_resolved_then_same_original_no_fill_policy (__main__.Tests.test_vod_held_until_resolved_then_same_original_no_fill_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.287s
+
+OK

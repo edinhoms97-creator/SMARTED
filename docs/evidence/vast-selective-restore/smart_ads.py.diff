@@ -1,0 +1,71 @@
+--- b9cf4f135ea1577553f7cc51d64329860192d9be/smart_ads.py
++++ selective-restore/smart_ads.py
+@@ -1177,11 +1177,16 @@
+             disparou = False
+             try:
+                 disparou = abrir_anuncio(atividade, log)
++            except Exception:
++                ads_regra.cancelar_anuncio()
++                raise
+             finally:
+-                if disparou:
+-                    self._volta_vast_chave = _normalizar_caminho_chave(caminho_inicial)
+-                    self._ate_ignorar_volta_vast = time.monotonic() + 18.0
+-                self._em_vast = False
++                try:
++                    if disparou:
++                        self._volta_vast_chave = _normalizar_caminho_chave(caminho_inicial)
++                        self._ate_ignorar_volta_vast = time.monotonic() + 18.0
++                finally:
++                    self._em_vast = False
+             if disparou:
+                 self._garantir_player_tela_cheia()
+                 try:
+@@ -1204,31 +1209,24 @@
+     def _disparar(self, atividade, log):
+         if usar_vast():
+             caminho_atual = self._caminho() or self.ultimo_caminho or ''
+-            # No Android real, roda o VAST numa worker thread para NUNCA travar
+-            # o callback C++ onAVStarted do Kodi (o bloqueio do event loop
+-            # congelava o 2o anuncio e derrubava canais ao vivo).
+             if android():
+                 if self._em_vast:
+                     return False
+                 self._em_vast = True
+-                threading.Thread(
+-                    target=self._ciclo_vast,
+-                    args=(atividade, log, caminho_atual),
+-                    name='smarted-vast-preroll',
+-                    daemon=True,
+-                ).start()
++                try:
++                    threading.Thread(target=self._ciclo_vast, args=(atividade, log, caminho_atual), name='smarted-vast-preroll', daemon=True).start()
++                except Exception:
++                    self._em_vast = False
++                    return False
+                 return True
+             return self._ciclo_vast(atividade, log, caminho_atual)
+-        # Guarda o ponto ANTES de a tela do anuncio pausar o player. Sem isso,
+-        # a volta do anuncio recomecaria o filme do zero em qualquer aparelho.
+         retomada = self._retomada()
+         if retomada:
+             try:
+                 retomada.armar(self)
+             except Exception as erro:
+                 if log:
+-                    log('[SmartAds] ponto de retomada falhou (%s)'
+-                        % type(erro).__name__)
++                    log('[SmartAds] ponto de retomada falhou (%s)' % type(erro).__name__)
+         disparou = abrir_anuncio(atividade, log)
+         if not disparou:
+             if retomada:
+@@ -1237,8 +1235,7 @@
+         if retomada:
+             estado = retomada.guardado()
+             if estado:
+-                threading.Thread(target=retomada.vigiar, args=(self, estado),
+-                                 name='volta-anuncio', daemon=True).start()
++                threading.Thread(target=retomada.vigiar, args=(self, estado), name='volta-anuncio', daemon=True).start()
+         return True
+ 
+     def _caminho(self):

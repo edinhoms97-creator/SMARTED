@@ -1,0 +1,114 @@
+{
+  "candidate": {
+    "base_commit": "b9cf4f135ea1577553f7cc51d64329860192d9be",
+    "base_sha256": "fb26613b9d78160f6ca6f843619832074e44ef7c0dc89def32be19dd8fb8705e",
+    "apk_sha256": "ddf0d48dcb13865aef4dfb0892d6da7485880946159ee327fecc4aa965484483",
+    "changed": [
+      "assets/addons/service.smarted.bootstrap/ads_vast.py",
+      "assets/addons/service.smarted.bootstrap/live_return.py",
+      "assets/addons/service.smarted.bootstrap/smart_ads.py",
+      "assets/addons/service.smarted.bootstrap/vast_live.py"
+    ],
+    "preserved_entries": 8050,
+    "protected": {
+      "ads_regra.py": {
+        "present": true,
+        "base_sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+        "restored_sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+        "identical": true
+      },
+      "ao_vivo.py": {
+        "present": true,
+        "base_sha256": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c",
+        "restored_sha256": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c",
+        "identical": true
+      },
+      "service.py": {
+        "present": true,
+        "base_sha256": "d8784cc145e532ec6947c670a18e8edba0ad0da856180060f73c95cef4065233",
+        "restored_sha256": "d8784cc145e532ec6947c670a18e8edba0ad0da856180060f73c95cef4065233",
+        "identical": true
+      },
+      "default.py": {
+        "present": false,
+        "base_sha256": null,
+        "restored_sha256": null,
+        "identical": true
+      }
+    },
+    "original_vod_and_live_playback_parser_tracking_sender_macros_constants_preserved": true,
+    "original_admob_dispatch_and_five_monitor_callbacks_preserved": true,
+    "original_frequency_and_error_policy_preserved": true,
+    "lifecycle_module_absent": true,
+    "live_return_source_commit": "cd79319d50581237db7629160b719a8317c3a9f8"
+  },
+  "history": {
+    "97e16a6a070ad9c704c560ef084d8445023cdadd": {
+      "sha256": "95fe765af584c353efea064c4af90785c671eef76d9ec574c2c4e80e90bbc648",
+      "changed_entries_vs_candidate": [
+        "assets/addons/service.smarted.bootstrap/ads_vast.py",
+        "assets/addons/service.smarted.bootstrap/live_reopen.py",
+        "assets/addons/service.smarted.bootstrap/live_return.py",
+        "assets/addons/service.smarted.bootstrap/smart_ads.py",
+        "assets/addons/service.smarted.bootstrap/vast_live.py"
+      ],
+      "changed_functions_vs_candidate": {
+        "smart_ads.py": [
+          "_ciclo_vast",
+          "_disparar",
+          "onAVStarted",
+          "onPlay",
+          "onPlayBackEnded",
+          "onPlayBackStarted",
+          "onPlayBackStopped"
+        ],
+        "ads_vast.py": [
+          "exibir_e_devolver"
+        ],
+        "vast_live.py": [
+          "exibir_e_devolver_live"
+        ]
+      }
+    },
+    "72d94d16a90164403603739899016350ed1a367e": {
+      "sha256": "edf5d56549df925912f1be8db96be72b756556587082b9f61c7541875888c2fd",
+      "changed_entries_vs_candidate": [
+        "assets/addons/service.smarted.bootstrap/ads_vast.py",
+        "assets/addons/service.smarted.bootstrap/smart_ads.py",
+        "assets/addons/service.smarted.bootstrap/vast_lifecycle.py",
+        "assets/addons/service.smarted.bootstrap/vast_live.py"
+      ],
+      "changed_functions_vs_candidate": {
+        "smart_ads.py": [
+          "_ciclo_vast",
+          "_disparar",
+          "_talvez_mostrar",
+          "iniciar_monitor",
+          "mostrar_preroll"
+        ],
+        "ads_vast.py": [
+          "_lifecycle_original_exhibit",
+          "_lifecycle_original_restore",
+          "baixar",
+          "exibir",
+          "exibir_e_devolver",
+          "onAVStarted",
+          "onPlayBackEnded",
+          "onPlayBackError",
+          "onPlayBackStopped",
+          "reproduzir",
+          "restaurar"
+        ],
+        "vast_live.py": [
+          "exibir_e_devolver_live",
+          "onAVStarted",
+          "onPlayBackEnded",
+          "onPlayBackError",
+          "onPlayBackStopped",
+          "reproduzir_live"
+        ]
+      }
+    }
+  },
+  "reference_limits": "b9cf4f1 is the recorded user-confirmed working-ad reference, not a retrospective claim of physical/native VOD+live certification. cd79319 live-only return retained with prior native return evidence. Actual validation of this restored candidate is separately reported."
+}

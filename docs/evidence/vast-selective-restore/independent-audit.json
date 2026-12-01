@@ -1,0 +1,62 @@
+{
+  "independent_evaluation_matches_ci": true,
+  "cases": 20,
+  "passed": 8,
+  "by_kind": {
+    "vod": 10,
+    "live": 10
+  },
+  "terminals": {
+    "failed": 7,
+    "completed": 5,
+    "timeout": 7,
+    "no-fill": 1
+  },
+  "all_20_once_only_requests_terminal_cleanup_correct_content": true,
+  "vod_completions": 0,
+  "live_completions": 5,
+  "impression_http_204": 17,
+  "complete_http_204": 5,
+  "vod_pause_not_confirmed": [
+    "p1-09-ok",
+    "p2-01-ok",
+    "p2-07-nofill"
+  ],
+  "complete_native_positions": [
+    {
+      "phase": 1,
+      "case": "p1-02-ok",
+      "at": 133.924,
+      "position": 15.797,
+      "creative_duration": 6.0
+    },
+    {
+      "phase": 1,
+      "case": "p1-04-ok",
+      "at": 344.752,
+      "position": 27.78,
+      "creative_duration": 6.0
+    },
+    {
+      "phase": 1,
+      "case": "p1-06-ok",
+      "at": 580.831,
+      "position": 39.972,
+      "creative_duration": 6.0
+    },
+    {
+      "phase": 2,
+      "case": "p2-02-ok",
+      "at": 98.887,
+      "position": 15.379,
+      "creative_duration": 6.0
+    },
+    {
+      "phase": 2,
+      "case": "p2-06-ok",
+      "at": 523.072,
+      "position": 35.109,
+      "creative_duration": 6.0
+    }
+  ]
+}

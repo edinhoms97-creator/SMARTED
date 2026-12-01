@@ -1,0 +1,12 @@
+{
+  "run": 46582901521,
+  "job": 142421624439,
+  "apk_commit": "b588034f42bdaa542ad0e91d46b25de81bacd4d6",
+  "read_only_export_run": 46588311146,
+  "read_only_export_job": 142439570236,
+  "artifact": "restored-vast-stability-candidate",
+  "sha256": "ddf0d48dcb13865aef4dfb0892d6da7485880946159ee327fecc4aa965484483",
+  "asset_id": 816039532,
+  "asset_bytes": 263247355,
+  "release_api_digest_matches_build": true
+}
