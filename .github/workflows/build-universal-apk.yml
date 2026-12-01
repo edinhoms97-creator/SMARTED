@@ -365,6 +365,23 @@ jobs:
               print('::notice title=Publish diagnostic chunks::'+json.dumps({'part':i//3500,'data':data[i:i+3500]}))
           PYLOG
 
+      - name: Read-only evidence continuation 2
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/trigger-read-transfer').glob('*.json'))[8:16]:
+              print('::notice title=Read-only trigger evidence bundle::'+p.read_text())
+          PY
+      - name: Read-only evidence continuation 3
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          parts=sorted(Path('.cache/trigger-read-transfer').glob('*.json'))
+          for p in parts[16:24]:
+              print('::notice title=Read-only trigger evidence bundle::'+p.read_text())
+          if len(parts)>24:print('::warning::Read-only preview truncated; full evidence remains in original artifact')
+          PY
+
   recover_publication:
     if: inputs.publish_existing_run != ''
     runs-on: ubuntu-24.04
