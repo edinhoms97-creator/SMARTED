@@ -1,0 +1,46 @@
+name: Recovered 1.0.161 - read-only universal ad routing scope check
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test static analysis gates, not device playback
+        run: python3 tools/test_audit_universal_ad_routing.py
+      - name: Download only the recovered immutable APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/universal-ad-routing/input
+          gh release download smarted-external-vigia-46691361022-1 --pattern SMARTEDTV-universal.apk --dir .cache/universal-ad-routing/input
+          echo '1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414  .cache/universal-ad-routing/input/SMARTEDTV-universal.apk' | sha256sum -c
+      - name: Read-only hashes, router, SDK markers and access-code guards - no ad/license execution
+        run: python3 tools/audit_universal_ad_routing.py .cache/universal-ad-routing/input/SMARTEDTV-universal.apk .cache/universal-ad-routing/evidence
+      - name: Existing manifest, signing certificate and ABIs - do not rebuild or resign
+        run: |
+          set -Eeuo pipefail
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          apk=.cache/universal-ad-routing/input/SMARTEDTV-universal.apk
+          "$tools/aapt2" dump badging "$apk" > .cache/universal-ad-routing/evidence/badging.txt
+          "$tools/apksigner" verify --verbose --print-certs "$apk" > .cache/universal-ad-routing/evidence/signature.txt
+          "$tools/aapt2" dump xmltree "$apk" --file AndroidManifest.xml > .cache/universal-ad-routing/evidence/manifest-tree.txt
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('.cache/universal-ad-routing/evidence')
+          print('::notice title=Universal audit original manifest::'+json.dumps({'package_and_abis':[l for l in (p/'badging.txt').read_text().splitlines() if l.startswith(('package:','native-code:'))],'new_apk_generated':False}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: universal-routing-read-only-evidence
+          retention-days: 14
+          compression-level: 0
+          path: .cache/universal-ad-routing/evidence/
