@@ -1,0 +1,651 @@
+{
+  "method": "Controlled fixtures through actual production Kodi classifier and candidate router; no Android runtime or SDK",
+  "source_variant_sha256": "5e544594ce6a33e80208546013ab31080991636b682d2740714985216ee84fe5",
+  "candidate_variant_sha256": "cee071fe31e17f012bd4ae8e2a17b2352368e0acdf3ea1dcb71a2e3f23133637",
+  "historical_jvm_run": 46911563832,
+  "historical_jvm_scope": "native mobile allow/deny only; not end-to-end network dispatch",
+  "new_friendly_name_fixture": "Tablet for all scenarios whose Android characteristics are tablet; added to catch UI-label precedence, not part of the old JVM-only test",
+  "before_misrouted_cases": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16
+  ],
+  "after_misrouted_cases": [],
+  "rows": [
+    {
+      "case": 1,
+      "category": "Celular",
+      "expected_network": "AdMob",
+      "native_mobile_allowed": true,
+      "television": false,
+      "characteristics": "phone",
+      "model": "Google Pixel 8 shiba tensor",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "hardware contem 'pixel'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Google Pixel 8 shiba tensor",
+          "ro.build.characteristics": "phone"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "mobile",
+        "classification_rule": "hardware contem 'pixel'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Google Pixel 8 shiba tensor",
+          "ro.build.characteristics": "phone"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 2,
+      "category": "Tablet convencional",
+      "expected_network": "AdMob",
+      "native_mobile_allowed": true,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "Samsung SM-X610 Exynos",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Samsung SM-X610 Exynos",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "mobile",
+        "classification_rule": "hardware contem 'samsung'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Samsung SM-X610 Exynos",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 3,
+      "category": "Tablet convencional",
+      "expected_network": "AdMob",
+      "native_mobile_allowed": true,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "Lenovo TB128FU Mediatek",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Lenovo TB128FU Mediatek",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "mobile",
+        "classification_rule": "hardware contem 'lenovo'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Lenovo TB128FU Mediatek",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 4,
+      "category": "Celular",
+      "expected_network": "AdMob",
+      "native_mobile_allowed": true,
+      "television": false,
+      "characteristics": "phone",
+      "model": "Sony Xperia Qualcomm",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "hardware contem 'sony'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Sony Xperia Qualcomm",
+          "ro.build.characteristics": "phone"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "mobile",
+        "classification_rule": "hardware contem 'sony'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Sony Xperia Qualcomm",
+          "ro.build.characteristics": "phone"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 5,
+      "category": "Celular",
+      "expected_network": "AdMob",
+      "native_mobile_allowed": true,
+      "television": false,
+      "characteristics": "phone",
+      "model": "TCL 50 NXTPAPER Mediatek",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "padrao mobile (sem caracteristica de TV)",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "TCL 50 NXTPAPER Mediatek",
+          "ro.build.characteristics": "phone"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "mobile",
+        "classification_rule": "padrao mobile (sem caracteristica de TV)",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "TCL 50 NXTPAPER Mediatek",
+          "ro.build.characteristics": "phone"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 6,
+      "category": "Tablet convencional genérico",
+      "expected_network": "AdMob",
+      "native_mobile_allowed": true,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "unknown tablet",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "unknown tablet",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "unknown tablet",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 7,
+      "category": "Smart TV com touchscreen",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": true,
+      "characteristics": "tablet",
+      "model": "touchscreen television",
+      "before": {
+        "kodi_category": "android_tv",
+        "classification_rule": "feature leanback/television",
+        "selected_network": "VAST",
+        "android_features": [
+          "android.hardware.touchscreen",
+          "android.hardware.type.television"
+        ],
+        "android_properties": {
+          "ro.product.model": "touchscreen television",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "android_tv",
+        "classification_rule": "feature leanback/television",
+        "selected_network": "VAST",
+        "android_features": [
+          "android.hardware.touchscreen",
+          "android.hardware.type.television"
+        ],
+        "android_properties": {
+          "ro.product.model": "touchscreen television",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 8,
+      "category": "Smart TV sem sinal de touchscreen",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "tv",
+      "model": "unknown brand",
+      "before": {
+        "kodi_category": "android_tv",
+        "classification_rule": "characteristics=tv",
+        "selected_network": "VAST",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "unknown brand",
+          "ro.build.characteristics": "tv"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "android_tv",
+        "classification_rule": "characteristics=tv",
+        "selected_network": "VAST",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "unknown brand",
+          "ro.build.characteristics": "tv"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 9,
+      "category": "TV Box com touchscreen/GMS",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "tvbox",
+      "model": "touchscreen GMS WebView box",
+      "before": {
+        "kodi_category": "box_stick",
+        "classification_rule": "characteristics=tvbox",
+        "selected_network": "VAST",
+        "android_features": [
+          "android.hardware.touchscreen"
+        ],
+        "android_properties": {
+          "ro.product.model": "touchscreen GMS WebView box",
+          "ro.build.characteristics": "tvbox"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "box_stick",
+        "classification_rule": "characteristics=tvbox",
+        "selected_network": "VAST",
+        "android_features": [
+          "android.hardware.touchscreen"
+        ],
+        "android_properties": {
+          "ro.product.model": "touchscreen GMS WebView box",
+          "ro.build.characteristics": "tvbox"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 10,
+      "category": "Fire TV Stick",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "Amazon AFTSSS Fire TV Stick",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Amazon AFTSSS Fire TV Stick",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "android_tv",
+        "classification_rule": "hardware contem 'fire tv'",
+        "selected_network": "VAST",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Amazon AFTSSS Fire TV Stick",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 11,
+      "category": "TV Box",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "X96Q H313 Allwinner",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "X96Q H313 Allwinner",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "box_stick",
+        "classification_rule": "hardware contem 'h313'",
+        "selected_network": "VAST",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "X96Q H313 Allwinner",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 12,
+      "category": "TV Box",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "Amlogic S905X4",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Amlogic S905X4",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "box_stick",
+        "classification_rule": "hardware contem 'amlogic'",
+        "selected_network": "VAST",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Amlogic S905X4",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 13,
+      "category": "Projetor/TV Android",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "HY300 H713 projector",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "HY300 H713 projector",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "projetor",
+        "classification_rule": "hardware contem 'projector'",
+        "selected_network": "VAST",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "HY300 H713 projector",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 14,
+      "category": "Android TV/Shield",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "NVIDIA SHIELD Android TV",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "NVIDIA SHIELD Android TV",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "android_tv",
+        "classification_rule": "hardware contem 'android tv'",
+        "selected_network": "VAST",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "NVIDIA SHIELD Android TV",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 15,
+      "category": "TV/Stick Leanback",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "leanback",
+      "model": "unknown touch device",
+      "before": {
+        "kodi_category": "android_tv",
+        "classification_rule": "characteristics=leanback",
+        "selected_network": "VAST",
+        "android_features": [
+          "android.hardware.touchscreen"
+        ],
+        "android_properties": {
+          "ro.product.model": "unknown touch device",
+          "ro.build.characteristics": "leanback"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "android_tv",
+        "classification_rule": "characteristics=leanback",
+        "selected_network": "VAST",
+        "android_features": [
+          "android.hardware.touchscreen"
+        ],
+        "android_properties": {
+          "ro.product.model": "unknown touch device",
+          "ro.build.characteristics": "leanback"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 16,
+      "category": "TV Box",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": false,
+      "characteristics": "tablet",
+      "model": "Mecool KM2 Plus",
+      "before": {
+        "kodi_category": "mobile",
+        "classification_rule": "nome contem 'tablet'",
+        "selected_network": "AdMob",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Mecool KM2 Plus",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "box_stick",
+        "classification_rule": "hardware contem 'mecool'",
+        "selected_network": "VAST",
+        "android_features": [],
+        "android_properties": {
+          "ro.product.model": "Mecool KM2 Plus",
+          "ro.build.characteristics": "tablet"
+        },
+        "kodi_friendly_name": "Tablet",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    },
+    {
+      "case": 17,
+      "category": "Smart TV com ROM declarada phone",
+      "expected_network": "VAST",
+      "native_mobile_allowed": false,
+      "television": true,
+      "characteristics": "phone",
+      "model": "misdeclared TV ROM",
+      "before": {
+        "kodi_category": "android_tv",
+        "classification_rule": "feature leanback/television",
+        "selected_network": "VAST",
+        "android_features": [
+          "android.hardware.type.television"
+        ],
+        "android_properties": {
+          "ro.product.model": "misdeclared TV ROM",
+          "ro.build.characteristics": "phone"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "after": {
+        "kodi_category": "android_tv",
+        "classification_rule": "feature leanback/television",
+        "selected_network": "VAST",
+        "android_features": [
+          "android.hardware.type.television"
+        ],
+        "android_properties": {
+          "ro.product.model": "misdeclared TV ROM",
+          "ro.build.characteristics": "phone"
+        },
+        "kodi_friendly_name": "",
+        "sdk_initialized": false,
+        "ad_request_sent": false
+      },
+      "passed": true
+    }
+  ],
+  "physical_devices_tested": false,
+  "sdk_executed": false
+}

@@ -52,6 +52,32 @@ def smart(source):
  assert frozen(result)==frozen(source)
  return result
 
+def variant(source):
+    """Only classification: Android hardware outranks generic Kodi UI labels."""
+    early = '''        if marca_mob_nome and not _contem_marca(nome, ('realme tv', 'mi box', 'mibox', 'mi tv', 'mitv', 'mi stick', 'mistick')):
+            return DISPOSITIVO_MOBILE, 'nome contem %r' % marca_mob_nome
+'''
+    result = replace_once(source, early, '')
+    anchor = "    if not ignorar_kodi_ui and (_tela_proporcao_celular() or _condicao('System.HasTouchScreen')):\n"
+    late = '''    # A generic Kodi label such as Tablet is not Android hardware evidence.
+    # Inspect features, ROM characteristics and actual model/SoC BEFORE it.
+    if not ignorar_kodi_ui:
+'''+early+'\n'
+    result = replace_once(result, anchor, late+anchor)
+    # A box may literally have ro.product.model=Tablet. Generic form-factor
+    # words must not cancel an independently recognized TV SoC/model token.
+    result = replace_once(result,
+        '        marca_mob = _contem_marca(resumo_hw, MARCAS_MOBILE)\n',
+        "        marcas_mobile_hw = tuple(m for m in MARCAS_MOBILE if m not in ('tablet', 'phone', 'celular', 'smartphone'))\n        marca_mob = _contem_marca(resumo_hw, marcas_mobile_hw)\n")
+    def frozen(text):
+        tree=ast.parse(text)
+        tree.body=[n for n in tree.body if not isinstance(n,ast.FunctionDef) or n.name!='classificar_dispositivo']
+        return ast.dump(tree,include_attributes=False)
+    assert frozen(source)==frozen(result), 'Unrelated classifier module code changed'
+    compile(result,'<device-classification>','exec')
+    return result
+
+
 def selection(source):
  anchor='    _phase(token, \'request\')\n'
  return replace_once(source,anchor,"    if not smart_ads.usar_vast():\n        return  # Mobile uses the existing native AdMob monitor/return contract.\n"+anchor)
@@ -147,6 +173,7 @@ def busy_xml(source):
 
 def python_payload(z):
  payload={PREFIX+'smart_ads.py':smart(z.read(PREFIX+'smart_ads.py').decode()).encode(),PREFIX+'selection_vast.py':selection(z.read(PREFIX+'selection_vast.py').decode()).encode(),PREFIX+'vast_live.py':live(z.read(PREFIX+'vast_live.py').decode()).encode(),PREFIX+'vast_ui.py':(ROOT/'android-build/device-final/vast_ui.py').read_bytes(),PREFIX+'ads_admob.py':replace_once(z.read(PREFIX+'ads_admob.py').decode(),'ENABLED = False','ENABLED = True').replace('Only activate in a later,\nseparate validation stage after VAST approval and ad-format verification.', 'Enabled only for phones/tablets through the existing native bridge.\nThe SDK auto-init provider stays disabled; TV routes never call this bridge.').encode(),'AndroidManifest.xml':manifest(z.read('AndroidManifest.xml'))}
+ payload[PREFIX+'variante.py']=variant(z.read(PREFIX+'variante.py').decode()).encode()
  payload.update({p:busy_xml(z.read(p).decode()).encode() for p in BUSY_PATHS})
  for p,data in payload.items():
   if p.endswith('.py'):compile(data,p,'exec')

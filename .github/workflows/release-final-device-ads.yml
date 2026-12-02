@@ -82,6 +82,8 @@ jobs:
           w=.cache/device-final
           python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
           FINAL_BASE_APK="$w/base/SMARTEDTV-universal.apk" python3 tools/test_final_device_ads.py > "$w/release/controlled-tests.txt" 2>&1 || { cat "$w/release/controlled-tests.txt"; exit 1; }
+          FINAL_BASE_APK="$w/base/SMARTEDTV-universal.apk" python3 tools/test_final_device_mapping.py > "$w/release/device-mapping-tests.txt" 2>&1 || { cat "$w/release/device-mapping-tests.txt"; exit 1; }
+          FINAL_BASE_APK="$w/base/SMARTEDTV-universal.apk" python3 tools/test_final_device_mapping.py --report "$w/release/device-mapping-17.json"
           mkdir -p "$w/donor"
           gh release download smarted-external-vigia-46691361022-1 --pattern SMARTEDTV-universal.apk --dir "$w/donor"
           echo "1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414  $w/donor/SMARTEDTV-universal.apk" | sha256sum -c
