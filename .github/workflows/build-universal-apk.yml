@@ -1808,3 +1808,9 @@ jobs:
       contents: write
     uses: ./.github/workflows/live-admob-dismiss-release.yml
     secrets: inherit
+
+  vod_coverage_inspect:
+    if: inputs.vast_function_lab == 'final-device-ads-vod-coverage-read'
+    uses: ./.github/workflows/vod-coverage-inspect.yml
+    permissions:
+      contents: read
