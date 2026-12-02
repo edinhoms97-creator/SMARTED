@@ -11,6 +11,22 @@ ID='plugin.video.BrazucaPlay.Matrix'
 PROFILE='/storage/emulated/0/Android/data/smartedtv.full/files/.kodi'
 
 
+def inspect_runtime_provider(returncode,raw,payloads):
+ if returncode!=0:
+  return {'read_status':'unavailable','adb_returncode':returncode,'reason':'ADB provider read failed or timed out; hook state unknown'}
+ result={'read_status':'ok','provider_sha256':hashlib.sha256(raw).hexdigest(),'matches_hash_pinned_migrated_payload':hashlib.sha256(raw).hexdigest() in payloads.values()}
+ try:
+  import ast
+  from patch_brazuca_resolver import unpack
+  decoded,_=unpack(raw.decode())
+  result['handoffs']=decoded.count('_smarted_selection_vast.handoff(')
+  result['update_persistence']='_smarted_update_vast.install_provider()' in decoded
+  tree=ast.parse(decoded)
+  result['version']=next(n.value.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='versao' for t in n.targets))
+ except Exception as error:result['inspection_error']=type(error).__name__+': '+str(error)
+ return result
+
+
 def run_diagnostic(adb,evidence,apk):
  out=Path(evidence)/'home-catalog';out.mkdir(parents=True,exist_ok=True)
  report=dict(apk_sha256=hashlib.sha256(Path(apk).read_bytes()).hexdigest(),kind='real Kodi JSON-RPC directory reads; no catalog fixtures, playback or ad calls',rows=[],status='running')
@@ -133,20 +149,14 @@ def run_diagnostic(adb,evidence,apk):
   for root in (PROFILE+'/addons', '/data/user/0/smartedtv.full/cache/apk/assets/addons'):
    _,raw=cmd('shell','sha256sum',root+'/'+ID+'/default.py',root+'/plugin.video.smarted/catalogue.py',root+'/plugin.video.smarted/default.py')
    report['runtime_inventory'][root]=raw.decode(errors='replace')
-  _,provider_raw=cmd('exec-out','cat',PROFILE+'/addons/'+ID+'/default.py')
-  (out/'runtime-default.py').write_bytes(provider_raw)
+  provider_code,provider_raw=cmd('exec-out','cat',PROFILE+'/addons/'+ID+'/default.py')
+  if provider_code==0:(out/'runtime-default.py').write_bytes(provider_raw)
   with zipfile.ZipFile(apk) as archive:
    payloads=json.loads(archive.read('assets/addons/service.smarted.bootstrap/selection-providers.json'))
-  report['runtime_vast_hooks']={'provider_sha256':hashlib.sha256(provider_raw).hexdigest(),'matches_hash_pinned_migrated_payload':hashlib.sha256(provider_raw).hexdigest() in payloads.values()}
-  try:
-   import ast
-   from patch_brazuca_resolver import unpack
-   decoded,_=unpack(provider_raw.decode())
-   report['runtime_vast_hooks']['handoffs']=decoded.count('_smarted_selection_vast.handoff(')
-   report['runtime_vast_hooks']['update_persistence']='_smarted_update_vast.install_provider()' in decoded
-   tree=ast.parse(decoded)
-   report['runtime_vast_hooks']['version']=next(n.value.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='versao' for t in n.targets))
-  except Exception as error:report['runtime_vast_hooks']['inspection_error']=str(error)
+  report['runtime_vast_hooks']=inspect_runtime_provider(provider_code,provider_raw,payloads)
+  if provider_code!=0:
+   report['status']='blocked-native-provider-read-unavailable'
+   report['environment_error']='ADB provider read failed or timed out; native hook state unknown'
   _,raw=cmd('exec-out','cat',PROFILE+'/temp/kodi.log')
   lines=raw.decode(errors='replace').splitlines()
   report['catalog_log_tail']=[line for line in lines if any(s in line.lower() for s in ('error','exception','brazuca','check update','plugin.video.smarted','traceback'))][-100:]

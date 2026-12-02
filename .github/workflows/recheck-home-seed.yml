@@ -18,8 +18,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Test fragmented UTF-8 JSON-RPC before native diagnosis
-        run: python3 tools/test_kodi_lab_rpc.py
+      - name: Test fragmented UTF-8 JSON-RPC and unavailable-provider evidence before native diagnosis
+        run: |
+          python3 tools/test_kodi_lab_rpc.py
+          python3 tools/test_home_catalog_evidence.py
       - name: Download exact signed candidate; do not rebuild or resign
         env:
           GH_TOKEN: ${{ github.token }}
