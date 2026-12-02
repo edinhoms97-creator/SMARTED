@@ -61,6 +61,42 @@ jobs:
           import json
           for chunk in json.load(open('.cache/device-final/chunks.json'))[32:40]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
           PY
+      - name: Transfer bounded inspection chunks 40
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[40:48]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 48
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[48:56]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 56
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[56:64]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 64
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[64:72]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 72
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[72:80]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 80
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[80:88]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
