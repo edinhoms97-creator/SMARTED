@@ -132,12 +132,21 @@ class ReturnTests(unittest.TestCase):
    with zipfile.ZipFile(base) as z:b={n:z.read(p.PREFIX+n).decode() for n in ('smart_ads.py','ad_return.py')};b['welcome.py']=z.read(p.WELCOME).decode()
   else:
    b=json.loads(Path('.cache/live-admob-dropbox/inspection.json').read_text());b['welcome.py']=b[p.WELCOME]
-  allowed={'smart_ads.py':{'_disparar','_talvez_mostrar','onPlayBackStopped'},'ad_return.py':{'cancelar','e_volta','vigiar'},'welcome.py':{'_compartilhar','_baixar_apk','_atualizar'}}
+  allowed={'smart_ads.py':{'_disparar','_talvez_mostrar','onPlayBackStopped'},'ad_return.py':{'cancelar','e_volta','vigiar'},'welcome.py':{'_compartilhar','_baixar_apk','_atualizar','onClick'}}
   for filename,names in allowed.items():
    def functions(s):return {n.name:ast.get_source_segment(s,n) for n in ast.walk(ast.parse(s)) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
    before,after=functions(b[filename]),functions(self.src[filename])
    for name in before:
     if name not in names:self.assertEqual(before[name],after[name],filename+':'+name)
+   if filename=='welcome.py':self.assertEqual(before['onClick'].replace('elif control_id == 121:\n            self._abrir_dropbox()', 'elif control_id == 121:\n            self._compartilhar()'),after['onClick'])
+
+class WelcomeClickTests(unittest.TestCase):
+ def test_actual_three_welcome_button_clicks_dispatch_correct_actions(self):
+  source=sources()['welcome.py'];node=next(n for n in ast.walk(ast.parse(source)) if isinstance(n,ast.FunctionDef) and n.name=='onClick')
+  scope={'_log':lambda *a:None,'PROP_DIALOGO':'dialog'};exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual-welcome-click>','exec'),scope)
+  calls=[];dialog=types.SimpleNamespace(getProperty=lambda key:'',_compartilhar=lambda:calls.append('share'),_baixar_apk=lambda:calls.append('download'),_atualizar=lambda:calls.append('update'))
+  for control in (121,122,123):scope['onClick'](dialog,control)
+  self.assertEqual(calls,['share','download','update'])
 
 class DropboxTests(unittest.TestCase):
  def setUp(self):

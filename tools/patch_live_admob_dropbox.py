@@ -80,6 +80,7 @@ def transform(name,source):
    edits.append((node.lineno-1,node.end_lineno,text))
   for start,end,text in sorted(edits,reverse=True):lines[start:end]=[text]
   source=''.join(lines)
+  source=once(source,'        elif control_id == 121:\n            self._abrir_dropbox()','        elif control_id == 121:\n            self._compartilhar()')
  else:raise ValueError(name)
  compile(source,name,'exec');return source
 
