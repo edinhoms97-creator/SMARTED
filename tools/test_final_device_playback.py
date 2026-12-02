@@ -18,7 +18,7 @@ class PlaybackTests(unittest.TestCase):
   # Lab creates a throwaway observer before our candidate UI is installed.
   # Only that bootstrap import gets a no-op presentation decorator. Below,
   # the actual candidate UI + observer are loaded and used for all playback.
-  bootstrap_ui=types.SimpleNamespace(without_busy=contextlib.nullcontext,busy_wait=lambda wait:wait)
+  bootstrap_ui=types.SimpleNamespace(without_busy=lambda:lambda function:function,busy_wait=lambda wait:wait)
   previous_ui=sys.modules.get('vast_ui')
   sys.modules['vast_ui']=bootstrap_ui
   try:self.lab=Lab()
