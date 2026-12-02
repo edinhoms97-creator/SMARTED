@@ -1820,3 +1820,9 @@ jobs:
     uses: ./.github/workflows/episode-vast-release.yml
     permissions:
       contents: write
+
+  vast_all_android_validation:
+    if: inputs.vast_function_lab == 'final-device-ads-vast-all-android-validation'
+    uses: ./.github/workflows/vast-all-android-release.yml
+    permissions:
+      contents: write

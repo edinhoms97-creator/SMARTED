@@ -1,0 +1,112 @@
+name: VAST all Android validation - session ownership correction
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: smartedtv-vast-todos-validacao-1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Correct exact episodes-2 ownership and close native AdMob policy
+        run: |
+          set -Eeuo pipefail
+          w=.cache/vast-all-android
+          mkdir -p "$w/base" "$w/release"
+          exec > >(tee "$w/build.log") 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/vast-all-android/build.log' ERR
+          gh release download smartedtv-vast-episodios-2 --pattern SMARTEDTV-universal.apk --dir "$w/base"
+          apk="$w/base/SMARTEDTV-universal.apk"
+          echo "06a4986a77764c718b3f75c9bb198c3509c620fe7ddeef1b10bccec5d5c89ad9  $apk" | sha256sum -c
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --verbose --print-certs "$apk" > "$w/release/base-signature.txt"
+          gh release download v2.12.1 --repo iBotPeaches/Apktool --pattern apktool_2.12.1.jar --dir "$w"
+          echo "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  $w/apktool_2.12.1.jar" | sha256sum -c
+          java -jar "$w/apktool_2.12.1.jar" d -r -f "$apk" -o "$w/decoded"
+          native=$(find "$w/decoded" -path '*/smartedtv/full/DeviceAdGate.smali' -print -quit)
+          test -n "$native"
+          dir=${native%/smartedtv/full/DeviceAdGate.smali}; folder=${dir##*/}
+          if [ "$folder" = smali ]; then echo classes.dex > "$w/native-dex-name.txt"; else echo "${folder#smali_}.dex" > "$w/native-dex-name.txt"; fi
+          cp -a "$dir" "$w/original-smali"; cp -a "$dir" "$w/smali"
+          python3 tools/patch_vast_all_android.py prepare "$apk" "$w"
+          javac -cp "$w/apktool_2.12.1.jar" -d "$w" tools/SmaliTool.java
+          java -cp "$w/apktool_2.12.1.jar:$w" SmaliTool "$w/smali" "$w/patched.dex"
+          python3 tools/patch_vast_all_android.py package "$apk" "$w"
+          "$tools/zipalign" -P 16 -f 4 "$w/unsigned.apk" "$w/aligned.apk"
+          test -f .cache/smartedtv-signing/debug.keystore
+          "$tools/apksigner" sign --ks .cache/smartedtv-signing/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$w/release/SMARTEDTV-universal.apk" "$w/aligned.apk"
+          "$tools/apksigner" verify --verbose --print-certs "$w/release/SMARTEDTV-universal.apk" > "$w/release/signature.txt"
+          diff <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/base-signature.txt") <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/signature.txt")
+          "$tools/zipalign" -P 16 -c 4 "$w/release/SMARTEDTV-universal.apk"
+          "$tools/aapt2" dump badging "$apk" > "$w/release/base-badging.txt"
+          "$tools/aapt2" dump badging "$w/release/SMARTEDTV-universal.apk" > "$w/release/badging.txt"
+          diff <(grep -E '^package:|^native-code:|^sdkVersion:|^targetSdkVersion:' "$w/release/base-badging.txt") <(grep -E '^package:|^native-code:|^sdkVersion:|^targetSdkVersion:' "$w/release/badging.txt")
+          (cd "$w/release" && sha256sum SMARTEDTV-universal.apk > SMARTEDTV-universal.apk.sha256)
+          python3 tools/patch_vast_all_android.py audit "$apk" "$w"
+      - name: Red-green regression, category-device matrix, VIP and original return contracts
+        run: |
+          set -Eeuo pipefail
+          w=.cache/vast-all-android
+          exec > >(tee "$w/tests.log") 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/vast-all-android/tests.log' ERR
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          if ALL_VAST_CANDIDATE_APK="$w/base/SMARTEDTV-universal.apk" python3 tools/test_vast_all_android.py Tests.test_regression_old_episode_callback_after_new_movie_begin_keeps_new_identity > "$w/release/baseline-regression.txt" 2>&1; then
+            echo 'Expected episodes-2 identity regression was not reproduced'; exit 1
+          fi
+          grep 'AssertionError: False is not true' "$w/release/baseline-regression.txt"
+          export ALL_VAST_CANDIDATE_APK="$w/release/SMARTEDTV-universal.apk"
+          export FINAL_CANDIDATE_APK="$ALL_VAST_CANDIDATE_APK"
+          export LIVE_BASE_APK="$w/base/SMARTEDTV-universal.apk"
+          export LIVE_CANDIDATE_APK="$ALL_VAST_CANDIDATE_APK"
+          ALL_VAST_CASE_REPORT="$w/release/category-device-cases.json" python3 tools/test_vast_all_android.py > "$w/release/policy-session-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$w/release/policy-session-tests.txt"; exit 1; }
+          python3 tools/test_vip_stability.py > "$w/release/vip-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$w/release/vip-tests.txt"; exit 1; }
+          python3 tools/test_final_device_playback.py > "$w/release/engine-ui-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$w/release/engine-ui-tests.txt"; exit 1; }
+          python3 tools/test_episode_live_regression.py > "$w/release/preserved-admob-return-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$w/release/preserved-admob-return-tests.txt"; exit 1; }
+          java -jar "$w/apktool_2.12.1.jar" d -r -f "$ALL_VAST_CANDIDATE_APK" -o "$w/roundtrip"
+          python3 tools/verify_vast_all_android_native.py "$w"
+          python3 tools/vast_all_android_notes.py
+      - name: Publish distinct validation prerelease only after signed audit and tests
+        run: |
+          set -Eeuo pipefail
+          w=.cache/vast-all-android
+          gh release view "$TAG" --json assets,targetCommitish,isDraft > "$w/before-release.json"
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open('.cache/vast-all-android/before-release.json'))
+          assert r['isDraft'] and not r['assets'] and r['targetCommitish']==os.environ['GITHUB_SHA']
+          PY
+          (cd "$w/release" && sha256sum -c SMARTEDTV-universal.apk.sha256)
+          gh release upload "$TAG" "$w/release/"*
+          gh release edit "$TAG" --notes-file "$w/release/INSTALLATION.md" --draft=false --prerelease=true --latest=false
+          gh api repos/$GITHUB_REPOSITORY/releases/tags/$TAG > "$w/published.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          w=Path('.cache/vast-all-android');r=json.loads((w/'published.json').read_text());p=json.loads((w/'release/preservation.json').read_text());a=next(a for a in r['assets'] if a['name']=='SMARTEDTV-universal.apk')
+          assert a['digest']=='sha256:'+p['apk_sha256'] and not r['draft'] and r['prerelease']
+          print('::notice title=All Android VAST validation published::'+json.dumps({'url':a['browser_download_url'],'sha256':p['apk_sha256'],'bytes':a['size'],'commit':r['target_commitish'],'physical_tests':False,'prerelease':True}))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vast-all-android-validation
+          compression-level: 0
+          retention-days: 30
+          path: |
+            .cache/vast-all-android/release/
+            .cache/vast-all-android/*.log
+            .cache/vast-all-android/*.json
