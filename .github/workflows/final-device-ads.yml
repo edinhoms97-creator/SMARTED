@@ -21,11 +21,14 @@ jobs:
         run: |
           set -Eeuo pipefail
           mkdir -p .cache/device-final/base
+          exec > >(tee .cache/device-final/inspect.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/device-final/inspect.log' ERR
           gh release download smarted-home-brazuca-46789951795-1 --pattern SMARTEDTV-universal.apk --dir .cache/device-final/base
           echo '39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a  .cache/device-final/base/SMARTEDTV-universal.apk' | sha256sum -c
           gh release download v2.12.1 --repo iBotPeaches/Apktool --pattern apktool_2.12.1.jar --dir .cache/device-final
           echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  .cache/device-final/apktool_2.12.1.jar' | sha256sum -c
           unzip -p .cache/device-final/base/SMARTEDTV-universal.apk classes.dex > .cache/device-final/classes.dex
+          jar tf .cache/device-final/apktool_2.12.1.jar | grep -E "(smali|baksmali)/Main.class"
           java -cp .cache/device-final/apktool_2.12.1.jar com.android.tools.smali.baksmali.Main disassemble .cache/device-final/classes.dex -o .cache/device-final/smali
           python3 tools/read_final_device_ads.py
       - if: always()
