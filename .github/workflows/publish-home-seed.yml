@@ -42,12 +42,18 @@ jobs:
       - name: Final controlled regressions (not native playback evidence)
         run: |
           set -Eeuo pipefail
-          {
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          mkdir -p .cache/home-publish/donor
+          gh release download smarted-external-vigia-46691361022-1 --pattern SMARTEDTV-universal.apk --dir .cache/home-publish/donor
+          echo '1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414  .cache/home-publish/donor/SMARTEDTV-universal.apk' | sha256sum -c
+          export SELECTION_BASE_APK=.cache/home-publish/donor/SMARTEDTV-universal.apk
+          (
+            set -e
             python3 tools/test_home_seed_delivery.py
             python3 tools/test_selection_flow.py
             python3 tools/test_kodi_lab_rpc.py
             python3 tools/test_home_catalog_evidence.py
-          } > "$OUT/final-controlled-tests.txt" 2>&1
+          ) > "$OUT/final-controlled-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$OUT/final-controlled-tests.txt"; exit 1; }
       - name: Upload to EMPTY new prerelease only; never overwrite an earlier release
         run: |
           set -Eeuo pipefail
@@ -79,3 +85,4 @@ jobs:
             .cache/home-publish/*.json
             .cache/home-publish/artifact/**/release/INSTALLATION.md
             .cache/home-publish/artifact/**/release/native-summary.json
+            .cache/home-publish/artifact/**/release/final-controlled-tests.txt
