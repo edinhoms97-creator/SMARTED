@@ -18,7 +18,7 @@ def sources():
  if CANDIDATE:
   with zipfile.ZipFile(CANDIDATE) as z:
    result={n:z.read(p.PREFIX+n).decode() for n in ('smart_ads.py','selection_vast.py','live_return.py')}
-   result['episode_vast.py']=(Path('android-build/episode-vast/episode_vast.py').read_text() if os.environ.get('EPISODE_BASELINE') else z.read(p.PREFIX+'episode_vast.py').decode())
+   result['episode_vast.py']=(Path('android-build/episode-vast/episode_vast.py').read_text() if os.environ.get('EPISODE_BASELINE') else result['smart_ads.py'].split(p.EMBED_MARKER,1)[1])
    return result
  d=json.loads(Path('.cache/vod-coverage/inspection.json').read_text())['sources']
  return {n:p.transform(n,d[p.PREFIX+n]) for n in ('smart_ads.py','selection_vast.py')}|{'episode_vast.py':Path('android-build/episode-vast/episode_vast.py').read_text(),'live_return.py':Path('.cache/vast-external-only/reference/live_return.py').read_text()}
@@ -63,7 +63,7 @@ class EpisodeTests(unittest.TestCase):
     lab.calls.append(('play',playlist.path,playlist.item));lab.item=playlist.item;l.path=playlist.item.path;l.playing=True
   l.xbmc.Player=Player;l.xbmc.PlayList=lambda *a:Playlist();l.xbmc.PLAYLIST_VIDEO=1
   l.xbmc.getInfoLabel=lambda label:self.folder if label=='Container.FolderPath' else self.tvshow if label=='VideoPlayer.TVShowTitle' else ''
-  self.scope={'usar_vast':lambda:not self.mobile,'_e_video':lambda player:False}
+  self.scope={'usar_vast':lambda:not self.mobile,'_e_video':lambda player:False,'on_av_started':self.helper.on_av_started}
   node=next(n for n in ast.walk(ast.parse(SRC['smart_ads.py'])) if isinstance(n,ast.FunctionDef) and n.name=='_talvez_mostrar')
   exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual-monitor>','exec'),self.scope)
   self.watches=[];self.mon=types.SimpleNamespace(sessao=1,_em_vast=False,log=lambda message:l.logs.append(message),_caminho=lambda:l.path,_vigiar_imagem=lambda path:self.watches.append(path))
@@ -104,8 +104,8 @@ class EpisodeTests(unittest.TestCase):
  def test_gate_already_attempted_episode_never_gets_fallback_ad(self):
   item=self.select_episode('animes');uri=item.getProperty('original_listitem_url');parts=uri.split('?',1)
   with patch.object(sys,'argv',[parts[0],'1','?'+parts[1]]):
-   token=self.gate.begin();self.gate.handoff(token,lambda *a:None,1,True,item)
-  self.assertEqual(item.getProperty(self.helper.OWNER),token)
+   token=self.gate.begin();self.gate.handoff(token,lambda *a:(setattr(self.lab,'path',item.path),setattr(self.lab,'playing',True)),1,True,item)
+  self.assertEqual(item.getProperty(self.helper.OWNER),'')  # resolver/ListItem left exactly as original
   self.monitor();self.assertFalse(hasattr(self.mon,'_episode_vast_pending'));self.assertEqual(len(self.lab.requests),1)
  def test_no_inventory_and_errors_release_episode_without_false_completion(self):
   for mode in ('empty','request-error','refused','no-start','player-error','timeout','skip'):
@@ -198,16 +198,55 @@ class EpisodeTests(unittest.TestCase):
   self.lab.mods['smart_ads'].usar_vast=route_lookup
   item=self.select_episode();uri=item.getProperty('original_listitem_url').split('?',1)
   with patch.object(sys,'argv',[uri[0],'1','?'+uri[1]]):
-   token=self.gate.begin();self.gate.handoff(token,lambda *a:None,1,True,item)
-  self.assertEqual(item.getProperty(self.helper.OWNER),token)
+   token=self.gate.begin();self.gate.handoff(token,lambda *a:(setattr(self.lab,'path',item.path),setattr(self.lab,'playing',True)),1,True,item)
+  self.assertEqual(item.getProperty(self.helper.OWNER),'')
+ def test_monitor_recovery_exception_does_not_escape_or_break_original_monitor(self):
+  self.select_episode()
+  def broken(monitor):raise ImportError('simulate unavailable recovery dependency')
+  self.scope['on_av_started']=broken
+  self.monitor();self.assertTrue(self.lab.playing);self.assertEqual(self.lab.requests,[])
+ def test_stale_original_origin_does_not_skip_another_episode(self):
+  item=self.select_episode('animes');parts=item.getProperty('original_listitem_url').split('?',1)
+  with patch.object(sys,'argv',[parts[0],'1','?'+parts[1]]):
+   token=self.gate.begin();self.gate.handoff(token,lambda *a:(setattr(self.lab,'path',item.path),setattr(self.lab,'playing',True)),1,True,item)
+  self.assertEqual(len(self.lab.requests),1)
+  self.select_episode('doramas');self.monitor();self.join()
+  self.assertEqual(len(self.lab.requests),2)
+ def test_manual_same_episode_after_original_gate_has_normal_opportunity(self):
+  item=self.select_episode('animes');parts=item.getProperty('original_listitem_url').split('?',1)
+  with patch.object(sys,'argv',[parts[0],'1','?'+parts[1]]):
+   token=self.gate.begin();self.gate.handoff(token,lambda *a:(setattr(self.lab,'path',item.path),setattr(self.lab,'playing',True)),1,True,item)
+  self.monitor();self.monitor();self.assertEqual(len(self.lab.requests),1)
+  self.select_episode('animes');self.monitor();self.join()
+  self.assertEqual(len(self.lab.requests),2)
+ def test_signed_monitor_has_no_extra_addon_module_dependency(self):
+  self.assertIn(p.EMBED_MARKER,SRC['smart_ads.py'])
+  for source in (SRC['smart_ads.py'],SRC['selection_vast.py']):
+   for node in ast.walk(ast.parse(source)):
+    if isinstance(node,ast.Import):self.assertNotIn('episode_vast',[a.name for a in node.names])
+    if isinstance(node,ast.ImportFrom):self.assertNotEqual(node.module,'episode_vast')
+ def test_original_begin_and_native_resolve_do_not_import_episode_module_or_inspect_item(self):
+  import builtins
+  original=builtins.__import__;imports=[]
+  def checked(name,*a,**kw):
+   imports.append(name)
+   if name=='episode_vast':raise AssertionError('addon dependency reintroduced')
+   return original(name,*a,**kw)
+  class OriginalItem:
+   def setProperty(self,*a):raise AssertionError('native resolver ListItem modified')
+  with patch('builtins.__import__',side_effect=checked):
+   token=self.gate.begin();called=[]
+   self.gate.handoff(token,lambda *a:called.append(a),1,True,OriginalItem())
+  self.assertEqual(len(called),1);self.assertNotIn('episode_vast',imports)
  def test_only_two_small_integration_points_and_original_movie_attempt_unchanged(self):
   if BASE:
    with zipfile.ZipFile(BASE) as z:before={n:z.read(p.PREFIX+n).decode() for n in ('smart_ads.py','selection_vast.py')}
   else:before={n:json.loads(Path('.cache/vod-coverage/inspection.json').read_text())['sources'][p.PREFIX+n] for n in ('smart_ads.py','selection_vast.py')}
   def functions(s):return {n.name:ast.get_source_segment(s,n) for n in ast.walk(ast.parse(s)) if isinstance(n,ast.FunctionDef)}
-  for name,allowed in [('smart_ads.py',{'_talvez_mostrar'}),('selection_vast.py',{'handoff'})]:
-   a,b=functions(before[name]),functions(SRC[name]);self.assertEqual(a.keys(),b.keys());self.assertEqual({k for k in a if a[k]!=b[k]},allowed)
-  self.assertEqual(functions(before['selection_vast.py'])['_attempt'],functions(SRC['selection_vast.py'])['_attempt'])
+  for name,allowed in [('smart_ads.py',{'_talvez_mostrar'}),('selection_vast.py',{'begin'})]:
+   a,b=functions(before[name]),functions(SRC[name]);self.assertTrue(a.keys()<=b.keys());self.assertEqual({k for k in a if a[k]!=b[k]},allowed)
+  for key in ('handoff','_attempt','install_provider'):
+   self.assertEqual(functions(before['selection_vast.py'])[key],functions(SRC['selection_vast.py'])[key])
 
 if __name__=='__main__':
  result=unittest.main(verbosity=2,exit=False).result

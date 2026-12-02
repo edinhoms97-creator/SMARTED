@@ -10,6 +10,7 @@ import uuid
 from urllib.parse import parse_qs, unquote_plus, urlsplit
 
 OWNER = 'smarted.episode.vast.owner'
+ORIGIN = 'smarted.vast.selection.origin'
 CATEGORIES = frozenset(('series', 'animes', 'desenhos', 'doramas', 'novelas'))
 EPISODES = ('serie=', 'serie3=', 'seriecdn=', 'bunnycdn_episodes=',
             'resolver1_episodes=', 'resolver2_episodes=', 'resolver3_episodes=',
@@ -67,24 +68,6 @@ def _labels():
             xbmc.getInfoLabel('VideoPlayer.TVShowTitle') or '')
 
 
-def mark_resolved(token, args):
-    """Stamp only a VAST episode already gated by the movie handoff.
-
-    Called immediately before original native resolve, including failure/no-fill.
-    Its absence identifies the bypass route, not another ad opportunity.
-    """
-    import smart_ads
-    if not smart_ads.usar_vast():
-        return  # Mobile arguments/ListItems and existing AdMob flow untouched.
-    if len(sys.argv) < 3:
-        return
-    route = sys.argv[0] + sys.argv[2]
-    if not eligible(route, *_labels()):
-        return
-    if args and hasattr(args[-1], 'setProperty'):
-        args[-1].setProperty(OWNER, token)
-
-
 def _current():
     import xbmc
     from vast_live import _matches
@@ -126,6 +109,13 @@ def on_av_started(monitor):
     if not state:
         return False
     token = state['item'].getProperty(OWNER)
+    fingerprint = hashlib.sha256(state['route'].encode('utf-8')).hexdigest()
+    session = getattr(monitor, 'sessao', None)
+    handled = getattr(monitor, '_episode_vast_resolver', None)
+    if (gate.content_active() and gate._window().getProperty(ORIGIN) == observed + ':' + fingerprint
+            and (not handled or handled[0] != observed or handled[1:] == (session, fingerprint))):
+        monitor._episode_vast_resolver = (observed, session, fingerprint)
+        return True  # original resolver handled THIS playback session; no new ad
     if token and gate.current(token):
         return True  # already attempted, or our automatic return; NEVER retry
     # A plugin re-resolution after our return may create a new ListItem.

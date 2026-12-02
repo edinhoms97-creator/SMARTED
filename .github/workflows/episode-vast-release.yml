@@ -1,4 +1,4 @@
-name: Episode-only VAST coverage release
+name: Episode VAST from functional base only
 on:
   workflow_call:
 permissions:
@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
-      TAG: smartedtv-vast-episodios-1
+      TAG: smartedtv-vast-episodios-2
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

@@ -1,67 +1,69 @@
 #!/usr/bin/env python3
-"""Publish only after signed-byte audit and explicit controlled regression gates."""
-import json,os
+"""Release gate for the narrowly scoped delta over the user-approved APK."""
+import json, os
 from pathlib import Path
 w=Path('.cache/episode-vast');out=w/'release'
 r=json.loads((out/'preservation.json').read_text());cases=json.loads((out/'episode-cases.json').read_text())
-for file,count in [('episode-tests.txt',19),('vip-tests.txt',9),('movie-live-vast-tests.txt',4),('admob-live-return-tests.txt',18)]:
+counts={'episode-tests.txt':24,'vip-tests.txt':9,'movie-live-vast-tests.txt':4,'admob-live-return-tests.txt':18}
+for file,count in counts.items():
  s=(out/file).read_text();assert 'Ran %d tests'%count in s and '\nOK' in s and 'skipped' not in s,file
 assert set(cases)=={'series','animes','desenhos','doramas','novelas'}
 for case in cases.values():
  assert case['request_count']==1 and case['ad_native_started'] and case['ad_native_ended'] and case['ad_release_before_content'] and case['correct_item'] and case['content_playing'] and not case['duplicate_request'] and not case['physical_test']
 assert 'AssertionError: unexpectedly None' in (out/'baseline-bypass-reproduction.txt').read_text()
-commit=os.environ['GITHUB_SHA'];tag=os.environ['TAG'];run=os.environ['GITHUB_RUN_ID']
+assert r['base_sha256']=='7437ac4da57f682b888fc2fd57393bc1a4ca4ff9a88a18dbf8b0b50e744dddab'
+assert r['same_file_inventory_no_added_addon'] and r['all_other_addons_wizard_and_categories_identical'] and not r['added'] and not r['removed']
+commit=os.environ['GITHUB_SHA'];tag=os.environ['TAG'];run=os.environ['GITHUB_RUN_ID'];total=sum(counts.values())
 url=f'https://github.com/edinhoms97-creator/SMARTED/releases/download/{tag}/'
-text=f'''# SMARTEDTV — VAST somente nos episódios das cinco categorias
+text=f'''# SMARTEDTV — base funcional anterior + VAST nos episódios
 
-Publicada como **release normal/definitiva**, não prerelease, conforme a última autorização do usuário. Isso identifica o tipo da publicação, **não uma homologação física que não foi executada**.
+## Base física usada (não é a release rejeitada)
+APK original da release **smartedtv-live-admob-dismiss-final-2**, SHA-256 `{r['base_sha256']}`, anterior a `smartedtv-vast-episodios-1`. O CI baixa esse APK, verifica seu SHA e aplica somente o delta descrito abaixo. Não reconstrói o aplicativo nem usa o APK com os erros relatados como entrada.
 
-## APK e identidade
-- [Download direto]({url}SMARTEDTV-universal.apk)
+## Download e instalação
+- [APK universal direto]({url}SMARTEDTV-universal.apk)
 - SHA-256: `{r['apk_sha256']}`
-- Commit exato: `{commit}`
+- Commit: `{commit}`
 - CI: https://github.com/edinhoms97-creator/SMARTED/actions/runs/{run}
-- Base aprovada: `smartedtv-live-admob-dismiss-final-2`, SHA `{r['base_sha256']}`.
-- Mesmo pacote `smartedtv.full`, certificado, versão Android interna e ABIs ARMv7/ARM64; assinaturas v1/v2/v3, zipalign e badging verificados. Esta release tem identificador próprio; não altera o versionCode. Instalar por cima, sem desinstalar nem limpar dados.
+- Publicação normal/definitiva (não prerelease); não significa homologação física.
+- Pacote `smartedtv.full`, certificado, versionName/versionCode e ABIs ARMv7/ARM64 preservados. Instalar por cima, sem desinstalar nem limpar dados/perfil.
 
-## Referência de Filmes e correção pontual
-Filmes passam pelo `selection_vast.handoff` e seu `_attempt`: o próprio motor/tag/downloader/player-observer/tracking já aprovado. O código `_attempt` permanece exatamente igual. Não há outro motor, tag, downloader, SDK, contador de frequência ou simulador de conclusão no APK.
+## Escopo e diferenças em relação à integração descartada
+A integração anterior com `import episode_vast` no monitor e anotação no `handoff` foi descartada. O arquivo `episode_vast.py` não é incluído neste APK. O `handoff` de resolução e seu `_attempt` são idênticos aos da base funcional; nenhum getter de ListItem, consulta de dispositivo ou chamada a helper foi acrescentado neles.
 
-O monitor anterior retornava no caminho VAST sem pedir anúncio se uma reprodução não passasse por aquele handoff. O teste de regressão reproduz especificamente esse **callback de episódio sem handoff** na base assinada: zero solicitação/retorno por essa porta. Com a correção, a mesma entrada usa o handoff de Filmes e retorna uma vez. Isso demonstra a lacuna de código; sem log do TV Box não se declara que todas as ausências observadas no aparelho tinham necessariamente essa causa, em vez de no-fill/rede.
-
-A nova recuperação só aceita episódios identificados por rotas originais do resolver, ou conteúdo com procedência explícita de série/categoria; não usa extensão `.m3u8` ou `.mp4` como prova. Séries, Animes, Desenhos, Doramas e Novelas são cobertos, inclusive os resolvers de episódios compartilhados e links diretos com metadados de categoria/série. Não intervém em URL desconhecida ou outro addon.
-
-Se o handoff original já tentou o anúncio, um pequeno marcador no ListItem evita a segunda tentativa no monitor (inclusive no-fill/erro). O marcador só é aplicado no caminho VAST e para episódios. Filmes e canais usam seus argumentos/fluxo anteriores. No celular/tablet, a anotação é no-op e o monitor AdMob continua pelo ramo anterior.
-
-Se o episódio contornou o handoff, o monitor captura sua rota e ListItem completos com o helper capture existente, libera o player, e chama o MESMO handoff de Filmes em worker. A seleção usa o UUID e lock existentes; um callback atrasado não pode tomar a identidade de uma seleção mais nova. O `_attempt` existente carrega/reproduz/libera o anúncio e devolve o controle ao único pedido de reprodução do episódio original, com suas propriedades e opções. A re-resolução usa `selection_vast.resume_route` já existente. Não há seek novo nem alteração dos resolvers.
-
-Sem inventário, erro, skip ou timeout: o motor conserva seu terminal real e libera o episódio sem inventar complete. Nenhuma callback de retorno cria nova oportunidade. Nova seleção manual (inclusive outro episódio) volta ao fluxo normal.
-
-## Arquivos efetivamente alterados no APK
+Somente dois arquivos existentes recebem alterações:
 '''+''.join('- `'+p+'`\n' for p in r['changed'])+f'''
-- `smart_ads.py`: somente um desvio no ramo VAST de `_talvez_mostrar`, limitado aos episódios.
-- `selection_vast.py`: somente anotação do ListItem de episódio antes do native handoff. A consulta de dispositivo ocorre fora do lock de identidade não reentrante; o check/native call atômicos originais permanecem.
-- `episode_vast.py`: helper de identificação/orquestração da recuperação de handoff; nenhum motor/SDK/tracking novo.
+1. `smart_ads.py`: recuperação de acionamento limitada ao ramo VAST e aos episódios de Séries, Animes, Desenhos, Doramas e Novelas. O helper é incorporado no próprio arquivo já existente: não há novo addon, dependência de importação adicional de addon, SDK ou motor VAST. Exceções na entrada da recuperação não escapam para o monitor original. Todos os nomes globais acrescentados são auditados contra colisões com referências do módulo original.
+2. `selection_vast.py`: `begin` registra somente um hash da rota junto à identidade da seleção, protegido por try/except e pelo lock já existente. Isso permite ao monitor reconhecer o episódio que já teve a oportunidade original e não duplicar anúncios. Não consulta classificação nem toca no ListItem. Nenhum URL é gravado nesse marcador. Demais funções, inclusive `handoff`, `_attempt`, `resume_route` e instalação/atualização de provedor, permanecem exatamente iguais à base.
 
-**{r['preserved_entries']} entradas inalteradas; nenhuma removida.** Todos os DEX, manifesto, recursos/libs, sementes e manifesto de perfil, Brazuca e seus pacotes/atualizações/migração, Home/categorias/Favoritos/navegação, VIP/checkout, classificação, configuração AdMob, retorno AdMob, motor/tracking VAST, Dropbox/Welcome e demais arquivos não listados permanecem byte a byte intactos. As funções `_attempt` e demais funções não autorizadas dos dois módulos tocados são verificadas por AST/segmento exato.
+A recuperação aceita somente episódio de rota reconhecida ou procedência explícita de série/categoria, nunca apenas uma extensão de vídeo. Libera o episódio já aberto, chama o **mesmo handoff/motor usado pelos Filmes**, e pede uma vez a reprodução da rota/ListItem selecionados após o retorno. Não cria motor paralelo nem emite complete para simular sucesso. Sem inventário, erro ou término não-completo, o mecanismo original libera o episódio sem complete falso. Retorno automático e reentrada do resolver não são novas seleções; nova seleção manual tem oportunidade normal.
 
-## Testes executados no APK assinado
-**50 testes controlados:** 19 de episódios, 4 regressões VAST de Filmes/TV ao vivo, 18 de retorno AdMob e 9 VIP. São testes de código real com rede/Kodi/player/callbacks controlados, sem anúncios ou pixels de produção.
+## Preservação obrigatória sobre a base funcional
+**{r['preserved_entries']} entradas preservadas; zero arquivos adicionados ou removidos** (desconsiderando a assinatura ZIP, que é refeita e verificada com o mesmo certificado).
 
-| Categoria | Solicitação | Ad AVStarted/Ended | Liberação antes do episódio | Item correto e reprodução simulada | Sem anúncio duplicado |
+Todos os demais addons, arquivos de categorias/Home/navegação, OpenWizard (seus arquivos presentes na base), perfil/manifesto/sementes/pacotes, Brazuca e suas atualizações, XML de addons, manifesto Android, DEX, recursos, bibliotecas, VIP/licenças/checkout, classificação de dispositivo, AdMob/retorno ao canal, motor/tag/tracking VAST, Dropbox e Welcome permanecem byte a byte como no APK anterior. A lista completa de hashes dos arquivos protegidos está em `protected-files.json`.
+
+Nenhum reparo novo de OpenWizard, addon ou categoria foi aplicado. Não se substituem esses componentes por outra versão e não se apagam caches, configurações, addons ou dados do usuário. Um eventual arquivo sem uso que tenha sido extraído da release anterior não é importado pelo novo código; não se mexe no perfil para removê-lo.
+
+## Testes automatizados do APK assinado
+**{total} testes controlados aprovados:** 24 de episódios/isolamento, 4 de regressão VAST de Filmes/TV ao vivo, 18 de retorno AdMob e 9 VIP. Código real de handoff/motor com rede e sinais de player/Kodi simulados, sem contato com anúncios/conteúdo de produção.
+
+| Categoria | Solicitação VAST | Sinais de anúncio | Liberação antes do episódio | Item/retorno e início simulado | Duplicação |
 |---|---|---|---|---|---|
 '''
 for category in ('series','animes','desenhos','doramas','novelas'):
- text+=f'| {category} | 1 | Passou | Passou | Passou | Passou |\n'
+ text+=f'| {category} | 1 | AVStarted/Ended | Verificada | Verificado | Não |\n'
 text+='''
-Animes usam uma rota de episódio de JoJo como fixture, não uma consulta ao conteúdo real do provedor. Os casos verificam headers/ListItem, cinco categorias separadas, troca manual, retorno automático/reentrada plugin, chamada já coberta sem duplicação, callback de anúncio não confundido com episódio, Kodi GetPath/GetDynPath distintos, seleção obsoleta, ativação VIP durante espera, no-fill/erro/timeout/skip sem complete falso e exclusão do caminho móvel. Há regressão para evitar consulta de dispositivo sob o lock de seleção.
+Também são verificados: ausência de import `episode_vast`, ausência de anotação/getters no ListItem do handoff original, falha na recuperação sem exceção para o monitor, não duplicação de episódio já tratado pelo gate original, nova seleção do mesmo episódio, seleção obsoleta, reentrada automática, GetPath/GetDynPath distintos, headers e item original, no-fill/erro/timeout/skip sem complete falso e preservação do ramo móvel.
 
-## Limites explícitos
-**Não foram executados em aparelho:** toque e reprodução de anúncio VAST real, vídeo real de cada uma das cinco categorias, Filme/TV real e AdMob real. Portanto os testes não são apresentados como reprodução física efetiva nem aprovação definitiva de compatibilidade com seu TV Box. O limite não foi removido por publicar uma release definitiva. O código e os gates automatizados estão aprovados; a confirmação em aparelho continua necessária. Nenhuma atualização foi enviada ao Dropbox e nenhuma release anterior foi sobrescrita.
+## Limites honestos
+Não se reproduziu fisicamente o erro OpenWizard/addons relatado pelo usuário e não se atribui uma causa sem logs. A garantia auditada aqui é a origem física na versão anterior e a preservação exata dos componentes fora do VAST listado — não uma declaração de ausência de erros no aparelho.
 
-## Evidências e diffs completos
+Não houve instalação no Android nem reprodução física de anúncio/episódio, Filme/TV ao vivo ou AdMob. Os resultados da tabela são controlados, não reprodução real. A confirmação no TV Box continua pendente. Nenhum teste apaga perfil e nenhuma promessa de correção de dados persistidos é feita. A release rejeitada não foi sobrescrita e nada foi enviado ao Dropbox.
+
+## Evidências
 '''
-for file in ('smart_ads.py.diff','selection_vast.py.diff','episode_vast.py.diff','episode-cases.json','episode-tests.txt','baseline-bypass-reproduction.txt','movie-live-vast-tests.txt','admob-live-return-tests.txt','vip-tests.txt','preservation.json','signature.txt','badging.txt'):
+for file in ('smart_ads.py.diff','selection_vast.py.diff','protected-files.json','preservation.json','episode-cases.json',*counts,'baseline-bypass-reproduction.txt','signature.txt','badging.txt'):
  text+=f'- [{file}]({url}{file})\n'
 (out/'INSTALLATION.md').write_text(text);(out/'SOURCE_COMMIT.txt').write_text(commit+'\n')
-print('::notice title=Episode VAST delivery identity::'+json.dumps({'commit':commit,'sha256':r['apk_sha256'],'cases':list(cases),'physical_device_tests':False,'tests':50}))
+print('::notice title=Episode VAST delivery identity::'+json.dumps({'commit':commit,'sha256':r['apk_sha256'],'base':r['base_functional_release'],'cases':list(cases),'physical_device_tests':False,'tests':total,'added_files':0,'removed_files':0}))
