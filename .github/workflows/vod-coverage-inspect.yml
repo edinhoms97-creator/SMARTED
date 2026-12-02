@@ -17,42 +17,6 @@ jobs:
           mkdir -p .cache/vod-coverage/base
           gh release download smartedtv-live-admob-dismiss-final-2 --pattern SMARTEDTV-universal.apk --dir .cache/vod-coverage/base
           python3 tools/read_vod_coverage.py
-      - name: Inspection chunks 0
-        run: |
-          python3 - <<'PY'
-          import json
-          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[0:8]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
-          PY
-      - name: Inspection chunks 8
-        run: |
-          python3 - <<'PY'
-          import json
-          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[8:16]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
-          PY
-      - name: Inspection chunks 16
-        run: |
-          python3 - <<'PY'
-          import json
-          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[16:24]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
-          PY
-      - name: Inspection chunks 24
-        run: |
-          python3 - <<'PY'
-          import json
-          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[24:32]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
-          PY
-      - name: Inspection chunks 32
-        run: |
-          python3 - <<'PY'
-          import json
-          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[32:40]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
-          PY
-      - name: Inspection chunks 40
-        run: |
-          python3 - <<'PY'
-          import json
-          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[40:48]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
-          PY
       - name: Inspection chunks 48
         run: |
           python3 - <<'PY'
