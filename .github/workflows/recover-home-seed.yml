@@ -32,11 +32,14 @@ jobs:
           echo 'e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6  .cache/home-recovery/current/SMARTEDTV-universal.apk' | sha256sum -c
           echo '1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414  .cache/home-recovery/original/SMARTEDTV-universal.apk' | sha256sum -c
           test -f .cache/smartedtv-signing/debug.keystore
-          gh api gists/f5e68697c1ef895a986d046286eab355/7f8d6553160dc84da3c93879be48e2d75045cc7c > .cache/home-recovery/upstream.json
           python3 - <<'PY'
-          import hashlib,json
+          import hashlib,json,urllib.request
           from pathlib import Path
-          raw=json.loads(Path('.cache/home-recovery/upstream.json').read_text())['files']['default.py']['content'].encode()
+          # Public, immutable revision: repository integration tokens do not
+          # necessarily support the Gists API. No credentials are needed here.
+          url='https://api.github.com/gists/f5e68697c1ef895a986d046286eab355/7f8d6553160dc84da3c93879be48e2d75045cc7c'
+          with urllib.request.urlopen(url,timeout=45) as response:
+              raw=json.load(response)['files']['default.py']['content'].encode()
           assert hashlib.sha256(raw).hexdigest()=='fb070528314c82622739a6bde1f0db4301cc1fd3df32158c57b7901a4cddb6d9'
           Path('.cache/home-recovery/upstream.py').write_bytes(raw)
           PY
