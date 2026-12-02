@@ -1,0 +1,38 @@
+name: Read published Home and catalog history
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compare exact current and historical navigation sources
+        run: |
+          mkdir -p .cache/home-catalog
+          python3 tools/read_home_catalog.py > .cache/home-catalog/read.log 2>&1 || { python3 tools/report_build_diagnostics.py .cache/home-catalog/read.log; exit 1; }
+      - name: Sources 1
+        run: find .cache/home-catalog/notices -name '0-*.txt' -exec cat {} +
+      - name: Sources 2
+        run: find .cache/home-catalog/notices -name '1-*.txt' -exec cat {} +
+      - name: Sources 3
+        run: find .cache/home-catalog/notices -name '2-*.txt' -exec cat {} +
+      - name: Sources 4
+        run: find .cache/home-catalog/notices -name '3-*.txt' -exec cat {} +
+      - name: Sources 5
+        run: find .cache/home-catalog/notices -name '4-*.txt' -exec cat {} +
+      - name: Sources 6
+        run: find .cache/home-catalog/notices -name '5-*.txt' -exec cat {} +
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: home-catalog-exact-sources
+          path: |
+            .cache/home-catalog/sources.json
+            .cache/home-catalog/*/inventory.json
