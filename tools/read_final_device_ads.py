@@ -2,7 +2,7 @@
 import base64,gzip,json,zipfile
 from pathlib import Path
 root=Path('.cache/device-final');bundle={}
-for name in ('SmartAds','AdTela','AppOpenActivity','PreRollActivity'):
+for name in ('SmartAds','AdTela','AppOpenActivity','PreRollActivity','Licenca','AppOpenActivity$1','AppOpenActivity$1$1','PreRollActivity$1','PreRollActivity$1$1'):
  p=root/'smali/smartedtv/full'/ (name+'.smali');bundle[name+'.smali']=p.read_text()
 refs=[]
 for p in (root/'smali').rglob('*.smali'):
@@ -14,8 +14,10 @@ with zipfile.ZipFile(root/'base/SMARTEDTV-universal.apk') as z:
  for name in z.namelist():
   if name.endswith('.xml') and any(s in name.lower() for s in ('busy','videofullscreen','fullscreenvideo')):
    bundle[name]=z.read(name).decode(errors='replace')
- for name in ('smart_ads.py','selection_vast.py','variante.py','ads_admob.py'):
+ for name in ('smart_ads.py','selection_vast.py','variante.py','ads_admob.py','vip.py'):
   bundle[name]=z.read('assets/addons/service.smarted.bootstrap/'+name).decode()
+ for name in ('assets/addons/plugin.video.smarted/default.py','assets/addons/service.smarted.bootstrap/service.py'):
+  bundle[name]=z.read(name).decode()
  (root/'inspection.json').write_text(json.dumps(bundle,ensure_ascii=False,indent=2))
 blob=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
 chunks=[{'part':i//3500,'data':blob[i:i+3500]} for i in range(0,len(blob),3500)]
