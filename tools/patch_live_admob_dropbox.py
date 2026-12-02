@@ -39,10 +39,9 @@ def transform(name,source):
   start=source.index('            if retomada and retomada.e_volta(caminho, canal):')
   end=source.index(anchor,start)
   block=source[start:end]
-  block=once(block,'                    ads_regra.concluir_anuncio()','''                    event = retomada.live_return_event()
-                    if event and event != 'dismissed':
-                        ads_regra.cancelar_anuncio()
-                    else:
+  block=once(block,'                    ads_regra.concluir_anuncio()','''                    # Live terminal bookkeeping belongs to its correlated worker
+                    # under the existing selection lock, never a late AV callback.
+                    if not getattr(retomada, '_live_volta', None):
                         ads_regra.concluir_anuncio()''')
   source=source[:start]+block+source[end:]
  elif name=='ad_return.py':

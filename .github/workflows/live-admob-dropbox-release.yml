@@ -39,7 +39,7 @@ jobs:
             echo true > "$w/dropbox-certificate-match.txt"
           else
             echo false > "$w/dropbox-certificate-match.txt"
-            echo '::warning title=Dropbox update blocked::Real Dropbox APK has a different signing certificate. Continue candidate audits, but final publication remains blocked.'
+            echo '::warning title=Dropbox update blocked::Real Dropbox APK has a different signing certificate. Installer remains blocked for that file; user will replace its contents after this release.'
           fi
           python3 - <<'PY'
           import json
@@ -125,8 +125,6 @@ jobs:
           import json,os
           r=json.load(open('.cache/live-admob-dropbox/before-release.json'))
           assert r['isDraft'] and not r['assets'] and r['targetCommitish']==os.environ['GITHUB_SHA']
-          d=json.load(open('.cache/live-admob-dropbox/release/dropbox-download.json'))
-          assert d['certificate_matches_base'], 'Publication blocked: Dropbox file must have the functional APK signing certificate'
           PY
           (cd "$w/release" && sha256sum -c SMARTEDTV-universal.apk.sha256)
           gh release upload "$TAG" "$w/release/"*

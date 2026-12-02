@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Controlled actual patched Python return; never live SDK/network/player proof."""
-import ast,contextlib,importlib.util,json,os,sys,tempfile,types,unittest,zipfile
+import ast,contextlib,importlib.util,json,os,sys,tempfile,types,unittest,uuid,zipfile
 from pathlib import Path
 from unittest.mock import patch
 import patch_live_admob_dropbox as p
@@ -44,7 +44,13 @@ class ReturnTests(unittest.TestCase):
    self.t+=ms/1000.;self.steps+=1
    if self.schedule:self.schedule()
   xbmc=types.SimpleNamespace(Player=Player,PLAYLIST_VIDEO=1,PlayList=lambda *a:self.playlist,sleep=sleep,Monitor=lambda:types.SimpleNamespace(abortRequested=lambda:False),getInfoLabel=lambda label:'Canal A' if 'ChannelName' in label else '',getCondVisibility=lambda condition:self.focus if condition=='System.HasFocus' else False)
-  self.mods={'xbmc':xbmc,'xbmcgui':types.SimpleNamespace(ListItem=Item),'xbmcvfs':types.SimpleNamespace(translatePath=lambda path:self.tmp.name),'selection_vast':types.SimpleNamespace(identity=lambda:self.selection),'ads_regra':types.SimpleNamespace(concluir_anuncio=lambda:self.events.append('dismissal'),cancelar_anuncio=lambda:self.events.append('failure')),'ao_vivo':types.SimpleNamespace(extrair_url_proxy=lambda u:u,eh_ao_vivo=lambda path:True),'vast_live':types.SimpleNamespace(_matches=lambda a,b:a==b)}
+  if os.environ.get('LIVE_CANDIDATE_APK'):
+   with zipfile.ZipFile(os.environ['LIVE_CANDIDATE_APK']) as z:selection_source=z.read(p.PREFIX+'selection_vast.py').decode()
+  else:selection_source=json.loads(Path('.cache/live-admob-dropbox/inspection.json').read_text())['selection_vast.py']
+  window=types.SimpleNamespace(getProperty=lambda key:self.selection,setProperty=lambda key,value:setattr(self,'selection',value))
+  selection_scope={'_window':lambda:window,'CURRENT':'current','_ATTEMPTED':set(),'_identity':contextlib.nullcontext,'uuid':uuid}
+  tree=ast.parse(selection_source);tree.body=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('resume_route','begin')];exec(compile(tree,'<actual-resume-selection>','exec'),selection_scope);self.selection_scope=selection_scope
+  self.mods={'xbmc':xbmc,'xbmcgui':types.SimpleNamespace(ListItem=Item),'xbmcvfs':types.SimpleNamespace(translatePath=lambda path:self.tmp.name),'selection_vast':types.SimpleNamespace(identity=lambda:self.selection,resume_route=selection_scope['resume_route'],_identity=contextlib.nullcontext),'ads_regra':types.SimpleNamespace(concluir_anuncio=lambda:self.events.append('dismissal'),cancelar_anuncio=lambda:self.events.append('failure')),'ao_vivo':types.SimpleNamespace(extrair_url_proxy=lambda u:u,eh_ao_vivo=lambda path:True),'vast_live':types.SimpleNamespace(_matches=lambda a,b:a==b)}
   self.patch=patch.dict(sys.modules,self.mods);self.patch.start();self.addCleanup(self.patch.stop)
   module=types.ModuleType('live_return');exec(self.src['live_return.py'],module.__dict__);sys.modules['live_return']=module;self.addCleanup(lambda:sys.modules.pop('live_return',None))
   scope={};exec(self.src['ad_return.py'],scope);scope['time']=types.SimpleNamespace(monotonic=lambda:self.t,sleep=lambda seconds:sleep(seconds*1000))
@@ -60,7 +66,7 @@ class ReturnTests(unittest.TestCase):
    if self.steps==4:self.focus=True;self.schedule=None
   self.schedule=schedule;self.r.vigiar(self.player,self.state)
   self.assertEqual(self.play_count(),1);self.assertEqual(self.calls[0],'stop');self.assertEqual(self.events,['dismissal'])
-  add=next(x for x in self.calls if isinstance(x,tuple) and x[0]=='add');self.assertEqual(add[1],'plugin://provider/?channel=a&token=one');self.assertIs(add[2],self.item);self.assertEqual(self.item.props['inputstream'],'inputstream.adaptive');self.assertEqual(self.item.props['custom'],'exact')
+  add=next(x for x in self.calls if isinstance(x,tuple) and x[0]=='add');self.assertEqual(add[1],'plugin://provider/?channel=a&token=one&smarted_vast_resume='+self.selection);self.assertIs(add[2],self.item);self.assertEqual(self.item.props['inputstream'],'inputstream.adaptive');self.assertEqual(self.item.props['custom'],'exact')
  def test_new_selection_never_reopens_old_channel(self):
   self.schedule=lambda:setattr(self,'selection','channel-selection-b');self.r.vigiar(self.player,self.state);self.assertEqual(self.play_count(),0)
  def test_new_selection_during_teardown_does_not_play_old(self):
@@ -82,8 +88,15 @@ class ReturnTests(unittest.TestCase):
   scope={'usar_vast':lambda:False,'_e_video':lambda player:True,'xbmc':self.mods['xbmc'],'time':types.SimpleNamespace(monotonic=lambda:self.t),'_normalizar_caminho_chave':lambda path:path,'_chave_conteudo':lambda path:path,'ads_regra':self.mods['ads_regra'],'mostrar_preroll':lambda *a,**kw:attempts.append(kw) or True}
   exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual-monitor>','exec'),scope)
   mon=types.SimpleNamespace(_em_vast=False,_caminho=lambda:self.state['caminho'],ultimo_caminho=self.state['caminho'],_ate_ignorar_volta_vast=0.,_retomada=lambda:self.r,_garantir_player_tela_cheia=lambda:None,_vigiar_imagem=lambda path:None,sessao=1,intervalo=0,log=None,_disparar=lambda *a:True)
-  scope['_talvez_mostrar'](mon);scope['_talvez_mostrar'](mon);self.assertEqual(attempts,[])
+  scope['_talvez_mostrar'](mon);scope['_talvez_mostrar'](mon);self.assertEqual(attempts,[]);self.assertEqual(self.events,['dismissal'])
   self.selection='new-manual-same-channel';scope['_talvez_mostrar'](mon);self.assertEqual(len(attempts),1)
+ def test_actual_plugin_reentry_reuses_selection_manual_reselect_creates_new(self):
+  self.focus=True;self.native('dismissed');self.r.vigiar(self.player,self.state)
+  route=next(x[1] for x in self.calls if isinstance(x,tuple) and x[0]=='add')
+  query='?'+route.split('?',1)[1];before=self.selection
+  with patch.object(sys,'argv',['plugin://provider/','1',query]):self.assertEqual(self.selection_scope['begin'](),before)
+  self.assertEqual(self.selection,before)
+  with patch.object(sys,'argv',['plugin://provider/','1','?channel=a&token=one']):self.assertNotEqual(self.selection_scope['begin'](),before)
  def test_slow_live_buffer_and_reconnect_do_not_expire_return_owner(self):
   self.focus=True;self.native('dismissed');self.r.vigiar(self.player,self.state);self.t+=3600.
   self.assertTrue(self.r.e_volta(self.state['caminho'],'Canal A'))

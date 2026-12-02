@@ -53,7 +53,7 @@
                 original = player.getPlayingItem().getProperty('original_listitem_url') or ''
                 path = player.getPlayingFile() or ''
                 channel = _canal()
-                if ((original and original == saved['route'])
+                if ((original and original in (saved['route'], saved['play_route']))
                         or (path and _url_base(path) == _url_base(saved['path']))
                         or (channel and channel == saved['channel'])):
                     return saved['event']
@@ -137,10 +137,12 @@
                     idle = 0 if player.isPlaying() else idle + 1
                 if idle < 2 or not self._live_current(state):
                     return
+                import selection_vast
+                play_route = selection_vast.resume_route(route)
                 # Consume BEFORE play, preserving existing anti-duplicate path.
                 self.consumir(player)
                 self._live_volta = {'selection': state['selection'],
-                                    'event': event, 'route': route, 'path': state['caminho'],
+                                    'event': event, 'route': route, 'play_route': play_route, 'path': state['caminho'],
                                     'channel': state.get('canal') or ''}
                 self._live_receipt(state, 'cancelled')  # retire late SDK callbacks
                 if self._live_identity() != state['selection'] or monitor.abortRequested():
@@ -154,14 +156,17 @@
                 # Same one-item fresh-open approach used by the existing live
                 # return, retaining headers, resolver route and item properties.
                 playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
-                playlist.clear()
-                playlist.add(route, item)
-                player.play(playlist)
-                import ads_regra
-                if event == 'dismissed':
-                    ads_regra.concluir_anuncio()  # real dismissal, NOT full-view proof
-                else:
-                    ads_regra.cancelar_anuncio()
+                with selection_vast._identity():
+                    if self._live_identity() != state['selection'] or monitor.abortRequested():
+                        return
+                    playlist.clear()
+                    playlist.add(play_route, item)
+                    player.play(playlist)
+                    import ads_regra
+                    if event == 'dismissed':
+                        ads_regra.concluir_anuncio()  # real dismissal, NOT full-view proof
+                    else:
+                        ads_regra.cancelar_anuncio()
                 self.log('[SmartAds] live AdMob terminal=%s; selected channel reopened' % event)
             finally:
                 self._live_reopening = False
