@@ -32,7 +32,10 @@ jobs:
           javap -classpath .cache/device-final/apktool_2.12.1.jar brut.androlib.src.SmaliBuilder brut.androlib.src.SmaliDecoder com.android.tools.smali.smali.Main > .cache/device-final/api.txt
           python3 tools/report_build_diagnostics.py .cache/device-final/api.txt
           java -jar .cache/device-final/apktool_2.12.1.jar d -r -f .cache/device-final/base/SMARTEDTV-universal.apk -o .cache/device-final/decoded
-          ln -s decoded/smali .cache/device-final/smali
+          native=$(find .cache/device-final/decoded -path '*/smartedtv/full/SmartAds.smali' -print -quit)
+          dir=${native%/smartedtv/full/SmartAds.smali}
+          ln -s "${dir#'.cache/device-final/'}" .cache/device-final/smali
+          echo "${dir##*/}" > .cache/device-final/native-folder.txt
           python3 tools/read_final_device_ads.py
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
