@@ -1814,3 +1814,9 @@ jobs:
     uses: ./.github/workflows/vod-coverage-inspect.yml
     permissions:
       contents: read
+
+  episode_vast_release:
+    if: inputs.vast_function_lab == 'final-device-ads-episode-vast-release'
+    uses: ./.github/workflows/episode-vast-release.yml
+    permissions:
+      contents: write
