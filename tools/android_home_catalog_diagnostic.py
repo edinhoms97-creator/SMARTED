@@ -71,8 +71,11 @@ def run_diagnostic(adb,evidence,apk):
     if folders:
      actual=listing('warm-'+name+'-content',folders[0]['file'],120)
      if name=='movies':sample=actual
-   listing('warm-home-movies','plugin://plugin.video.smarted/?route=recent-movies',90)
+   home_movies=listing('warm-home-movies','plugin://plugin.video.smarted/?route=recent-movies',90)
    listing('warm-home-series','plugin://plugin.video.smarted/?route=recent-series',90)
+   if not sample:sample=home_movies
+   if os.environ.get('ANDROID_HOME_FAVORITES_ROUNDTRIP')=='true':
+    report['favorites_roundtrip']={'status':'not-run-no-real-provider-route-discovered'};save()
    if os.environ.get('ANDROID_HOME_FAVORITES_ROUNDTRIP')=='true' and sample:
     # ONLY this disposable emulator: use a discovered real item's original
     # native add/remove routes. No fabricated favorite, media or direct write.

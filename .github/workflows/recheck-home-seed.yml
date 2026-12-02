@@ -1,0 +1,50 @@
+name: Recheck exact Home candidate using corrected diagnostic transport
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test fragmented UTF-8 JSON-RPC before native diagnosis
+        run: python3 tools/test_kodi_lab_rpc.py
+      - name: Download exact signed candidate; do not rebuild or resign
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          gh run download 46789951795 --name home-seed-recovery-candidate --dir .cache/home-recheck
+          apk=$(find .cache/home-recheck -path '*/release/SMARTEDTV-universal.apk' -print -quit)
+          test -f "$apk"
+          echo "39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a  $apk" | sha256sum -c
+          echo "CANDIDATE=$apk" >> "$GITHUB_ENV"
+      - name: Query actual categories and disposable native favorites
+        env:
+          ANDROID_HOME_CATALOG_DIAGNOSTIC: true
+          ANDROID_HOME_WARM_CATALOG: true
+          ANDROID_HOME_FAVORITES_ROUNDTRIP: true
+        run: |
+          set -Eeuo pipefail
+          sudo chmod a+rw /dev/kvm
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 tools/android_validation_environment.py --prepare --apk "$CANDIDATE" --report .cache/android-validation/result.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: home-seed-exact-candidate-recheck
+          retention-days: 30
+          path: |
+            .cache/android-validation/
+            .cache/android-emulator.log

@@ -1764,6 +1764,13 @@ jobs:
     permissions:
       contents: read
 
+  home_catalog_recheck:
+    if: inputs.vast_function_lab == 'home-catalog-recheck'
+    uses: ./.github/workflows/recheck-home-seed.yml
+    permissions:
+      contents: read
+      actions: read
+
   home_catalog_publish:
     if: inputs.vast_function_lab == 'home-catalog-publish'
     uses: ./.github/workflows/publish-home-seed.yml
