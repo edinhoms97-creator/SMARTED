@@ -35,15 +35,15 @@ A linha de séries da Home busca feeds públicos independentemente do Brazuca. P
 
 ## Correção cirúrgica
 
-Commit de implementação: `6a7fb9c`.
+Implementação inicial: `6a7fb9c`. Preservação após atualização real: `413a760`.
 
-1. Recuperar apenas os dois seeds originais cujo conteúdo é exigido pelo manifesto nativo já existente.
-2. Não alterar o manifesto de perfil, o manifesto Android, nenhum DEX, biblioteca, layout, ordem de categorias ou módulo de anúncio.
-3. Manter a migração **já existente** `selection_vast.install_provider()` e seus dois payloads hash-pinned.
-4. Depois da instalação do perfil, essa mesma migração aplica os hooks ao provider instalado. O resultado deve ser byte a byte igual ao runtime VAST que já estava no APK anterior, inclusive a variante própria do pacote de reparo.
+1. Recuperar os dois seeds originais cujo conteúdo é exigido pelo manifesto nativo já existente.
+2. Não alterar o manifesto de perfil, o manifesto Android, nenhum DEX, biblioteca, layout, ordem de categorias nem fonte Python dos addons de sistema, incluindo todo o controlador/motor VAST.
+3. Manter a função **já existente** `selection_vast.install_provider()`. Ampliar somente seus dois arquivos de dados, `selection-providers.json` e `selection-providers.zip`, para reconhecer também a revisão do provider realmente observada após atualização no Android.
+4. Preservar os mesmos nove handoffs VAST e todos os demais resolvedores. Apenas `SaveToFolder`, no provider migrado, reaplica essa mesma migração depois de a atualização original gravar `default.py`. Não há bloqueio nem substituição da atualização por uma versão antiga.
 5. Não sobrescrever versões locais desconhecidas do addon. Não limpar dados nem instruir desinstalação.
 
-A migração continua sendo chamada pelo monitor original no boot e pelo reparo quando instala o pacote. Não foi introduzido outro controlador de anúncio, player, endpoint, transporte de rede ou catálogo.
+Escopo final planejado do APK: **quatro entradas**, os dois seeds e os dois dados de migração. Os sources Python do bootstrap, inclusive `selection_vast.py`, `smart_ads.py`, `ads_vast.py`, tracking, live, VIP e checkout, continuam idênticos ao APK VAST anterior. Não foi introduzido outro controlador de anúncio, player, endpoint, transporte de rede ou catálogo.
 
 ## Validação e publicação
 
@@ -51,7 +51,25 @@ A migração continua sendo chamada pelo monitor original no boot e pelo reparo 
 - Dezesseis regressões controladas de seleção VAST: passam localmente.
 - `npm run verify`: passa localmente, com os skips já reportados pelas suítes.
 - A validação sobre os bytes dos APKs exige que o APK antigo tenha exatamente as duas divergências e o candidato tenha **zero** divergências em todos os arquivos do manifesto.
-- Também exige que as duas migrações produzam os mesmos providers VAST do APK anterior, de forma idempotente, preservando modificações locais desconhecidas.
-- Build/assinatura/Android e consultas reais do candidato: run [46787359211](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46787359211), **em validação no momento deste registro**.
+- Também exige que as migrações preservem todas as funções dos providers VAST anteriores, alterando somente `SaveToFolder`, de forma idempotente, e preservem modificações locais desconhecidas. O teste executa a função real `SaveToFolder` com os bytes da atualização observada e exige os hooks reaplicados antes de retornar; não considera ACK como prova.
+
+### Primeiro candidato — útil para diagnóstico, NÃO publicado
+
+Run [46787359211](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46787359211), APK `fa7e7ef611995e7bb3828226d26a094ea015a2fdffe19d6078798d0960f938bd`:
+
+- Instalação nativa: **2.136 arquivos**, sem divergências do manifesto.
+- Brazuca 2.1.4 registrado e habilitado; bootstrap: **9 addons verificados, 0 faltando**.
+- Log de prontidão: `pronto após 1 tentativa(s)`; o aviso original é atingido, não simulado.
+- Home/filmes: **30 itens reais, todos com referência de imagem**, retornados pelo addon no Android. Isso não equivale a 30 imagens renderizadas ou reprodução aprovada.
+- Menu de TV: **11 categorias reais**; Desenhos: 2 entradas de menu. Não representam canais ou episódios já reproduzidos.
+- Favoritos: consulta nativa retornou vazia sem erro; inclusão/remoção ainda não verificadas nesse run.
+- Filmes/menu inicial, Séries, Novelas e Animes: timeouts durante o diagnóstico; Desenhos/conteúdo também. Widget de séries: erro. **Não aprovados**.
+- O arquivo instalado mudou para SHA `fb070528314c82622739a6bde1f0db4301cc1fd3df32158c57b7901a4cddb6d9`, exatamente os bytes da atualização pública **14.11.26**. Essa atualização retirou os hooks VAST. Por isso esse candidato não foi publicado como solução final.
+
+[Evidência nativa do primeiro candidato](evidence/home-seed-recovery/first-candidate-native.json) e [preservação](evidence/home-seed-recovery/first-candidate-preservation.json).
+
+A revisão `413a760` corrige essa persistência sem alterar os sources do controlador VAST. Usa o Gist original, revisão imutável `7f8d6553160dc84da3c93879be48e2d75045cc7c`, aceito somente se o SHA for exatamente o observado no Android. Nenhuma revisão remota arbitrária é executada no build.
+
+O próximo diagnóstico repete as rotas reais após a atualização original terminar e testa inclusão/listagem/remoção por comandos originais do Brazuca, **somente no emulador descartável**, com um item real descoberto. Não modifica Favoritos de um usuário real nem injeta um arquivo de catálogo/favoritos para fabricar sucesso.
 
 Ainda não se declara que todas as categorias, imagens, operações de Favoritos ou reprodução passaram. Os resultados nativos e a identidade de eventual nova release serão acrescentados após a conclusão. A mera instalação/abertura do APK não constitui aprovação do catálogo nem dos ciclos VAST.

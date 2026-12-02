@@ -1,0 +1,216 @@
+{
+  "apk_sha256": "fa7e7ef611995e7bb3828226d26a094ea015a2fdffe19d6078798d0960f938bd",
+  "kind": "real Kodi JSON-RPC directory reads; no catalog fixtures, playback or ad calls",
+  "rows": [
+    {
+      "label": "movies-menu",
+      "seconds": 25.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "series-menu",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "novelas-menu",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "animes-menu",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "desenhos-menu",
+      "seconds": 29.1,
+      "files": 2,
+      "titles": [
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]PESQUISAR DESENHOS[/COLOR][/B]",
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]TODOS DESENHOS[/COLOR][/B]"
+      ],
+      "art": 0,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "desenhos-content",
+      "seconds": 45.05,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "live-menu",
+      "seconds": 5.47,
+      "files": 11,
+      "titles": [
+        "[B][COLOR white]CATEGORIA: [COLOR gold]TODOS OS CANAIS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]CANAIS ABERTOS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]DOCUMENTÁRIOS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]ESPORTES[/COLOR][/COLOR][/B]"
+      ],
+      "art": 11,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "favorites-native",
+      "seconds": 3.99,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "home-movies",
+      "seconds": 10.46,
+      "files": 30,
+      "titles": [
+        "[B][COLOR white]A ODISSEIA[/COLOR][/B]",
+        "[B][COLOR white]EBENEZER E OS FANTASMAS DO NATAL[/COLOR][/B]",
+        "[B][COLOR white]COMO ROUBAR UM BANCO[/COLOR][/B]",
+        "[B][COLOR white]OUTRA MAMÃE[/COLOR][/B]"
+      ],
+      "art": 30,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "home-series",
+      "seconds": 12.47,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    }
+  ],
+  "status": "real-native-catalog-incomplete-see-rows",
+  "ping": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": "pong"
+  },
+  "gui": {
+    "initial": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "after-movies": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-series": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-novelas": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-animes": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-desenhos": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "after-live": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "final": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    }
+  },
+  "addon": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "addon": {
+        "addonid": "plugin.video.BrazucaPlay.Matrix",
+        "enabled": true,
+        "path": "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/plugin.video.BrazucaPlay.Matrix/",
+        "type": "xbmc.python.pluginsource",
+        "version": "2.1.4"
+      }
+    }
+  },
+  "runtime_inventory": {
+    "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons": "fb070528314c82622739a6bde1f0db4301cc1fd3df32158c57b7901a4cddb6d9  /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/plugin.video.BrazucaPlay.Matrix/default.py\n",
+    "/data/user/0/smartedtv.full/cache/apk/assets/addons": "056e3ec2dcb8f12d45b6533f0e96133be84469fa9f9e4d8832a674fed63619d8  /data/user/0/smartedtv.full/cache/apk/assets/addons/plugin.video.smarted/catalogue.py\n26282732ce87adf4206806a30cfd1cd9decf313ae8b5a9ed350a7e7aaf2376d5  /data/user/0/smartedtv.full/cache/apk/assets/addons/plugin.video.smarted/default.py\n"
+  },
+  "startup_milestones": [
+    "2026-12-02 01:32:07.873 T:5711     info <general>: [service.smarted.bootstrap] startup: preparando o Brazuca Play",
+    "2026-12-02 01:32:24.529 T:5711     info <general>: [service.smarted.bootstrap] RESULTADO: ok (restaurados=0, faltando=0)",
+    "2026-12-02 01:32:28.985 T:5711     info <general>: [service.smarted.bootstrap] pronto após 1 tentativa(s): 9 addons verificados, 6 otimizações"
+  ],
+  "native_seed_log": "2026-12-02 01:31:05 instalando a base (primeira abertura)\n2026-12-02 01:31:12 instalado: 2136 arquivos\n",
+  "native_seed_events": [
+    "12-02 01:31:12.640  5158  5454 I SmartAds: SeedBase: base estavel instalada (2136 arquivos)"
+  ],
+  "release_approved": false,
+  "reason": "Native seed repaired and real Home movies returned, but catalog incomplete and upstream self-update replaced VAST-hooked provider."
+}

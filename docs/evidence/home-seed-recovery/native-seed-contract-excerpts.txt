@@ -1,0 +1,58 @@
+Read-only original classes4.dex disassembly; selected excerpts, not a reconstructed class.
+
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : "smarted/profile-manifest.txt"
+    #6              : (in Lsmartedtv/full/SeedBase;)
+      name          : 'MANIFESTO_SHA256'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : "14470942f5fc67cb2c99315a4f3e4484d1d810737a53aba1d712320f2b355992"
+    #7              : (in Lsmartedtv/full/SeedBase;)
+      name          : 'MARCA'
+    #6              : (in Lsmartedtv/full/SeedBase;)
+      name          : 'copiarConferindo'
+      type          : '(Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/io/File;Ljava/lang/String;J)J'
+      access        : 0x000a (PRIVATE STATIC)
+00cbea: 3900 1200                              |004b: if-nez v0, 005d // +0012
+00cbee: 6e10 c401 0200                         |004d: invoke-virtual {v2}, Ljava/security/MessageDigest;.digest:()[B // method@01c4
+00cbf4: 0c00                                   |0050: move-result-object v0
+00cbf6: 7110 f102 0000                         |0051: invoke-static {v0}, Lsmartedtv/full/SeedBase;.hex:([B)Ljava/lang/String; // method@02f1
+00cc18: 7010 9e01 0700                         |0062: invoke-direct {v7}, Ljava/lang/StringBuilder;.<init>:()V // method@019e
+00cc1e: 1a09 ea03                              |0065: const-string v9, "arquivo da base nao confere: " // string@03ea
+00cc22: 6e20 a401 9700                         |0067: invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@01a4
+00cc28: 0c07                                   |006a: move-result-object v7
+        0x0000 - 0x0081 reg=14 destino Ljava/io/File;
+        0x0000 - 0x0081 reg=15 hashEsperado Ljava/lang/String;
+        0x0000 - 0x0081 reg=16 tamanhoEsperado J
+        0x007b - 0x0082 reg=7 saida Ljava/io/OutputStream;
+        0x0000 - 0x0081 reg=15 hashEsperado Ljava/lang/String;
+        0x0000 - 0x0081 reg=16 tamanhoEsperado J
+        0x007b - 0x0082 reg=7 saida Ljava/io/OutputStream;
+        0x0082 - 0x008d reg=1 pasta Ljava/io/File;
+        0x0082 - 0x008d reg=14 destino Ljava/io/File;
+        0x0082 - 0x008d reg=15 hashEsperado Ljava/lang/String;
+        0x0082 - 0x008d reg=16 tamanhoEsperado J
+
+        0x0082 - 0x008d reg=15 hashEsperado Ljava/lang/String;
+        0x0082 - 0x008d reg=16 tamanhoEsperado J
+
+    #7              : (in Lsmartedtv/full/SeedBase;)
+    #10              : (in Lsmartedtv/full/SeedBase;)
+      name          : 'instalar'
+      type          : '(Landroid/app/Activity;)Z'
+      access        : 0x000a (PRIVATE STATIC)
+00c2da: 0c08                                   |000b: move-result-object v8
+00c2dc: 1a02 a507                              |000c: const-string v2, "smarted/profile-manifest.txt" // string@07a5
+00c2e0: 7120 f602 2800                         |000e: invoke-static {v8, v2}, Lsmartedtv/full/SeedBase;.lerAsset:(Landroid/content/res/AssetManager;Ljava/lang/String;)[B // method@02f6
+00c2e6: 0c09                                   |0011: move-result-object v9
+00c2e6: 0c09                                   |0011: move-result-object v9
+00c2e8: 1a02 6300                              |0012: const-string v2, "14470942f5fc67cb2c99315a4f3e4484d1d810737a53aba1d712320f2b355992" // string@0063
+00c2ec: 7110 fd02 0900                         |0014: invoke-static {v9}, Lsmartedtv/full/SeedBase;.sha256:([B)Ljava/lang/String; // method@02fd
+00c2f2: 0c03                                   |0017: move-result-object v3
+00c3ec: 0703                                   |0094: move-object v3, v0
+00c3ee: 7706 f002 0200                         |0095: invoke-static/range {v2, v3, v4, v5, v6, v7}, Lsmartedtv/full/SeedBase;.copiarConferindo:(Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/io/File;Ljava/lang/String;J)J // method@02f0
+00c3f4: 0b02                                   |0098: move-result-wide v2
+00c3f6: bb2e                                   |0099: add-long/2addr v14, v2
+00c95a: 0c00                                   |0003: move-result-object v0
+00c95c: 6e20 c501 1000                         |0004: invoke-virtual {v0, v1}, Ljava/security/MessageDigest;.digest:([B)[B // method@01c5
+00c962: 0c00                                   |0007: move-result-object v0
+00c964: 7110 f102 0000                         |0008: invoke-static {v0}, Lsmartedtv/full/SeedBase;.hex:([B)Ljava/lang/String; // method@02f1
