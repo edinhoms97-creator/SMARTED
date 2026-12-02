@@ -67,7 +67,7 @@ jobs:
           "$tools/apksigner" verify --verbose --print-certs "$apk" > "$w/release/base-signature.txt"
           "$tools/apksigner" verify --verbose --print-certs "$w/release/SMARTEDTV-universal.apk" > "$w/release/signature.txt"
           diff <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/base-signature.txt") <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/signature.txt")
-          "$tools/zipalign" -P 16 -c "$w/release/SMARTEDTV-universal.apk"
+          "$tools/zipalign" -P 16 -c 4 "$w/release/SMARTEDTV-universal.apk"
           "$tools/aapt2" dump badging "$apk" > "$w/release/base-badging.txt"
           "$tools/aapt2" dump badging "$w/release/SMARTEDTV-universal.apk" > "$w/release/badging.txt"
           diff <(grep -E '^package:|^native-code:' "$w/release/base-badging.txt") <(grep -E '^package:|^native-code:' "$w/release/badging.txt")
