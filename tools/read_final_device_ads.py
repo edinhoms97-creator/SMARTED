@@ -7,11 +7,15 @@ for name in ('SmartAds','AdTela','AppOpenActivity','PreRollActivity','Licenca','
 refs=[]
 for p in (root/'smali').rglob('*.smali'):
  for line in p.read_text().splitlines():
-  if any(s in line for s in ('SmartAds;->init(', 'MobileAds;->initialize(', 'InterstitialAd;->load(', 'AppOpenAd;->load(')):
+  if any(s in line for s in ('SmartAds;->init(', 'MobileAds;->initialize(', 'InterstitialAd;->load(', 'AppOpenAd;->load(', 'Licenca;->validar(')):
    refs.append([str(p.relative_to(root/'smali')),line.strip()])
 bundle['native_ad_callers']=refs
+for filename,line in refs:
+ if 'Licenca;->validar(' in line:bundle[filename]=(root/'smali'/filename).read_text()
 with zipfile.ZipFile(root/'base/SMARTEDTV-universal.apk') as z:
  for name in z.namelist():
+  if 'script.smartedtv.welcome/' in name and name.endswith('.py'):
+   bundle[name]=z.read(name).decode(errors='replace')
   if name.endswith('.xml') and any(s in name.lower() for s in ('busy','videofullscreen','fullscreenvideo')):
    bundle[name]=z.read(name).decode(errors='replace')
  for name in ('smart_ads.py','selection_vast.py','variante.py','ads_admob.py','vip.py'):
