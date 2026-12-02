@@ -1,0 +1,55 @@
+name: Read catalog startup and original APK profile installer
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read existing native evidence, do not rerun Android
+        run: |
+          mkdir -p .cache/home-startup/native .cache/home-startup/history
+          gh run download 46785571109 --name real-home-catalog-diagnostic --dir .cache/home-startup/native
+          gh run download 46784885154 --name home-catalog-exact-sources --dir .cache/home-startup/history
+          python3 - <<'PY'
+          import json,gzip,base64
+          from pathlib import Path
+          out=Path('.cache/home-startup')
+          report=next((out/'native').rglob('home-catalog/report.json'))
+          blob=base64.b64encode(gzip.compress(report.read_bytes())).decode()
+          for i in range(0,len(blob),3700):print('::notice title=Complete native catalog report::'+json.dumps(dict(part=i//3700,data=blob[i:i+3700])))
+          p=next((out/'native').rglob('home-catalog/final-kodi.log'))
+          lines=p.read_text(errors='replace').splitlines()
+          relevant=[];remaining=0
+          for line in lines:
+              if any(k in line for k in ('service.smarted.bootstrap','Error Type:','Traceback','Error Contents:','profile','smarted/profile')):remaining=12
+              if remaining:relevant.append(line);remaining-=1
+          (out/'native-startup.log').write_text('\n'.join(relevant))
+          PY
+      - name: Read exact shipped installer, profile layout and inventory differences
+        run: |
+          gh release download smarted-selection-flow-46738089934-1 --pattern SMARTEDTV-universal.apk --dir .cache/home-startup
+          python3 tools/read_home_startup.py
+      - name: Startup source chunks 1
+        run: find .cache/home-startup/notices -name '0-*.txt' -exec cat {} +
+      - name: Startup source chunks 2
+        run: find .cache/home-startup/notices -name '1-*.txt' -exec cat {} +
+      - name: Startup source chunks 3
+        run: find .cache/home-startup/notices -name '2-*.txt' -exec cat {} +
+      - name: Startup source chunks 4
+        run: find .cache/home-startup/notices -name '3-*.txt' -exec cat {} +
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: home-startup-read-only-evidence
+          path: |
+            .cache/home-startup/startup.json
+            .cache/home-startup/native-startup.log

@@ -1750,3 +1750,10 @@ jobs:
     uses: ./.github/workflows/diagnose-home-catalog.yml
     permissions:
       contents: read
+
+  home_catalog_startup_read:
+    if: inputs.vast_function_lab == 'home-catalog-startup-read'
+    uses: ./.github/workflows/read-home-startup-evidence.yml
+    permissions:
+      contents: read
+      actions: read
