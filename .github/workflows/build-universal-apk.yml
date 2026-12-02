@@ -1801,3 +1801,10 @@ jobs:
     uses: ./.github/workflows/live-admob-dropbox-release.yml
     permissions:
       contents: write
+
+  live_admob_dismiss_final:
+    if: inputs.vast_function_lab == 'final-live-admob-dismiss-only'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/live-admob-dismiss-release.yml
+    secrets: inherit

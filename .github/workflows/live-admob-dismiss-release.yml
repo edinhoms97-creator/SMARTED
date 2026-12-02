@@ -1,0 +1,135 @@
+name: Final live AdMob X dismissal only
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: smartedtv-live-admob-dismiss-final-1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Download immutable latest approved APK, no Dropbox or unrelated changes
+        run: |
+          set -Eeuo pipefail
+          w=.cache/live-admob-dismiss
+          mkdir -p "$w/base" "$w/release"
+          gh release download smartedtv-live-admob-dropbox-2 --pattern SMARTEDTV-universal.apk --dir "$w/base"
+          echo "3db6909e74d243c912633bbd9a29d2b0e43955c24d45603482ff5a4e60c1a6b0  $w/base/SMARTEDTV-universal.apk" | sha256sum -c
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$w/base/SMARTEDTV-universal.apk" > "$w/release/base-signature.txt"
+      - name: Patch only live return and its existing native transport
+        run: |
+          set -Eeuo pipefail
+          w=.cache/live-admob-dismiss
+          exec > >(tee "$w/build.log") 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/live-admob-dismiss/build.log' ERR
+          apk="$w/base/SMARTEDTV-universal.apk"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          androidjar="$ANDROID_HOME/platforms/android-35/android.jar"
+          gh release download v2.12.1 --repo iBotPeaches/Apktool --pattern apktool_2.12.1.jar --dir "$w"
+          echo "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  $w/apktool_2.12.1.jar" | sha256sum -c
+          java -jar "$w/apktool_2.12.1.jar" d -r -f "$apk" -o "$w/decoded"
+          native=$(find "$w/decoded" -path '*/smartedtv/full/SmartAds.smali' -print -quit)
+          dir=${native%/smartedtv/full/SmartAds.smali}; folder=${dir##*/}
+          if [ "$folder" = smali ]; then echo classes.dex > "$w/native-dex-name.txt"; else echo "${folder#smali_}.dex" > "$w/native-dex-name.txt"; fi
+          cp -a "$dir" "$w/original-smali"; cp -a "$dir" "$w/smali"
+          python3 tools/patch_live_admob_dismiss.py prepare "$apk" "$w"
+          mkdir -p "$w/stubs/smartedtv/full" "$w/helperclasses" "$w/helperdex"
+          cat > "$w/stubs/smartedtv/full/Licenca.java" <<'JAVA'
+          package smartedtv.full; public class Licenca { public static java.io.File pastaAddon(android.content.Context c){return null;} }
+          JAVA
+          javac -source 8 -target 8 -classpath "$androidjar" -d "$w/helperclasses" "$w/stubs/smartedtv/full/"*.java android-build/live-admob-dismiss/AdMobLiveResult.java
+          "$tools/d8" --lib "$androidjar" --min-api 21 --output "$w/helperdex" "$w/helperclasses/smartedtv/full/"AdMobLiveResult*.class
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          w=Path('.cache/live-admob-dismiss')
+          with zipfile.ZipFile(w/'base/SMARTEDTV-universal.apk') as base,zipfile.ZipFile(w/'helper.apk','w') as out:
+              out.writestr('AndroidManifest.xml',base.read('AndroidManifest.xml'))
+              out.writestr('classes.dex',(w/'helperdex/classes.dex').read_bytes())
+          PY
+          java -jar "$w/apktool_2.12.1.jar" d -r -f "$w/helper.apk" -o "$w/helperdecoded"
+          cp "$w/helperdecoded/smali/smartedtv/full/"*.smali "$w/smali/smartedtv/full/"
+          javac -cp "$w/apktool_2.12.1.jar" -d "$w" tools/SmaliTool.java
+          java -cp "$w/apktool_2.12.1.jar:$w" SmaliTool "$w/smali" "$w/patched.dex"
+          python3 tools/patch_live_admob_dismiss.py package "$apk" "$w"
+          test -f .cache/smartedtv-signing/debug.keystore
+          "$tools/zipalign" -P 16 -f 4 "$w/unsigned.apk" "$w/aligned.apk"
+          "$tools/apksigner" sign --ks .cache/smartedtv-signing/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$w/release/SMARTEDTV-universal.apk" "$w/aligned.apk"
+          "$tools/apksigner" verify --verbose --print-certs "$w/release/SMARTEDTV-universal.apk" > "$w/release/signature.txt"
+          diff <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/base-signature.txt") <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/signature.txt")
+          "$tools/zipalign" -P 16 -c 4 "$w/release/SMARTEDTV-universal.apk"
+          "$tools/aapt2" dump badging "$apk" > "$w/release/base-badging.txt"
+          "$tools/aapt2" dump badging "$w/release/SMARTEDTV-universal.apk" > "$w/release/badging.txt"
+          diff <(grep -E '^package:|^native-code:' "$w/release/base-badging.txt") <(grep -E '^package:|^native-code:' "$w/release/badging.txt")
+          (cd "$w/release" && sha256sum SMARTEDTV-universal.apk > SMARTEDTV-universal.apk.sha256)
+          python3 tools/patch_live_admob_dismiss.py audit "$apk" "$w"
+      - name: Verify signed methods, live return, VOD, VAST and VIP preservation
+        run: |
+          set -Eeuo pipefail
+          w=.cache/live-admob-dismiss
+          exec > >(tee "$w/tests.log") 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/live-admob-dismiss/tests.log' ERR
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          export LIVE_BASE_APK="$w/base/SMARTEDTV-universal.apk"
+          export LIVE_CANDIDATE_APK="$w/release/SMARTEDTV-universal.apk"
+          export FINAL_CANDIDATE_APK="$LIVE_CANDIDATE_APK"
+          # Red/green on the exact released base: unsupported Kodi focus is always false.
+          if LIVE_CANDIDATE_APK="$LIVE_BASE_APK" python3 tools/test_live_admob_dismiss.py DismissTests.test_x_dismissal_works_even_when_kodi_hasfocus_is_always_false > "$w/release/baseline-reproduction.txt" 2>&1; then
+            echo 'Expected baseline failure was not reproduced'; exit 1
+          fi
+          grep 'AssertionError: 0 != 1' "$w/release/baseline-reproduction.txt"
+          python3 tools/test_live_admob_dismiss.py > "$w/release/live-dismiss-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$w/release/live-dismiss-tests.txt"; exit 1; }
+          curl -fL --retry 3 https://codeload.github.com/stleary/JSON-java/tar.gz/1582e72dc54001f5c3847f64acb3209191dbe00d -o "$w/json.tar.gz"
+          mkdir "$w/json-source"; tar -xzf "$w/json.tar.gz" -C "$w/json-source" --strip-components=1
+          python3 tools/test_admob_dismiss_native.py "$w" "$w/json-source/src/main/java" > "$w/release/native-lifecycle-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$w/release/native-lifecycle-tests.txt"; exit 1; }
+          python3 tools/test_vip_stability.py > "$w/release/vip-regression-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$w/release/vip-regression-tests.txt"; exit 1; }
+          python3 tools/test_final_device_playback.py > "$w/release/vast-regression-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$w/release/vast-regression-tests.txt"; exit 1; }
+          java -jar "$w/apktool_2.12.1.jar" d -r -f "$LIVE_CANDIDATE_APK" -o "$w/roundtrip"
+          python3 tools/verify_live_admob_dismiss.py
+          python3 tools/live_admob_dismiss_notes.py
+      - name: Publish new release only after all gates, never overwrite earlier builds
+        run: |
+          set -Eeuo pipefail
+          w=.cache/live-admob-dismiss
+          gh release view "$TAG" --json assets,targetCommitish,isDraft > "$w/before-release.json"
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open('.cache/live-admob-dismiss/before-release.json'))
+          assert r['isDraft'] and not r['assets'] and r['targetCommitish']==os.environ['GITHUB_SHA']
+          PY
+          (cd "$w/release" && sha256sum -c SMARTEDTV-universal.apk.sha256)
+          gh release upload "$TAG" "$w/release/"*
+          gh release edit "$TAG" --notes-file "$w/release/INSTALLATION.md" --draft=false
+          gh api repos/$GITHUB_REPOSITORY/releases/tags/$TAG > "$w/published.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          w=Path('.cache/live-admob-dismiss');r=json.loads((w/'published.json').read_text());p=json.loads((w/'release/preservation.json').read_text());a=next(a for a in r['assets'] if a['name']=='SMARTEDTV-universal.apk')
+          assert a['digest']=='sha256:'+p['apk_sha256'] and not r['draft']
+          print('::notice title=Final live AdMob dismissal published::'+json.dumps({'url':a['browser_download_url'],'sha256':p['apk_sha256'],'bytes':a['size'],'commit':r['target_commitish'],'physical_tests':False}))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-admob-dismiss-final
+          compression-level: 0
+          retention-days: 30
+          path: |
+            .cache/live-admob-dismiss/release/
+            .cache/live-admob-dismiss/*.log
+            .cache/live-admob-dismiss/*.json
+            .cache/live-admob-dismiss/*.diff
