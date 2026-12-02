@@ -27,7 +27,7 @@ def run_diagnostic(adb,evidence,apk):
   (out/(label+'.json')).write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
   files=r.get('result',{}).get('files',[])
   row=dict(label=label,seconds=round(time.monotonic()-start,2),files=len(files),titles=[f.get('label','') for f in files[:4]],art=sum(bool(f.get('thumbnail') or f.get('fanart')) for f in files),error=r.get('error'),transport_error=r.get('transport_error'))
-  report['rows'].append(row);save();print('::notice title=Real Kodi catalog result::'+json.dumps(row),flush=True)
+  report['rows'].append(row);save();print('Real Kodi catalog result: '+json.dumps(row),flush=True)
   return files
  def route(mode,url):return 'plugin://'+ID+'/?'+urlencode(dict(mode=mode,url=url,name='',iconimage='',fanart='',description=''))
  try:
@@ -39,7 +39,7 @@ def run_diagnostic(adb,evidence,apk):
   folders=listing('movies-menu',route(27,'#filmes_menu'))
   if folders:
    launch=next((f['file'] for f in folders if 'LANÇAMENTOS' in f.get('label','').upper()),None)
-   if launch:listing('movies-content',launch,45)
+   if launch:listing('movies-content',launch,120)
   capture('after-movies')
   # If an update prompt is ACTUALLY visible, Back dismisses that prompt only.
   gui=report['gui']['after-movies'].get('result',{});window=str(gui.get('currentwindow',{}).get('label','')).lower()
@@ -64,7 +64,13 @@ def run_diagnostic(adb,evidence,apk):
    _,raw=cmd('shell','sha256sum',root+'/'+ID+'/default.py',root+'/plugin.video.smarted/catalogue.py',root+'/plugin.video.smarted/default.py')
    report['runtime_inventory'][root]=raw.decode(errors='replace')
   _,raw=cmd('exec-out','cat',PROFILE+'/temp/kodi.log')
-  report['catalog_log_tail']=[line for line in raw.decode(errors='replace').splitlines() if any(s in line.lower() for s in ('error','exception','brazuca','check update','plugin.video.smarted','traceback'))][-100:]
+  lines=raw.decode(errors='replace').splitlines()
+  report['catalog_log_tail']=[line for line in lines if any(s in line.lower() for s in ('error','exception','brazuca','check update','plugin.video.smarted','traceback'))][-100:]
+  report['startup_milestones']=[line for line in lines if '[service.smarted.bootstrap]' in line and any(s in line.lower() for s in ('pronto','perfil incompleto','startup:','restaurado','resultado:'))]
+  _,raw=cmd('exec-out','cat',PROFILE.rsplit('/',1)[0]+'/smarted-seed.log')
+  report['native_seed_log']=raw.decode(errors='replace')[-3000:]
+  _,raw=cmd('logcat','-d','-s','SmartAds:I')
+  report['native_seed_events']=[line for line in raw.decode(errors='replace').splitlines() if 'SeedBase:' in line]
   save()
   import base64,gzip
   blob=base64.b64encode(gzip.compress(json.dumps(report).encode())).decode()

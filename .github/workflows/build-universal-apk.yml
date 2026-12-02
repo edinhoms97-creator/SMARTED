@@ -1757,3 +1757,9 @@ jobs:
     permissions:
       contents: read
       actions: read
+
+  home_catalog_recover_seed:
+    if: inputs.vast_function_lab == 'home-catalog-recover-seed'
+    uses: ./.github/workflows/recover-home-seed.yml
+    permissions:
+      contents: read
