@@ -1826,3 +1826,9 @@ jobs:
     uses: ./.github/workflows/vast-all-android-release.yml
     permissions:
       contents: write
+
+  restore_mobile_admob_final:
+    if: inputs.vast_function_lab == 'final-device-ads-restore-mobile-admob-only'
+    uses: ./.github/workflows/restore-mobile-admob-release.yml
+    permissions:
+      contents: write
