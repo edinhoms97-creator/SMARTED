@@ -29,8 +29,10 @@ jobs:
           echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  .cache/device-final/apktool_2.12.1.jar' | sha256sum -c
           unzip -p .cache/device-final/base/SMARTEDTV-universal.apk classes.dex > .cache/device-final/classes.dex
           jar tf .cache/device-final/apktool_2.12.1.jar | grep -E "(smali|baksmali)/Main.class"
-          javac -cp .cache/device-final/apktool_2.12.1.jar -d .cache/device-final tools/SmaliTool.java
-          java -cp .cache/device-final/apktool_2.12.1.jar:.cache/device-final SmaliTool d .cache/device-final/classes.dex .cache/device-final/smali
+          javap -classpath .cache/device-final/apktool_2.12.1.jar brut.androlib.src.SmaliBuilder brut.androlib.src.SmaliDecoder com.android.tools.smali.smali.Main > .cache/device-final/api.txt
+          python3 tools/report_build_diagnostics.py .cache/device-final/api.txt
+          java -jar .cache/device-final/apktool_2.12.1.jar d -r -f .cache/device-final/base/SMARTEDTV-universal.apk -o .cache/device-final/decoded
+          ln -s decoded/smali .cache/device-final/smali
           python3 tools/read_final_device_ads.py
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
