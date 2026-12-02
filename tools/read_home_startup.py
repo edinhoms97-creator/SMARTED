@@ -1,11 +1,31 @@
 #!/usr/bin/env python3
 """Inspect pinned APK profile delivery and existing inventory; never execute it."""
-import base64,gzip,hashlib,json,zipfile
+import base64,gzip,hashlib,json,zipfile,os,re,subprocess
 from pathlib import Path
 out=Path('.cache/home-startup');apk=out/'SMARTEDTV-universal.apk'
 assert hashlib.sha256(apk.read_bytes()).hexdigest()=='e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6'
 result={'sources':{},'profile_layout':[],'inventory_differences':{},'native_startup_log':(out/'native-startup.log').read_text()}
 with zipfile.ZipFile(apk) as z:
+ manifest=z.read('assets/smarted/profile-manifest.txt').decode()
+ result['profile_manifest_excerpt']=[line for i,line in enumerate(manifest.splitlines()) if i<6 or 'BrazucaPlay.Matrix/default.py' in line or 'BrazucaPlay.Matrix-2.1.4.zip' in line]
+ result['native_profile_installer']={}
+ dump=next(Path(os.environ['ANDROID_HOME']).glob('build-tools/35*/dexdump'))
+ for n in z.namelist():
+  if not re.fullmatch(r'classes\d*\.dex',n):continue
+  dex=out/n;dex.write_bytes(z.read(n))
+  output=subprocess.run([str(dump),'-d',str(dex)],capture_output=True,text=True,errors='replace',check=True).stdout
+  dex.unlink()
+  for block in re.split(r'(?=^Class #)',output,flags=re.M):
+   if not re.search(r"Class descriptor.*Lsmartedtv/",block):continue
+   if any(k in block for k in ('profile-manifest','smarted/profile','seedProfile','installProfile')):
+    descriptor=re.search(r"Class descriptor.*",block).group(0)
+    result['native_profile_installer'][n+':'+descriptor]=block
+ for p in (out/'native').rglob('logcat.txt'):
+  lines=p.read_text(errors='replace').splitlines();selected=[];remaining=0
+  for line in lines:
+   if any(k in line.lower() for k in ('profile-manifest','smartedprofile','seedprofile','perfil','smartedinstaller','seed','smarted.full.splash','smartedtv.full.splash')):remaining=6
+   if remaining:selected.append(line);remaining-=1
+  result['native_logcat_profile']='\n'.join(selected[:500])
  for n in z.namelist():
   if n.startswith('assets/smarted/'):
    if n.endswith('addon.xml') or ('/' not in n[len('assets/smarted/profile/'):]) or '/packages/' in n:result['profile_layout'].append({'path':n,'size':z.getinfo(n).file_size})
