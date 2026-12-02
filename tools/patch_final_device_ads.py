@@ -26,17 +26,24 @@ def smart(source):
  tree=ast.parse(source);node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='motor_anuncio')
  lines=source.splitlines(True)
  new='''def motor_anuncio(agora=None):
-    """Exclusive device routing. Never fall back between ad networks."""
-    try:
-        if _variante is not None and hasattr(_variante, 'classificar_dispositivo'):
-            tipo = _variante.classificar_dispositivo()[0]
-        else:
-            tipo = _dispositivo_atual()
-    except Exception:
-        return (MOTOR_VAST, 'dispositivo-indisponivel-sem-admob')
-    if tipo == 'mobile':
-        return (MOTOR_ADMOB, 'celular-tablet-admob-exclusivo')
-    return (MOTOR_VAST, 'tv-box-stick-vast-exclusivo')
+    """One exclusive device route per Kodi run, shared by all interpreters."""
+    import selection_vast
+    with selection_vast._identity():
+        window = selection_vast._window()
+        key = 'smarted.ads.device.engine'
+        cached = window.getProperty(key)
+        if cached in (MOTOR_ADMOB, MOTOR_VAST):
+            return (cached, 'dispositivo-fixo-sem-fallback')
+        try:
+            if _variante is not None and hasattr(_variante, 'classificar_dispositivo'):
+                tipo = _variante.classificar_dispositivo()[0]
+            else:
+                tipo = _dispositivo_atual()
+        except Exception:
+            tipo = 'unknown'
+        motor = MOTOR_ADMOB if tipo == 'mobile' else MOTOR_VAST
+        window.setProperty(key, motor)
+        return (motor, 'dispositivo-fixo-sem-fallback')
 '''
  result=''.join(lines[:node.lineno-1])+new+''.join(lines[node.end_lineno:])
  # Enforce a one-function-only edit.

@@ -8,17 +8,29 @@ import patch_final_device_ads as final
 ROOT=Path(__file__).resolve().parent.parent
 
 class Tests(unittest.TestCase):
+ def route(self, classifier):
+  props={}
+  window=types.SimpleNamespace(getProperty=lambda k:props.get(k,''),setProperty=lambda k,v:props.update({k:v}))
+  self.routing_module=types.SimpleNamespace(_identity=contextlib.nullcontext,_window=lambda:window)
+  scope={'_variante':types.SimpleNamespace(classificar_dispositivo=classifier),'MOTOR_ADMOB':'admob','MOTOR_VAST':'vast','_SAUDE_ADMOB':{'desativado_ate':99999999999}}
+  exec(final.smart('def motor_anuncio(agora=None):\n    pass\n'),scope)
+  return scope['motor_anuncio']
  def test_exclusive_dispatch_does_not_fallback_on_mobile_sdk_failure(self):
-  source='def motor_anuncio(agora=None):\n    return (MOTOR_VAST, "before")\n'
   for kind,expected in [('mobile','admob'),('android_tv','vast'),('box_stick','vast'),('projetor','vast'),('unknown','vast')]:
-   scope={'_variante':types.SimpleNamespace(classificar_dispositivo=lambda:(kind,'controlled')),'MOTOR_ADMOB':'admob','MOTOR_VAST':'vast','_SAUDE_ADMOB':{'desativado_ate':99999999999}}
-   exec(final.smart(source),scope)
-   self.assertEqual(scope['motor_anuncio']()[0],expected)
+   route=self.route(lambda:(kind,'controlled'))
+   with patch.dict(sys.modules,{'selection_vast':self.routing_module}):self.assertEqual(route()[0],expected)
  def test_unknown_classifier_failure_never_initializes_admob(self):
   def fail():raise RuntimeError('unavailable')
-  scope={'_variante':types.SimpleNamespace(classificar_dispositivo=fail),'MOTOR_ADMOB':'admob','MOTOR_VAST':'vast'}
-  exec(final.smart('def motor_anuncio(agora=None):\n    pass\n'),scope)
-  self.assertEqual(scope['motor_anuncio']()[0],'vast')
+  route=self.route(fail)
+  with patch.dict(sys.modules,{'selection_vast':self.routing_module}):self.assertEqual(route()[0],'vast')
+ def test_network_is_fixed_across_interpreters_and_transient_classification(self):
+  kinds=iter([('mobile','first'),('box_stick','changed')])
+  route=self.route(lambda:next(kinds))
+  with patch.dict(sys.modules,{'selection_vast':self.routing_module}):
+   self.assertEqual(route()[0],'admob')
+   self.assertEqual(route()[0],'admob')
+   # The same Kodi Window + file lock are shared across Python interpreters.
+   self.assertEqual(next(kinds)[0],'box_stick')
  def ui(self):
   self.props={};self.commands=[];self.waits=[]
   props=self.props

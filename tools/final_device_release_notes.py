@@ -6,7 +6,7 @@ w=Path('.cache/device-final');out=w/'release';r=json.loads((out/'preservation.js
 badging=(out/'badging.txt').read_text();pkg=re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'",badging)
 assert pkg and pkg[1]=='smartedtv.full' and 'armeabi-v7a' in badging and 'arm64-v8a' in badging
 assert 'ac9eaf691a3447276b2a27ea924c8da35eee711a170607c01a5347cfa5b1cf84' in (out/'signature.txt').read_text()
-assert 'Ran 7 tests' in (out/'controlled-tests.txt').read_text() and 'skipped' not in (out/'controlled-tests.txt').read_text()
+assert 'Ran 8 tests' in (out/'controlled-tests.txt').read_text() and 'skipped' not in (out/'controlled-tests.txt').read_text()
 assert 'Ran 16 tests' in (out/'vast-regressions.txt').read_text()
 assert 'PASS 17 controlled native policy cases' in (out/'native-policy-tests.txt').read_text()
 commit=os.environ['GITHUB_SHA'];run=os.environ['GITHUB_RUN_ID'];tag=os.environ['TAG']
@@ -26,7 +26,7 @@ text=f'''# SMARTEDTV — final: anúncios exclusivos por dispositivo e engrenage
 
 **Engrenagem:** os diálogos Busy das três skins mantêm exatamente a apresentação normal, exceto por uma condição de visibilidade/alpha instantâneo durante a sessão VAST. A propriedade é aplicada no escopo do observer existente compartilhado por VOD e Live e removida em `finally`, inclusive em erro. O carregamento do conteúdo volta às regras originais; nenhum spinner é forçado. Fecham-se somente os diálogos de carregamento, sem novos controles/player. Callbacks, tracking, macros, duração e códigos de conclusão do observer permanecem intactos.
 
-**Mobile:** somente AdMob, sem fallback para VAST. Reutiliza o classificador Android/Kodi e a ponte já existentes: App Open para abertura, Interstitial para vídeo de canal. IDs de produção já existentes e conferidos:
+**Mobile:** somente AdMob, sem fallback para VAST. A decisão é compartilhada entre interpretadores por janela Kodi e lock de arquivo existentes, permanecendo fixa até reiniciar o app para não alternar redes por sinais transitórios. Reutiliza o classificador Android/Kodi e a ponte já existentes: App Open para abertura, Interstitial para vídeo de canal. IDs de produção já existentes e conferidos:
 
 - Aplicativo: `ca-app-pub-2066014755407744~5076693043`
 - Abertura: `ca-app-pub-2066014755407744/4214378379`
@@ -49,7 +49,7 @@ No DEX da ponte foram alteradas apenas `SmartAds.init`, `AdTela.onCreate`, `AppO
 
 ## Verificações efetivamente executadas
 
-- **7 testes controlados/estáticos**, incluindo dispatch exclusivo sem fallback, VOD e Live com supressão Busy, liberação antes do conteúdo/erro, proteção de owner contra cleanup atrasado, ausência de chamadas player/tracking no helper e contratos nos bytes exatos do APK-base.
+- **8 testes controlados/estáticos**, incluindo dispatch exclusivo sem fallback, VOD e Live com supressão Busy, liberação antes do conteúdo/erro, proteção de owner contra cleanup atrasado, ausência de chamadas player/tracking no helper e contratos nos bytes exatos do APK-base.
 - **17 casos JVM controlados** de política Android: celulares/tablets, TV com touchscreen, box declarado tablet, Fire TV/Stick, Amlogic, X96, projetor e inicialização sem autorização. Não são aparelhos físicos nem execução do SDK.
 - **16 regressões controladas VAST** originais; não enviam pixels de produção.
 - **5 testes do contrato de instalação**, mais auditoria integral do perfil e dos arquivos do APK final.
