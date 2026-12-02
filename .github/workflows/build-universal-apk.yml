@@ -1744,3 +1744,9 @@ jobs:
     uses: ./.github/workflows/read-home-catalog.yml
     permissions:
       contents: read
+
+  home_catalog_native:
+    if: inputs.vast_function_lab == 'home-catalog-native'
+    uses: ./.github/workflows/diagnose-home-catalog.yml
+    permissions:
+      contents: read

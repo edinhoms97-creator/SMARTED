@@ -182,6 +182,9 @@ def prepare(report, sdk, apk):
                 time.sleep(120)
             evidence = Path('.cache/android-validation')
             evidence.mkdir(parents=True, exist_ok=True)
+            if os.environ.get('ANDROID_HOME_CATALOG_DIAGNOSTIC') == 'true':
+                from android_home_catalog_diagnostic import run_diagnostic
+                report['home_catalog_diagnostic'] = run_diagnostic(tools['adb'], evidence, apk)
             if os.environ.get('ANDROID_PROTECTED_TRIGGER_DIAGNOSTIC') == 'true':
                 from android_protected_trigger_diagnostic import run_diagnostic
                 report['protected_trigger_diagnostic'] = run_diagnostic(tools['adb'], evidence, apk)
