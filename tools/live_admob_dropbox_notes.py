@@ -4,7 +4,7 @@ import json,os
 from pathlib import Path
 w=Path('.cache/live-admob-dropbox');out=w/'release'
 r=json.loads((out/'preservation.json').read_text());d=json.loads((out/'dropbox-download.json').read_text());n=json.loads((out/'native-preservation.json').read_text())
-for file,count in [('live-dropbox-tests.txt',16),('vip-regression-tests.txt',9),('vast-regression-tests.txt',4)]:
+for file,count in [('live-dropbox-tests.txt',17),('vip-regression-tests.txt',9),('vast-regression-tests.txt',4)]:
  text=(out/file).read_text();assert 'Ran %d tests'%count in text and '\nOK' in text and 'skipped' not in text,file
 assert 'PASS 7 controlled Dropbox native update policy cases' in (out/'update-policy-tests.txt').read_text()
 assert d['matches_connected_account_revision'] and d['download_http_200'] and not d['github_requested']
@@ -50,7 +50,7 @@ No DEX, somente métodos autorizados de AdTela, PreRollActivity$1, PreRollActivi
 VIP/licenças, inicialização/Home, runtime hygiene, Brazuca/categorias/Favoritos, VOD, VAST/engine/tracking/macros, classificador, IDs/configuração AdMob, manifesto, recursos, imagens, player/libs e demais entradas são preservados. A auditoria exige a lista exata de alterações: {r['preserved_entries']} entradas inalteradas, nenhum arquivo removido. Diffs completos dos métodos Python e nativos anexos.
 
 ## Verificações executadas e limites
-- 16 testes controlados com o Python real do APK: dismiss/foco, seleção antiga/nova durante espera e teardown, falha/fechamento/timeout sem conclusão falsa, sinal de outro token, retorno sem duplicação nos callbacks reais do monitor, nova seleção manual do mesmo canal/URL, preservação de item/headers/resolver, stop sob anúncio, cancelamento, falta de foco, retomada VOD e igualdade dos métodos não autorizados.
+- 17 testes controlados com o Python real do APK: dismiss/foco, seleção antiga/nova durante espera e teardown, falha/fechamento/timeout sem conclusão falsa, sinal de outro token, retorno sem duplicação nos callbacks reais do monitor, nova seleção manual do mesmo canal/URL, preservação de item/headers/resolver, stop sob anúncio, cancelamento, falta de foco, retomada VOD e igualdade dos métodos não autorizados.
 - 7 casos JVM da política nativa de atualização: pacote correto/incorreto, versão nova/igual/antiga, assinatura diferente, ausente ou vazia. Não são instalações Android reais.
 - 9 regressões VIP e 4 regressões VAST com funções reais e Kodi/backend/media simulados; não enviam anúncios de produção.
 - Download público real Dropbox, content_hash, assinatura/pacote do arquivo; assinatura/alinhamento/pacote/ABIs e inventário do APK final; auditoria de todos os métodos/classes do DEX redecodificado.

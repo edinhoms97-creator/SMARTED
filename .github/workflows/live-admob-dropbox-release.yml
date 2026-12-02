@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
-      TAG: smartedtv-live-admob-dropbox-1
+      TAG: smartedtv-live-admob-dropbox-2
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

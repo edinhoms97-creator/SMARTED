@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Controlled actual patched Python return; never live SDK/network/player proof."""
-import ast,contextlib,importlib.util,json,os,sys,tempfile,types,unittest,uuid,zipfile
+import ast,contextlib,importlib.util,json,os,sys,tempfile,threading,types,unittest,uuid,zipfile
 from pathlib import Path
 from unittest.mock import patch
 import patch_live_admob_dropbox as p
@@ -88,8 +88,23 @@ class ReturnTests(unittest.TestCase):
   scope={'usar_vast':lambda:False,'_e_video':lambda player:True,'xbmc':self.mods['xbmc'],'time':types.SimpleNamespace(monotonic=lambda:self.t),'_normalizar_caminho_chave':lambda path:path,'_chave_conteudo':lambda path:path,'ads_regra':self.mods['ads_regra'],'mostrar_preroll':lambda *a,**kw:attempts.append(kw) or True}
   exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual-monitor>','exec'),scope)
   mon=types.SimpleNamespace(_em_vast=False,_caminho=lambda:self.state['caminho'],ultimo_caminho=self.state['caminho'],_ate_ignorar_volta_vast=0.,_retomada=lambda:self.r,_garantir_player_tela_cheia=lambda:None,_vigiar_imagem=lambda path:None,sessao=1,intervalo=0,log=None,_disparar=lambda *a:True)
+  mon._limpar_retomada=lambda:setattr(mon,'sessao',mon.sessao+1)
   scope['_talvez_mostrar'](mon);scope['_talvez_mostrar'](mon);self.assertEqual(attempts,[]);self.assertEqual(self.events,['dismissal'])
   self.selection='new-manual-same-channel';scope['_talvez_mostrar'](mon);self.assertEqual(len(attempts),1)
+ def test_actual_frequency_gate_requests_new_manual_same_channel_without_stopped(self):
+  self.focus=True;self.native('dismissed');self.r.vigiar(self.player,self.state)
+  if os.environ.get('LIVE_CANDIDATE_APK'):
+   with zipfile.ZipFile(os.environ['LIVE_CANDIDATE_APK']) as z:rules=z.read(p.PREFIX+'ads_regra.py').decode()
+  else:rules=Path('.cache/vast-external-only/reference/ads_regra.py').read_text()
+  rule=types.ModuleType('controlled_actual_ads_regra');exec(rules,rule.__dict__)
+  attempts=[];scope={'usar_vast':lambda:False,'_e_video':lambda player:True,'xbmc':self.mods['xbmc'],'time':types.SimpleNamespace(monotonic=lambda:self.t,time=lambda:self.t),'_normalizar_caminho_chave':lambda path:path,'_chave_conteudo':lambda path:path,'ads_regra':rule,'vip_ativo':lambda:False,'ATIVIDADE_PREROLL':'existing-preroll','_LOCK_OPORTUNIDADE':threading.RLock()}
+  tree=ast.parse(self.src['smart_ads.py']);tree.body=[n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name in ('_talvez_mostrar','_limpar_retomada','esquecer','mostrar_preroll')];exec(compile(tree,'<actual-monitor-and-frequency>','exec'),scope)
+  mon=types.SimpleNamespace(_em_vast=False,_caminho=lambda:self.state['caminho'],ultimo_caminho=self.state['caminho'],_ate_ignorar_volta_vast=0.,_retomada=lambda:self.r,_garantir_player_tela_cheia=lambda:None,_vigiar_imagem=lambda path:None,sessao=1,intervalo=0,log=None,_disparar=lambda *a:attempts.append('ad-request') or True)
+  mon._limpar_retomada=lambda:scope['_limpar_retomada'](mon)
+  scope['_ultima_sessao']=1;scope['_ultimo_caminho_preroll']=self.state['caminho'];rule.abrir_troca(self.state['caminho']);rule.reservar_tentativa(self.state['caminho'])
+  scope['_talvez_mostrar'](mon);self.assertEqual(attempts,[])
+  self.selection='new-manual-same-channel-no-stopped';scope['_talvez_mostrar'](mon);self.assertEqual(attempts,['ad-request'])
+  scope['_talvez_mostrar'](mon);self.assertEqual(attempts,['ad-request'])
  def test_actual_plugin_reentry_reuses_selection_manual_reselect_creates_new(self):
   self.focus=True;self.native('dismissed');self.r.vigiar(self.player,self.state)
   route=next(x[1] for x in self.calls if isinstance(x,tuple) and x[0]=='add')

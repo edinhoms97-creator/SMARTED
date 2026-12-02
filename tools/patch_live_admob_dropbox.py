@@ -34,6 +34,20 @@ def transform(name,source):
             if retorno and retorno.live_stop_owned():
                 return
         if self._em_vast:''')
+  source=once(source,'            retomada = self._retomada()\n            canal =','''            retomada = self._retomada()
+            if retomada:
+                pending = retomada.guardado()
+                owner = pending if pending and pending.get('admob_live') else getattr(retomada, '_live_volta', None)
+                if owner and owner['selection'] != retomada._live_identity():
+                    # A real manual selection, even of the identical channel,
+                    # starts the existing normal content/session lifecycle.
+                    self._limpar_retomada()
+                    retomada._live_volta = None
+                    retomada.volta = None
+                    pending = None
+                if pending and pending.get('admob_live'):
+                    return  # Never run image-recovery behind the native ad.
+            canal =''')
   anchor="                if self.log:\n                    self.log('[SmartAds] volta do anuncio: sem novo pre-roll')"
   # Only this existing return branch, not VOD or VAST bookkeeping elsewhere.
   start=source.index('            if retomada and retomada.e_volta(caminho, canal):')
