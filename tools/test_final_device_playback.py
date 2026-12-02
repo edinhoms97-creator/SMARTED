@@ -3,7 +3,7 @@
 Use exact candidate bytes in CI. Local fallback is the inspected production source
 plus the exact same presentation/routing transforms, not physical playback proof.
 """
-import json,os,sys,types,unittest,zipfile
+import contextlib,json,os,sys,types,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
 if os.environ.get('FINAL_CANDIDATE_APK'):
@@ -15,7 +15,16 @@ import patch_vip_stability as vip_guard
 class PlaybackTests(unittest.TestCase):
  def setUp(self):
   self.args=patch.object(sys,'argv',['plugin://plugin.video.BrazucaPlay.Matrix','1','?mode=16']);self.args.start()
-  self.lab=Lab()
+  # Lab creates a throwaway observer before our candidate UI is installed.
+  # Only that bootstrap import gets a no-op presentation decorator. Below,
+  # the actual candidate UI + observer are loaded and used for all playback.
+  bootstrap_ui=types.SimpleNamespace(without_busy=contextlib.nullcontext,busy_wait=lambda wait:wait)
+  previous_ui=sys.modules.get('vast_ui')
+  sys.modules['vast_ui']=bootstrap_ui
+  try:self.lab=Lab()
+  finally:
+   if previous_ui is None:sys.modules.pop('vast_ui',None)
+   else:sys.modules['vast_ui']=previous_ui
   candidate=os.environ.get('FINAL_CANDIDATE_APK')
   if candidate:
    with zipfile.ZipFile(candidate) as z:self.source={n:z.read(PREFIX+n).decode() for n in ('vast_ui.py','vast_live.py','selection_vast.py')}

@@ -119,6 +119,12 @@ jobs:
           assert a['digest']=='sha256:'+p['apk_sha256'] and not r['draft'] and not r['prerelease']
           print('::notice title=Final SMARTEDTV published::'+json.dumps({'url':a['browser_download_url'],'sha256':p['apk_sha256'],'bytes':a['size'],'commit':r['target_commitish'],'asset_id':a['id'],'physical_tests':False}))
           PY
+      - name: Expose bounded test failures without blocked log redirects
+        if: failure()
+        run: |
+          for file in .cache/device-final/release/{vip,runtime,playback}-tests.txt; do
+            if [ -f "$file" ]; then python3 tools/report_build_diagnostics.py "$file"; fi
+          done
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
