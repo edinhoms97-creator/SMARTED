@@ -1789,3 +1789,9 @@ jobs:
     uses: ./.github/workflows/release-final-device-ads.yml
     permissions:
       contents: write
+
+  live_admob_dropbox_inspect:
+    if: inputs.vast_function_lab == 'final-device-ads-live-read'
+    uses: ./.github/workflows/live-admob-dropbox-inspect.yml
+    permissions:
+      contents: read
