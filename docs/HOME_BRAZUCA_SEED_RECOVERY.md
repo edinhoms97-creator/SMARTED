@@ -59,7 +59,7 @@ Run [46787359211](https://github.com/edinhoms97-creator/SMARTED/actions/runs/467
 
 - Instalação nativa: **2.136 arquivos**, sem divergências do manifesto.
 - Brazuca 2.1.4 registrado e habilitado; bootstrap: **9 addons verificados, 0 faltando**.
-- Log de prontidão: `pronto após 1 tentativa(s)`; o aviso original é atingido, não simulado.
+- Log de prontidão: `pronto após 1 tentativa(s)`. O bootstrap chegou ao caminho original de prontidão; isso não comprova captura visual do aviso transitório.
 - Home/filmes: **30 itens reais, todos com referência de imagem**, retornados pelo addon no Android. Isso não equivale a 30 imagens renderizadas ou reprodução aprovada.
 - Menu de TV: **11 categorias reais**; Desenhos: 2 entradas de menu. Não representam canais ou episódios já reproduzidos.
 - Favoritos: consulta nativa retornou vazia sem erro; inclusão/remoção ainda não verificadas nesse run.
@@ -70,6 +70,21 @@ Run [46787359211](https://github.com/edinhoms97-creator/SMARTED/actions/runs/467
 
 A revisão `413a760` corrige essa persistência sem alterar os sources do controlador VAST. Usa o Gist original, revisão imutável `7f8d6553160dc84da3c93879be48e2d75045cc7c`, aceito somente se o SHA for exatamente o observado no Android. Nenhuma revisão remota arbitrária é executada no build.
 
-O próximo diagnóstico repete as rotas reais após a atualização original terminar e testa inclusão/listagem/remoção por comandos originais do Brazuca, **somente no emulador descartável**, com um item real descoberto. Não modifica Favoritos de um usuário real nem injeta um arquivo de catálogo/favoritos para fabricar sucesso.
+### Segundo candidato — atualização e hooks confirmados, NÃO publicado
+
+Run [46789951795](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46789951795), APK assinado `39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a`:
+
+- Build, assinatura, regressões sobre APK real e instalação nativa concluídos. Auditoria: exatamente **4 entradas alteradas**, 8.053 preservadas, nenhuma adicionada/removida e zero divergências do manifesto do perfil.
+- Perfil com 2.136 arquivos instalado; bootstrap pronto, sem dependências faltando.
+- Provider atualizado para **14.11.26**, hash migrado `fdbb02366769282daf862b52b95810107223bec4f9d9ac7192a84e1e2c91c124`; **9 handoffs VAST** e reaplicação no `SaveToFolder` presentes no arquivo nativo após as consultas reais.
+- Home: **30 filmes e 30 séries**, todos com referências de imagem. Desenhos: **953 itens**. TV: **11 categorias e 683 entradas** na lista de canais; não equivale a playback.
+- Todos os menus de categorias responderam na segunda passagem, depois do preparo inicial; as tentativas iniciais com timeout continuam registradas, não convertidas retroativamente em sucesso.
+- Conteúdos completos de Filmes, Novelas e Animes: o cliente de diagnóstico falhou ao decodificar UTF-8 cortado entre leituras TCP (`0xc3` no byte 65.535). É falha da ferramenta de diagnóstico, não prova de defeito no catálogo. Séries/conteúdo: timeout de 120 s. Favoritos add/remove não executados porque não foi obtida amostra válida de Filmes; **não aprovados**.
+
+[Evidência nativa do segundo candidato](evidence/home-seed-recovery/second-candidate-native.json) e [auditoria das quatro entradas](evidence/home-seed-recovery/second-candidate-preservation.json).
+
+A revisão `5b6d7be` corrige somente o leitor de laboratório com decodificação UTF-8 incremental; cinco testes TCP passam, incluindo notificação anterior à resposta, erro de schema, EOF, acento partido entre pacotes e resposta de mais de 150 KB. Não muda um byte do APK. Run [46792348249](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46792348249) repete as consultas **sobre o mesmo APK assinado e SHA conferido**, sem reconstruir/reassinar; resultado pendente neste registro.
+
+O diagnóstico testa inclusão/listagem/remoção por comandos originais do Brazuca **somente no emulador descartável**, com um item real descoberto. Não modifica Favoritos de um usuário real nem injeta um arquivo de catálogo/favoritos para fabricar sucesso.
 
 Ainda não se declara que todas as categorias, imagens, operações de Favoritos ou reprodução passaram. Os resultados nativos e a identidade de eventual nova release serão acrescentados após a conclusão. A mera instalação/abertura do APK não constitui aprovação do catálogo nem dos ciclos VAST.

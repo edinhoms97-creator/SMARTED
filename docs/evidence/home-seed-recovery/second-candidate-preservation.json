@@ -1,0 +1,64 @@
+{
+  "base_apk_sha256": "e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6",
+  "apk_sha256": "39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a",
+  "changed": {
+    "assets/addons/service.smarted.bootstrap/selection-providers.json": {
+      "before_sha256": "bf2f422ff039db2b65fd06a92bb4dd5e906f8e77267208c1e2fec60aeb8c8bbf",
+      "after_sha256": "0278a227166f9e2d02e08b5c7acf1d84af470fbabd0db45bee422a1ad73802c2"
+    },
+    "assets/addons/service.smarted.bootstrap/selection-providers.zip": {
+      "before_sha256": "ca792a5f4724cca3a5a87e173d5e34d04453d2099fac29ab55a2daa5d1bcde0b",
+      "after_sha256": "26e79a473c22a1ffc958b388c2ef16bb63dbae43df63925b0e54409605226363"
+    },
+    "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip": {
+      "before_sha256": "f26a892b54194ad3dc7675f4d09e0ce3ebbacdfcd367d8b23b8d0a9d16e6a2c7",
+      "after_sha256": "40875ba93596ca9f1c6aab446207642814ace09c20b093ae5287270694382dde"
+    },
+    "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py": {
+      "before_sha256": "050f4b716330f0b16eb7317e18ed75b63d52a1611048eceba2a5649fde026295",
+      "after_sha256": "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42"
+    }
+  },
+  "preserved_entries": 8053,
+  "added": [],
+  "removed": [],
+  "before_seed": {
+    "manifest_sha256": "14470942f5fc67cb2c99315a4f3e4484d1d810737a53aba1d712320f2b355992",
+    "files": 2136,
+    "bytes": 158989731,
+    "mismatches": [
+      {
+        "path": "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip",
+        "expected_sha256": "40875ba93596ca9f1c6aab446207642814ace09c20b093ae5287270694382dde",
+        "actual_sha256": "f26a892b54194ad3dc7675f4d09e0ce3ebbacdfcd367d8b23b8d0a9d16e6a2c7",
+        "expected_size": 808014,
+        "actual_size": 808130
+      },
+      {
+        "path": "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py",
+        "expected_sha256": "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42",
+        "actual_sha256": "050f4b716330f0b16eb7317e18ed75b63d52a1611048eceba2a5649fde026295",
+        "expected_size": 113426,
+        "actual_size": 113146
+      }
+    ]
+  },
+  "after_seed": {
+    "manifest_sha256": "14470942f5fc67cb2c99315a4f3e4484d1d810737a53aba1d712320f2b355992",
+    "files": 2136,
+    "bytes": 158989895,
+    "mismatches": []
+  },
+  "all_dex_and_manifest_identical": true,
+  "all_system_addon_sources_including_vast_controller_identical": true,
+  "layout_and_category_mapping_identical": true,
+  "native_catalog_tested": false,
+  "upstream_supported_raw_sha256": "fb070528314c82622739a6bde1f0db4301cc1fd3df32158c57b7901a4cddb6d9",
+  "migration_variants": {
+    "050f4b716330f0b16eb7317e18ed75b63d52a1611048eceba2a5649fde026295": "913d3a5157dfc5ebf9333f3b421167846e14c09f7ff8f951dd9635a92aab756c",
+    "d96f16f611989fa0ef6b0b0c89174afefeac77ba6a179f8b4b760d06dc803df1": "2db91d1e502a99f256501bce5ea5df3841412b7074f080a7e7467208edb3e47e",
+    "e59e2e774fd7a81f6b264e276903c6a91c6175202789c560a69c005ac7b9979e": "2db91d1e502a99f256501bce5ea5df3841412b7074f080a7e7467208edb3e47e",
+    "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42": "913d3a5157dfc5ebf9333f3b421167846e14c09f7ff8f951dd9635a92aab756c",
+    "fb070528314c82622739a6bde1f0db4301cc1fd3df32158c57b7901a4cddb6d9": "fdbb02366769282daf862b52b95810107223bec4f9d9ac7192a84e1e2c91c124"
+  }
+}
