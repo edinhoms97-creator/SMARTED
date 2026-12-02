@@ -18,5 +18,6 @@ with zipfile.ZipFile(root/'base/SMARTEDTV-universal.apk') as z:
   bundle[name]=z.read('assets/addons/service.smarted.bootstrap/'+name).decode()
  (root/'inspection.json').write_text(json.dumps(bundle,ensure_ascii=False,indent=2))
 blob=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
-for i in range(0,len(blob),3500):
- print('::notice title=Final ad bridge inspection::'+json.dumps({'part':i//3500,'data':blob[i:i+3500]}))
+chunks=[{'part':i//3500,'data':blob[i:i+3500]} for i in range(0,len(blob),3500)]
+(root/'chunks.json').write_text(json.dumps(chunks))
+for chunk in chunks[:8]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))

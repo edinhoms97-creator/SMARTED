@@ -37,6 +37,30 @@ jobs:
           ln -s "${dir#'.cache/device-final/'}" .cache/device-final/smali
           echo "${dir##*/}" > .cache/device-final/native-folder.txt
           python3 tools/read_final_device_ads.py
+      - name: Transfer bounded inspection chunks 8
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[8:16]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 16
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[16:24]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 24
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[24:32]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 32
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[32:40]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
