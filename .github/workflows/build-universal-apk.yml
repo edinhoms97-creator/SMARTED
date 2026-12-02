@@ -1763,3 +1763,10 @@ jobs:
     uses: ./.github/workflows/recover-home-seed.yml
     permissions:
       contents: read
+
+  home_catalog_publish:
+    if: inputs.vast_function_lab == 'home-catalog-publish'
+    uses: ./.github/workflows/publish-home-seed.yml
+    permissions:
+      contents: write
+      actions: read

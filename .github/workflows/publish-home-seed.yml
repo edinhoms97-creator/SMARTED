@@ -1,0 +1,64 @@
+name: Publish exact signed Home seed recovery candidate without rebuilding
+on:
+  workflow_call:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read completed source run and download exact signed candidate
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/home-publish
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/46789951795 > .cache/home-publish/build-run.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('.cache/home-publish/build-run.json').read_text())
+          assert r['conclusion']=='success' and r['head_sha'].startswith('72c20b1')
+          PY
+          gh run download 46789951795 --name home-seed-recovery-candidate --dir .cache/home-publish/artifact
+          out=$(dirname "$(find .cache/home-publish/artifact -path '*/release/preservation.json' -print -quit)")
+          native=$(dirname "$(find .cache/home-publish/artifact -path '*/android-validation/result.json' -print -quit)")
+          test -f "$out/SMARTEDTV-universal.apk"
+          python3 tools/home_seed_release_notes.py "$out" "$native" 46789951795
+          echo "OUT=$out" >> "$GITHUB_ENV"
+      - name: Upload to EMPTY new prerelease only; never overwrite an earlier release
+        run: |
+          set -Eeuo pipefail
+          tag=smarted-home-brazuca-46789951795-1
+          gh release view "$tag" --json assets,targetCommitish,isPrerelease > .cache/home-publish/release-before.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('.cache/home-publish/release-before.json').read_text())
+          assert r['isPrerelease'] and not r['assets'] and r['targetCommitish'].startswith('72c20b1')
+          PY
+          (cd "$OUT" && sha256sum -c SMARTEDTV-universal.apk.sha256)
+          gh release edit "$tag" --notes-file "$OUT/INSTALLATION.md"
+          gh release upload "$tag" "$OUT"/*
+          gh api repos/$GITHUB_REPOSITORY/releases/tags/$tag > .cache/home-publish/release-after.json
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads(Path('.cache/home-publish/release-after.json').read_text());p=json.loads(Path(os.environ['OUT'],'preservation.json').read_text())
+          apk=next(a for a in r['assets'] if a['name']=='SMARTEDTV-universal.apk')
+          assert apk['digest']=='sha256:'+p['apk_sha256']
+          print('::notice title=Published Home recovery candidate::'+json.dumps(dict(url=apk['browser_download_url'],sha256=p['apk_sha256'],bytes=apk['size'],asset_id=apk['id'],target=r['target_commitish'],prerelease=r['prerelease'],full_catalog_approved=False)))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: home-seed-publication-evidence
+          path: |
+            .cache/home-publish/*.json
+            .cache/home-publish/artifact/**/release/INSTALLATION.md
+            .cache/home-publish/artifact/**/release/native-summary.json
