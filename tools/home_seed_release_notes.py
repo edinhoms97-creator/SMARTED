@@ -30,7 +30,7 @@ version_code,version_name=package.group(2),package.group(3)
 source_commit='72c20b13e2348a6e695ecd651dfc8e6014580f19'
 rows=['| Consulta nativa real | Itens | Resultado |','|---|---:|---|']
 for row in n['rows']:
- status='timeout (não aprovado)' if row.get('transport_error') else 'erro (não aprovado)' if row.get('error') else 'retorno vazio' if not row['files'] else 'respondeu; não comprova playback'
+ status=('timeout (não aprovado)' if 'TimeoutError' in row['transport_error'] else 'falha do cliente de diagnóstico (não aprovado)') if row.get('transport_error') else 'erro (não aprovado)' if row.get('error') else 'retorno vazio' if not row['files'] else 'respondeu; não comprova playback'
  rows.append('| %s | %d | %s |'%(row['label'],row['files'],status))
 text='''# SMARTEDTV — recuperação do preparo Brazuca, candidato de teste
 

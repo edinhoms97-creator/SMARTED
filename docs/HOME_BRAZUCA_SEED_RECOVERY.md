@@ -91,4 +91,10 @@ O diagnóstico antigo registrou incorretamente o SHA do texto literal `timeout` 
 
 O diagnóstico testa inclusão/listagem/remoção por comandos originais do Brazuca **somente no emulador descartável**, com um item real descoberto. Não modifica Favoritos de um usuário real nem injeta um arquivo de catálogo/favoritos para fabricar sucesso.
 
-Ainda não se declara que todas as categorias, imagens, operações de Favoritos ou reprodução passaram. Os resultados nativos e a identidade de eventual nova release serão acrescentados após a conclusão. A mera instalação/abertura do APK não constitui aprovação do catálogo nem dos ciclos VAST.
+## Entrega autorizada publicada
+
+Após autorização explícita do usuário, a publicação [46902574071](https://github.com/edinhoms97-creator/SMARTED/actions/runs/46902574071) concluiu a entrega do artefato assinado exato, sem reconstruir/reassinar, na nova pré-release [smarted-home-brazuca-46789951795-1](https://github.com/edinhoms97-creator/SMARTED/releases/tag/smarted-home-brazuca-46789951795-1). O asset publicado tem SHA `39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a`, conferido na API do GitHub. Versão interna 1.0.161/code 2103147 e certificado preservados. Nenhuma release anterior substituída.
+
+[Entrega completa, download, arquivos alterados, testes e pendências](SMARTEDTV_HOME_BRAZUCA_DELIVERY.md). [Identidade da publicação](evidence/home-seed-recovery/published-release.json).
+
+Não se declara que todas as categorias, imagens, operações de Favoritos ou reprodução passaram. A mera instalação/abertura do APK não constitui aprovação do catálogo nem dos ciclos VAST. A autorização permite entregar para teste no dispositivo real com esses limites documentados.
