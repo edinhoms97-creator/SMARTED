@@ -8,6 +8,9 @@ def once(source,old,new):
 
 
 def selection(source):
+    imports='    import ads_vast as vast\n    from vast_live import reproduzir_live, _matches\n'
+    source=once(source,imports,'')
+    source=once(source,'        return  # Existing VIP exemption remains authoritative.\n','        return  # Existing VIP exemption remains authoritative.\n'+imports)
     source=once(source,'class Superseded(Exception):\n    pass\n','class Superseded(Exception):\n    pass\n\n\nclass VipActivated(Exception):\n    pass\n')
     anchor='        raise Superseded()\n\n\ndef _phase'
     source=once(source,anchor,"        raise Superseded()\n    import smart_ads\n    if smart_ads.vip_ativo():\n        raise VipActivated()\n\n\ndef _phase")

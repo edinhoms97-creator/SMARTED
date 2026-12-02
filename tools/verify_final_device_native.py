@@ -21,6 +21,9 @@ def normalized(text):
     if m[0] not in labels:labels[m[0]]=':label'+str(len(labels))
     return labels[m[0]]
    line=re.sub(r'(?<![A-Za-z0-9_;]):[a-zA-Z_][a-zA-Z_0-9]*',label,line)
+  # DEX assembler widens only the encoding of a goto after inserted guards.
+  # Preserve and compare its destination; do NOT ignore arbitrary instructions.
+  line=re.sub(r'^goto/(?:16|32)(?= )','goto',line)
   result.append(line)
  return '\n'.join(result)
 

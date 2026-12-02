@@ -7,7 +7,7 @@ r=json.loads((out/'preservation.json').read_text());n=json.loads((out/'native-pr
 badging=(out/'badging.txt').read_text();pkg=re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'",badging)
 assert pkg and pkg[1]=='smartedtv.full' and 'armeabi-v7a' in badging and 'arm64-v8a' in badging
 assert 'ac9eaf691a3447276b2a27ea924c8da35eee711a170607c01a5347cfa5b1cf84' in (out/'signature.txt').read_text()
-for filename,count in [('controlled-tests.txt',8),('device-mapping-tests.txt',3),('vip-tests.txt',9),('runtime-tests.txt',10),('playback-tests.txt',3),('vast-regressions.txt',16)]:
+for filename,count in [('controlled-tests.txt',8),('device-mapping-tests.txt',3),('vip-tests.txt',9),('runtime-tests.txt',10),('playback-tests.txt',4),('vast-regressions.txt',16)]:
     text=(out/filename).read_text()
     assert 'Ran %d tests'%count in text and '\nOK' in text and 'skipped' not in text,filename
 assert 'PASS 17 controlled native policy cases' in (out/'native-policy-tests.txt').read_text()
@@ -40,7 +40,7 @@ text=f'''# SMARTEDTV — anúncios por dispositivo, VIP e higiene de execução
 - 8 testes de contratos/dispatch/Busy; 3 testes com 17 classificações reais controladas e controles adicionais; 17 casos JVM da política nativa.
 - 9 testes VIP com funções reais do APK e backend/Kodi simulados: ativação nas duas redes, Home automática, VOD/Live/categorias, nova leitura de disco, simulação de reinício, expiração/revogação local, inválido negado e callback VAST atrasado. Os guards dos callbacks AdMob são auditados no DEX; SDK real não é executado.
 - 10 testes de higiene: 10 ciclos abrir/fechar; reabertura em três processos novos; processo encerrado abruptamente e recuperação; exceção; duplicação; arquivo vazio antigo versus cache recente; limites; links e caminhos inválidos; preservação byte a byte dos sentinelas persistentes.
-- 3 testes de playback controlado com engine real e eventos de player simulados: VOD/Live, tracking de conclusão, skip/erro/sem fill e liberação de Busy.
+- 4 testes de playback controlado com engine real e eventos de player simulados: VOD/Live, tracking de conclusão, skip/erro/sem fill e liberação de Busy.
 - 16 regressões VAST e testes do contrato de instalação, assinatura/alinhamento/pacote/arquiteturas e auditoria final de arquivos.
 
 ## Diagnóstico das falhas e limites

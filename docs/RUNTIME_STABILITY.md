@@ -43,7 +43,7 @@ A fonte de verdade continua sendo `vip.py`/`vip.json` existente. Sem alterar pro
 
 `python3 tools/test_vip_stability.py`: 9 testes com funções reais, backend e Kodi simulados. Ativação nas duas redes, Home automática, categorias/VOD/Live sem disparos, nova leitura de licença em disco, simulação de reboot, expiração e revogação local, código inválido e callbacks VAST atrasados. Os guards AdMob são auditados no DEX; não se executa SDK real.
 
-`python3 tools/test_final_device_playback.py`: 3 testes de engine VAST original com callbacks/media controlados (VOD/Live, tracking/conclusão, erro/skip/no-fill, Busy). Não são reprodução/fechamento físicos.
+`python3 tools/test_final_device_playback.py`: 4 testes de engine VAST original com callbacks/media controlados (VOD/Live, tracking/conclusão, erro/skip/no-fill, Busy e ativação VIP durante download pendente). Não são reprodução/fechamento físicos.
 
 A pipeline repete esses testes nos bytes do APK assinado e confere todas as classes/métodos não autorizados, seed de 2.136 arquivos, SDKs, engine, providers, bibliotecas, assinatura, pacote e ABIs.
 

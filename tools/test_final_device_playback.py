@@ -6,6 +6,8 @@ plus the exact same presentation/routing transforms, not physical playback proof
 import json,os,sys,types,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
+if os.environ.get('FINAL_CANDIDATE_APK'):
+ os.environ['SELECTION_BASE_APK']=os.environ['FINAL_CANDIDATE_APK']
 from test_selection_flow import Lab
 from patch_final_device_ads import PREFIX,live,selection
 import patch_vip_stability as vip_guard
@@ -50,6 +52,19 @@ class PlaybackTests(unittest.TestCase):
    self.lab.mode=mode;self.handoff(True)
   self.lab.mode='complete';self.handoff(False)
   self.assertEqual(len(self.lab.requests),6)
+ def test_activation_during_pending_vast_prevents_play_and_releases_content(self):
+  original=self.lab.vast.baixar
+  def activate_while_downloading(url):
+   data=original(url)
+   self.lab.mods['smart_ads'].vip_ativo=lambda:True
+   return data
+  self.lab.vast.baixar=activate_while_downloading
+  self.handoff(False)
+  self.assertEqual(len(self.lab.requests),1)  # Requested before activation.
+  self.assertEqual(self.lab.sent,[])
+  self.assertFalse(self.lab.playing)
+  self.handoff(True)
+  self.assertEqual(len(self.lab.requests),1)  # No new request during VIP.
  def test_mobile_delegates_without_vast_or_busy_scope(self):
   self.lab.mods['smart_ads'].usar_vast=lambda:False
   self.handoff(False)
