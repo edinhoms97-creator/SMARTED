@@ -84,6 +84,10 @@ class ReturnTests(unittest.TestCase):
   mon=types.SimpleNamespace(_em_vast=False,_caminho=lambda:self.state['caminho'],ultimo_caminho=self.state['caminho'],_ate_ignorar_volta_vast=0.,_retomada=lambda:self.r,_garantir_player_tela_cheia=lambda:None,_vigiar_imagem=lambda path:None,sessao=1,intervalo=0,log=None,_disparar=lambda *a:True)
   scope['_talvez_mostrar'](mon);scope['_talvez_mostrar'](mon);self.assertEqual(attempts,[])
   self.selection='new-manual-same-channel';scope['_talvez_mostrar'](mon);self.assertEqual(len(attempts),1)
+ def test_slow_live_buffer_and_reconnect_do_not_expire_return_owner(self):
+  self.focus=True;self.native('dismissed');self.r.vigiar(self.player,self.state);self.t+=3600.
+  self.assertTrue(self.r.e_volta(self.state['caminho'],'Canal A'))
+  self.selection='manual-selection-next';self.assertFalse(self.r.e_volta(self.state['caminho'],'Canal A'))
  def test_stopped_under_native_overlay_keeps_pending_but_user_stop_cancels(self):
   self.assertTrue(self.r.live_stop_owned());self.focus=True;self.assertFalse(self.r.live_stop_owned());self.r.cancelar();self.assertIsNone(self.r.guardado())
  def test_cancelled_and_shutdown_no_resurrection(self):

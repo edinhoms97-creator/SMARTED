@@ -35,7 +35,17 @@ jobs:
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify --verbose --print-certs "$w/base/SMARTEDTV-universal.apk" > "$w/release/base-signature.txt"
           "$tools/apksigner" verify --verbose --print-certs "$w/dropbox.apk" > "$w/release/dropbox-signature.txt"
-          diff <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/base-signature.txt") <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/dropbox-signature.txt")
+          if diff <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/base-signature.txt") <(grep 'Signer #1 certificate SHA-256 digest:' "$w/release/dropbox-signature.txt"); then
+            echo true > "$w/dropbox-certificate-match.txt"
+          else
+            echo false > "$w/dropbox-certificate-match.txt"
+            echo '::warning title=Dropbox update blocked::Real Dropbox APK has a different signing certificate. Continue candidate audits, but final publication remains blocked.'
+          fi
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          w=Path('.cache/live-admob-dropbox');p=w/'dropbox.json';r=json.loads(p.read_text());r['certificate_matches_base']=(w/'dropbox-certificate-match.txt').read_text().strip()=='true';p.write_text(json.dumps(r,indent=2))
+          PY
           "$tools/aapt2" dump badging "$w/dropbox.apk" > "$w/release/dropbox-badging.txt"
           grep "package: name='smartedtv.full'" "$w/release/dropbox-badging.txt"
           cp "$w/dropbox.json" "$w/release/dropbox-download.json"
@@ -115,6 +125,8 @@ jobs:
           import json,os
           r=json.load(open('.cache/live-admob-dropbox/before-release.json'))
           assert r['isDraft'] and not r['assets'] and r['targetCommitish']==os.environ['GITHUB_SHA']
+          d=json.load(open('.cache/live-admob-dropbox/release/dropbox-download.json'))
+          assert d['certificate_matches_base'], 'Publication blocked: Dropbox file must have the functional APK signing certificate'
           PY
           (cd "$w/release" && sha256sum -c SMARTEDTV-universal.apk.sha256)
           gh release upload "$TAG" "$w/release/"*

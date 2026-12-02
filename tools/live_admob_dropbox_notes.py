@@ -4,7 +4,7 @@ import json,os
 from pathlib import Path
 w=Path('.cache/live-admob-dropbox');out=w/'release'
 r=json.loads((out/'preservation.json').read_text());d=json.loads((out/'dropbox-download.json').read_text());n=json.loads((out/'native-preservation.json').read_text())
-for file,count in [('live-dropbox-tests.txt',14),('vip-regression-tests.txt',9),('vast-regression-tests.txt',4)]:
+for file,count in [('live-dropbox-tests.txt',15),('vip-regression-tests.txt',9),('vast-regression-tests.txt',4)]:
  text=(out/file).read_text();assert 'Ran %d tests'%count in text and '\nOK' in text and 'skipped' not in text,file
 assert 'PASS 7 controlled Dropbox native update policy cases' in (out/'update-policy-tests.txt').read_text()
 assert d['matches_connected_account_revision'] and d['download_http_200'] and not d['github_requested']
@@ -12,7 +12,7 @@ assert n['signed_dex_matches_intended'] and n['all_unrelated_native_classes_and_
 commit=os.environ['GITHUB_SHA'];tag=os.environ['TAG'];run=os.environ['GITHUB_RUN_ID']
 text=f'''# SMARTEDTV — somente retorno live AdMob e três ações Dropbox do Welcome
 
-## Entrega
+## Candidato auditado — publicação final depende da compatibilidade Dropbox
 - [SMARTEDTV-universal.apk](https://github.com/edinhoms97-creator/SMARTED/releases/download/{tag}/SMARTEDTV-universal.apk)
 - SHA-256: `{r['apk_sha256']}`
 - Commit: `{commit}`
@@ -38,7 +38,7 @@ Arquivo confirmado no conector: `/SMARTEDTV UNIVERSAL/SMARTEDTV.apk`, id `id:Px-
 ### Binário Dropbox conferido
 - HTTP 200; {d['bytes']} bytes; SHA `{d['sha256']}`.
 - Dropbox content_hash `{d['dropbox_content_hash']}` coincide com a revisão do conector.
-- APK verificado por apksigner, pacote `smartedtv.full` e mesmo certificado da base; badging e assinatura anexos.
+- APK verificado por apksigner, pacote `smartedtv.full`; assinatura compatível com a base: **{d['certificate_matches_base']}**. Badging e assinaturas anexos. Certificado diferente bloqueia instalação e publicação final, não é contornado.
 - Redirecionamentos observados somente em hosts Dropbox: {', '.join(d['redirect_hosts']) or 'nenhum'}.
 
 **O arquivo existente no Dropbox não foi sobrescrito.** Esta publicação é uma nova release universal GitHub, como solicitado. O conteúdo do Dropbox continua sendo a revisão acima; não é declarado idêntico a esta nova release. Se for mais antigo que o instalado, Atualizar bloqueia downgrade e informa isso, em vez de instalar o arquivo errado. O link continuará servindo futuras revisões quando o titular substituir o conteúdo do mesmo arquivo.
@@ -50,7 +50,7 @@ No DEX, somente métodos autorizados de AdTela, PreRollActivity$1, PreRollActivi
 VIP/licenças, inicialização/Home, runtime hygiene, Brazuca/categorias/Favoritos, VOD, VAST/engine/tracking/macros, classificador, IDs/configuração AdMob, manifesto, recursos, imagens, player/libs e demais entradas são preservados. A auditoria exige a lista exata de alterações: {r['preserved_entries']} entradas inalteradas, nenhum arquivo removido. Diffs completos dos métodos Python e nativos anexos.
 
 ## Verificações executadas e limites
-- 14 testes controlados com o Python real do APK: dismiss/foco, seleção antiga/nova durante espera e teardown, falha/fechamento/timeout sem conclusão falsa, sinal de outro token, retorno sem duplicação nos callbacks reais do monitor, nova seleção manual do mesmo canal/URL, preservação de item/headers/resolver, stop sob anúncio, cancelamento, falta de foco, retomada VOD e igualdade dos métodos não autorizados.
+- 15 testes controlados com o Python real do APK: dismiss/foco, seleção antiga/nova durante espera e teardown, falha/fechamento/timeout sem conclusão falsa, sinal de outro token, retorno sem duplicação nos callbacks reais do monitor, nova seleção manual do mesmo canal/URL, preservação de item/headers/resolver, stop sob anúncio, cancelamento, falta de foco, retomada VOD e igualdade dos métodos não autorizados.
 - 7 casos JVM da política nativa de atualização: pacote correto/incorreto, versão nova/igual/antiga, assinatura diferente, ausente ou vazia. Não são instalações Android reais.
 - 9 regressões VIP e 4 regressões VAST com funções reais e Kodi/backend/media simulados; não enviam anúncios de produção.
 - Download público real Dropbox, content_hash, assinatura/pacote do arquivo; assinatura/alinhamento/pacote/ABIs e inventário do APK final; auditoria de todos os métodos/classes do DEX redecodificado.

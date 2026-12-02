@@ -47,8 +47,18 @@
 
     def live_return_event(self):
         saved = getattr(self, '_live_volta', None)
-        if saved and saved['selection'] == self._live_identity() and time.monotonic() <= saved['until']:
-            return saved['event']
+        if saved and saved['selection'] == self._live_identity():
+            try:
+                player = xbmc.Player()
+                original = player.getPlayingItem().getProperty('original_listitem_url') or ''
+                path = player.getPlayingFile() or ''
+                channel = _canal()
+                if ((original and original == saved['route'])
+                        or (path and _url_base(path) == _url_base(saved['path']))
+                        or (channel and channel == saved['channel'])):
+                    return saved['event']
+            except Exception:
+                pass
         self._live_volta = None
         return None
 
@@ -130,7 +140,8 @@
                 # Consume BEFORE play, preserving existing anti-duplicate path.
                 self.consumir(player)
                 self._live_volta = {'selection': state['selection'],
-                                    'event': event, 'until': time.monotonic() + 20.0}
+                                    'event': event, 'route': route, 'path': state['caminho'],
+                                    'channel': state.get('canal') or ''}
                 self._live_receipt(state, 'cancelled')  # retire late SDK callbacks
                 if self._live_identity() != state['selection'] or monitor.abortRequested():
                     return
