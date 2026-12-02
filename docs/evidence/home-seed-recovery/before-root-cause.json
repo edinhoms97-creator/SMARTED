@@ -1,0 +1,230 @@
+{
+  "input_apk_sha256": "e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6",
+  "before_run": 46785571109,
+  "read_run": 46786804307,
+  "native_installer_class": "smartedtv.full.SeedBase",
+  "native_manifest_sha256": "14470942f5fc67cb2c99315a4f3e4484d1d810737a53aba1d712320f2b355992",
+  "manifest_entries_for_changed_seeds": [
+    "40875ba93596ca9f1c6aab446207642814ace09c20b093ae5287270694382dde\t808014\taddons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip",
+    "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42\t113426\taddons/plugin.video.BrazucaPlay.Matrix/default.py"
+  ],
+  "native_failure_events": [
+    "12-02 01:16:58.614  5138  5501 E SmartAds: SeedBase: falhou (IOException)",
+    "12-02 01:16:58.614  5138  5501 W SmartAds: SeedBase: perfil NAO instalado; o Kodi abre do zero"
+  ],
+  "bootstrap_failure_events": [
+    "2026-12-02 01:17:30.558 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para plugin.video.BrazucaPlay.Matrix em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:30.558 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:30.558 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.kodi-six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:30.558 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.requests em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:30.558 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.simplejson em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:30.558 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.certifi em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:30.558 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.chardet em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:30.559 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.idna em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:30.559 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.urllib3 em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.662 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para plugin.video.BrazucaPlay.Matrix em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.662 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.663 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.kodi-six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.663 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.requests em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.663 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.simplejson em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.663 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.certifi em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.663 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.chardet em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.663 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.idna em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:35.663 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.urllib3 em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.799 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para plugin.video.BrazucaPlay.Matrix em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.800 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.800 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.kodi-six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.800 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.requests em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.800 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.simplejson em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.800 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.certifi em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.801 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.chardet em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.801 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.idna em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:40.801 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.urllib3 em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.835 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para plugin.video.BrazucaPlay.Matrix em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.840 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.840 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.kodi-six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.840 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.requests em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.840 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.simplejson em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.840 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.certifi em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.841 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.chardet em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.841 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.idna em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:45.841 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.urllib3 em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.917 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para plugin.video.BrazucaPlay.Matrix em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.917 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.917 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.kodi-six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.918 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.requests em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.918 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.simplejson em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.921 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.certifi em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.922 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.chardet em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.922 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.idna em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:50.922 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.urllib3 em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.000 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para plugin.video.BrazucaPlay.Matrix em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.000 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.000 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.kodi-six em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.001 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.requests em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.001 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.simplejson em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.001 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.certifi em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.001 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.chardet em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.001 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.idna em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:56.002 T:5728     info <general>: [service.smarted.bootstrap] SEM PACOTE para script.module.urllib3 em /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/packages",
+    "2026-12-02 01:17:57.604 T:5728  warning <general>: [service.smarted.bootstrap] perfil incompleto: plugin.video.BrazucaPlay.Matrix, script.module.six, script.module.kodi-six, script.module.requests, script.module.simplejson, script.module.certifi, script.module.chardet, script.module.idna, script.module.urllib3, plugin.video.BrazucaPlay.Matrix, script.module.certifi, script.module.chardet, script.module.idna, script.module.kodi-six, script.module.requests, script.module.simplejson, script.module.six, script.module.urllib3"
+  ],
+  "addon_rpc_before": {
+    "error": {
+      "code": -32602,
+      "message": "Invalid params."
+    },
+    "id": 3,
+    "jsonrpc": "2.0"
+  },
+  "directory_results_before": [
+    {
+      "label": "movies-menu",
+      "seconds": 0.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    },
+    {
+      "label": "series-menu",
+      "seconds": 0.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    },
+    {
+      "label": "novelas-menu",
+      "seconds": 0.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    },
+    {
+      "label": "animes-menu",
+      "seconds": 0.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    },
+    {
+      "label": "desenhos-menu",
+      "seconds": 0.33,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    },
+    {
+      "label": "live-menu",
+      "seconds": 0.06,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    },
+    {
+      "label": "favorites-native",
+      "seconds": 0.05,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    },
+    {
+      "label": "home-movies",
+      "seconds": 2.37,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "transport_error": null
+    },
+    {
+      "label": "home-series",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    }
+  ],
+  "all_apk_entry_differences_against_historical": {
+    "tracking_f": [
+      "AndroidManifest.xml",
+      "META-INF/ANDROIDD.RSA",
+      "META-INF/ANDROIDD.SF",
+      "META-INF/MANIFEST.MF",
+      "assets/addons/service.smarted.bootstrap/ads_vast.py",
+      "assets/addons/service.smarted.bootstrap/ao_vivo.py",
+      "assets/addons/service.smarted.bootstrap/live_return.py",
+      "assets/addons/service.smarted.bootstrap/repair.py",
+      "assets/addons/service.smarted.bootstrap/selection-providers.json",
+      "assets/addons/service.smarted.bootstrap/selection-providers.zip",
+      "assets/addons/service.smarted.bootstrap/selection_vast.py",
+      "assets/addons/service.smarted.bootstrap/smart_ads.py",
+      "assets/addons/service.smarted.bootstrap/vast_live.py",
+      "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip",
+      "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py"
+    ],
+    "confirmed_9436": [
+      "AndroidManifest.xml",
+      "META-INF/ANDROIDD.RSA",
+      "META-INF/ANDROIDD.SF",
+      "META-INF/MANIFEST.MF",
+      "assets/addons/service.smarted.bootstrap/ads_regra.py",
+      "assets/addons/service.smarted.bootstrap/ads_vast.py",
+      "assets/addons/service.smarted.bootstrap/ao_vivo.py",
+      "assets/addons/service.smarted.bootstrap/live_return.py",
+      "assets/addons/service.smarted.bootstrap/repair.py",
+      "assets/addons/service.smarted.bootstrap/selection-providers.json",
+      "assets/addons/service.smarted.bootstrap/selection-providers.zip",
+      "assets/addons/service.smarted.bootstrap/selection_vast.py",
+      "assets/addons/service.smarted.bootstrap/smart_ads.py",
+      "assets/addons/service.smarted.bootstrap/vast_live.py",
+      "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip",
+      "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py"
+    ]
+  },
+  "selected_home_navigation_favorites_sources_identical_in_three_apks": true,
+  "limitations": [
+    "9436 historical confirmation concerned advertisements, not proof of last functional Home.",
+    "Before catalog unavailable; series widget independent public feed is not evidence Brazuca was installed.",
+    "Before run used original APK with no profile injection or generated inventory."
+  ]
+}
