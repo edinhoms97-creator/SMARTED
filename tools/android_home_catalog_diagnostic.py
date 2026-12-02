@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Read actual Kodi/Brazuca directories. No generated catalog, media or ad calls."""
-import hashlib,json,subprocess,time,zipfile
+"""Read real directories, optionally test original favorites on disposable AVD only.
+No generated catalog, media fixtures, VAST calls or player invocations.
+"""
+import hashlib,json,subprocess,time,zipfile,os,re
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode,urlsplit,parse_qs
 from kodi_lab_rpc import request
 
 ID='plugin.video.BrazucaPlay.Matrix'
@@ -55,7 +57,72 @@ def run_diagnostic(adb,evidence,apk):
   listing('favorites-native',route(15,''),20)
   listing('home-movies','plugin://plugin.video.smarted/?route=recent-movies',35)
   listing('home-series','plugin://plugin.video.smarted/?route=recent-series',35)
-  report['status']='all-category-native-reads-nonempty' if all(any(r['label']==name+'-content' and r['files'] for r in report['rows']) for name in ('movies','series','novelas','animes','desenhos')) and any(r['label']=='live-menu' and r['files'] for r in report['rows']) else 'real-native-catalog-incomplete-see-rows'
+  if os.environ.get('ANDROID_HOME_WARM_CATALOG')=='true':
+   # Retry the same real routes after the ORIGINAL self-updater/boot settles.
+   # Earlier client timeouts are retained; a late reply is never a prior PASS.
+   sample=[]
+   for name,mode,url in (('movies',27,'#filmes_menu'),('series',27,'#series_menu'),('novelas',25,'#novelas_menu'),('animes',22,'#animes_menu'),('desenhos',28,'#desenhos_menu'),('live',21,'#menu_canais')):
+    entries=listing('warm-'+name+'-menu',route(mode,url),90)
+    def rank(item):
+     label=re.sub(r'\[[^]]*\]','',item.get('label','')).lower()
+     if any(k in label for k in ('pesquis','busca','config','adult')):return 99
+     return 0 if any(k in label for k in ('lançamento','todos','todas')) else 1
+    folders=sorted((f for f in entries if f.get('filetype')=='directory' and f.get('file') and rank(f)<99),key=rank)
+    if folders:
+     actual=listing('warm-'+name+'-content',folders[0]['file'],120)
+     if name=='movies':sample=actual
+   listing('warm-home-movies','plugin://plugin.video.smarted/?route=recent-movies',90)
+   listing('warm-home-series','plugin://plugin.video.smarted/?route=recent-series',90)
+   if os.environ.get('ANDROID_HOME_FAVORITES_ROUNDTRIP')=='true' and sample:
+    # ONLY this disposable emulator: use a discovered real item's original
+    # native add/remove routes. No fabricated favorite, media or direct write.
+    item=next((f for f in sample if f.get('file') and 'mode=' in f['file']),None)
+    favpath=PROFILE+'/userdata/addon_data/'+ID+'/favorites.dat'
+    _,before=cmd('exec-out','cat',favpath)
+    if item:
+     values={k:v[0] for k,v in parse_qs(urlsplit(item['file']).query,keep_blank_values=True).items()}
+     values.update(fav_mode=values.get('mode','0'),mode='13',subtitle=values.get('subtitle',''))
+     title=values.get('name','');result=dict(status='attempted',real_item_title=title,before_sha256=hashlib.sha256(before).hexdigest())
+     # Do not add a duplicate or mutate a seeded nonempty favorites collection.
+     try:existing=json.loads(before)
+     except Exception:existing={}
+     if existing:result.update(status='not-run-existing-favorites-preserved')
+     else:
+      result['add_ack']=request('Addons.ExecuteAddon',{'addonid':ID,'params':values,'wait':False},timeout=10)
+      current=b''
+      for _ in range(20):
+       _,current=cmd('exec-out','cat',favpath)
+       if title.encode() in current or title.replace('ç','\\u00e7').encode() in current:break
+       try:
+        data=json.loads(current)
+        if any(any(row[0]==title for row in rows) for rows in data.values()):break
+       except Exception:pass
+       time.sleep(1)
+      try:
+       data=json.loads(current);added=any(any(row[0]==title for row in rows) for rows in data.values())
+      except Exception:added=False
+      result['native_file_add_verified']=added
+      if added:
+       listed=listing('favorites-after-native-add',route(15,''),45)
+       result['native_list_count']=len(listed)
+       values['mode']='14';result['remove_ack']=request('Addons.ExecuteAddon',{'addonid':ID,'params':values,'wait':False},timeout=10)
+       removed=False
+       for _ in range(20):
+        _,rawfav=cmd('exec-out','cat',favpath)
+        try:
+         data=json.loads(rawfav);removed=not any(any(row[0]==title for row in rows) for rows in data.values())
+        except Exception:pass
+        if removed:break
+        time.sleep(1)
+       result['native_file_remove_verified']=removed
+       result['status']='real-native-add-list-remove-pass' if removed and listed else 'incomplete-see-native-evidence'
+      else:result['status']='native-add-not-confirmed'
+     report['favorites_roundtrip']=result;save()
+  prefix='warm-' if os.environ.get('ANDROID_HOME_WARM_CATALOG')=='true' else ''
+  passed=all(any(r['label']==prefix+name+'-content' and r['files'] for r in report['rows']) for name in ('movies','series','novelas','animes','desenhos'))
+  live_label=prefix+'live-content' if prefix else 'live-menu'
+  passed=passed and any(r['label']==live_label and r['files'] for r in report['rows'])
+  report['status']='all-category-native-content-reads-nonempty' if passed else 'real-native-catalog-incomplete-see-rows'
  except Exception as error:report.update(status='blocked',error=type(error).__name__+': '+str(error))
  finally:
   capture('final')
@@ -63,6 +130,20 @@ def run_diagnostic(adb,evidence,apk):
   for root in (PROFILE+'/addons', '/data/user/0/smartedtv.full/cache/apk/assets/addons'):
    _,raw=cmd('shell','sha256sum',root+'/'+ID+'/default.py',root+'/plugin.video.smarted/catalogue.py',root+'/plugin.video.smarted/default.py')
    report['runtime_inventory'][root]=raw.decode(errors='replace')
+  _,provider_raw=cmd('exec-out','cat',PROFILE+'/addons/'+ID+'/default.py')
+  (out/'runtime-default.py').write_bytes(provider_raw)
+  with zipfile.ZipFile(apk) as archive:
+   payloads=json.loads(archive.read('assets/addons/service.smarted.bootstrap/selection-providers.json'))
+  report['runtime_vast_hooks']={'provider_sha256':hashlib.sha256(provider_raw).hexdigest(),'matches_hash_pinned_migrated_payload':hashlib.sha256(provider_raw).hexdigest() in payloads.values()}
+  try:
+   import ast
+   from patch_brazuca_resolver import unpack
+   decoded,_=unpack(provider_raw.decode())
+   report['runtime_vast_hooks']['handoffs']=decoded.count('_smarted_selection_vast.handoff(')
+   report['runtime_vast_hooks']['update_persistence']='_smarted_update_vast.install_provider()' in decoded
+   tree=ast.parse(decoded)
+   report['runtime_vast_hooks']['version']=next(n.value.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='versao' for t in n.targets))
+  except Exception as error:report['runtime_vast_hooks']['inspection_error']=str(error)
   _,raw=cmd('exec-out','cat',PROFILE+'/temp/kodi.log')
   lines=raw.decode(errors='replace').splitlines()
   report['catalog_log_tail']=[line for line in lines if any(s in line.lower() for s in ('error','exception','brazuca','check update','plugin.video.smarted','traceback'))][-100:]

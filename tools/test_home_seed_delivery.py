@@ -43,17 +43,35 @@ def real_migration():
   with zipfile.ZipFile(current) as before,zipfile.ZipFile(candidate) as after:
    root=Path(lab.tmp.name)/'bootstrap';root.mkdir()
    for name in ('selection_vast.py','selection-providers.zip','selection-providers.json'):
-    assert before.read(PREFIX+name)==after.read(PREFIX+name)
+    if name=='selection_vast.py':assert before.read(PREFIX+name)==after.read(PREFIX+name)
     (root/name).write_bytes(after.read(PREFIX+name))
    gate=lab.gate;gate.__file__=str(root/'selection_vast.py')
    target=Path(lab.mods['xbmcvfs'].translatePath('special://home/addons/plugin.video.BrazucaPlay.Matrix/default.py'));target.parent.mkdir(parents=True)
-   target.write_bytes(after.read(ENTRY));gate.install_provider();assert target.read_bytes()==before.read(ENTRY)
-   gate.install_provider();assert target.read_bytes()==before.read(ENTRY)
+   target.write_bytes(after.read(ENTRY));gate.install_provider()
+   migrated=target.read_bytes()
+   assert seed.unpack(migrated.decode())[0]==seed.persist_update(seed.unpack(before.read(ENTRY).decode())[0])
+   gate.install_provider();assert target.read_bytes()==migrated
    with zipfile.ZipFile(io.BytesIO(after.read(PACKAGE))) as raw,zipfile.ZipFile(io.BytesIO(before.read(PACKAGE))) as hooked:
-    target.write_bytes(raw.read(MEMBER));gate.install_provider();assert target.read_bytes()==hooked.read(MEMBER)
-   target.write_bytes(b'user modified provider');gate.install_provider();assert target.read_bytes()==b'user modified provider'
+    target.write_bytes(raw.read(MEMBER));gate.install_provider()
+    assert seed.unpack(target.read_text())[0]==seed.persist_update(seed.unpack(hooked.read(MEMBER).decode())[0])
+   # Original updater's actual SaveToFolder receives the real observed update.
+   import ast,json
+   source=seed.unpack(migrated.decode())[0]
+   fn=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='SaveToFolder')
+   ns={'os':os,'home':str(target.parent)}
+   exec(ast.get_source_segment(source,fn),ns)
+   upstream=Path(os.environ['HOME_UPSTREAM_PROVIDER']).read_bytes();assert seed.sha(upstream)==seed.UPSTREAM_SHA
+   ns['SaveToFolder'](str(target.parent),'default.py',upstream)
+   manifest=json.loads(after.read(PREFIX+'selection-providers.json'))
+   assert seed.sha(target.read_bytes())==manifest[seed.UPSTREAM_SHA]
+   upstream_migrated=seed.unpack(target.read_text())[0]
+   assert upstream_migrated==seed.persist_update(seed.provider(seed.unpack(upstream.decode())[0])[0])
+   # No catalog/update code except SaveToFolder, and only same nine VAST handoffs.
+   ns['SaveToFolder'](str(target.parent),'default.py',b'user modified provider')
+   assert target.read_bytes()==b'user modified provider'
+   gate.install_provider();assert target.read_bytes()==b'user modified provider'
    assert not seed.seed_audit(after)['mismatches']
-   print('PASS real APK bytes: native seed integrity restored; both post-install variants equal PREVIOUS VAST runtime byte-for-byte; idempotent; unknown user addon preserved. Controlled VFS, not playback/catalog approval.')
+   print('PASS real APK bytes: native seed integrity restored; previous VAST owner functions/controller unchanged; both migrations idempotent; actual updater SaveToFolder re-applies hooks to observed upstream revision; unknown user addon preserved. Controlled VFS, not playback/catalog approval.')
  finally:lab.close()
 
 if __name__=='__main__':

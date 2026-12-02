@@ -32,13 +32,21 @@ jobs:
           echo 'e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6  .cache/home-recovery/current/SMARTEDTV-universal.apk' | sha256sum -c
           echo '1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414  .cache/home-recovery/original/SMARTEDTV-universal.apk' | sha256sum -c
           test -f .cache/smartedtv-signing/debug.keystore
+          gh api gists/f5e68697c1ef895a986d046286eab355/7f8d6553160dc84da3c93879be48e2d75045cc7c > .cache/home-recovery/upstream.json
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          raw=json.loads(Path('.cache/home-recovery/upstream.json').read_text())['files']['default.py']['content'].encode()
+          assert hashlib.sha256(raw).hexdigest()=='fb070528314c82622739a6bde1f0db4301cc1fd3df32158c57b7901a4cddb6d9'
+          Path('.cache/home-recovery/upstream.py').write_bytes(raw)
+          PY
       - name: Test native installer contract BEFORE packaging; preserve existing VAST regression coverage
         run: |
           set -Eeuo pipefail
           python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt Pillow==11.3.0
           python3 tools/test_home_seed_delivery.py
           SELECTION_BASE_APK=.cache/home-recovery/original/SMARTEDTV-universal.apk python3 tools/test_selection_flow.py > .cache/home-recovery/release/vast-regressions.txt 2>&1 || { python3 tools/report_build_diagnostics.py .cache/home-recovery/release/vast-regressions.txt; exit 1; }
-      - name: Restore only two manifest-pinned seeds and sign with existing certificate
+      - name: Restore two seeds, extend only migration data for observed updater, retain VAST source and certificate
         run: |
           set -Eeuo pipefail
           tools="$ANDROID_HOME/build-tools/35.0.0"
@@ -46,8 +54,8 @@ jobs:
           original=.cache/home-recovery/original/SMARTEDTV-universal.apk
           work=.cache/home-recovery
           out="$work/release"
-          python3 tools/patch_home_seed_delivery.py "$current" "$original" "$work/unsigned.apk" "$out" > "$out/unsigned-audit.json"
-          HOME_CURRENT_APK="$current" HOME_CANDIDATE_APK="$work/unsigned.apk" SELECTION_BASE_APK="$original" python3 tools/test_home_seed_delivery.py > "$out/seed-migration-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$out/seed-migration-tests.txt"; exit 1; }
+          python3 tools/patch_home_seed_delivery.py "$current" "$original" "$work/unsigned.apk" "$out" --upstream "$work/upstream.py" > "$out/unsigned-audit.json"
+          HOME_CURRENT_APK="$current" HOME_CANDIDATE_APK="$work/unsigned.apk" HOME_UPSTREAM_PROVIDER="$work/upstream.py" SELECTION_BASE_APK="$original" python3 tools/test_home_seed_delivery.py > "$out/seed-migration-tests.txt" 2>&1 || { python3 tools/report_build_diagnostics.py "$out/seed-migration-tests.txt"; exit 1; }
           "$tools/zipalign" -P 16 -f 4 "$work/unsigned.apk" "$work/aligned.apk"
           "$tools/apksigner" sign --ks .cache/smartedtv-signing/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$out/SMARTEDTV-universal.apk" "$work/aligned.apk"
           "$tools/apksigner" verify --verbose --print-certs "$current" > "$out/base-signature.txt"
@@ -66,6 +74,8 @@ jobs:
       - name: Real Android catalog reads on signed candidate
         env:
           ANDROID_HOME_CATALOG_DIAGNOSTIC: true
+          ANDROID_HOME_WARM_CATALOG: true
+          ANDROID_HOME_FAVORITES_ROUNDTRIP: true
         run: |
           set -Eeuo pipefail
           sudo chmod a+rw /dev/kvm
@@ -79,7 +89,7 @@ jobs:
           p=Path('.cache/android-validation/home-catalog/report.json')
           if p.exists():
               r=json.loads(p.read_text())
-              summary={k:r.get(k) for k in ('apk_sha256','status','startup_milestones','native_seed_events','runtime_inventory','rows')}
+              summary={k:r.get(k) for k in ('apk_sha256','status','startup_milestones','native_seed_events','runtime_inventory','runtime_vast_hooks','favorites_roundtrip','rows')}
               Path('.cache/home-recovery/release/native-summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
               print('::notice title=Native seed recovery result::'+json.dumps(summary))
           else:print('::warning::Native catalog diagnostic not reached; no approval')
