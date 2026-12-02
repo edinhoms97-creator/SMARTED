@@ -30,7 +30,24 @@ jobs:
           native=$(dirname "$(find .cache/home-publish/artifact -path '*/android-validation/result.json' -print -quit)")
           test -f "$out/SMARTEDTV-universal.apk"
           python3 tools/home_seed_release_notes.py "$out" "$native" 46789951795
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ('second-candidate-native.json','second-candidate-preservation.json','exact-candidate-recheck-blocked.json'):
+              p=Path('docs/evidence/home-seed-recovery')/name
+              dest=next(Path('.cache/home-publish/artifact').glob('**/release/preservation.json')).parent
+              (dest/name).write_bytes(p.read_bytes())
+          PY
           echo "OUT=$out" >> "$GITHUB_ENV"
+      - name: Final controlled regressions (not native playback evidence)
+        run: |
+          set -Eeuo pipefail
+          {
+            python3 tools/test_home_seed_delivery.py
+            python3 tools/test_selection_flow.py
+            python3 tools/test_kodi_lab_rpc.py
+            python3 tools/test_home_catalog_evidence.py
+          } > "$OUT/final-controlled-tests.txt" 2>&1
       - name: Upload to EMPTY new prerelease only; never overwrite an earlier release
         run: |
           set -Eeuo pipefail
