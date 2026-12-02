@@ -1,0 +1,22 @@
+"""Inspect only ad bridge and busy UI; never execute production ad requests."""
+import base64,gzip,json,zipfile
+from pathlib import Path
+root=Path('.cache/device-final');bundle={}
+for name in ('SmartAds','AdTela','AppOpenActivity','PreRollActivity'):
+ p=root/'smali/smartedtv/full'/ (name+'.smali');bundle[name+'.smali']=p.read_text()
+refs=[]
+for p in (root/'smali').rglob('*.smali'):
+ for line in p.read_text().splitlines():
+  if any(s in line for s in ('SmartAds;->init(', 'MobileAds;->initialize(', 'InterstitialAd;->load(', 'AppOpenAd;->load(')):
+   refs.append([str(p.relative_to(root/'smali')),line.strip()])
+bundle['native_ad_callers']=refs
+with zipfile.ZipFile(root/'base/SMARTEDTV-universal.apk') as z:
+ for name in z.namelist():
+  if name.endswith('.xml') and any(s in name.lower() for s in ('busy','videofullscreen','fullscreenvideo')):
+   bundle[name]=z.read(name).decode(errors='replace')
+ for name in ('smart_ads.py','selection_vast.py','variante.py','ads_admob.py'):
+  bundle[name]=z.read('assets/addons/service.smarted.bootstrap/'+name).decode()
+ (root/'inspection.json').write_text(json.dumps(bundle,ensure_ascii=False,indent=2))
+blob=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
+for i in range(0,len(blob),3500):
+ print('::notice title=Final ad bridge inspection::'+json.dumps({'part':i//3500,'data':blob[i:i+3500]}))

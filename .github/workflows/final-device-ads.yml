@@ -1,0 +1,35 @@
+name: Final device ad routing and VAST busy overlay
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Inspect immutable functional production base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/device-final/base
+          gh release download smarted-home-brazuca-46789951795-1 --pattern SMARTEDTV-universal.apk --dir .cache/device-final/base
+          echo '39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a  .cache/device-final/base/SMARTEDTV-universal.apk' | sha256sum -c
+          gh release download v2.12.1 --repo iBotPeaches/Apktool --pattern apktool_2.12.1.jar --dir .cache/device-final
+          echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  .cache/device-final/apktool_2.12.1.jar' | sha256sum -c
+          unzip -p .cache/device-final/base/SMARTEDTV-universal.apk classes.dex > .cache/device-final/classes.dex
+          java -cp .cache/device-final/apktool_2.12.1.jar com.android.tools.smali.baksmali.Main disassemble .cache/device-final/classes.dex -o .cache/device-final/smali
+          python3 tools/read_final_device_ads.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-device-ads-inspection
+          path: .cache/device-final/inspection.json

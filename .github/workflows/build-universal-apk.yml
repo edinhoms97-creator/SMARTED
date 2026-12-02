@@ -1777,3 +1777,9 @@ jobs:
     permissions:
       contents: write
       actions: read
+
+  final_device_ads:
+    if: inputs.vast_function_lab == 'final-device-ads'
+    uses: ./.github/workflows/final-device-ads.yml
+    permissions:
+      contents: read
