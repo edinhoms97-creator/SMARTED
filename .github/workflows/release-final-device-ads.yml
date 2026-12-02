@@ -91,6 +91,9 @@ jobs:
           python3 tools/test_home_seed_delivery.py > "$w/release/seed-contract-tests.txt" 2>&1
           java -jar "$w/apktool_2.12.1.jar" d -r -f "$w/release/SMARTEDTV-universal.apk" -o "$w/roundtrip"
           python3 tools/verify_final_device_native.py
+          FINAL_CANDIDATE_APK="$w/release/SMARTEDTV-universal.apk" python3 tools/test_vip_stability.py > "$w/release/vip-tests.txt" 2>&1 || { cat "$w/release/vip-tests.txt"; exit 1; }
+          FINAL_CANDIDATE_APK="$w/release/SMARTEDTV-universal.apk" python3 tools/test_runtime_hygiene.py > "$w/release/runtime-tests.txt" 2>&1 || { cat "$w/release/runtime-tests.txt"; exit 1; }
+          FINAL_CANDIDATE_APK="$w/release/SMARTEDTV-universal.apk" python3 tools/test_final_device_playback.py > "$w/release/playback-tests.txt" 2>&1 || { cat "$w/release/playback-tests.txt"; exit 1; }
           python3 tools/final_device_release_notes.py
       - name: Publish only to new empty draft with this exact commit; never overwrite earlier APKs
         run: |

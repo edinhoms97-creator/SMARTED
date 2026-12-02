@@ -3,6 +3,7 @@
 Never touch profile seeds/provider migration, engine/tracking, native player/resources.
 """
 import ast,difflib,hashlib,json,re,struct,zipfile
+import patch_vip_stability as vip_guard
 from pathlib import Path
 from apk_preservation import SIGNATURE,inventory
 from patch_home_seed_delivery import seed_audit
@@ -151,6 +152,8 @@ def patch_native(folder):
     return-void
     :smarted_mobile_load
 ''');file.write_text(result);changes[file.name]=(before,result)
+ for name,(before,after) in vip_guard.native(folder.parent.parent).items():
+  changes[name]=(changes[name][0] if name in changes else before,after)
  return changes
 
 def java_source(variant):
@@ -173,6 +176,16 @@ def busy_xml(source):
 
 def python_payload(z):
  payload={PREFIX+'smart_ads.py':smart(z.read(PREFIX+'smart_ads.py').decode()).encode(),PREFIX+'selection_vast.py':selection(z.read(PREFIX+'selection_vast.py').decode()).encode(),PREFIX+'vast_live.py':live(z.read(PREFIX+'vast_live.py').decode()).encode(),PREFIX+'vast_ui.py':(ROOT/'android-build/device-final/vast_ui.py').read_bytes(),PREFIX+'ads_admob.py':replace_once(z.read(PREFIX+'ads_admob.py').decode(),'ENABLED = False','ENABLED = True').replace('Only activate in a later,\nseparate validation stage after VAST approval and ad-format verification.', 'Enabled only for phones/tablets through the existing native bridge.\nThe SDK auto-init provider stays disabled; TV routes never call this bridge.').encode(),'AndroidManifest.xml':manifest(z.read('AndroidManifest.xml'))}
+ payload[PREFIX+'smart_ads.py']=vip_guard.smart(payload[PREFIX+'smart_ads.py'].decode()).encode()
+ payload[PREFIX+'selection_vast.py']=vip_guard.selection(payload[PREFIX+'selection_vast.py'].decode()).encode()
+ welcome='assets/addons/script.smartedtv.welcome/default.py'
+ payload[welcome]=vip_guard.welcome(z.read(welcome).decode()).encode()
+ service='assets/addons/service.smarted.bootstrap/service.py'
+ src=z.read(service).decode()
+ src=replace_once(src,'def main():\n    monitor = xbmc.Monitor()\n','def _main(monitor):\n')
+ src=replace_once(src,"if __name__ == '__main__':\n    main()","def main():\n    from runtime_hygiene import run\n    run(_main, xbmc.Monitor(), xbmcvfs.translatePath('special://profile'),\n        xbmcvfs.translatePath('special://temp'), log)\n\n\nif __name__ == '__main__':\n    main()")
+ payload[service]=src.encode()
+ payload[PREFIX+'runtime_hygiene.py']=(ROOT/'android-build/device-final/runtime_hygiene.py').read_bytes()
  payload[PREFIX+'variante.py']=variant(z.read(PREFIX+'variante.py').decode()).encode()
  payload.update({p:busy_xml(z.read(p).decode()).encode() for p in BUSY_PATHS})
  for p,data in payload.items():

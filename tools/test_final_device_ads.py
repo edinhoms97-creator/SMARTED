@@ -91,7 +91,7 @@ class Tests(unittest.TestCase):
     self.assertEqual(after.replace(' + '+final.BUSY_EMPTY,'').replace('\n\t\t\t<animation effect="fade" start="100" end="0" time="0" condition="!'+final.BUSY_EMPTY+'">Conditional</animation>',''),before)
    src=z.read(final.PREFIX+'smart_ads.py').decode();result=payload[final.PREFIX+'smart_ads.py'].decode()
    # Existing mobile observer/retomada, VIP, return, checkout etc remain exact.
-   for name in ('mostrar_preroll','mostrar_abertura','vip_ativo','tocar_anuncio','abrir_anuncio'):
+   for name in ('mostrar_preroll','mostrar_abertura','vip_ativo','abrir_anuncio'):
     def fn(s):return ast.dump(next(n for n in ast.parse(s).body if isinstance(n,ast.FunctionDef) and n.name==name),include_attributes=False)
     self.assertEqual(fn(src),fn(result))
    from patch_vast_session_cleanup import manifest_components

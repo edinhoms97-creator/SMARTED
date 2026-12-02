@@ -1,68 +1,58 @@
 #!/usr/bin/env python3
-"""Emit exact final APK delivery identity and limits after all required gates."""
+"""Release identity only after exact signed-byte audits and controlled gates."""
 import json,os,re
 from pathlib import Path
-w=Path('.cache/device-final');out=w/'release';r=json.loads((out/'preservation.json').read_text());n=json.loads((out/'native-preservation.json').read_text())
+w=Path('.cache/device-final');out=w/'release'
+r=json.loads((out/'preservation.json').read_text());n=json.loads((out/'native-preservation.json').read_text())
 badging=(out/'badging.txt').read_text();pkg=re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'",badging)
 assert pkg and pkg[1]=='smartedtv.full' and 'armeabi-v7a' in badging and 'arm64-v8a' in badging
 assert 'ac9eaf691a3447276b2a27ea924c8da35eee711a170607c01a5347cfa5b1cf84' in (out/'signature.txt').read_text()
-assert 'Ran 8 tests' in (out/'controlled-tests.txt').read_text() and 'skipped' not in (out/'controlled-tests.txt').read_text()
-assert 'Ran 16 tests' in (out/'vast-regressions.txt').read_text()
+for filename,count in [('controlled-tests.txt',8),('device-mapping-tests.txt',3),('vip-tests.txt',9),('runtime-tests.txt',10),('playback-tests.txt',3),('vast-regressions.txt',16)]:
+    text=(out/filename).read_text()
+    assert 'Ran %d tests'%count in text and '\nOK' in text and 'skipped' not in text,filename
 assert 'PASS 17 controlled native policy cases' in (out/'native-policy-tests.txt').read_text()
 commit=os.environ['GITHUB_SHA'];run=os.environ['GITHUB_RUN_ID'];tag=os.environ['TAG']
-text=f'''# SMARTEDTV — final: anúncios exclusivos por dispositivo e engrenagem VAST
+text=f'''# SMARTEDTV — anúncios por dispositivo, VIP e higiene de execução
 
-## Download e identidade
-
+## APK e identidade
 - [SMARTEDTV-universal.apk](https://github.com/edinhoms97-creator/SMARTED/releases/download/{tag}/SMARTEDTV-universal.apk)
 - SHA-256: `{r['apk_sha256']}`
-- Commit utilizado: `{commit}`
-- Pacote: `{pkg[1]}`; versão interna `{pkg[3]}` / código `{pkg[2]}` preservados.
-- ARMv7 e ARM64 preservados; mesmo certificado, assinatura v1/v2/v3 e alinhamento verificados.
-- Base de produção confirmada pelo usuário: SHA `{r['base_sha256']}`, release `smarted-home-brazuca-46789951795-1`.
-- Build/testes: https://github.com/edinhoms97-creator/SMARTED/actions/runs/{run}
+- Commit fonte: `{commit}`
+- Build/auditoria: https://github.com/edinhoms97-creator/SMARTED/actions/runs/{run}
+- Pacote `{pkg[1]}`, versão `{pkg[3]}` / `{pkg[2]}`, ARMv7 + ARM64 e certificado original preservados.
+- Base funcional confirmada pelo usuário: `smarted-home-brazuca-46789951795-1`, SHA `{r['base_sha256']}`.
 
-## Alterações estritamente solicitadas
+## Mudanças no APK
+1. Classificador Android/Kodi: hardware/ROM/feature TV precedem rótulo genérico Tablet. Celular/tablet convencional: AdMob exclusivo; TV/box/stick/projetor: VAST exclusivo. Decisão fixa na sessão, sem fallback entre redes. MobileAdsInitProvider permanece desativado; guardas nativas precedem SDK init/load. IDs AdMob e tag VAST existentes não mudam.
+2. Busy: condição visual instantânea nas três skins, restrita ao escopo do observer VAST existente. Restauração em finally, sem alterar engine/tracking/player/macros.
+3. VIP: reutilizado `vip.py` e seu `vip.json` originais, sem novo validador/endpoint/checkout. Guardas adicionais nos disparos Python, init/load nativos e imediatamente antes do show nos callbacks atrasados. Esperas/download/play do VAST reconsultam a licença e liberam o conteúdo selecionado. Sucesso da validação fecha automaticamente a entrada pelo caminho Home existente, sem reinício nem OK extra. Android prioriza `expira_em` exato, com compatibilidade `expira` antiga. A validação remota e persistência Python permanecem byte a byte iguais à base.
+4. Execução: wrapper do serviço mantém vivos os workers do boot lento até abort do Kodi; lock impede bootstrap duplicado. Marcador limitado registra saída controlada ou encerramento não observado; não confunde force-stop/reboot com crash confirmado. Limpeza de candidatos conhecidos em `special://temp/archive_cache`: apenas nomes nativos FileItemList .fi, arquivos regulares sem links, vazios há pelo menos 5 minutos ou com pelo menos 7 dias. Até 512 entradas/150 ms por passagem, sem recursão nem varredura do perfil. Limpa no boot e no abort controlado; cache recente é preservado para evitar recargas desnecessárias. Nenhum downloader é chamado pela rotina.
 
-**Engrenagem:** os diálogos Busy das três skins mantêm exatamente a apresentação normal, exceto por uma condição de visibilidade/alpha instantâneo durante a sessão VAST. A propriedade é aplicada no escopo do observer existente compartilhado por VOD e Live e removida em `finally`, inclusive em erro. O carregamento do conteúdo volta às regras originais; nenhum spinner é forçado. Fecham-se somente os diálogos de carregamento, sem novos controles/player. Callbacks, tracking, macros, duração e códigos de conclusão do observer permanecem intactos.
-
-**Mobile:** somente AdMob, sem fallback para VAST. A decisão é compartilhada entre interpretadores por janela Kodi e lock de arquivo existentes, permanecendo fixa até reiniciar o app para não alternar redes por sinais transitórios. Reutiliza o classificador Android/Kodi e a ponte já existentes: App Open para abertura, Interstitial para vídeo de canal. IDs de produção já existentes e conferidos:
-
-- Aplicativo: `ca-app-pub-2066014755407744~5076693043`
-- Abertura: `ca-app-pub-2066014755407744/4214378379`
-- Vídeo de canal: `ca-app-pub-2066014755407744/3572039686`
-
-**TV/Box/Stick:** somente VAST ClickAdilla `https://vast.yomeno.xyz/vast?spot_id=1508180`. Classificação por sinais Android/Kodi, features Leanback/television/Fire TV, características de ROM, nomes e hardware já conhecidos; não somente touchscreen. O SDK AdMob começa sem autorização; o MobileAdsInitProvider permanece desativado em todos os dispositivos. Inicialização e ambos os pontos de load têm guardas nativas. A atividade original autoriza exclusivamente mobile e rejeita sinais de TV também na camada Android. Não há migração automática de mobile para VAST por falta de inventário/erro SDK.
-
-## Arquivos efetivamente alterados no APK
-
+### Arquivos alterados dentro do APK
 '''+''.join('- `'+p+'`'+(' (novo)' if p in r['added'] else '')+'\n' for p in r['changed'])+f'''
-No DEX da ponte foram alteradas apenas `SmartAds.init`, `AdTela.onCreate`, `AppOpenActivity.carregar` e `PreRollActivity.carregar`, adicionando `DeviceAdGate`. A comparação do DEX assinado/decodificado exige o patch pretendido e preserva semanticamente as demais {n['unrelated_classes_semantically_preserved']} classes e todos os demais métodos dessas quatro classes. Os outros DEX/SDKs, bibliotecas do player e recursos Android não foram reconstruídos.
+### Preservação
+- Perfil/seed: 2.136 arquivos, zero divergências. Manifesto de seed e providers/migração Brazuca intactos.
+- Outros DEX/SDKs, bibliotecas nativas, imagens/fontes, categorias, Favoritos, checkout/QR e engine/tracking VAST mantidos.
+- DEX assinado redecodificado: todas as instruções pretendidas conferidas; {n['unrelated_classes_semantically_preserved']} classes e métodos não autorizados preservados semanticamente. Somente sete classes da ponte têm métodos pontualmente alterados; DeviceAdGate é novo.
+- Rotina de limpeza NÃO toca VIP (nem seu .tmp), preferências, histórico, favoritos, credenciais, bancos de dados, thumbnails, Brazuca, pacotes/downloads de instalação ou cache/apk Android. Não usa clearApplicationUserData nem rmtree.
 
-## Preservação verificada
+## Evidências executadas
+- 8 testes de contratos/dispatch/Busy; 3 testes com 17 classificações reais controladas e controles adicionais; 17 casos JVM da política nativa.
+- 9 testes VIP com funções reais do APK e backend/Kodi simulados: ativação nas duas redes, Home automática, VOD/Live/categorias, nova leitura de disco, simulação de reinício, expiração/revogação local, inválido negado e callback VAST atrasado. Os guards dos callbacks AdMob são auditados no DEX; SDK real não é executado.
+- 10 testes de higiene: 10 ciclos abrir/fechar; reabertura em três processos novos; processo encerrado abruptamente e recuperação; exceção; duplicação; arquivo vazio antigo versus cache recente; limites; links e caminhos inválidos; preservação byte a byte dos sentinelas persistentes.
+- 3 testes de playback controlado com engine real e eventos de player simulados: VOD/Live, tracking de conclusão, skip/erro/sem fill e liberação de Busy.
+- 16 regressões VAST e testes do contrato de instalação, assinatura/alinhamento/pacote/arquiteturas e auditoria final de arquivos.
 
-- Perfil e manifesto nativo: **2.136 arquivos e zero divergências de hash**; correção de instalação preservada.
-- Providers Brazuca e dados da migração/updater, nove hooks existentes, bootstrap, categorias, Favoritos e integração do catálogo mantidos byte a byte em relação à base funcional.
-- Motor `ads_vast.py`, sender/macros/tracking, regras, retorno e player nativo preservados. `vast_live.py` recebe apenas o escopo visual e a manutenção dos diálogos Busy durante a espera original; testes AST removem exclusivamente essas adições e exigem igualdade integral com a função original.
-- VIP/códigos, checkout, QR, Home, navegação, imagens, banners e fontes não modificados. Nas skins, somente `DialogBusy.xml` tem a condição visual pedida; nenhum redesenho ou alteração de navegação.
-- Não há mudança dos seeds hash-pinned nem de endpoints ClickAdilla/Brazuca. Migrações continuam limitadas às revisões conhecidas como na versão funcional.
+## Diagnóstico das falhas e limites
+**A causa da mensagem “falhas contínuas” no aparelho do usuário NÃO está confirmada.** A captura e a melhora após limpeza são evidências do sintoma, não stacktrace. Logs antigos do laboratório contêm falha de subprocesso uname em versioncheck; não comprovam crash do processo SMARTEDTV na versão/aparelho relatados. Não foram fornecidos logcat/exit-info/tombstone correlacionados ao episódio. O retorno antecipado do serviço com workers daemon é um risco confirmado por inspeção estática e corrigido; não se afirma que causou o alerta Android.
 
-## Verificações efetivamente executadas
+O marcador e a limpeza são prevenção/diagnóstico conservadores, NÃO prova de solução definitiva. Falha antes de Python/Kodi iniciar não pode ser recuperada por esse serviço. Não houve teste físico de reboot Android, fechamento/reabertura com VOD/Live real, anúncio SDK real, pixel da engrenagem ou teste do dispositivo afetado. Reinício/reabertura/abrupto acima são simulações de processo/arquivos, não substituem esses testes. Revogação LOCAL (`ativo=false`/remoção da licença) é relida a cada guarda; revogação exclusivamente no servidor depende do mecanismo de sincronização existente, não foi adicionada consulta remota periódica nem comprovada propagação instantânea offline.
 
-- **8 testes controlados/estáticos**, incluindo dispatch exclusivo sem fallback, VOD e Live com supressão Busy, liberação antes do conteúdo/erro, proteção de owner contra cleanup atrasado, ausência de chamadas player/tracking no helper e contratos nos bytes exatos do APK-base.
-- **17 casos JVM controlados** de política Android: celulares/tablets, TV com touchscreen, box declarado tablet, Fire TV/Stick, Amlogic, X96, projetor e inicialização sem autorização. Não são aparelhos físicos nem execução do SDK.
-- **16 regressões controladas VAST** originais; não enviam pixels de produção.
-- **5 testes do contrato de instalação**, mais auditoria integral do perfil e dos arquivos do APK final.
-- DEX assinado decodificado novamente: guards antes de init/load, APIs de formato App Open/Interstitial e IDs, igualdade de todas as demais classes/métodos, provider de inicialização automática desativado no manifesto binário.
-- Assinatura/certificado, alinhamento, pacote/versão, arquiteturas, invariantes de catálogo/VIP/checkout e SHA final conferidos.
-
-## Limites honestos
-
-Não foram executados testes físicos nem solicitados anúncios de produção por estas verificações. A aparência efetiva da engrenagem em pixels durante VOD/Live, a inicialização/exibição real AdMob e ausência de tráfego AdMob em cada modelo de TV dependem da validação no dispositivo. As evidências acima são controladas/estáticas, não aprovação física ou de inventário. O catálogo funcional foi confirmado pelo usuário na base e preservado por comparação de bytes; não foi reconsultado nem revalidado integralmente nesta entrega. Nenhum novo teste de add/remove de Favoritos foi declarado aprovado.
-
-Instale como atualização preservando os dados; não desinstale nem limpe o perfil. Nenhuma release anterior é sobrescrita. Esta é uma nova release final autorizada; os limites de validação continuam explícitos.
+Instalar como atualização, sem desinstalar/limpar dados. Nenhuma release anterior é sobrescrita. A versão funcional anterior permanece disponível. Para confirmar resolução do crash, coletar logcat crash, dumpsys activity exit-info e kodi.log da ocorrência real, preservando-os antes de qualquer limpeza. Não foi declarada aprovação física.
 '''
 (out/'INSTALLATION.md').write_text(text)
-for file in w.glob('*.diff'):(out/file.name).write_bytes(file.read_bytes())
 (out/'SOURCE_COMMIT.txt').write_text(commit+'\n')
-print('::notice title=Final universal APK identity::'+json.dumps({'sha256':r['apk_sha256'],'commit':commit,'version':pkg[3],'version_code':pkg[2],'changed':r['changed'],'physical_tests':False}))
+for name in ('RUNTIME_STABILITY.md','FINAL_DEVICE_MAPPING_17.md'):
+    (out/name).write_bytes((Path('docs')/name).read_bytes())
+for file in w.glob('*.diff'):(out/file.name).write_bytes(file.read_bytes())
+print('::notice title=Final universal APK identity::'+json.dumps({'sha256':r['apk_sha256'],'commit':commit,'changed':r['changed'],'physical_tests':False}))
