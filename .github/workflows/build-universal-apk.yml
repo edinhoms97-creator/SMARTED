@@ -1,193 +1,1834 @@
-name: Build SMARTEDTV universal APK (manual)
-run-name: SMARTEDTV universal · ${{ github.ref_name }} · teste #${{ github.run_number }}
+name: SMARTED original — somente anuncios, skin intacta
+run-name: SMARTED original · anuncios apenas · ${{ github.ref_name }}
 
-# Deliberately no push, pull_request, workflow_run or schedule triggers.
 on:
   workflow_dispatch:
     inputs:
+      vast_function_lab:
+        description: 'Laboratorio isolado, baseline ou release de uma unica funcao VAST'
+        type: string
+        default: ''
+      publish_existing_run:
+        description: 'Anexar artefato ja auditado a prerelease existente; nao recompila'
+        type: string
+        default: ''
+      read_publish_log:
+        description: 'Diagnostico somente leitura de falha de publicacao existente'
+        type: string
+        default: ''
+      vast_comparison:
+        description: 'Somente relatorio dos scripts em APKs ja publicados; nao gera APK nem consulta anuncios'
+        type: boolean
+        default: false
+      android_probe:
+        description: 'Preparar emulador real e testar compatibilidade de instalacao, sem gerar APK'
+        type: boolean
+        default: false
+      android_log_run:
+        description: 'Ler somente logs de um run Android anterior, sem SDK ou novas requisicoes de anuncios'
+        type: string
+        default: ''
+      android_cycles:
+        description: 'Tentar 3 aberturas Android reais com amostras publicas, sem simular anuncios/pixels'
+        type: boolean
+        default: false
+      android_release:
+        description: 'Prerelease exata para validar no Android'
+        type: string
+        default: smarted-original-ads-46035861727-1
+      stabilize_openings:
+        description: '9436b5e + tracking preservado + estabilizacao restrita de aberturas/transicao'
+        type: boolean
+        default: false
+      confirmed_reference:
+        description: 'Restaurar base confirmada 9436b5e e alterar SOMENTE tracking; tem prioridade sobre outros perfis'
+        type: boolean
+        default: true
+      vast_source:
+        description: 'Fonte VAST do perfil minimo; original restaura URL e spot exatos do APK'
+        type: choice
+        options:
+          - original
+          - clickadilla
+        default: original
+      delivery_probe:
+        description: 'Inspecao: duas tentativas sem pixels, fonte original e Clickadilla; decode CPU se houver criativo'
+        type: boolean
+        default: false
+      minimal_clickadilla:
+        description: 'Original Dropbox: fonte VAST selecionada + tracking, sem os patches anteriores de player'
+        type: boolean
+        default: true
+      inspect_only:
+        description: 'Somente inspecao de contratos originais, sem gerar/publicar APK'
+        type: boolean
+        default: false
       base_url:
-        description: 'Opcional: URL HTTPS de outra base Kodi genuinamente multi-ABI (exige SHA256)'
+        description: 'Desativado: somente o APK original fixado e permitido'
         type: string
         default: ''
       base_sha256:
-        description: 'SHA256 da base alternativa; deixar ambos vazios usa o Dropbox fixado no repositorio'
+        description: 'Desativado: a identidade original e validada pelo hash Dropbox'
         type: string
         default: ''
       publish_release:
-        description: 'Publicar pre-release de teste com link direto para o APK verificado'
+        description: 'Publicar APK de teste somente apos conferir preservacao integral da skin'
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
-
-# Repeated manual clicks never start builds concurrently on the same ref.
 concurrency:
-  group: smartedtv-apk-${{ github.ref }}
+  group: smartedtv-apk-${{ github.ref }}-${{ inputs.android_probe }}${{ inputs.read_publish_log != '' && format('-read-only-{0}', inputs.read_publish_log) || '' }}
   cancel-in-progress: false
 
 env:
+  STABILIZE_OPENINGS: ${{ inputs.stabilize_openings }}
+  CONFIRMED_REFERENCE: ${{ inputs.confirmed_reference }}
+  VAST_SOURCE: ${{ inputs.vast_source }}
+  MINIMAL_CLICKADILLA: ${{ inputs.minimal_clickadilla }}
   ANDROID_HOME: /usr/local/lib/android/sdk
-  APKTOOL_VERSION: '2.12.1'
-  BUILD_TOOLS_VERSION: '35.0.0'
   INPUT_BASE_URL: ${{ inputs.base_url }}
   INPUT_BASE_SHA256: ${{ inputs.base_sha256 }}
 
 jobs:
   build:
-    name: Testar, reempacotar e verificar
+    if: ${{ inputs.vast_function_lab == '' && inputs.publish_existing_run == '' && inputs.read_publish_log == '' && !inputs.vast_comparison && !inputs.android_probe && inputs.android_log_run == '' }}
+    name: Original SMARTED — patch restrito de anuncios
     runs-on: ubuntu-24.04
-    # Target is 5–10 min with a warm cache, NOT a guaranteed SLA.
     timeout-minutes: 8
     steps:
-      - name: Checkout da revisao solicitada
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 0
           persist-credentials: false
-
-      - name: Node 22 (cache npm)
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: npm
-
-      - name: Python 3.11
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
-
-      - name: Apenas testes unitarios rapidos (sem emulador)
+      - name: Testes rapidos e gates de preservacao
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          npm test
-          python3 -m unittest discover -s tools -p 'test_apk_pipeline.py' -v
-          npm run build:standalone
-          git diff --exit-code -- smartedtv/standalone/smartedtv-preview.html
-          bash -n tools/build-universal-apk.sh
-          python3 -m compileall -q kodi-addon tools
-
-      - name: Java 17 para apktool e assinatura
-        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+          npm run verify
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Cache SDK build-tools
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: /usr/local/lib/android/sdk/build-tools/35.0.0
-          key: smartedtv-sdk-ubuntu24-build-tools35-v1
-
-      - name: Cache apktool fixado por SHA256
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: .cache/smartedtv-apktool
-          key: smartedtv-apktool-2.12.1-66cf4524-v1
-
-      - name: Cache APK-base imutavel (validar hash em TODA execucao)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache/smartedtv-base
-          key: smartedtv-base-${{ inputs.base_sha256 || 'dropbox-03c2b45efbe3256e6c11f8cc9809babe133a90b180eb007cf5908f597643e277' }}
-
-      - name: Cache chave apenas de debug (nunca producao)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+          key: smartedtv-base-dropbox-03c2b45efbe3256e6c11f8cc9809babe133a90b180eb007cf5908f597643e277
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache/smartedtv-signing
           key: smartedtv-test-debug-key-v1
-
-      - name: Preparar SDK e apktool (sem NDK / Gradle / emulador)
-        shell: bash
+      - name: Inspecao somente leitura dos botoes e helpers
+        if: inputs.inspect_only && !inputs.delivery_probe
         run: |
-          set -euo pipefail
-          if [[ ! -x "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/apksigner" ]]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BUILD_TOOLS_VERSION"
-          fi
-          mkdir -p .cache/smartedtv-apktool
-          jar=".cache/smartedtv-apktool/apktool_${APKTOOL_VERSION}.jar"
-          if [[ ! -f "$jar" ]]; then
-            curl --fail --location --proto '=https' --proto-redir '=https' \
-              --connect-timeout 20 --max-time 120 --retry 1 \
-              "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar" -o "$jar"
-          fi
-          python3 - "$jar" <<'PY'
-          import hashlib, sys
-          from tools.apk_pipeline import CONFIG
-          assert hashlib.sha256(open(sys.argv[1], 'rb').read()).hexdigest() == CONFIG['apktool_sha256'], 'Apktool SHA256 mismatch'
-          PY
-          echo "APKTOOL_JAR=$GITHUB_WORKSPACE/$jar" >> "$GITHUB_ENV"
-
-      - name: Build APK universal, zipalign, assinatura e validacao
-        run: bash tools/build-universal-apk.sh
-
-      - name: Artefato — exatamente um APK, checksum e verificacoes
+          python3 tools/apk_pipeline.py download .cache/smartedtv-base/base.apk --report .cache/base-identity.json
+          python3 tools/inspect_resume_contract.py .cache/smartedtv-base/base.apk
+      - name: Comparar entrega original e Clickadilla sem pixels (duas tentativas)
+        if: inputs.inspect_only && inputs.delivery_probe
+        run: |
+          python3 tools/apk_pipeline.py download .cache/smartedtv-base/base.apk --report .cache/base-identity.json
+          python3 -m pip install --disable-pip-version-check --no-deps imageio-ffmpeg==0.6.0
+          python3 tools/probe_ad_delivery.py .cache/smartedtv-base/base.apk --report .cache/delivery-probe.json
+      - name: Empacotar somente anuncios; verificar todos os outros arquivos
+        if: ${{ !inputs.inspect_only }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -o pipefail
+          trap 'python3 tools/report_build_diagnostics.py .cache/apk-build.log' ERR
+          bash tools/build-universal-apk.sh 2>&1 | tee .cache/apk-build.log
+      - name: APK de teste e relatorio de preservacao
+        if: ${{ !inputs.inspect_only }}
         id: artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: SMARTEDTV-universal
+          name: SMARTED-original-ads-only
           path: dist/
-          # APK is already compressed. Avoid wasting CPU recompressing 263+ MB.
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
-
-      - name: Relatorios se o build falhar (nunca divulgar APK nao verificado)
+      - name: Diagnostico sem APK se falhar
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: SMARTEDTV-build-diagnostics
+          name: SMARTED-original-diagnostics
           path: |
             dist/*.json
             dist/*.txt
-            dist/*.xml
           if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Resumo
-        env:
-          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+      - name: Resumo sem alegar teste em aparelho
+        if: ${{ !inputs.inspect_only }}
         run: |
           {
-            echo '## APK verificado (assinatura de debug)'
-            echo "Fonte: \`$GITHUB_SHA\`"
-            echo "[Download do artefato (ZIP)]($ARTIFACT_URL)"
-            echo 'Assinatura, alinhamento, manifesto compilado, ABIs e conteudo verificados. Sem teste em aparelho.'
-            echo 'VAST ainda precisa de validacao real. AdMob desligado.'
-            echo '```'
-            cat dist/SMARTEDTV-universal.apk.sha256
-            echo '```'
+            echo '## SMARTED original — anuncios apenas'
+            echo 'Skin, bootstrap e manifesto binario preservados. Sem novo servico ou welcome.'
+            echo 'Teste de inicializacao/reproducao em aparelho ainda pendente.'
+            cat dist/preservation.json
           } >> "$GITHUB_STEP_SUMMARY"
 
   publish:
-    name: Link direto de download (pre-release de teste)
-    if: inputs.publish_release
+    name: Disponibilizar build corretivo de teste
     needs: build
+    if: inputs.publish_release && !inputs.inspect_only
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     permissions:
       contents: write
     steps:
-      - name: Baixar somente o artefato aprovado
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: SMARTEDTV-universal
+          name: SMARTED-original-ads-only
           path: dist
-
-      - name: Verificar transporte e publicar APK
+      - name: Publicar somente o artefato conferido
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        shell: bash
         run: |
           set -euo pipefail
           (cd dist && sha256sum -c SMARTEDTV-universal.apk.sha256)
-          tag="smartedtv-test-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$tag" --target "$GITHUB_SHA" --prerelease \
-            --title "SMARTEDTV universal — teste ${GITHUB_RUN_NUMBER}" \
-            --notes-file dist/INSTALLATION.txt \
-            dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 \
-            dist/signature.txt dist/AndroidManifest.xml dist/apk-validation.json \
-            dist/manifest-validation.json dist/build-info.json
-          url="$(gh release view "$tag" --json assets --jq '.assets[] | select(.name == "SMARTEDTV-universal.apk") | .url')"
-          echo "[Download direto SMARTEDTV-universal.apk]($url)" >> "$GITHUB_STEP_SUMMARY"
+          tag="smarted-original-ads-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          title="SMARTED original — VAST ${VAST_SOURCE} e diagnostico de entrega (teste)"
+          extra=()
+          if [[ "${CONFIRMED_REFERENCE}" == "true" ]]; then
+            title="SMARTED — base confirmada 9436b5e, somente tracking (teste)"
+            extra+=(dist/reference-preservation.json)
+          fi
+          if [[ "${STABILIZE_OPENINGS}" == "true" ]]; then
+            title="SMARTED — 9436b5e, ciclo por abertura e transicao nativa (teste)"
+          fi
+          if gh release view "$tag" --json targetCommitish > /tmp/smarted-release.json 2>/dev/null; then
+            test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+            test "$(gh release view "$tag" --json isPrerelease --jq .isPrerelease)" = true
+            gh release upload "$tag" --clobber dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/signature.txt dist/badging.txt "${extra[@]}"
+            gh release edit "$tag" --notes-file dist/INSTALLATION.txt
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease \
+              --title "$title" \
+              --notes-file dist/INSTALLATION.txt \
+              dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 \
+              dist/preservation.json dist/source-preservation.json dist/signature.txt dist/badging.txt "${extra[@]}"
+          fi
+          gh release view "$tag" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"
+
+  android:
+    if: inputs.android_probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar permissao KVM e obter o APK exato
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.android_release }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^smarted-(original-ads|vast-only|recovery|content)-[0-9]+-[0-9]+$ ]]
+          if [[ -e /dev/kvm ]]; then sudo chmod a+rw /dev/kvm; fi
+          mkdir -p .cache/android-validation
+          gh release download "$RELEASE_TAG" --pattern SMARTEDTV-universal.apk --dir .cache/android-validation
+          if [[ "$RELEASE_TAG" == smarted-content-* ]] && python3 -c "import zipfile,sys; sys.exit('assets/addons/service.smarted.bootstrap/content_network.py' not in zipfile.ZipFile('.cache/android-validation/SMARTEDTV-universal.apk').namelist())"; then
+            mkdir -p .cache/android-validation/upgrade-base
+            gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/android-validation/upgrade-base
+          fi
+      - name: Testar payload estabilizado exato antes dos ciclos Android
+        if: inputs.android_cycles
+        run: |
+          python3 - <<'PYMODULES'
+          from pathlib import Path
+          import zipfile
+          folder = Path('.cache/android-native-modules')
+          folder.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile('.cache/android-validation/SMARTEDTV-universal.apk') as archive:
+              for name in archive.namelist():
+                  if name.startswith('assets/addons/service.smarted.bootstrap/') and name.endswith('.py'):
+                      (folder / Path(name).name).write_bytes(archive.read(name))
+          PYMODULES
+          python3 tools/test_stabilized_openings.py --original .cache/android-native-modules
+      - name: Biblioteca para preview pequeno da evidencia visual
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Tentar criar AVD, boot e instalar APK sem mudar ABI
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_CONTENT_CYCLES: ${{ inputs.android_cycles }}
+          ANDROID_STARTUP_TRACE: true
+        run: |
+          APK=.cache/android-validation/SMARTEDTV-universal.apk
+          if [[ -f .cache/android-validation/upgrade-base/SMARTEDTV-universal.apk ]]; then
+            export ANDROID_CONTENT_UPGRADE_TO="$PWD/$APK"
+            APK=.cache/android-validation/upgrade-base/SMARTEDTV-universal.apk
+          fi
+          python3 tools/android_validation_environment.py --prepare \
+            --apk "$APK" \
+            --report .cache/android-validation/result.json
+      - name: Guardar resultado real, inclusive limitacoes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-environment-result
+          path: |
+            .cache/android-validation/startup/
+            .cache/android-validation/*.json
+            .cache/android-validation/*.xml
+            .cache/android-validation/*.txt
+            .cache/android-validation/*.png
+            .cache/android-validation/*.jpg
+            .cache/android-validation/*.log
+            .cache/android-emulator.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  android_logs:
+    if: inputs.android_log_run != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Ler artefato existente sem abrir conteudo nem pedir anuncios
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.android_log_run }}
+          RELEASE_TAG: ${{ inputs.android_release }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh run download "$RUN_ID" --name android-environment-result --dir .cache/android-log-read
+          [[ "$RELEASE_TAG" =~ ^smarted-(original-ads|vast-only|recovery|content)-[0-9]+-[0-9]+$ ]]
+          gh release download "$RELEASE_TAG" --pattern SMARTEDTV-universal.apk --dir .cache/android-log-read
+          python3 tools/read_android_monitor_logs.py .cache/android-log-read .cache/android-log-read/SMARTEDTV-universal.apk
+
+  vast_comparison:
+    if: inputs.vast_comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Comparar APKs existentes sem abrir player ou consultar VAST
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/report_vast_apk_diff.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vast-apk-script-comparison
+          path: |
+            .cache/vast-apk-comparison/comparison.json
+            .cache/vast-apk-comparison/scripts.diff
+          retention-days: 30
+
+  publish_diagnostic:
+    if: inputs.read_publish_log != ''
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Ler erro existente sem reconstruir nem publicar APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.read_publish_log }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          if ! python3 tools/read_live_job_log.py; then
+            echo "::warning::Structured evidence read unavailable; collecting target failure log instead"
+          fi
+          if [[ "$(gh run view "$RUN_ID" --json status --jq .status)" != completed ]]; then
+            exit 0
+          fi
+          gh run view "$RUN_ID" --log-failed > .cache-publish-error.txt
+          python3 - <<'PYLOG'
+          import base64, gzip, json
+          from pathlib import Path
+          data = base64.b64encode(gzip.compress(Path('.cache-publish-error.txt').read_bytes()[-18000:])).decode()
+          for i in range(0, len(data), 3500):
+              print('::notice title=Publish diagnostic chunks::'+json.dumps({'part':i//3500,'data':data[i:i+3500]}))
+          PYLOG
+
+      - name: Read-only evidence continuation 2
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/trigger-read-transfer').glob('*.json'))[8:16]:
+              print('::notice title=Read-only trigger evidence bundle::'+p.read_text())
+          PY
+      - name: Read-only evidence continuation 3
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          parts=sorted(Path('.cache/trigger-read-transfer').glob('*.json'))
+          for p in parts[16:24]:
+              print('::notice title=Read-only trigger evidence bundle::'+p.read_text())
+          if len(parts)>24:print('::warning::Read-only preview truncated; full evidence remains in original artifact')
+          PY
+
+  recover_publication:
+    if: inputs.publish_existing_run != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Anexar somente APK auditado a prerelease ja criada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ inputs.publish_existing_run }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache
+          exec > >(tee .cache/restore-publication.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/restore-publication.log' ERR
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          tag="smarted-original-ads-${RUN_ID}-1"
+          source=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq .head_sha)
+          target=$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)
+          test "$source" = "$target"
+          test "$(gh release view "$tag" --json isPrerelease --jq .isPrerelease)" = true
+          gh run download "$RUN_ID" --name SMARTED-original-ads-only --dir dist
+          (cd dist && sha256sum -c SMARTEDTV-universal.apk.sha256)
+          grep -F "$source" dist/INSTALLATION.txt
+          if [[ "$RUN_ID" == 45996397116 ]]; then
+            # Republish the exact preserved original; NEVER rebuild/resign.
+            test "$source" = 9436b5ef63fe1e4d569328990c92ab1514ce9b0b
+            python3 tools/restore_requested_cycle.py dist
+            /usr/local/lib/android/sdk/build-tools/35.0.0/apksigner verify --verbose --print-certs dist/SMARTEDTV-universal.apk
+            gh release upload "$tag" dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/signature.txt dist/badging.txt dist/INSTALLATION.txt dist/restored-cycle-audit.json dist/RESTORED-CYCLE.md
+            gh release edit "$tag" --notes-file dist/RESTORED-CYCLE.md
+          elif [[ "$RUN_ID" == 45992589750 ]]; then
+            test "$source" = 6b45630cf007191c22f8c74305c3321647527949
+            python3 tools/restore_previous_original.py dist
+            /usr/local/lib/android/sdk/build-tools/35.0.0/apksigner verify --verbose --print-certs dist/SMARTEDTV-universal.apk
+            gh release upload "$tag" dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/signature.txt dist/badging.txt dist/INSTALLATION.txt dist/restored-previous-audit.json dist/RESTORED-PREVIOUS.md
+            gh release edit "$tag" --notes-file dist/RESTORED-PREVIOUS.md
+          else
+            gh release upload "$tag" --clobber dist/SMARTEDTV-universal.apk dist/SMARTEDTV-universal.apk.sha256 dist/preservation.json dist/source-preservation.json dist/reference-preservation.json dist/signature.txt dist/badging.txt
+            gh release edit "$tag" --notes-file dist/INSTALLATION.txt
+          fi
+
+  vast_function_lab:
+    if: ${{ !startsWith(inputs.vast_function_lab, 'final-device-ads') && (inputs.vast_function_lab != 'selection-flow-publish' && !startsWith(inputs.vast_function_lab, 'home-catalog-') && inputs.vast_function_lab != 'selection-flow-read' && inputs.vast_function_lab != 'selection-flow-release' && inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && !startsWith(inputs.vast_function_lab, 'tracking-f-read-') && inputs.vast_function_lab != 'vast-session-test-release' && inputs.vast_function_lab != 'vast-stability-diagnostic' && inputs.vast_function_lab != 'universal-routing-audit' && inputs.vast_function_lab != 'tracking-f-identity' && inputs.vast_function_lab != 'protected-trigger-investigate' && inputs.vast_function_lab != 'protected-external-build' && inputs.vast_function_lab != 'protected-external-audit' && inputs.vast_function_lab != 'vast-restore-release' && inputs.vast_function_lab != 'vast-lifecycle-release' && inputs.vast_function_lab != 'live-orchestration-release' && inputs.vast_function_lab != 'live-reopen-release' && inputs.vast_function_lab != 'live-callback-release' && inputs.vast_function_lab != 'live-callback-repack-46529591617' && !startsWith(inputs.vast_function_lab, 'live-callback-evidence-') && !startsWith(inputs.vast_function_lab, 'native-lab-contract')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        if: inputs.vast_function_lab == 'release'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: inputs.vast_function_lab == 'release'
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Preparar laboratorio isolado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test '${{ inputs.vast_function_lab }}' = baseline || test '${{ inputs.vast_function_lab }}' = release || test '${{ inputs.vast_function_lab }}' = selector-baseline
+          mkdir -p .cache/vast-lab/base
+          gh release download smarted-original-ads-46074593488-1 --pattern SMARTEDTV-universal.apk --dir .cache/vast-lab/base
+          echo '2b64c443f42902cb07031db1106137a59d852ae39bb8fbd8b9379b8a6d2682bc  .cache/vast-lab/base/SMARTEDTV-universal.apk' | sha256sum -c -
+          python3 -m pip install --disable-pip-version-check playwright==1.58.0 imageio-ffmpeg==0.6.0 pillow==12.1.0
+          command -v google-chrome
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+          python3 tools/test_vast_single_function.py --apk .cache/vast-lab/base/SMARTEDTV-universal.apk -v
+      - name: Evidencia ANTES de alterar funcao (baseline real ja registrado em 46078100066)
+        run: |
+          mkdir -p .cache/vast-lab/baseline
+          set -o pipefail
+          extra=()
+          if [[ '${{ inputs.vast_function_lab }}' == baseline ]]; then extra+=(--live); fi
+          python3 tools/vast_visual_lab.py --apk .cache/vast-lab/base/SMARTEDTV-universal.apk --out .cache/vast-lab/baseline/evidence --selection "${extra[@]}" 2>&1 | tee .cache/vast-lab/lab.log
+      - name: Leitura exata dos helpers de selecao, sem alteracao
+        run: |
+          python3 - <<'PYSELECT'
+          import ast,base64,gzip,json,zipfile
+          with zipfile.ZipFile('.cache/vast-lab/base/SMARTEDTV-universal.apk') as z:
+              s=z.read('assets/addons/service.smarted.bootstrap/ads_vast.py').decode()
+          names={'_media_escolhido','tag_do_wrapper','tag_do_vmap','sem_namespace','escolher_anuncio','_urls_de_evento','_urls_de_impressao','_duracao','_segundos','_inteiro','_texto'}
+          functions={n.name:ast.get_source_segment(s,n) for n in ast.parse(s).body if isinstance(n,ast.FunctionDef) and n.name in names}
+          data=base64.b64encode(gzip.compress(json.dumps(functions).encode())).decode()
+          for i in range(0,len(data),3500):
+              print('::notice title=VAST exact selection helpers::'+json.dumps({'part':i//3500,'total':(len(data)+3499)//3500,'data':data[i:i+3500]}))
+          summary=json.load(open('.cache/vast-lab/baseline/evidence/summary.json'))
+          for a in summary['attempts'][9:]:
+              print(a['label'],a.get('selection_matches_expectation'),a.get('media'),a['receipt'])
+          PYSELECT
+      - name: Alterar SOMENTE exibir e assinar com certificado conferido
+        if: inputs.vast_function_lab == 'release'
+        run: |
+          set -o pipefail
+          bash tools/build_vast_single_function.sh 2>&1 | tee .cache/vast-lab/build.log
+      - name: Evidencia DEPOIS, tres chamadas reais e fixtures sem pixels
+        if: inputs.vast_function_lab == 'release'
+        run: |
+          set -o pipefail
+          python3 tools/vast_visual_lab.py --apk .cache/vast-lab/release/SMARTEDTV-universal.apk --out .cache/vast-lab/after/evidence --live --selection --expect-selection 2>&1 | tee .cache/vast-lab/after.log
+      - name: Regressoes do modulo completo extraido do APK novo
+        if: inputs.vast_function_lab == 'release'
+        run: |
+          set -o pipefail
+          python3 tools/test_stabilized_openings.py --original .cache/vast-lab/after/native-modules -v 2>&1 | tee .cache/vast-lab/full-module-tests.log
+      - name: Preview real da chamada live (nao prova anuncio)
+        run: |
+          python3 tools/vast_evidence_preview.py .cache/vast-lab 001
+      - name: Preview real da fixture de video
+        run: |
+          python3 tools/vast_evidence_preview.py .cache/vast-lab 004
+      - name: Preview real do ramo irmao apos VAST vazio
+        run: |
+          python3 tools/vast_evidence_preview.py .cache/vast-lab 020
+      - name: Arquivo duravel dos prints, XMLs e logs (sem APK)
+        if: inputs.vast_function_lab == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/vast-lab/previous-live .cache/vast-lab/selection-before
+          gh run download 46078100066 --name vast-visual-lab-evidence --dir .cache/vast-lab/previous-live
+          gh run download 46079223776 --name vast-visual-lab-evidence --dir .cache/vast-lab/selection-before
+          python3 tools/archive_vast_evidence.py .cache/vast-lab
+      - name: Diagnostico do laboratorio se falhar
+        if: failure()
+        run: |
+          python3 tools/report_build_diagnostics.py .cache/vast-lab/lab.log
+          python3 tools/report_build_diagnostics.py .cache/vast-lab/build.log
+          python3 tools/report_build_diagnostics.py .cache/vast-lab/after.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vast-visual-lab-evidence
+          path: |
+            .cache/vast-lab/baseline/evidence/
+            .cache/vast-lab/after/evidence/
+            .cache/vast-lab/*.log
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.vast_function_lab == 'release'
+        with:
+          name: SMARTED-vast-single-function
+          path: .cache/vast-lab/release/
+          compression-level: 0
+          retention-days: 30
+      - name: Publicar somente prerelease previamente autorizada com fonte exata
+        if: inputs.vast_function_lab == 'release' && inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="smarted-vast-only-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+          test "$(gh release view "$tag" --json isPrerelease --jq .isPrerelease)" = true
+          cd .cache/vast-lab/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release upload "$tag" SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 source-preservation.json preservation.json signature.txt badging.txt INSTALLATION.txt exibir.diff VAST-1508249-evidence.zip VAST-1508249-evidence.zip.sha256
+          gh release edit "$tag" --notes-file INSTALLATION.txt
+          gh release view "$tag" --json url --jq .url
+
+  historical_startup:
+    if: inputs.vast_function_lab == 'history-startup' || inputs.vast_function_lab == 'history-budget'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Obter os dois APKs publicados, sem modificar codigo de producao
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/history-startup/{historical,current}
+          gh release download smarted-original-ads-45992589750-1 --pattern SMARTEDTV-universal.apk --dir .cache/history-startup/historical
+          gh release download smarted-vast-only-46079704676-1 --pattern SMARTEDTV-universal.apk --dir .cache/history-startup/current
+          python3 -m pip install --disable-pip-version-check androguard==4.1.3 playwright==1.58.0 imageio-ffmpeg==0.6.0 pillow==12.1.0
+      - name: Comparacao real de entradas, funcoes VAST e intervalo
+        run: python3 tools/inspect_vast_history_startup.py compare
+      - name: Localizar os limites reais no APK, sem alterar player
+        run: python3 tools/inspect_vast_history_startup.py limits
+      - name: Replay com relogio virtual das cadeias de 6, 9 e 12 segundos, sem rede
+        run: python3 tools/compare_vast_request_budget.py --historical .cache/history-startup/historical/SMARTEDTV-universal.apk --current .cache/history-startup/current/SMARTEDTV-universal.apk --out .cache/history-startup/request-budget-before.json
+      - name: HTTP local real com tres segundos por hop e o downloader nativo
+        run: python3 tools/compare_vast_http_budget.py --historical .cache/history-startup/historical/SMARTEDTV-universal.apk --current .cache/history-startup/current/SMARTEDTV-universal.apk --out .cache/history-startup/request-budget-http-before.json
+      - name: Ler somente codigo de inicializacao Python
+        if: inputs.vast_function_lab == 'history-startup'
+        run: python3 tools/inspect_vast_history_startup.py startup
+      - name: Ler manifesto e bytecode nativo Splash, sem reconstruir APK
+        if: inputs.vast_function_lab == 'history-startup'
+        run: python3 tools/inspect_vast_history_startup.py dex
+      - name: Tres chamadas reais historicas com TAG NOVA controlada e fixtures
+        if: inputs.vast_function_lab == 'history-startup'
+        run: |
+          set -o pipefail
+          python3 tools/vast_visual_lab.py --apk .cache/history-startup/historical/SMARTEDTV-universal.apk --out .cache/history-startup/historical/evidence --live --selection 2>&1 | tee .cache/history-startup/historical.log
+      - name: Tres chamadas reais atuais com TAG NOVA e fixtures
+        if: inputs.vast_function_lab == 'history-startup'
+        run: |
+          set -o pipefail
+          python3 tools/vast_visual_lab.py --apk .cache/history-startup/current/SMARTEDTV-universal.apk --out .cache/history-startup/current/evidence --live --selection --expect-selection 2>&1 | tee .cache/history-startup/current.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: history-startup-baseline
+          path: |
+            .cache/history-startup/*.json
+            .cache/history-startup/*.log
+            .cache/history-startup/*/evidence/
+          retention-days: 30
+
+  history_release:
+    if: inputs.vast_function_lab == 'history-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Recuperar APK atual e provas anteriores ANTES de aplicar alteracoes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/history-startup/{historical,current} .cache/history-recovery/{comparison-before,budget-before}
+          gh release download smarted-original-ads-45992589750-1 --pattern SMARTEDTV-universal.apk --dir .cache/history-startup/historical
+          gh release download smarted-vast-only-46079704676-1 --pattern SMARTEDTV-universal.apk --dir .cache/history-startup/current
+          gh run download 46082641102 --name history-startup-baseline --dir .cache/history-recovery/comparison-before
+          gh run download 46083525180 --name history-startup-baseline --dir .cache/history-recovery/budget-before
+          python3 - <<'PYGATE'
+          import json,hashlib
+          from pathlib import Path
+          from sys import path
+          path.insert(0,'tools')
+          from patch_history_recovery import BASE_SHA
+          assert hashlib.sha256(Path('.cache/history-startup/current/SMARTEDTV-universal.apk').read_bytes()).hexdigest()==BASE_SHA
+          r=json.load(open('.cache/history-recovery/budget-before/request-budget-http-before.json'))
+          assert r['historical']['selected'] and not r['current']['selected']
+          assert all(x['kind']=='controlled-real-loopback-HTTP-not-provider' for x in r.values())
+          print('Prova anterior: historico seleciona HTTP lento; atual descarta antes do player. Gate liberado.')
+          PYGATE
+          python3 -m pip install --disable-pip-version-check playwright==1.58.0 imageio-ffmpeg==0.6.0 pillow==12.1.0
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+      - name: Aplicar apenas orcamento VAST e dispatcher inicial; assinar e auditar
+        run: |
+          set -o pipefail
+          bash tools/build_history_recovery.sh 2>&1 | tee .cache/history-recovery/build.log
+      - name: Comparacao de tres versoes com relogio controlado
+        run: python3 tools/compare_vast_request_budget.py --historical .cache/history-startup/historical/SMARTEDTV-universal.apk --current .cache/history-startup/current/SMARTEDTV-universal.apk --after .cache/history-recovery/release/SMARTEDTV-universal.apk --out .cache/history-recovery/release/budget-virtual-three-versions.json
+      - name: Comparacao de tres versoes com HTTP local REAL e downloader nativo
+        run: python3 tools/compare_vast_http_budget.py --historical .cache/history-startup/historical/SMARTEDTV-universal.apk --current .cache/history-startup/current/SMARTEDTV-universal.apk --after .cache/history-recovery/release/SMARTEDTV-universal.apk --out .cache/history-recovery/release/budget-http-three-versions.json
+      - name: Laboratorio posterior, tres chamadas reais novas e matriz completa sem pixels
+        run: |
+          set -o pipefail
+          python3 tools/vast_visual_lab.py --apk .cache/history-recovery/release/SMARTEDTV-universal.apk --out .cache/history-recovery/after/evidence --live --selection --expect-selection 2>&1 | tee .cache/history-recovery/after.log
+      - name: Regressoes do payload nativo completo do mesmo APK
+        run: |
+          set -o pipefail
+          python3 tools/test_stabilized_openings.py --original .cache/history-recovery/after/native-modules -v 2>&1 | tee .cache/history-recovery/full-module-tests.log
+      - name: Print real da consulta ao provedor
+        run: python3 tools/vast_evidence_preview.py .cache/history-recovery 001
+      - name: Print real da selecao de ramo irmao preservada
+        run: python3 tools/vast_evidence_preview.py .cache/history-recovery 020
+      - name: Arquivar evidencias completas para leitura independente
+        run: python3 tools/archive_history_recovery.py .cache/history-recovery
+      - name: Diagnostico em caso de falha
+        if: failure()
+        run: |
+          python3 tools/report_build_diagnostics.py .cache/history-recovery/build.log
+          python3 tools/report_build_diagnostics.py .cache/history-recovery/after.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SMARTED-history-recovery
+          path: |
+            .cache/history-recovery/release/
+            .cache/history-recovery/*.log
+          compression-level: 0
+          retention-days: 30
+      - name: Publicar apenas prerelease previamente criada com fonte exata
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="smarted-recovery-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+          test "$(gh release view "$tag" --json isPrerelease --jq .isPrerelease)" = true
+          cd .cache/history-recovery/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release upload "$tag" SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 source-preservation.json preservation.json signature.txt badging.txt INSTALLATION.txt ads_vast-recovery.diff default-recovery.diff startup-before-after.json budget-virtual-three-versions.json budget-http-three-versions.json history-recovery-evidence.zip history-recovery-evidence.zip.sha256
+          gh release edit "$tag" --notes-file INSTALLATION.txt
+          gh release view "$tag" --json url --jq .url
+
+  content_links_inspect:
+    if: inputs.vast_function_lab == 'content-links-inspect'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read-only exact restored 45996397116 APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/content-links/base
+          gh release download smarted-original-ads-45996397116-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-links/base
+          python3 -m pip install --disable-pip-version-check requests==2.32.5
+      - name: Native DNS TCP verified TLS and HTTP; no APK edits or publication
+        run: python3 tools/diagnose_content_endpoint.py .cache/content-links/base/SMARTEDTV-universal.apk --out .cache/content-links/inspection/native-resolver-audit.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: content-links-readonly-inspection
+          path: .cache/content-links/inspection/
+          retention-days: 30
+
+  content_links_release:
+    if: inputs.vast_function_lab == 'content-links-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Exact physically tested base and verification dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p .cache/content-links/base
+          exec > >(tee .cache/content-links/setup.log) 2>&1
+          gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-links/base
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+      - name: Actual local HTTP and HTTPS, DNS fault injection, scope invariants
+        run: python3 tools/test_content_network.py -v
+      - name: Build sign and audit only content transport changes
+        run: |
+          set -o pipefail
+          bash tools/build_content_links.sh 2>&1 | tee .cache/content-links/build.log
+      - name: Real before after movie and episode source requests without player calls
+        run: |
+          set -o pipefail
+          python3 tools/validate_content_links.py --base .cache/content-links/base/SMARTEDTV-universal.apk --after .cache/content-links/release/SMARTEDTV-universal.apk --out .cache/content-links/release/content-real-before-after.json 2>&1 | tee .cache/content-links/validation.log
+      - name: Report failure honestly
+        if: failure()
+        run: |
+          test ! -f .cache/content-links/setup.log || python3 tools/report_build_diagnostics.py .cache/content-links/setup.log
+          test ! -f .cache/content-links/build.log || python3 tools/report_build_diagnostics.py .cache/content-links/build.log
+          test ! -f .cache/content-links/validation.log || python3 tools/report_build_diagnostics.py .cache/content-links/validation.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SMARTED-content-link-recovery
+          path: |
+            .cache/content-links/release/
+            .cache/content-links/*.log
+          compression-level: 0
+          retention-days: 30
+      - name: Publish only previously authorized prerelease after all gates
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="smarted-content-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+          test "$(gh release view "$tag" --json isPrerelease --jq .isPrerelease)" = true
+          cd .cache/content-links/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release upload "$tag" SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 source-preservation.json preservation.json signature.txt badging.txt content-functions.diff runtime-content-functions.diff content-real-before-after.json
+          gh release view "$tag" --json url --jq .url
+
+  content_links_validate:
+    if: inputs.vast_function_lab == 'content-links-validate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Validate exact already published candidate, no new APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p .cache/content-validation/{base,after}
+          gh release download smarted-recovery-46084100325-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-validation/base
+          gh release download smarted-content-46096094026-1 --pattern SMARTEDTV-universal.apk --dir .cache/content-validation/after
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          python3 tools/validate_content_links.py --base .cache/content-validation/base/SMARTEDTV-universal.apk --after .cache/content-validation/after/SMARTEDTV-universal.apk --out .cache/content-validation/revalidation.json 2>&1 | tee .cache/content-validation/log.txt
+      - name: Report actual failure
+        if: failure()
+        run: python3 tools/report_build_diagnostics.py .cache/content-validation/log.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: content-link-live-revalidation
+          path: |
+            .cache/content-validation/revalidation.json
+            .cache/content-validation/log.txt
+          retention-days: 30
+
+  brazuca_resolver_release:
+    if: inputs.vast_function_lab == 'brazuca-resolver-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Download ONLY the exact restored binary; preserve untouched backup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/brazuca-resolver/{base,release,work}
+          exec > >(tee .cache/brazuca-resolver/setup.log) 2>&1
+          gh release download smarted-original-ads-45996397116-1 --pattern SMARTEDTV-universal.apk --dir .cache/brazuca-resolver/base
+          echo '33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67  .cache/brazuca-resolver/base/SMARTEDTV-universal.apk' | sha256sum -c
+          cp .cache/brazuca-resolver/base/SMARTEDTV-universal.apk .cache/brazuca-resolver/release/reference-original.apk
+          chmod a-w .cache/brazuca-resolver/release/reference-original.apk
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+      - name: Resolver success, failures, TLS, URLs, headers and original-source scope
+        run: |
+          set -o pipefail
+          python3 tools/test_brazuca_resolver.py --apk .cache/brazuca-resolver/base/SMARTEDTV-universal.apk -v 2>&1 | tee .cache/brazuca-resolver/tests.log
+      - name: Repackage ONLY resolver entries and sign with identical certificate
+        run: |
+          set -o pipefail
+          bash tools/build_brazuca_resolver.sh 2>&1 | tee .cache/brazuca-resolver/build.log
+      - name: Live candidate requests; remote failure recorded, never called success
+        run: |
+          set -o pipefail
+          python3 tools/validate_brazuca_candidate.py .cache/brazuca-resolver/release/SMARTEDTV-universal.apk --out .cache/brazuca-resolver/release/live-requests.json 2>&1 | tee .cache/brazuca-resolver/live.log
+      - name: Report actual failure without inventing an APK
+        if: failure()
+        run: |
+          for f in .cache/brazuca-resolver/*.log; do test ! -f "$f" || python3 tools/report_build_diagnostics.py "$f"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SMARTED-Brazuca-resolver-candidate
+          path: |
+            .cache/brazuca-resolver/release/
+            .cache/brazuca-resolver/*.log
+          compression-level: 0
+          retention-days: 30
+      - name: Publish candidate only after integrity and local correction tests
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="smarted-content-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python3 tools/brazuca_candidate_notes.py .cache/brazuca-resolver/release
+          cd .cache/brazuca-resolver/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTED — candidato: resolvedor Brazuca, VAST original 45996397116 intacto' --notes-file CANDIDATE.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json source-preservation.json all-entries.json signature.txt base-signature.txt badging.txt seed-resolver.diff package-resolver.diff live-requests.json CANDIDATE.md
+
+  vast_three_release:
+    if: inputs.vast_function_lab == 'vast-three-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Exact recovered APK only; read-only backup and canonical verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/vast-three/{base,release,work}
+          exec > >(tee .cache/vast-three/setup.log) 2>&1
+          gh release download smarted-original-ads-45992589750-1 --pattern SMARTEDTV-universal.apk --dir .cache/vast-three/base
+          echo 'f6ecfb6059bd1afbfadb9bd81065f45887781c1223e2d85b3bf19f748c7f44c6  .cache/vast-three/base/SMARTEDTV-universal.apk' | sha256sum -c
+          cp .cache/vast-three/base/SMARTEDTV-universal.apk .cache/vast-three/release/reference-original.apk
+          chmod a-w .cache/vast-three/release/reference-original.apk
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+      - name: Movie episode live callbacks and real local tracking HTTP against original modules
+        run: |
+          set -o pipefail
+          python3 tools/test_vast_three_changes.py --apk .cache/vast-three/base/SMARTEDTV-universal.apk -v 2>&1 | tee .cache/vast-three/tests.log
+      - name: Repackage three authorized ad modules; verify unchanged player control and all other entries
+        run: |
+          set -o pipefail
+          bash tools/build_vast_three_changes.sh 2>&1 | tee .cache/vast-three/build.log
+      - name: Expose bounded failure detail
+        if: failure()
+        run: |
+          for f in .cache/vast-three/*.log; do test ! -f "$f" || python3 tools/report_build_diagnostics.py "$f"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SMARTED-VAST-three-authorized-changes
+          path: |
+            .cache/vast-three/release/
+            .cache/vast-three/*.log
+          compression-level: 0
+          retention-days: 30
+      - name: Publish authorized test APK without claiming physical or dashboard approval
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/vast_three_notes.py .cache/vast-three/release
+          tag="smarted-original-ads-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd .cache/vast-three/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTED — base recuperada: por conteúdo, TV e tracking (teste)' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json source-preservation.json all-entries.json signature.txt base-signature.txt badging.txt ads_regra.py.diff smart_ads.py.diff ads_vast.py.diff INSTALLATION.md
+
+  live_vast_inspect:
+    if: inputs.vast_function_lab == 'live-vast-inspect'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Inspect exact current APK without executing playback or ad calls
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/live-vast/base
+          gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/live-vast/base
+          python3 tools/inspect_live_vast_conflict.py .cache/live-vast/base/SMARTEDTV-universal.apk
+      - name: Compare shared live and VOD lifecycle read-only 0
+        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk 0
+      - name: Compare shared live and VOD lifecycle read-only 1
+        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk 1
+      - name: Compare shared live and VOD lifecycle read-only 2
+        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk 2
+      - name: Compare shared live and VOD lifecycle read-only 3
+        run: python3 tools/inspect_live_vod_paths.py .cache/live-vast/base/SMARTEDTV-universal.apk 3
+
+  live_vast_release:
+    if: inputs.vast_function_lab == 'live-vast-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Confirm exact current perfect-VOD binary and preserve read-only backup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/live-vast/{base,release,work}
+          exec > >(tee .cache/live-vast/setup.log) 2>&1
+          gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/live-vast/base
+          echo '93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c  .cache/live-vast/base/SMARTEDTV-universal.apk' | sha256sum -c
+          cp .cache/live-vast/base/SMARTEDTV-universal.apk .cache/live-vast/release/reference-original.apk
+          chmod a-w .cache/live-vast/release/reference-original.apk
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+      - name: Reproduce early channel return then test live completion and unchanged VOD against exact current modules
+        run: |
+          set -o pipefail
+          python3 tools/test_live_vast_completion.py --apk .cache/live-vast/base/SMARTEDTV-universal.apk --report .cache/live-vast/release/controlled-before-after.json -v 2>&1 | tee .cache/live-vast/tests.log
+      - name: Repackage one live-only function; tracking VAST and VOD modules must remain byte-identical
+        run: |
+          set -o pipefail
+          bash tools/build_live_vast_completion.sh 2>&1 | tee .cache/live-vast/build.log
+      - name: Expose actual build errors
+        if: failure()
+        run: |
+          for f in .cache/live-vast/*.log; do test ! -f "$f" || python3 tools/report_build_diagnostics.py "$f"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: SMARTED-live-VAST-completion
+          path: |
+            .cache/live-vast/release/
+            .cache/live-vast/*.log
+          compression-level: 0
+          retention-days: 30
+      - name: Publish live-only correction for physical validation
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/live_vast_notes.py .cache/live-vast/release
+          tag="smarted-original-ads-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd .cache/live-vast/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTED — correção exclusiva: vigia do canal não interrompe VAST (teste)' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json source-preservation.json all-entries.json signature.txt base-signature.txt badging.txt ao_vivo.py.diff controlled-before-after.json INSTALLATION.md
+
+  native_vast_owners:
+    if: inputs.vast_function_lab == 'native-live-forensics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Download exact approved VOD base read-only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/owners
+          gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/owners
+      - name: Inspect decoded callback and playback owners 0
+        run: python3 tools/inspect_live_player_owners.py .cache/owners/SMARTEDTV-universal.apk 0
+      - name: Inspect decoded callback and playback owners 1
+        run: python3 tools/inspect_live_player_owners.py .cache/owners/SMARTEDTV-universal.apk 1
+      - name: Inspect decoded callback and playback owners 2
+        run: python3 tools/inspect_live_player_owners.py .cache/owners/SMARTEDTV-universal.apk 2
+      - name: Inspect decoded callback and playback owners 3
+        run: python3 tools/inspect_live_player_owners.py .cache/owners/SMARTEDTV-universal.apk 3
+  native_vast_forensics:
+    if: inputs.vast_function_lab == 'native-live-forensics' || inputs.vast_function_lab == 'live-callback-native-diagnostic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare native lab without publishing or modifying APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTOR: ${{ inputs.vast_function_lab }}
+        run: |
+          set -euo pipefail
+          sudo chmod a+rw /dev/kvm
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          mkdir -p .cache/android-validation
+          gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/android-validation
+          echo '93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c  .cache/android-validation/SMARTEDTV-universal.apk' | sha256sum -c
+          if [[ "$SELECTOR" == live-callback-native-diagnostic ]]; then
+            mkdir -p .cache/live-callback/base
+            mv .cache/android-validation/SMARTEDTV-universal.apk .cache/live-callback/base/
+            gh release download smarted-live-callback-46525313599-1 --pattern SMARTEDTV-universal.apk --dir .cache/android-validation
+            echo '7f59fb72c6a8def7ac17c2a5e52fb93b777a8572da630ad785bce72d46e29342  .cache/android-validation/SMARTEDTV-universal.apk' | sha256sum -c
+          fi
+      - name: Run native Kodi controlled-media lab; failures and blockers are evidence, not success
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_NATIVE_VAST_FORENSICS: 'true'
+          ANDROID_NATIVE_LIVE_CALLBACK_CANDIDATE: ${{ inputs.vast_function_lab == 'live-callback-native-diagnostic' && 'true' || 'false' }}
+          LIVE_CALLBACK_BASE_APK: .cache/live-callback/base/SMARTEDTV-universal.apk
+        run: python3 tools/android_validation_environment.py --prepare --apk .cache/android-validation/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - name: Require native ad identity, quartiles and single return; never approve receipts alone
+        if: always()
+        run: python3 tools/kodi_lab_acceptance.py .cache/android-validation
+      - name: Preserve raw evidence (exclude APK and generated media)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-live-vast-forensics
+          retention-days: 14
+          path: |
+            .cache/android-validation/*.json
+            .cache/android-validation/*.jsonl
+            .cache/android-validation/*.txt
+            .cache/android-validation/*.log
+            .cache/android-validation/*.jpg
+            .cache/android-emulator.log
+            .cache/native-live-vast/live-ffmpeg.log
+
+  native_lab_contract:
+    if: startsWith(inputs.vast_function_lab, 'native-lab-contract')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read existing native registration logs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTOR: ${{ inputs.vast_function_lab }}
+        run: |
+          set -euo pipefail
+          if [[ "$SELECTOR" == native-lab-contract ]]; then run=46481164268
+          elif [[ "$SELECTOR" =~ ^native-lab-contract-([0-9]+)$ ]]; then run="${BASH_REMATCH[1]}"
+          else exit 2; fi
+          gh run download "$run" --name native-live-vast-forensics --dir .cache/native-registration-read
+          python3 tools/read_native_lab_registration.py .cache/native-registration-read registration
+      - name: Expose actual API and registration metadata read-only
+        run: python3 tools/read_native_lab_registration.py .cache/native-registration-read metadata
+      - name: Expose actual native player event trace read-only
+        run: python3 tools/read_native_lab_registration.py .cache/native-registration-read events
+      - name: Read native EOF, close and decoder records from the same existing artifact
+        run: python3 tools/read_native_lab_registration.py .cache/native-registration-read completion
+      - name: Inspect complete association in original APK without executing playback or tracking
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/complete-contract
+          gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/complete-contract
+          python3 tools/audit_native_complete_source.py .cache/complete-contract/SMARTEDTV-universal.apk tools/native_live_vast_script.py
+
+  live_callback_candidate:
+    if: inputs.vast_function_lab == 'live-callback-release' || inputs.vast_function_lab == 'live-callback-repack-46529591617'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Retrieve only exact recovered perfect-VOD baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/live-callback/{base,release,work}
+          exec > >(tee .cache/live-callback/setup.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/live-callback/setup.log' ERR
+          gh release download smarted-original-ads-46466727859-1 --pattern SMARTEDTV-universal.apk --dir .cache/live-callback/base
+          echo '93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c  .cache/live-callback/base/SMARTEDTV-universal.apk' | sha256sum -c
+          test -f .cache/smartedtv-signing/debug.keystore
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+      - name: Callback queue and paired VOD regressions with exact base source
+        run: |
+          set -o pipefail
+          python3 tools/test_live_callbacks.py --apk .cache/live-callback/base/SMARTEDTV-universal.apk -v 2>&1 | tee .cache/live-callback/release/controlled-tests.txt
+      - name: Build and verify live-only candidate, certificate, universal ABIs and per-entry preservation
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+        run: |
+          set -Eeo pipefail
+          trap 'python3 tools/report_build_diagnostics.py .cache/live-callback/build.log' ERR
+          bash tools/build_live_callbacks.sh 2>&1 | tee .cache/live-callback/build.log
+      - name: Prepare optional real Kodi emulator attempt (not physical validation)
+        if: inputs.vast_function_lab == 'live-callback-release'
+        id: native_setup
+        continue-on-error: true
+        run: |
+          sudo chmod a+rw /dev/kvm
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Attempt VOD before, three live cycles and VOD after on native Kodi fixture
+        if: inputs.vast_function_lab == 'live-callback-release'
+        id: native
+        continue-on-error: true
+        timeout-minutes: 21
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_NATIVE_VAST_FORENSICS: 'true'
+          ANDROID_NATIVE_LIVE_CALLBACK_CANDIDATE: 'true'
+          LIVE_CALLBACK_BASE_APK: .cache/live-callback/base/SMARTEDTV-universal.apk
+        run: python3 tools/android_validation_environment.py --prepare --apk .cache/live-callback/release/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - name: Evaluate strict native fixture gate without hiding failures
+        if: inputs.vast_function_lab == 'live-callback-release'
+        continue-on-error: true
+        run: python3 tools/kodi_lab_acceptance.py .cache/android-validation
+      - name: Record native outcome honestly; never infer success from workflow or EOF
+        if: inputs.vast_function_lab == 'live-callback-release'
+        env:
+          NATIVE_STEP: ${{ steps.native.outcome }}
+        run: |
+          python3 tools/live_callback_native_status.py .cache/android-validation .cache/live-callback/release/native-lab-status.json
+          cat .cache/live-callback/release/native-lab-status.json
+      - name: Reuse executed native evidence only if every application entry is identical
+        if: inputs.vast_function_lab == 'live-callback-repack-46529591617'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          gh run download 46529591617 --name live-callback-candidate-evidence --dir .cache/live-callback-native-source
+          python3 tools/verify_live_callback_repack.py .cache/live-callback-native-source .cache/live-callback/release
+      - name: Create candidate documentation and publish direct APK
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          python3 tools/live_callback_notes.py .cache/live-callback/release
+          tag="smarted-live-callback-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd .cache/live-callback/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTED — candidato callback VAST exclusivo ao vivo' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt ads_vast.py.diff controlled-tests.txt native-lab-status.json INSTALLATION.md
+      - name: Preserve native raw fixture evidence and release reports (no keys or generated media)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-callback-candidate-evidence
+          retention-days: 30
+          compression-level: 0
+          path: |
+            .cache/live-callback/release/*.apk
+            .cache/live-callback/release/*.sha256
+            .cache/live-callback/release/*.json
+            .cache/live-callback/release/*.txt
+            .cache/live-callback/release/*.md
+            .cache/live-callback/release/*.diff
+            .cache/android-validation/*.json
+            .cache/android-validation/*.jsonl
+            .cache/android-validation/*.txt
+            .cache/android-validation/*.log
+            .cache/android-validation/*.jpg
+            .cache/android-emulator.log
+
+  live_callback_evidence:
+    if: startsWith(inputs.vast_function_lab, 'live-callback-evidence-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read already-recorded candidate native and HTTP receipts only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTOR: ${{ inputs.vast_function_lab }}
+        run: |
+          set -Eeuo pipefail
+          [[ "$SELECTOR" =~ ^live-callback-evidence-([0-9]+)$ ]]
+          gh run download "${BASH_REMATCH[1]}" --name live-callback-candidate-evidence --dir .cache/live-callback-read
+          python3 tools/read_live_callback_evidence.py .cache/live-callback-read
+
+  live_reopen_release:
+    if: inputs.vast_function_lab == 'live-reopen-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Download pinned working-VAST APK, run regressions and build ONLY live reopening
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/live-reopen/{base,release,work}
+          exec > >(tee .cache/live-reopen/build.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/live-reopen/build.log' ERR
+          gh release download smarted-live-callback-46532120419-1 --pattern SMARTEDTV-universal.apk --dir .cache/live-reopen/base
+          echo 'fb26613b9d78160f6ca6f843619832074e44ef7c0dc89def32be19dd8fb8705e  .cache/live-reopen/base/SMARTEDTV-universal.apk' | sha256sum -c
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+          python3 tools/test_live_reopen.py -v 2>&1 | tee .cache/live-reopen/release/controlled-tests.txt
+          bash tools/build_live_reopen.sh
+      - name: Prepare real Kodi emulator attempt (not TV physical validation)
+        continue-on-error: true
+        run: |
+          sudo chmod a+rw /dev/kvm
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Attempt three live cycles and later different-channel normal advertisement
+        continue-on-error: true
+        timeout-minutes: 21
+        env:
+          ANDROID_NATIVE_VAST_FORENSICS: 'true'
+          ANDROID_NATIVE_LIVE_REOPEN: 'true'
+          LIVE_REOPEN_BASE_APK: .cache/live-reopen/base/SMARTEDTV-universal.apk
+        run: python3 tools/android_validation_environment.py --prepare --apk .cache/live-reopen/release/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - name: Record actual native complete, teardown, fresh playback, video and next-channel result
+        run: python3 tools/live_reopen_results.py .cache/android-validation .cache/live-reopen/release/native-results.json
+      - name: Publish universal fresh-live-reopen candidate with actual test results
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          python3 tools/live_reopen_notes.py .cache/live-reopen/release
+          tag="smarted-live-reopen-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd .cache/live-reopen/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV — reabertura nova do canal após VAST' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt vast_live.py.diff smart_ads.py.diff controlled-tests.txt native-results.json INSTALLATION.md
+      - name: Preserve APK and raw native evidence even if publication fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-reopen-candidate
+          compression-level: 0
+          retention-days: 30
+          path: |
+            .cache/live-reopen/release/
+            .cache/live-reopen/build.log
+            .cache/android-validation/*.json
+            .cache/android-validation/*.jsonl
+            .cache/android-validation/*.txt
+            .cache/android-validation/*.log
+            .cache/android-validation/*.jpg
+
+  live_orchestration_release:
+    if: inputs.vast_function_lab == 'live-orchestration-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Download pinned working-VAST APK, run regressions and build ONLY live reopening
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/live-orchestration/{base,release,work}
+          exec > >(tee .cache/live-orchestration/build.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/live-orchestration/build.log' ERR
+          gh release download smarted-live-callback-46532120419-1 --pattern SMARTEDTV-universal.apk --dir .cache/live-orchestration/base
+          echo 'fb26613b9d78160f6ca6f843619832074e44ef7c0dc89def32be19dd8fb8705e  .cache/live-orchestration/base/SMARTEDTV-universal.apk' | sha256sum -c
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+          python3 tools/test_live_orchestration.py -v 2>&1 | tee .cache/live-orchestration/release/controlled-tests.txt
+          bash tools/build_live_orchestration.sh
+          mkdir -p .cache/live-orchestration/rejected
+          gh release download smarted-live-reopen-46536562175-1 --pattern SMARTEDTV-universal.apk --dir .cache/live-orchestration/rejected
+          python3 tools/audit_ad_restore.py .cache/live-orchestration/base/SMARTEDTV-universal.apk .cache/live-orchestration/rejected/SMARTEDTV-universal.apk .cache/live-orchestration/release/SMARTEDTV-universal.apk .cache/live-orchestration/release
+      - name: Prepare real Kodi emulator attempt (not TV physical validation)
+        continue-on-error: true
+        run: |
+          sudo chmod a+rw /dev/kvm
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Attempt VOD before, three live returns, next-channel advertisement and VOD after
+        continue-on-error: true
+        timeout-minutes: 21
+        env:
+          ANDROID_NATIVE_VAST_FORENSICS: 'true'
+          ANDROID_NATIVE_LIVE_ORCHESTRATION: 'true'
+          LIVE_ORCHESTRATION_BASE_APK: .cache/live-orchestration/base/SMARTEDTV-universal.apk
+        run: python3 tools/android_validation_environment.py --prepare --apk .cache/live-orchestration/release/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - name: Record actual native complete, teardown, fresh playback, video and next-channel result
+        run: python3 tools/live_orchestration_results.py .cache/android-validation .cache/live-orchestration/release/native-results.json
+      - name: Publish universal fresh-live-orchestration candidate with actual test results
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          python3 tools/live_orchestration_notes.py .cache/live-orchestration/release
+          tag="smarted-restored-ads-live-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd .cache/live-orchestration/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV — anúncios restaurados e retorno somente live' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt vast_live.py.diff ad-behavior-comparison.json rejected-smart_ads.py.diff rejected-vast_live.py.diff controlled-tests.txt native-results.json INSTALLATION.md
+      - name: Preserve APK and raw native evidence even if publication fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-orchestration-candidate
+          compression-level: 0
+          retention-days: 30
+          path: |
+            .cache/live-orchestration/release/
+            .cache/live-orchestration/build.log
+            .cache/android-validation/*.json
+            .cache/android-validation/*.jsonl
+            .cache/android-validation/*.txt
+            .cache/android-validation/*.log
+            .cache/android-validation/*.jpg
+
+  vast_lifecycle_release:
+    if: inputs.vast_function_lab == 'vast-lifecycle-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Download exact last delivery, regressions and targeted lifecycle build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/vast-lifecycle/{base,release,work}
+          exec > >(tee .cache/vast-lifecycle/build.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/vast-lifecycle/build.log' ERR
+          gh release download smarted-restored-ads-live-46548440171-1 --pattern SMARTEDTV-universal.apk --dir .cache/vast-lifecycle/base
+          echo 'd9f5317d3279c5a4e07a14ddd831d0a0bfd793e25325afe792471f0d45de521c  .cache/vast-lifecycle/base/SMARTEDTV-universal.apk' | sha256sum -c
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+          VAST_LIFECYCLE_TEST_APK=.cache/vast-lifecycle/base/SMARTEDTV-universal.apk python3 tools/test_vast_lifecycle.py -v 2>&1 | tee .cache/vast-lifecycle/release/controlled-tests.txt
+          bash tools/build_vast_lifecycle.sh
+      - name: Prepare real Kodi emulator attempt (not TV physical validation)
+        continue-on-error: true
+        run: |
+          sudo chmod a+rw /dev/kvm
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Native mixed ten attempts, actual app restart and repeat ten attempts
+        continue-on-error: true
+        timeout-minutes: 90
+        env:
+          ANDROID_NATIVE_VAST_FORENSICS: 'true'
+          ANDROID_NATIVE_VAST_LIFECYCLE: 'true'
+          VAST_LIFECYCLE_BASE_APK: .cache/vast-lifecycle/base/SMARTEDTV-universal.apk
+        run: python3 tools/android_validation_environment.py --prepare --apk .cache/vast-lifecycle/release/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - name: Record every native attempt, failures, once-only tracking and cleanup
+        run: python3 tools/vast_lifecycle_results.py .cache/android-validation .cache/vast-lifecycle/release/native-results.json
+      - name: Publish universal lifecycle candidate with actual results
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          python3 tools/vast_lifecycle_notes.py .cache/vast-lifecycle/release
+          tag="smarted-vast-lifecycle-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd .cache/vast-lifecycle/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt smart_ads.py.diff ads_vast.py.diff vast_live.py.diff controlled-tests.txt native-results.json INSTALLATION.md
+            gh release edit "$tag" --notes-file INSTALLATION.md
+          else
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV — ciclo VAST, validação prolongada' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt smart_ads.py.diff ads_vast.py.diff vast_live.py.diff controlled-tests.txt native-results.json INSTALLATION.md
+          fi
+      - name: Preserve APK and raw native evidence even if publication fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vast-lifecycle-candidate
+          compression-level: 0
+          retention-days: 30
+          path: |
+            .cache/vast-lifecycle/release/
+            .cache/vast-lifecycle/build.log
+            .cache/android-validation/*.json
+            .cache/android-validation/*.jsonl
+            .cache/android-validation/*.txt
+            .cache/android-validation/*.log
+            .cache/android-validation/*.jpg
+
+  vast_restore_stability_release:
+    if: inputs.vast_function_lab == 'vast-restore-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/smartedtv-signing
+          key: smartedtv-test-debug-key-v1
+      - name: Restore pinned pre-regression binary, test minimal guards, build internal lab artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/vast-restore-stability/{base,release,work}
+          exec > >(tee .cache/vast-restore-stability/build.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/vast-restore-stability/build.log' ERR
+          gh release download smarted-live-callback-46532120419-1 --pattern SMARTEDTV-universal.apk --dir .cache/vast-restore-stability/base
+          echo 'fb26613b9d78160f6ca6f843619832074e44ef7c0dc89def32be19dd8fb8705e  .cache/vast-restore-stability/base/SMARTEDTV-universal.apk' | sha256sum -c
+          python3 -m pip install --disable-pip-version-check -r tools/content-test-requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+          RESTORE_TEST_APK=.cache/vast-restore-stability/base/SMARTEDTV-universal.apk python3 tools/test_vast_restore_stability.py -v 2>&1 | tee .cache/vast-restore-stability/release/controlled-tests.txt
+          bash tools/build_vast_restore_stability.sh
+          mkdir -p .cache/vast-restore-stability/{rejected97,rejected72}
+          gh release download smarted-live-reopen-46536562175-1 --pattern SMARTEDTV-universal.apk --dir .cache/vast-restore-stability/rejected97
+          gh release download smarted-vast-lifecycle-46563427438-1 --pattern SMARTEDTV-universal.apk --dir .cache/vast-restore-stability/rejected72
+          python3 tools/audit_vast_selective_restore.py .cache/vast-restore-stability/base/SMARTEDTV-universal.apk .cache/vast-restore-stability/rejected97/SMARTEDTV-universal.apk .cache/vast-restore-stability/rejected72/SMARTEDTV-universal.apk .cache/vast-restore-stability/release/SMARTEDTV-universal.apk .cache/vast-restore-stability/release
+      - name: Prepare real Kodi emulator attempt (not TV physical validation)
+        continue-on-error: true
+        run: |
+          sudo chmod a+rw /dev/kvm
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Native five VOD and five live, real restart, then failure timeout and subsequent requests
+        continue-on-error: true
+        timeout-minutes: 90
+        env:
+          ANDROID_NATIVE_VAST_FORENSICS: 'true'
+          ANDROID_NATIVE_RESTORED_STABILITY: 'true'
+          RESTORED_VAST_BASE_APK: .cache/vast-restore-stability/base/SMARTEDTV-universal.apk
+        run: python3 tools/android_validation_environment.py --prepare --apk .cache/vast-restore-stability/release/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - name: Record every native attempt, failures, once-only tracking and cleanup
+        run: python3 tools/vast_restore_results.py .cache/android-validation .cache/vast-restore-stability/release/native-results.json
+      - name: Publish tested restored binary with honest native results
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          python3 tools/vast_restore_notes.py .cache/vast-restore-stability/release
+          tag="smarted-vast-restored-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd .cache/vast-restore-stability/release
+          sha256sum -c SMARTEDTV-universal.apk.sha256
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt smart_ads.py.diff ads_vast.py.diff vast_live.py.diff controlled-tests.txt native-results.json history-comparison.json INSTALLATION.md
+            gh release edit "$tag" --notes-file INSTALLATION.md
+          else
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'SMARTEDTV — VAST anterior restaurado, estabilidade restrita' --notes-file INSTALLATION.md SMARTEDTV-universal.apk SMARTEDTV-universal.apk.sha256 preservation.json all-entries.json signature.txt base-signature.txt badging.txt smart_ads.py.diff ads_vast.py.diff vast_live.py.diff controlled-tests.txt native-results.json history-comparison.json INSTALLATION.md
+          fi
+      - name: Preserve APK and raw native evidence even if publication fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: restored-vast-stability-candidate
+          compression-level: 0
+          retention-days: 30
+          path: |
+            .cache/vast-restore-stability/release/
+            .cache/vast-restore-stability/build.log
+            .cache/android-validation/*.json
+            .cache/android-validation/*.jsonl
+            .cache/android-validation/*.txt
+            .cache/android-validation/*.log
+            .cache/android-validation/*.jpg
+
+  protected_external_audit:
+    if: inputs.vast_function_lab == 'protected-external-audit' || inputs.vast_function_lab == 'protected-external-build'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/audit-protected-vast-external.yml
+    with:
+      build_candidate: ${{ inputs.vast_function_lab == 'protected-external-build' }}
+
+  protected_trigger_investigation:
+    if: inputs.vast_function_lab == 'protected-trigger-investigate' || inputs.vast_function_lab == 'vast-stability-diagnostic'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/investigate-protected-ad-trigger.yml
+    with:
+      stability: ${{ inputs.vast_function_lab == 'vast-stability-diagnostic' }}
+
+  tracking_f_identity:
+    if: inputs.vast_function_lab == 'tracking-f-identity' || startsWith(inputs.vast_function_lab, 'tracking-f-read-')
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/verify-tracking-f-identity.yml
+    with:
+      audit_run: ${{ startsWith(inputs.vast_function_lab, 'tracking-f-read-') && '46709212719' || '' }}
+
+  universal_routing_audit:
+    if: inputs.vast_function_lab == 'universal-routing-audit'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/audit-universal-ad-routing.yml
+
+  vast_session_test_release:
+    if: inputs.vast_function_lab == 'vast-session-test-release'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-vast-session-cleanup.yml
+
+  selection_flow_read:
+    if: inputs.vast_function_lab == 'selection-flow-read'
+    uses: ./.github/workflows/read-selection-flow.yml
+    permissions:
+      contents: read
+
+  selection_flow_release:
+    if: inputs.vast_function_lab == 'selection-flow-release'
+    uses: ./.github/workflows/release-selection-flow.yml
+    permissions:
+      contents: write
+
+  selection_flow_publish:
+    if: inputs.vast_function_lab == 'selection-flow-publish'
+    uses: ./.github/workflows/publish-selection-flow.yml
+    permissions:
+      contents: write
+      actions: read
+
+  home_catalog_read:
+    if: inputs.vast_function_lab == 'home-catalog-read'
+    uses: ./.github/workflows/read-home-catalog.yml
+    permissions:
+      contents: read
+
+  home_catalog_native:
+    if: inputs.vast_function_lab == 'home-catalog-native'
+    uses: ./.github/workflows/diagnose-home-catalog.yml
+    permissions:
+      contents: read
+
+  home_catalog_startup_read:
+    if: inputs.vast_function_lab == 'home-catalog-startup-read'
+    uses: ./.github/workflows/read-home-startup-evidence.yml
+    permissions:
+      contents: read
+      actions: read
+
+  home_catalog_recover_seed:
+    if: inputs.vast_function_lab == 'home-catalog-recover-seed'
+    uses: ./.github/workflows/recover-home-seed.yml
+    permissions:
+      contents: read
+
+  home_catalog_recheck:
+    if: inputs.vast_function_lab == 'home-catalog-recheck'
+    uses: ./.github/workflows/recheck-home-seed.yml
+    permissions:
+      contents: read
+      actions: read
+
+  home_catalog_publish:
+    if: inputs.vast_function_lab == 'home-catalog-publish'
+    uses: ./.github/workflows/publish-home-seed.yml
+    permissions:
+      contents: write
+      actions: read
+
+  final_device_ads:
+    if: inputs.vast_function_lab == 'final-device-ads'
+    uses: ./.github/workflows/final-device-ads.yml
+    permissions:
+      contents: read
+
+  final_device_ads_release:
+    if: inputs.vast_function_lab == 'final-device-ads-release'
+    uses: ./.github/workflows/release-final-device-ads.yml
+    permissions:
+      contents: write
+
+  live_admob_dropbox_inspect:
+    if: inputs.vast_function_lab == 'final-device-ads-live-read'
+    uses: ./.github/workflows/live-admob-dropbox-inspect.yml
+    permissions:
+      contents: read
+
+  live_admob_dropbox_release:
+    if: inputs.vast_function_lab == 'final-device-ads-live-release'
+    uses: ./.github/workflows/live-admob-dropbox-release.yml
+    permissions:
+      contents: write
+
+  live_admob_dismiss_final:
+    if: inputs.vast_function_lab == 'final-device-ads-live-dismiss-only'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/live-admob-dismiss-release.yml
+    secrets: inherit
+
+  vod_coverage_inspect:
+    if: inputs.vast_function_lab == 'final-device-ads-vod-coverage-read'
+    uses: ./.github/workflows/vod-coverage-inspect.yml
+    permissions:
+      contents: read
+
+  episode_vast_release:
+    if: inputs.vast_function_lab == 'final-device-ads-episode-vast-release'
+    uses: ./.github/workflows/episode-vast-release.yml
+    permissions:
+      contents: write
+
+  vast_all_android_validation:
+    if: inputs.vast_function_lab == 'final-device-ads-vast-all-android-validation'
+    uses: ./.github/workflows/vast-all-android-release.yml
+    permissions:
+      contents: write
+
+  restore_mobile_admob_final:
+    if: inputs.vast_function_lab == 'final-device-ads-restore-mobile-admob-only'
+    uses: ./.github/workflows/restore-mobile-admob-release.yml
+    permissions:
+      contents: write

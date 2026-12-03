@@ -1,0 +1,585 @@
+{
+  "method": "hash-verified ORIGINAL AST, actual Python worker threads, engine/Kodi doubles, no proposed patch applied",
+  "native_android": false,
+  "real_inventory": false,
+  "network_requests": 0,
+  "production_pixels_sent": 0,
+  "application_files_modified": [],
+  "smart_ads_sha256": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+  "ads_regra_sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+  "fault_reproductions": [
+    {
+      "fault": "thread-start-failure",
+      "rows": [
+        {
+          "content": "movie-A",
+          "operation": "selection-callback-double",
+          "engine_outcome_double": "success-result-double",
+          "engine_calls_delta": 0,
+          "worker_starts_delta": 1,
+          "em_vast_after_worker": true,
+          "vast_lock_held": false,
+          "worker_exceptions": [],
+          "rules_after": {
+            "conteudo": "movie-A",
+            "tentativa": "movie-A"
+          },
+          "vast_request": "not-executed-controlled-harness",
+          "actual_complete": "not-observed",
+          "tracking_pixels_sent": 0,
+          "native_playback": false
+        },
+        {
+          "content": "movie-B",
+          "operation": "selection-callback-double",
+          "engine_outcome_double": "success-result-double",
+          "engine_calls_delta": 0,
+          "worker_starts_delta": 0,
+          "em_vast_after_worker": true,
+          "vast_lock_held": false,
+          "worker_exceptions": [],
+          "rules_after": {
+            "conteudo": "movie-A",
+            "tentativa": "movie-A"
+          },
+          "vast_request": "not-executed-controlled-harness",
+          "actual_complete": "not-observed",
+          "tracking_pixels_sent": 0,
+          "native_playback": false
+        },
+        {
+          "content": "channel-A",
+          "operation": "selection-callback-double",
+          "engine_outcome_double": "success-result-double",
+          "engine_calls_delta": 0,
+          "worker_starts_delta": 0,
+          "em_vast_after_worker": true,
+          "vast_lock_held": false,
+          "worker_exceptions": [],
+          "rules_after": {
+            "conteudo": "movie-A",
+            "tentativa": "movie-A"
+          },
+          "vast_request": "not-executed-controlled-harness",
+          "actual_complete": "not-observed",
+          "tracking_pixels_sent": 0,
+          "native_playback": false
+        },
+        {
+          "content": "channel-B",
+          "operation": "selection-callback-double",
+          "engine_outcome_double": "success-result-double",
+          "engine_calls_delta": 0,
+          "worker_starts_delta": 0,
+          "em_vast_after_worker": true,
+          "vast_lock_held": false,
+          "worker_exceptions": [],
+          "rules_after": {
+            "conteudo": "movie-A",
+            "tentativa": "movie-A"
+          },
+          "vast_request": "not-executed-controlled-harness",
+          "actual_complete": "not-observed",
+          "tracking_pixels_sent": 0,
+          "native_playback": false
+        }
+      ],
+      "callback_logs": [
+        "[SmartAds] pre-roll falhou (controlled start failure before worker execution)"
+      ],
+      "worker_exceptions": [],
+      "stuck_flag_proven_under_injected_fault": true
+    },
+    {
+      "fault": "return-key-failure",
+      "rows": [
+        {
+          "content": "movie-A",
+          "operation": "selection-callback-double",
+          "engine_outcome_double": "success-result-double",
+          "engine_calls_delta": 1,
+          "worker_starts_delta": 1,
+          "em_vast_after_worker": true,
+          "vast_lock_held": false,
+          "worker_exceptions": [
+            "ValueError"
+          ],
+          "rules_after": {
+            "conteudo": "movie-A",
+            "tentativa": "movie-A",
+            "ultimo_anuncio": 1796151773.3220568,
+            "anunciado": true,
+            "intervalo": 0,
+            "em_exibicao": 1796151773.3220568,
+            "piso": 1796151773.3220568
+          },
+          "vast_request": "not-executed-controlled-harness",
+          "actual_complete": "not-observed",
+          "tracking_pixels_sent": 0,
+          "native_playback": false
+        },
+        {
+          "content": "movie-B",
+          "operation": "selection-callback-double",
+          "engine_outcome_double": "success-result-double",
+          "engine_calls_delta": 0,
+          "worker_starts_delta": 0,
+          "em_vast_after_worker": true,
+          "vast_lock_held": false,
+          "worker_exceptions": [],
+          "rules_after": {
+            "conteudo": "movie-A",
+            "tentativa": "movie-A",
+            "ultimo_anuncio": 1796151773.3220568,
+            "anunciado": true,
+            "intervalo": 0,
+            "em_exibicao": 1796151773.3220568,
+            "piso": 1796151773.3220568
+          },
+          "vast_request": "not-executed-controlled-harness",
+          "actual_complete": "not-observed",
+          "tracking_pixels_sent": 0,
+          "native_playback": false
+        },
+        {
+          "content": "channel-A",
+          "operation": "selection-callback-double",
+          "engine_outcome_double": "success-result-double",
+          "engine_calls_delta": 0,
+          "worker_starts_delta": 0,
+          "em_vast_after_worker": true,
+          "vast_lock_held": false,
+          "worker_exceptions": [],
+          "rules_after": {
+            "conteudo": "movie-A",
+            "tentativa": "movie-A",
+            "ultimo_anuncio": 1796151773.3220568,
+            "anunciado": true,
+            "intervalo": 0,
+            "em_exibicao": 1796151773.3220568,
+            "piso": 1796151773.3220568
+          },
+          "vast_request": "not-executed-controlled-harness",
+          "actual_complete": "not-observed",
+          "tracking_pixels_sent": 0,
+          "native_playback": false
+        },
+        {
+          "content": "channel-B",
+          "operation": "selection-callback-double",
+          "engine_outcome_double": "success-result-double",
+          "engine_calls_delta": 0,
+          "worker_starts_delta": 0,
+          "em_vast_after_worker": true,
+          "vast_lock_held": false,
+          "worker_exceptions": [],
+          "rules_after": {
+            "conteudo": "movie-A",
+            "tentativa": "movie-A",
+            "ultimo_anuncio": 1796151773.3220568,
+            "anunciado": true,
+            "intervalo": 0,
+            "em_exibicao": 1796151773.3220568,
+            "piso": 1796151773.3220568
+          },
+          "vast_request": "not-executed-controlled-harness",
+          "actual_complete": "not-observed",
+          "tracking_pixels_sent": 0,
+          "native_playback": false
+        }
+      ],
+      "callback_logs": [
+        "[SmartAds] pre-roll: pedido (sessao 1, intervalo 0 s)"
+      ],
+      "worker_exceptions": [
+        "ValueError"
+      ],
+      "stuck_flag_proven_under_injected_fault": true
+    }
+  ],
+  "consecutive_controlled_callbacks": [
+    {
+      "content": "movie-A",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "movie-A",
+        "tentativa": "movie-A",
+        "ultimo_anuncio": 1796151773.3323472,
+        "anunciado": true,
+        "intervalo": 0,
+        "piso": 1796151773.3320513
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 1,
+      "number": 1
+    },
+    {
+      "content": "movie-B",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "timeout-false-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "movie-B",
+        "intervalo": 0,
+        "tentativa": "movie-B",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 1,
+      "number": 2
+    },
+    {
+      "content": "movie-C",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "failure-false-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "movie-C",
+        "intervalo": 0,
+        "tentativa": "movie-C",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 1,
+      "number": 3
+    },
+    {
+      "content": "channel-A",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "channel-A",
+        "intervalo": 0,
+        "tentativa": "channel-A",
+        "ultimo_anuncio": 1796151773.3331351,
+        "anunciado": true,
+        "piso": 1796151773.3329794
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 1,
+      "number": 4
+    },
+    {
+      "content": "channel-A",
+      "operation": "automatic-return-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 0,
+      "worker_starts_delta": 0,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "channel-A",
+        "intervalo": 0,
+        "tentativa": "channel-A",
+        "ultimo_anuncio": 1796151773.3331351,
+        "anunciado": true,
+        "piso": 1796151773.3329794
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 1,
+      "number": 5
+    },
+    {
+      "content": "channel-B",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "engine-exception-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [
+        "OSError"
+      ],
+      "rules_after": {
+        "conteudo": "channel-B",
+        "intervalo": 0,
+        "ultimo_anuncio": 1796151773.333213,
+        "piso": 1796151773.333213,
+        "tentativa": "channel-B",
+        "anunciado": true,
+        "em_exibicao": 1796151773.333213
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 1,
+      "number": 6
+    },
+    {
+      "content": "channel-C",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "channel-C",
+        "intervalo": 0,
+        "ultimo_anuncio": 1796151773.333602,
+        "piso": 1796151773.3334486,
+        "tentativa": "channel-C",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 1,
+      "number": 7
+    },
+    {
+      "content": "movie-D",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "movie-D",
+        "intervalo": 0,
+        "ultimo_anuncio": 1796151773.3339138,
+        "piso": 1796151773.3336875,
+        "tentativa": "movie-D",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 1,
+      "number": 8
+    },
+    {
+      "content": "movie-A",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "movie-A",
+        "intervalo": 0,
+        "ultimo_anuncio": 1796151773.3341427,
+        "piso": 1796151773.333985,
+        "tentativa": "movie-A",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 2,
+      "number": 1
+    },
+    {
+      "content": "movie-B",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "timeout-false-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "movie-B",
+        "intervalo": 0,
+        "tentativa": "movie-B",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 2,
+      "number": 2
+    },
+    {
+      "content": "movie-C",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "failure-false-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "movie-C",
+        "intervalo": 0,
+        "tentativa": "movie-C",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 2,
+      "number": 3
+    },
+    {
+      "content": "channel-A",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "channel-A",
+        "intervalo": 0,
+        "tentativa": "channel-A",
+        "ultimo_anuncio": 1796151773.334763,
+        "anunciado": true,
+        "piso": 1796151773.334594
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 2,
+      "number": 4
+    },
+    {
+      "content": "channel-A",
+      "operation": "automatic-return-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 0,
+      "worker_starts_delta": 0,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "channel-A",
+        "intervalo": 0,
+        "tentativa": "channel-A",
+        "ultimo_anuncio": 1796151773.334763,
+        "anunciado": true,
+        "piso": 1796151773.334594
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 2,
+      "number": 5
+    },
+    {
+      "content": "channel-B",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "engine-exception-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [
+        "OSError"
+      ],
+      "rules_after": {
+        "conteudo": "channel-B",
+        "intervalo": 0,
+        "ultimo_anuncio": 1796151773.3348343,
+        "piso": 1796151773.3348343,
+        "tentativa": "channel-B",
+        "anunciado": true,
+        "em_exibicao": 1796151773.3348343
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 2,
+      "number": 6
+    },
+    {
+      "content": "channel-C",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "channel-C",
+        "intervalo": 0,
+        "ultimo_anuncio": 1796151773.3352013,
+        "piso": 1796151773.335043,
+        "tentativa": "channel-C",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 2,
+      "number": 7
+    },
+    {
+      "content": "movie-D",
+      "operation": "selection-callback-double",
+      "engine_outcome_double": "success-result-double",
+      "engine_calls_delta": 1,
+      "worker_starts_delta": 1,
+      "em_vast_after_worker": false,
+      "vast_lock_held": false,
+      "worker_exceptions": [],
+      "rules_after": {
+        "conteudo": "movie-D",
+        "intervalo": 0,
+        "ultimo_anuncio": 1796151773.3354,
+        "piso": 1796151773.335261,
+        "tentativa": "movie-D",
+        "anunciado": true
+      },
+      "vast_request": "not-executed-controlled-harness",
+      "actual_complete": "not-observed",
+      "tracking_pixels_sent": 0,
+      "native_playback": false,
+      "phase": 2,
+      "number": 8
+    }
+  ],
+  "limits": "Engine booleans/exceptions model success/timeout/failure only. No request, HTTP, XML, media, native release, completion or tracking validated. Monitor reinstantiation is NOT Android restart."
+}

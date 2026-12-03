@@ -1,0 +1,408 @@
+{
+  "apk_sha256": "39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a",
+  "kind": "real Kodi JSON-RPC directory reads; no catalog fixtures, playback or ad calls",
+  "rows": [
+    {
+      "label": "movies-menu",
+      "seconds": 25.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "series-menu",
+      "seconds": 35.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "novelas-menu",
+      "seconds": 35.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "animes-menu",
+      "seconds": 35.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "desenhos-menu",
+      "seconds": 3.5,
+      "files": 2,
+      "titles": [
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]PESQUISAR DESENHOS[/COLOR][/B]",
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]TODOS DESENHOS[/COLOR][/B]"
+      ],
+      "art": 0,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "desenhos-content",
+      "seconds": 40.97,
+      "files": 953,
+      "titles": [
+        "[B][COLOR white]#I'M LOOKING FOR A ZOMBIE[/COLOR][/B]",
+        "[B][COLOR white]009-1[/COLOR][/B]",
+        "[B][COLOR white]100 COISAS PARA FAZER ANTES DE VIRAR ZUMBI[/COLOR][/B]",
+        "[B][COLOR white]100 NAMORADAS QUE TE AMAM MUUUUUITO[/COLOR][/B]"
+      ],
+      "art": 953,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "live-menu",
+      "seconds": 4.48,
+      "files": 11,
+      "titles": [
+        "[B][COLOR white]CATEGORIA: [COLOR gold]TODOS OS CANAIS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]CANAIS ABERTOS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]DOCUMENTÁRIOS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]ESPORTES[/COLOR][/COLOR][/B]"
+      ],
+      "art": 11,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "favorites-native",
+      "seconds": 9.49,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "home-movies",
+      "seconds": 3.69,
+      "files": 30,
+      "titles": [
+        "[B][COLOR white]A ODISSEIA[/COLOR][/B]",
+        "[B][COLOR white]EBENEZER E OS FANTASMAS DO NATAL[/COLOR][/B]",
+        "[B][COLOR white]COMO ROUBAR UM BANCO[/COLOR][/B]",
+        "[B][COLOR white]OUTRA MAMÃE[/COLOR][/B]"
+      ],
+      "art": 30,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "home-series",
+      "seconds": 3.79,
+      "files": 30,
+      "titles": [
+        "[Séries] O CRIME DE PAZOS",
+        "[Séries] 12 12 12",
+        "[Séries] MILAGRES DA SALA DE EMERGÊNCIA",
+        "[Séries] O ASSASSINATO DO GALO DO OURO"
+      ],
+      "art": 30,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-movies-menu",
+      "seconds": 11.18,
+      "files": 5,
+      "titles": [
+        "[B][COLOR blue]●[/COLOR] [COLOR white]PESQUISE POR FILMES[/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]GÊNEROS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]LANÇAMENTOS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]ORDEM ALFABÉTICA[/COLOR][/COLOR][/B]"
+      ],
+      "art": 4,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-movies-content",
+      "seconds": 20.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 65535: unexpected end of data"
+    },
+    {
+      "label": "warm-series-menu",
+      "seconds": 3.41,
+      "files": 2,
+      "titles": [
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]PESQUISAR SÉRIES[/COLOR][/B]",
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]TODAS SÉRIES[/COLOR][/B]"
+      ],
+      "art": 0,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-series-content",
+      "seconds": 120.1,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-novelas-menu",
+      "seconds": 62.21,
+      "files": 2,
+      "titles": [
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]PESQUISAR NOVELAS[/COLOR][/B]",
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]TODAS NOVELAS[/COLOR][/B]"
+      ],
+      "art": 0,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-novelas-content",
+      "seconds": 21.11,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 65535: unexpected end of data"
+    },
+    {
+      "label": "warm-animes-menu",
+      "seconds": 3.72,
+      "files": 2,
+      "titles": [
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]PESQUISAR ANIMES[/COLOR][/B]",
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]TODOS ANIMES[/COLOR][/B]"
+      ],
+      "art": 0,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-animes-content",
+      "seconds": 66.96,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 65535: unexpected end of data"
+    },
+    {
+      "label": "warm-desenhos-menu",
+      "seconds": 5.11,
+      "files": 2,
+      "titles": [
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]PESQUISAR DESENHOS[/COLOR][/B]",
+        "[B][COLOR blue]●[/COLOR][COLOR firebrick]●[/COLOR] [COLOR white]TODOS DESENHOS[/COLOR][/B]"
+      ],
+      "art": 0,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-desenhos-content",
+      "seconds": 35.09,
+      "files": 953,
+      "titles": [
+        "[B][COLOR white]#I'M LOOKING FOR A ZOMBIE[/COLOR][/B]",
+        "[B][COLOR white]009-1[/COLOR][/B]",
+        "[B][COLOR white]100 COISAS PARA FAZER ANTES DE VIRAR ZUMBI[/COLOR][/B]",
+        "[B][COLOR white]100 NAMORADAS QUE TE AMAM MUUUUUITO[/COLOR][/B]"
+      ],
+      "art": 953,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-live-menu",
+      "seconds": 4.23,
+      "files": 11,
+      "titles": [
+        "[B][COLOR white]CATEGORIA: [COLOR gold]TODOS OS CANAIS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]CANAIS ABERTOS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]DOCUMENTÁRIOS[/COLOR][/COLOR][/B]",
+        "[B][COLOR white]CATEGORIA: [COLOR gold]ESPORTES[/COLOR][/COLOR][/B]"
+      ],
+      "art": 11,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-live-content",
+      "seconds": 23.16,
+      "files": 683,
+      "titles": [
+        "[B]A&E[/B][B][COLOR gold][B] (8 OPÇÕES )[/COLOR][/B]",
+        "[B][COLOR white]A&E FHD[/COLOR] [COLOR gold]FHD[/COLOR][/B]",
+        "[B][COLOR white]A&E HD[/COLOR] [COLOR gold]HD[/COLOR][/B]",
+        "[B][COLOR white]A&E SD[/COLOR] [COLOR gold]SD[/COLOR][/B]"
+      ],
+      "art": 683,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-home-movies",
+      "seconds": 2.45,
+      "files": 30,
+      "titles": [
+        "[B][COLOR white]A ODISSEIA[/COLOR][/B]",
+        "[B][COLOR white]EBENEZER E OS FANTASMAS DO NATAL[/COLOR][/B]",
+        "[B][COLOR white]COMO ROUBAR UM BANCO[/COLOR][/B]",
+        "[B][COLOR white]OUTRA MAMÃE[/COLOR][/B]"
+      ],
+      "art": 30,
+      "error": null,
+      "transport_error": null
+    },
+    {
+      "label": "warm-home-series",
+      "seconds": 1.9,
+      "files": 30,
+      "titles": [
+        "[Séries] O CRIME DE PAZOS",
+        "[Séries] 12 12 12",
+        "[Séries] MILAGRES DA SALA DE EMERGÊNCIA",
+        "[Séries] O ASSASSINATO DO GALO DO OURO"
+      ],
+      "art": 30,
+      "error": null,
+      "transport_error": null
+    }
+  ],
+  "status": "real-native-catalog-incomplete-see-rows",
+  "ping": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": "pong"
+  },
+  "gui": {
+    "initial": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "after-movies": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-series": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-novelas": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-animes": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "after-desenhos": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "after-live": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "final": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    }
+  },
+  "addon": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "addon": {
+        "addonid": "plugin.video.BrazucaPlay.Matrix",
+        "enabled": true,
+        "path": "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/plugin.video.BrazucaPlay.Matrix/",
+        "type": "xbmc.python.pluginsource",
+        "version": "2.1.4"
+      }
+    }
+  },
+  "runtime_inventory": {
+    "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons": "fdbb02366769282daf862b52b95810107223bec4f9d9ac7192a84e1e2c91c124  /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/plugin.video.BrazucaPlay.Matrix/default.py\n",
+    "/data/user/0/smartedtv.full/cache/apk/assets/addons": "056e3ec2dcb8f12d45b6533f0e96133be84469fa9f9e4d8832a674fed63619d8  /data/user/0/smartedtv.full/cache/apk/assets/addons/plugin.video.smarted/catalogue.py\n26282732ce87adf4206806a30cfd1cd9decf313ae8b5a9ed350a7e7aaf2376d5  /data/user/0/smartedtv.full/cache/apk/assets/addons/plugin.video.smarted/default.py\n"
+  },
+  "runtime_vast_hooks": {
+    "provider_sha256": "fdbb02366769282daf862b52b95810107223bec4f9d9ac7192a84e1e2c91c124",
+    "matches_hash_pinned_migrated_payload": true,
+    "handoffs": 9,
+    "update_persistence": true,
+    "version": "14.11.26"
+  },
+  "startup_milestones": [
+    "2026-12-02 01:51:43.767 T:5845     info <general>: [service.smarted.bootstrap] startup: preparando o Brazuca Play",
+    "2026-12-02 01:51:57.914 T:5845     info <general>: [service.smarted.bootstrap] RESULTADO: ok (restaurados=0, faltando=0)",
+    "2026-12-02 01:52:01.993 T:5845     info <general>: [service.smarted.bootstrap] pronto após 1 tentativa(s): 9 addons verificados, 6 otimizações"
+  ],
+  "native_seed_log": "2026-12-02 01:50:49 instalando a base (primeira abertura)\n2026-12-02 01:50:57 instalado: 2136 arquivos\n",
+  "native_seed_events": [
+    "12-02 01:50:57.164  5138  5553 I SmartAds: SeedBase: base estavel instalada (2136 arquivos)"
+  ],
+  "full_catalog_approved": false,
+  "release_published": false,
+  "source_run": 46789951795
+}

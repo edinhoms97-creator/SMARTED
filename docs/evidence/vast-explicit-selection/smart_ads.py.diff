@@ -1,0 +1,148 @@
+--- base/assets/addons/service.smarted.bootstrap/smart_ads.py
++++ candidate/assets/addons/service.smarted.bootstrap/smart_ads.py
+@@ -1152,6 +1152,7 @@
+         self._ate_ignorar_volta_vast = 0.0
+         self._volta_vast_chave = ''
+         self._vast_lock = threading.Lock()
++        self._vast_token = None
+ 
+     def _retomada(self):
+         if self.retomada is None:
+@@ -1171,34 +1172,53 @@
+         except Exception:
+             pass
+ 
+-    def _ciclo_vast(self, atividade, log, caminho_inicial=''):
++    def _ciclo_vast(self, atividade, log, caminho_inicial='', token=None):
+         with self._vast_lock:
++            # A delayed worker may not acquire or release a newer opportunity.
++            if token is not None and (token is not self._vast_token or not self._em_vast):
++                return False
++            if token is None:
++                if self._em_vast:
++                    return False
++                token = object()
++                self._vast_token = token
+             self._em_vast = True
+             disparou = False
+             try:
+                 disparou = abrir_anuncio(atividade, log)
+-            finally:
+                 if disparou:
+-                    self._volta_vast_chave = _normalizar_caminho_chave(caminho_inicial)
++                    try:
++                        self._volta_vast_chave = _normalizar_caminho_chave(caminho_inicial)
++                    except Exception:
++                        # Keep the captured content identity, not a wildcard
++                        # that could suppress a different movie/channel.
++                        self._volta_vast_chave = str(caminho_inicial or '').split('|', 1)[0].strip()
+                     self._ate_ignorar_volta_vast = time.monotonic() + 18.0
+-                self._em_vast = False
+-            if disparou:
+-                self._garantir_player_tela_cheia()
+-                try:
+-                    ads_regra.concluir_anuncio()
+-                except Exception:
+-                    pass
+-                alvo_vigia = self._caminho() or caminho_inicial
+-                if alvo_vigia:
+-                    self._vigiar_imagem(alvo_vigia)
+-            else:
++                    self._garantir_player_tela_cheia()
++                    try:
++                        ads_regra.concluir_anuncio()
++                    except Exception:
++                        pass
++                else:
++                    try:
++                        ads_regra.cancelar_anuncio()
++                    except Exception:
++                        pass
++            except Exception:
++                # Same existing failure bookkeeping, not a completion pixel.
+                 try:
+                     ads_regra.cancelar_anuncio()
+                 except Exception:
+                     pass
+-                alvo_vigia = self._caminho() or caminho_inicial
+-                if alvo_vigia:
+-                    self._vigiar_imagem(alvo_vigia)
++                raise
++            finally:
++                # Every terminal path releases only its own session. No timer
++                # clears a live worker and no stale callback clears a new one.
++                if token is self._vast_token:
++                    self._em_vast = False
++            alvo_vigia = self._caminho() or caminho_inicial
++            if alvo_vigia and token is self._vast_token:
++                self._vigiar_imagem(alvo_vigia)
+             return disparou
+ 
+     def _disparar(self, atividade, log):
+@@ -1208,15 +1228,31 @@
+             # o callback C++ onAVStarted do Kodi (o bloqueio do event loop
+             # congelava o 2o anuncio e derrubava canais ao vivo).
+             if android():
+-                if self._em_vast:
++                # Reuse the existing lock without ever blocking Kodi callbacks.
++                if not self._vast_lock.acquire(False):
+                     return False
+-                self._em_vast = True
+-                threading.Thread(
+-                    target=self._ciclo_vast,
+-                    args=(atividade, log, caminho_atual),
+-                    name='smarted-vast-preroll',
+-                    daemon=True,
+-                ).start()
++                try:
++                    if self._em_vast:
++                        return False
++                    token = object()
++                    self._vast_token = token
++                    self._em_vast = True
++                finally:
++                    self._vast_lock.release()
++                try:
++                    threading.Thread(
++                        target=self._ciclo_vast,
++                        args=(atividade, log, caminho_atual, token),
++                        name='smarted-vast-preroll',
++                        daemon=True,
++                    ).start()
++                except Exception:
++                    with self._vast_lock:
++                        if token is self._vast_token:
++                            self._em_vast = False
++                    # Original mostrar_preroll(False) cancels the reservation;
++                    # only the next real content selection may try again.
++                    return False
+                 return True
+             return self._ciclo_vast(atividade, log, caminho_atual)
+         # Guarda o ponto ANTES de a tela do anuncio pausar o player. Sem isso,
+@@ -1258,6 +1294,13 @@
+         return caminho or None
+ 
+     def _talvez_mostrar(self):
++        # Explicit resolver handoffs now own VAST opportunities. AVStarted,
++        # Ended, reconnect and automatic return are NOT new selections.
++        if usar_vast():
++            import selection_vast
++            if selection_vast.content_active():
++                self._vigiar_imagem(self._caminho())
++            return
+         if self._em_vast:
+             return
+         try:
+@@ -1396,6 +1439,12 @@
+ def iniciar_monitor(log=None, intervalo=None):
+     """Liga o gancho de reproducao uma vez por sessao."""
+     global _monitor
++    try:
++        import selection_vast
++        selection_vast.install_provider()
++    except Exception as error:
++        if log:
++            log('[SmartAds] selection provider upgrade failed: %s' % type(error).__name__)
+     if _monitor is not None or not android():
+         return _monitor
+     if intervalo is None:

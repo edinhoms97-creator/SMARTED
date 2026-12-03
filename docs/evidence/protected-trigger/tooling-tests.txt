@@ -1,0 +1,13 @@
+LAB DRIVER UNIT TESTS ONLY — not Android or ad playback evidence.
+Python isolated venv, Pillow 11.3.0
+test_empty_catalog_is_blocker_not_provider_no_fill (__main__.DiagnosticTests.test_empty_catalog_is_blocker_not_provider_no_fill) ... ok
+ok
+test_matrix_has_five_distinct_items_and_both_restart_phases (__main__.DiagnosticTests.test_matrix_has_five_distinct_items_and_both_restart_phases) ... ok
+test_no_observation_never_means_no_fill_or_completed (__main__.DiagnosticTests.test_no_observation_never_means_no_fill_or_completed) ... ok
+test_normalization_of_real_labels (__main__.DiagnosticTests.test_normalization_of_real_labels) ... ok
+test_rpc_failure_stops_without_synthetic_playback (__main__.DiagnosticTests.test_rpc_failure_stops_without_synthetic_playback) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.192s
+
+OK

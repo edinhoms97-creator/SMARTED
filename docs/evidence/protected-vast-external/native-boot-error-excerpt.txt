@@ -1,0 +1,13 @@
+nerable to attacks if enabled!
+2026-12-01 16:32:47.003 T:6123    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+                                                   Error Type: <class 'subprocess.CalledProcessError'>
+                                                   Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+                                                       from version_check import service  # pylint: disable=import-error
+                                                       return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+                                                       raise CalledProcessError(retcode, process.args,
+                                                   subprocess.CalledProcessError: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+                                                   -->End of Python script error report<--
+2026-12-01 16:32:51.972 T:6118    error <general>: 2026-12-01 16:32:51,956 - INFO - [PROXY] ativo em 127.0.0.1:11489
+2026-12-01 16:32:56.034 T:6121  warning <general>: Repository add-on repository.elementumorg uses plain HTTP for add-on downloads in path <url> - this is insecure and will make your Kodi installation vulnerable to attacks if enabled!
+2026-12-01 16:32:56.263 T:6071  warning <general>: CAddonMgr::FindAddons: Addon 'resource.language.pt_br' already present with higher version 11.0.110 at '/data/user/0/smartedtv.full/cache/apk/assets/addons/resource.language.pt_br/' - other version 11.0.109 at '/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/resource.language.pt_br/' will be ignored
+2026-12-01 16:32:59.129 T:6071    error <general>: Window Translator: Can't find window tv

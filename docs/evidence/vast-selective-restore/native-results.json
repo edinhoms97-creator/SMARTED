@@ -1,0 +1,1143 @@
+{
+  "cases": [
+    {
+      "case": "p1-01-ok",
+      "number": 1,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "travamento",
+        "segundos": 6.3,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-01-ok/vod.mp4",
+        "time": 8.126,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "failed",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p1-02-ok",
+      "number": 2,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 17.0,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-02-ok/live.m3u8",
+        "time": 4.768,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "completed",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 113.141,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "7558d16afaad91b21080d2c9ea5f3ac45172ccdd0e97008338d9b80c02be528f",
+          "listitem_retained": true
+        },
+        {
+          "at": 134.457,
+          "event": "ad-released"
+        },
+        {
+          "at": 134.537,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 139.893,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.58
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": true
+    },
+    {
+      "case": "p1-03-ok",
+      "number": 3,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 22.9,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-03-ok/vod.mp4",
+        "time": 4.94,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "failed",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p1-04-ok",
+      "number": 4,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 29.4,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-04-ok/live.m3u8",
+        "time": 5.4910000000000005,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "completed",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 310.43,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "6a0ef9c63c495bf80af3d0b3cdde12112f0ba65e02ff5b72b0bd63d0375acc35",
+          "listitem_retained": true
+        },
+        {
+          "at": 345.252,
+          "event": "ad-released"
+        },
+        {
+          "at": 345.407,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 350.647,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.569
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": true
+    },
+    {
+      "case": "p1-05-ok",
+      "number": 5,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 35.3,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-05-ok/vod.mp4",
+        "time": 4.612,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "failed",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p1-06-ok",
+      "number": 6,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 41.7,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-06-ok/live.m3u8",
+        "time": 5.986,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "completed",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 535.331,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "ebf3fc3fceae796e88f90b96a00e0c214221556520ae69e59ff8768742b8d073",
+          "listitem_retained": true
+        },
+        {
+          "at": 581.416,
+          "event": "ad-released"
+        },
+        {
+          "at": 582.013,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 587.521,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.598
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": true
+    },
+    {
+      "case": "p1-07-ok",
+      "number": 7,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.4,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-07-ok/vod.mp4",
+        "time": 5.7540000000000004,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "timeout",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p1-08-ok",
+      "number": 8,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.2,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": false,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-08-ok/live.m3u8",
+        "time": 1.692,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "timeout",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 785.053,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "412a4ab9cc00d0532e2610e487a1e41eaf89978792c9297cae7e86a70995df54",
+          "listitem_retained": true
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p1-09-ok",
+      "number": 9,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.2,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-09-ok/vod.mp4",
+        "time": 5.603,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "timeout",
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": false,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p1-10-ok",
+      "number": 10,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.3,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": false,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p1-10-ok/live.m3u8",
+        "time": 1.7630000000000001,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 1,
+      "terminal": "timeout",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 1032.392,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "bf8c405c09e33bf68c022e2095e353333bcf906ca2960c31f9a9ff929a3cf9c7",
+          "listitem_retained": true
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p2-01-ok",
+      "number": 1,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 13.5,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-01-ok/vod.mp4",
+        "time": 4.522,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "failed",
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": false,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p2-02-ok",
+      "number": 2,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 17.0,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-02-ok/live.m3u8",
+        "time": 4.437,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "completed",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 78.491,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "979316c615f5bc71399af7fd3927cb955d6b1424b7f9e186c28ef6490b9c8e66",
+          "listitem_retained": true
+        },
+        {
+          "at": 99.145,
+          "event": "ad-released"
+        },
+        {
+          "at": 99.526,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 104.348,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.613
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": true
+    },
+    {
+      "case": "p2-03-player404",
+      "number": 3,
+      "kind": "vod",
+      "mode": "player404",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": false,
+        "motivo": "nao-iniciou",
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-03-player404/vod.mp4",
+        "time": 2.105,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "failed",
+      "http_204": {
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": true
+    },
+    {
+      "case": "p2-04-ok",
+      "number": 4,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 24.2,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-04-ok/vod.mp4",
+        "time": 4.587,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "failed",
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p2-05-timeout",
+      "number": 5,
+      "kind": "live",
+      "mode": "timeout",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.3,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": false,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-05-timeout/live.m3u8",
+        "time": 1.607,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "timeout",
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 357.472,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "edda9a1af8cd56db043b7f84a4715bd44c6b77b452fab3cf2d58fae584d55386",
+          "listitem_retained": true
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": true
+    },
+    {
+      "case": "p2-06-ok",
+      "number": 6,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 36.9,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-06-ok/live.m3u8",
+        "time": 5.17,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "completed",
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 482.166,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "68fe818d6db9dbbf3ab6e86dc50d4465de71e9b00dae6a6f09579bbb68bf5bf6",
+          "listitem_retained": true
+        },
+        {
+          "at": 523.455,
+          "event": "ad-released"
+        },
+        {
+          "at": 523.566,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 528.903,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "h264",
+          "progress": 0.609
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": true
+    },
+    {
+      "case": "p2-07-nofill",
+      "number": 7,
+      "kind": "vod",
+      "mode": "nofill",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": false,
+        "motivo": "vast-sem-criativo"
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-07-nofill/vod.mp4",
+        "time": 3.993,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "no-fill",
+      "http_204": {},
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": false,
+      "live_return": [],
+      "vod_request_held": false,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p2-08-ok",
+      "number": 8,
+      "kind": "vod",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.0,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-08-ok/vod.mp4",
+        "time": 6.183,
+        "duration": 120.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "timeout",
+      "http_204": {
+        "start": 1,
+        "impression": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    },
+    {
+      "case": "p2-09-http503",
+      "number": 9,
+      "kind": "live",
+      "mode": "http503",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": false,
+        "motivo": "tag-sem-resposta"
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-09-http503/live.m3u8",
+        "time": 3.7880000000000003,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "failed",
+      "http_204": {},
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": false,
+      "live_return": [
+        {
+          "at": 765.796,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "68a717d92bf66d18d3f4690cbc9ebb943a56cc79520ed1589e2dffeb4fe0ce98",
+          "listitem_retained": true
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": true
+    },
+    {
+      "case": "p2-10-ok",
+      "number": 10,
+      "kind": "live",
+      "mode": "ok",
+      "entered": true,
+      "cycle_entries": 1,
+      "released": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.3,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": false,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "final_snapshot": {
+        "playing": true,
+        "paused": false,
+        "file": "p2-10-ok/live.m3u8",
+        "time": 1.623,
+        "duration": 0.0
+      },
+      "em_vast": false,
+      "lock_held": false,
+      "phase": 2,
+      "terminal": "timeout",
+      "http_204": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "error": 1
+      },
+      "request_count": 1,
+      "response_count": 1,
+      "creative_selected": true,
+      "live_return": [
+        {
+          "at": 866.642,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "eab107a17735d95badcabc479c78cdbf54e7539a24d90ee2629ec79f53e0deb5",
+          "listitem_retained": true
+        }
+      ],
+      "vod_request_held": true,
+      "correct_content": true,
+      "passed": false
+    }
+  ],
+  "native_attempts": 20,
+  "passed_attempts": 8,
+  "five_vod_and_five_live_before_restart_executed": true,
+  "phases_finished": [
+    1,
+    2
+  ],
+  "lab_errors": [],
+  "all_required_gates_passed": false,
+  "physical_device_tested": false,
+  "provider_dashboard_verified": false,
+  "production_pixels_sent": false,
+  "limits": "Native Android/Kodi and local fixture; not real catalog, real inventory, physical TV or Clickadilla accounting proof. Original request/parser/player/sender/observer functions execute, no fake callbacks. App candidate built for native testing before final publication; tests cannot precede existence of an installable lab artifact."
+}

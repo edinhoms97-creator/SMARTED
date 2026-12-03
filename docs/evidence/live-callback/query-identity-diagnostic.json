@@ -1,0 +1,136 @@
+{
+  "first_candidate": {
+    "run": 46525313599,
+    "commit": "63382e457bee62a9f27017e9b1657905d05fd593",
+    "apk_sha256": "7f59fb72c6a8def7ac17c2a5e52fb93b777a8572da630ad785bce72d46e29342",
+    "native_approved_cycles": 0,
+    "live_start_recognized": 0,
+    "native_gate": {
+      "status": "native-lab-cycles-recorded",
+      "tracker_start_confirmed": true,
+      "fixture_cycles": [
+        {
+          "cycle": "vod-before",
+          "checks": {
+            "receipt_collected": true,
+            "native_ad_identity_seen": true,
+            "receipt_concluded": false,
+            "quartiles_in_order_once": false,
+            "start_belongs_to_ad": false,
+            "native_progress_18s_seen": false,
+            "complete_not_premature": false,
+            "one_restore_after_complete": false,
+            "return_to_original_confirmed": false
+          },
+          "passed": false
+        },
+        {
+          "cycle": "live-1",
+          "checks": {
+            "receipt_collected": true,
+            "native_ad_identity_seen": true,
+            "receipt_concluded": false,
+            "quartiles_in_order_once": false,
+            "start_belongs_to_ad": false,
+            "native_progress_18s_seen": false,
+            "complete_not_premature": false,
+            "one_restore_after_complete": false,
+            "return_to_original_confirmed": false
+          },
+          "passed": false
+        },
+        {
+          "cycle": "live-2",
+          "checks": {
+            "receipt_collected": true,
+            "native_ad_identity_seen": true,
+            "receipt_concluded": false,
+            "quartiles_in_order_once": false,
+            "start_belongs_to_ad": false,
+            "native_progress_18s_seen": false,
+            "complete_not_premature": false,
+            "one_restore_after_complete": false,
+            "return_to_original_confirmed": false
+          },
+          "passed": false
+        },
+        {
+          "cycle": "live-3",
+          "checks": {
+            "receipt_collected": true,
+            "native_ad_identity_seen": true,
+            "receipt_concluded": false,
+            "quartiles_in_order_once": false,
+            "start_belongs_to_ad": false,
+            "native_progress_18s_seen": false,
+            "complete_not_premature": false,
+            "one_restore_after_complete": false,
+            "return_to_original_confirmed": false
+          },
+          "passed": false
+        },
+        {
+          "cycle": "vod-after",
+          "checks": {
+            "receipt_collected": true,
+            "native_ad_identity_seen": true,
+            "receipt_concluded": false,
+            "quartiles_in_order_once": false,
+            "start_belongs_to_ad": false,
+            "native_progress_18s_seen": true,
+            "complete_not_premature": false,
+            "one_restore_after_complete": false,
+            "return_to_original_confirmed": true
+          },
+          "passed": false
+        }
+      ],
+      "fixture_cycles_passed": 0,
+      "native_fixture_validated": false,
+      "correction_validated": false,
+      "user_catalog_or_provider_validation": false
+    }
+  },
+  "diagnostic": {
+    "run": 46527624616,
+    "commit": "fb7921a",
+    "same_apk": true,
+    "no_production_requests": true,
+    "av_started_return_locals": [
+      {
+        "at": 99.538,
+        "cycle": "live-1",
+        "event": "live-bind-diagnostic",
+        "thread": "smarted-vast-preroll",
+        "expected": "http://10.0.2.2:18765/ad.mp4?cycle=live-1",
+        "actual": "http://10.0.2.2:18765/ad.mp4",
+        "playing": true,
+        "active": true,
+        "owned": false
+      },
+      {
+        "at": 123.408,
+        "cycle": "live-2",
+        "event": "live-bind-diagnostic",
+        "thread": "smarted-vast-preroll",
+        "expected": "http://10.0.2.2:18765/ad.mp4?cycle=live-2",
+        "actual": "http://10.0.2.2:18765/ad.mp4",
+        "playing": true,
+        "active": true,
+        "owned": false
+      },
+      {
+        "at": 145.937,
+        "cycle": "live-3",
+        "event": "live-bind-diagnostic",
+        "thread": "smarted-vast-preroll",
+        "expected": "http://10.0.2.2:18765/ad.mp4?cycle=live-3",
+        "actual": "http://10.0.2.2:18765/ad.mp4",
+        "playing": true,
+        "active": true,
+        "owned": false
+      }
+    ]
+  },
+  "conclusion": "Worker pumping really delivered onAVStarted. Kodi getPlayingFile/GetDynPath omitted the entire query, so exact query-bearing URL equality rejected real startup. Comparison-only adaptation preserves requested playback/tracking URLs; mismatching nonempty runtime queries still rejected."
+}

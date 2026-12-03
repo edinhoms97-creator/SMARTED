@@ -1,0 +1,14 @@
+{
+  "tag_name": "smarted-vast-session-46730412689-1",
+  "html_url": "https://github.com/edinhoms97-creator/SMARTED/releases/tag/smarted-vast-session-46730412689-1",
+  "target_commitish": "4411c3788fa14a05d3e74db401b3d0ea4b60f166",
+  "prerelease": true,
+  "draft": false,
+  "apk": {
+    "name": "SMARTEDTV-universal.apk",
+    "size": 263247355,
+    "digest": "sha256:88cc54c436385eefcfe673b9b72cb6df14b3bdc629fc87b8b02f3323f1002d3e",
+    "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-vast-session-46730412689-1/SMARTEDTV-universal.apk",
+    "id": 818977079
+  }
+}

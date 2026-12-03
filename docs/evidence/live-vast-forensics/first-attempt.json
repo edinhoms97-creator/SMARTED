@@ -1,0 +1,39 @@
+{
+  "run": 46476411687,
+  "status": "blocked-cannot-isolate-production-ad-requests",
+  "android_executed": true,
+  "install": {
+    "code": 0,
+    "output": "Performing Streamed Install\nSuccess\n"
+  },
+  "launch": {
+    "code": 0,
+    "output": "Starting: Intent { cmp=smartedtv.full/.Splash }\nStatus: ok\nLaunchState: COLD\nActivity: smartedtv.full/.Splash\nTotalTime: 1621\nWaitTime: 1632\nComplete\n"
+  },
+  "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "lab": {
+    "kind": "native-Kodi-controlled-media-and-VAST-fixture; not user/catalog/provider validation",
+    "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+    "apk_modified": false,
+    "profile_lab_changes": [
+      "disable stock bootstrap service to prevent duplicate production requests",
+      "add F12 keymap and lab Python script; no VIP setting changes"
+    ],
+    "status": "blocked-cannot-isolate-production-ad-requests",
+    "production_tracking_sent": false,
+    "cycles": [],
+    "rpc_probe": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": "pong"
+    },
+    "disable_stock_service": {
+      "error": {
+        "code": -32602,
+        "message": "Invalid params."
+      },
+      "id": 1,
+      "jsonrpc": "2.0"
+    }
+  }
+}

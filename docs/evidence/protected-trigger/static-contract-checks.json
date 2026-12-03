@@ -1,0 +1,58 @@
+[
+  {
+    "check": "service.main calls original smart_ads.iniciar_monitor",
+    "passed": true
+  },
+  {
+    "check": "service.main retains original boot thread callback",
+    "passed": true
+  },
+  {
+    "check": "normal VOD/live ad entry is exibir_e_devolver",
+    "passed": true
+  },
+  {
+    "check": "monitor onAVStarted uses original eligibility path",
+    "passed": true
+  },
+  {
+    "check": "monitor image helper calls ao_vivo.iniciar",
+    "passed": true
+  },
+  {
+    "check": "normal dispatch creates original worker",
+    "passed": true
+  },
+  {
+    "check": "VOD/live dispatcher calls existing live wrapper",
+    "passed": true
+  },
+  {
+    "check": "live wrapper calls original exibir",
+    "passed": true
+  },
+  {
+    "check": "completed live return uses existing external helper",
+    "passed": true
+  },
+  {
+    "check": "live return opens one native player call",
+    "passed": true
+  },
+  {
+    "check": "live return reads original monitor instead of replacing it",
+    "passed": true
+  },
+  {
+    "check": "external image checker does not request ads",
+    "passed": true
+  },
+  {
+    "check": "frozen VAST uses legacy ao_vivo open without watcher token",
+    "passed": true
+  },
+  {
+    "check": "frozen ad_return also uses legacy ao_vivo open",
+    "passed": true
+  }
+]

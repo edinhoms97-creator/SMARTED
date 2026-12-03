@@ -1,0 +1,123 @@
+{
+  "method": "fault injection into hash-verified AST; no source modifications",
+  "smart_ads_sha256": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+  "ads_regra_sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+  "cases": [
+    {
+      "case": "thread-start-failure",
+      "controlled": true,
+      "native": false,
+      "first_exception": "RuntimeError",
+      "em_vast_after_failure": true,
+      "lock_held_after_failure": false,
+      "next_content_dispatch_result": false,
+      "state": {
+        "thread_starts": 1,
+        "opens": 0,
+        "path": "content-B",
+        "cancel": 0,
+        "complete_rule_calls": 0
+      }
+    },
+    {
+      "case": "return-key-failure",
+      "controlled": true,
+      "native": false,
+      "first_exception": "ValueError",
+      "em_vast_after_failure": true,
+      "lock_held_after_failure": false,
+      "next_content_dispatch_result": false,
+      "state": {
+        "thread_starts": 1,
+        "opens": 1,
+        "path": "content-B",
+        "cancel": 0,
+        "complete_rule_calls": 0
+      }
+    },
+    {
+      "case": "normal-no-fill",
+      "controlled": true,
+      "native": false,
+      "first_exception": null,
+      "em_vast_after_failure": false,
+      "lock_held_after_failure": false,
+      "next_content_dispatch_result": null,
+      "state": {
+        "thread_starts": 1,
+        "opens": 1,
+        "path": "content-B",
+        "cancel": 1,
+        "complete_rule_calls": 0
+      }
+    },
+    {
+      "case": "normal-success-double",
+      "controlled": true,
+      "native": false,
+      "first_exception": null,
+      "em_vast_after_failure": false,
+      "lock_held_after_failure": false,
+      "next_content_dispatch_result": null,
+      "state": {
+        "thread_starts": 1,
+        "opens": 1,
+        "path": "content-B",
+        "cancel": 0,
+        "complete_rule_calls": 1
+      }
+    }
+  ],
+  "rules": {
+    "controlled_in_memory_rules_only": true,
+    "interval": 0,
+    "selections": [
+      {
+        "content": "movie-A",
+        "eligible": true,
+        "reason": "troca de conteudo liberada"
+      },
+      {
+        "content": "movie-B",
+        "eligible": true,
+        "reason": "troca de conteudo liberada"
+      },
+      {
+        "content": "movie-C",
+        "eligible": true,
+        "reason": "troca de conteudo liberada"
+      },
+      {
+        "content": "channel-A",
+        "eligible": true,
+        "reason": "troca de conteudo liberada"
+      },
+      {
+        "content": "channel-A",
+        "eligible": false,
+        "reason": "esta troca de conteudo ja tentou o anuncio (sem repetir)"
+      },
+      {
+        "content": "channel-B",
+        "eligible": true,
+        "reason": "troca de conteudo liberada"
+      },
+      {
+        "content": "channel-C",
+        "eligible": true,
+        "reason": "troca de conteudo liberada"
+      },
+      {
+        "content": "movie-D",
+        "eligible": true,
+        "reason": "troca de conteudo liberada"
+      }
+    ],
+    "different_content_after_failure_eligible": true,
+    "limits": "No native callbacks, actual ads, HTTP, media, impressions or completion executed. concluir_anuncio is not a complete pixel."
+  },
+  "application_files_modified": [],
+  "physical_root_cause_proven": false,
+  "native_ads_played": 0,
+  "production_pixels_sent": 0
+}

@@ -1,0 +1,74 @@
+name: Verify exact tracking F base identity - no app changes or release
+on:
+  workflow_call:
+    inputs:
+      audit_run:
+        type: string
+        default: ""
+permissions:
+  contents: read
+  actions: read
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test identity gates before accepting any base
+        run: python3 tools/test_verify_tracking_f_identity.py
+      - name: Recover only if full Dropbox content hash matches selected file
+        env:
+          AUDIT_RUN: ${{ inputs.audit_run }}
+        run: |
+          args=()
+          if [[ -n "$AUDIT_RUN" ]]; then args+=(--read-run "$AUDIT_RUN"); fi
+          python3 tools/verify_tracking_f_identity.py --repo "$GITHUB_REPOSITORY" --out .cache/tracking-f-identity "${args[@]}"
+      - name: Identity evidence (small chunks)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/tracking-f-identity').glob('notice-*.json')):
+              print('::notice title=Tracking F identity chunk::'+p.read_text())
+          PY
+      - name: Read-only exact external sources segment 1
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/tracking-f-identity/source-notices').glob('notice-*.json'))[:9]:
+              print('::notice title=Tracking F source chunk::'+p.read_text())
+          PY
+      - name: Read-only exact external sources segment 2
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/tracking-f-identity/source-notices').glob('notice-*.json'))[9:18]:
+              print('::notice title=Tracking F source chunk::'+p.read_text())
+          PY
+      - name: Read-only exact external sources segment 3
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/tracking-f-identity/source-notices').glob('notice-*.json'))[18:27]:
+              print('::notice title=Tracking F source chunk::'+p.read_text())
+          PY
+      - name: Read-only exact external sources segment 4
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          parts=sorted(Path('.cache/tracking-f-identity/source-notices').glob('notice-*.json'))
+          assert len(parts)<=36, 'Keep full sources in artifact if too large'
+          for p in parts[27:]:
+              print('::notice title=Tracking F source chunk::'+p.read_text())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tracking-f-exact-base-audit
+          compression-level: 0
+          retention-days: 14
+          path: .cache/tracking-f-identity/

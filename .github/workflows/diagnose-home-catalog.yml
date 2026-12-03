@@ -1,0 +1,43 @@
+name: Read actual Android Home and Brazuca catalog
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download exact published VAST APK without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/home-native
+          gh release download smarted-selection-flow-46738089934-1 --pattern SMARTEDTV-universal.apk --dir .cache/home-native
+          echo 'e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6  .cache/home-native/SMARTEDTV-universal.apk' | sha256sum -c
+      - name: Query real installed catalog without media or ad calls
+        env:
+          ANDROID_HOME_CATALOG_DIAGNOSTIC: true
+        run: |
+          set -Eeuo pipefail
+          sudo chmod a+rw /dev/kvm
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 tools/android_validation_environment.py --prepare --apk .cache/home-native/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: real-home-catalog-diagnostic
+          retention-days: 14
+          path: |
+            .cache/android-validation/
+            .cache/android-emulator.log

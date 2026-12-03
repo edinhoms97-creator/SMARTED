@@ -1,0 +1,77 @@
+<original-decoded-resolver>:2159: SyntaxWarning: invalid escape sequence '\+'
+<original-decoded-resolver>:3065: SyntaxWarning: invalid escape sequence '\['
+<original-decoded-resolver>:3075: SyntaxWarning: invalid escape sequence '\['
+<original-decoded-resolver>:3115: SyntaxWarning: invalid escape sequence '\P'
+<original-decoded-resolver>:3151: SyntaxWarning: invalid escape sequence '\P'
+<original-decoded-resolver>:3208: SyntaxWarning: invalid escape sequence '\/'
+<original-decoded-resolver>:3237: SyntaxWarning: invalid escape sequence '\/'
+<original-decoded-resolver>:3747: SyntaxWarning: invalid escape sequence '\P'
+<original-decoded-resolver>:3768: SyntaxWarning: invalid escape sequence '\P'
+<original-decoded-resolver>:4083: SyntaxWarning: invalid escape sequence '\P'
+<original-decoded-resolver>:4238: SyntaxWarning: invalid escape sequence '\/'
+<original-decoded-resolver>:4243: SyntaxWarning: invalid escape sequence '\/'
+<original-decoded-resolver>:4261: SyntaxWarning: invalid escape sequence '\P'
+<original-decoded-resolver>:4550: SyntaxWarning: invalid escape sequence '\P'
+<original-decoded-resolver>:4551: SyntaxWarning: invalid escape sequence '\P'
+<original-decoded-resolver>:4832: SyntaxWarning: invalid escape sequence '\.'
+<original-decoded-resolver>:5368: SyntaxWarning: invalid escape sequence '\/'
+<original-decoded-resolver>:5496: SyntaxWarning: invalid escape sequence '\['
+<original-decoded-resolver>:5497: SyntaxWarning: invalid escape sequence '\['
+<original-decoded-resolver>:6033: SyntaxWarning: invalid escape sequence '\/'
+<original-decoded-resolver>:6542: SyntaxWarning: invalid escape sequence '\d'
+<original-decoded-resolver>:6721: SyntaxWarning: invalid escape sequence '\d'
+<original-decoded-resolver>:7277: SyntaxWarning: invalid escape sequence '\d'
+<original-decoded-resolver>:7298: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2159: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:3065: SyntaxWarning: invalid escape sequence '\['
+<unknown>:3075: SyntaxWarning: invalid escape sequence '\['
+<unknown>:3115: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:3151: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:3208: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:3237: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:3747: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:3768: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:4083: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:4238: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:4243: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:4261: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:4550: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:4551: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:4832: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:5368: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:5496: SyntaxWarning: invalid escape sequence '\['
+<unknown>:5497: SyntaxWarning: invalid escape sequence '\['
+<unknown>:6033: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:6542: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6721: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7277: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7298: SyntaxWarning: invalid escape sequence '\d'
+test_all_terminal_paths_next_selection_not_blocked (__main__.Tests.test_all_terminal_paths_next_selection_not_blocked) ... ok
+test_http_xml_success_without_native_start_is_not_impression (__main__.Tests.test_http_xml_success_without_native_start_is_not_impression) ... ok
+test_monitor_callbacks_not_selection_owners_and_reconnect_marker (__main__.Tests.test_monitor_callbacks_not_selection_owners_and_reconnect_marker) ... ok
+test_new_selection_during_download_cancels_old_and_not_new (__main__.Tests.test_new_selection_during_download_cancels_old_and_not_new) ... ok
+test_no_inventory_has_no_impression_and_next_request (__main__.Tests.test_no_inventory_has_no_impression_and_next_request) ... ok
+test_old_image_watcher_cannot_reopen_same_path_after_new_selection (__main__.Tests.test_old_image_watcher_cannot_reopen_same_path_after_new_selection) ... ok
+test_provider_hooks_cover_all_nine_native_handoffs_only (__main__.Tests.test_provider_hooks_cover_all_nine_native_handoffs_only) ... <unknown>:152: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:153: SyntaxWarning: invalid escape sequence '\P'
+<selection-provider>:168: SyntaxWarning: invalid escape sequence '\P'
+<selection-provider>:169: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:168: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:169: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:168: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:169: SyntaxWarning: invalid escape sequence '\P'
+ok
+test_same_selection_and_automatic_resume_no_new_request (__main__.Tests.test_same_selection_and_automatic_resume_no_new_request) ... ok
+test_screen_height_media_choice_is_preserved (__main__.Tests.test_screen_height_media_choice_is_preserved) ... ok
+test_sequence_each_explicit_selection_before_content (__main__.Tests.test_sequence_each_explicit_selection_before_content) ... ok
+test_stale_resolver_and_callbacks_cannot_change_new_selection (__main__.Tests.test_stale_resolver_and_callbacks_cannot_change_new_selection) ... ok
+test_stale_resume_cannot_handoff_after_new_selection (__main__.Tests.test_stale_resume_cannot_handoff_after_new_selection) ... ok
+test_stop_error_timeout_cannot_complete (__main__.Tests.test_stop_error_timeout_cannot_complete) ... ok
+test_thread_start_failure_fails_open_next_selection_tries (__main__.Tests.test_thread_start_failure_fails_open_next_selection_tries) ... ok
+test_vip_never_requests (__main__.Tests.test_vip_never_requests) ... ok
+test_wrapper_impression_quartiles_complete_real_code_controlled_events (__main__.Tests.test_wrapper_impression_quartiles_complete_real_code_controlled_events) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.422s
+
+OK

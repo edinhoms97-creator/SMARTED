@@ -1,0 +1,26 @@
+{
+  "run": 46536562175,
+  "commit": "97e16a6a070ad9c704c560ef084d8445023cdadd",
+  "server_asset": {
+    "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-live-reopen-46536562175-1/SMARTEDTV-universal.apk",
+    "digest": "sha256:95fe765af584c353efea064c4af90785c671eef76d9ec574c2c4e80e90bbc648",
+    "name": "SMARTEDTV-universal.apk",
+    "size": 263247355
+  },
+  "preservation": {
+    "base_sha256": "fb26613b9d78160f6ca6f843619832074e44ef7c0dc89def32be19dd8fb8705e",
+    "apk_sha256": "95fe765af584c353efea064c4af90785c671eef76d9ec574c2c4e80e90bbc648",
+    "changed": [
+      "assets/addons/service.smarted.bootstrap/live_reopen.py",
+      "assets/addons/service.smarted.bootstrap/smart_ads.py",
+      "assets/addons/service.smarted.bootstrap/vast_live.py"
+    ],
+    "preserved_entries": 8051,
+    "vast_ad_execution_tracking_events_timers_exactly_unchanged": true,
+    "ads_vast_byte_identical": true,
+    "vod_path_original_ast_identical": true,
+    "other_entries_byte_identical": true,
+    "apk_bytes": 263247355,
+    "same_signing_certificate": true
+  }
+}

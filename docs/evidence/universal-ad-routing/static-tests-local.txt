@@ -1,0 +1,11 @@
+test_branched_router_not_falsely_reported_as_unconditional (__main__.StaticAuditTests.test_branched_router_not_falsely_reported_as_unconditional) ... ok
+test_exact_preserved_source_matches_signed_apk_manifest (__main__.StaticAuditTests.test_exact_preserved_source_matches_signed_apk_manifest) ... ok
+test_missing_config_not_assumed_enabled (__main__.StaticAuditTests.test_missing_config_not_assumed_enabled) ... ok
+test_unconditional_vast_is_conflict_despite_detector (__main__.StaticAuditTests.test_unconditional_vast_is_conflict_despite_detector) ... ok
+test_vip_call_is_reported_as_static_guard_not_runtime_pass (__main__.StaticAuditTests.test_vip_call_is_reported_as_static_guard_not_runtime_pass) ... ok
+test_wrong_binary_rejected_without_backup (__main__.StaticAuditTests.test_wrong_binary_rejected_without_backup) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.039s
+
+OK

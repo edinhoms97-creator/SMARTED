@@ -1,0 +1,68 @@
+[
+  {
+    "path": "assets/addons/service.smarted.bootstrap/retomar.py",
+    "sha256": "523c1218d5639a703f3a492c429c58b612525b526a829b3c091618e036d3be30",
+    "functions": [
+      "continuar"
+    ]
+  },
+  {
+    "path": "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/codec.py",
+    "sha256": "44a5951258ea0de680d344042bfad1eff54d4a05d3434bb29da12b29a6362ee0",
+    "functions": [
+      "code"
+    ]
+  },
+  {
+    "path": "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py",
+    "sha256": "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42",
+    "functions": [
+      "playlist",
+      "player_normal"
+    ]
+  },
+  {
+    "path": "assets/addons/script.smartedtv.welcome/default.py",
+    "sha256": "22d6b4412102f017a1ad36a3c732a9a89444f547b03909f3004831fc7b67e229",
+    "functions": [
+      "sair_do_aplicativo"
+    ]
+  },
+  {
+    "path": "assets/addons/service.smarted.bootstrap/ads_vast.py",
+    "sha256": "25e9d4b35c8116635b59e7cbdbeff400364aacf58fac8b544a87d30fb4263776",
+    "functions": [
+      "_aguardar_anuncio_tocar",
+      "_tocar",
+      "reproduzir",
+      "_iniciar_em_tela_cheia",
+      "_smarted_restaurar_original",
+      "restaurar"
+    ]
+  },
+  {
+    "path": "assets/addons/service.smarted.bootstrap/ao_vivo.py",
+    "sha256": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c",
+    "functions": [
+      "_tocar_de_novo"
+    ]
+  },
+  {
+    "path": "assets/addons/service.smarted.bootstrap/smart_ads.py",
+    "sha256": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+    "functions": [
+      "intervalo_configurado",
+      "_recuperar_foco_kodi",
+      "_despausar_se_necessario",
+      "mostrar_preroll",
+      "MonitorPreRoll"
+    ]
+  },
+  {
+    "path": "assets/addons/service.smarted.bootstrap/vip.py",
+    "sha256": "f219873a6557c75775a98c6a048242fc486427b61c6c09a6ca3322ae0af21d99",
+    "functions": [
+      "_abrir_navegador"
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "assets": [
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/ao_vivo.py.diff",
+      "digest": "sha256:56d1353a8f3108b0326245deedfeeeea041411319557af17eafaca995409b378",
+      "id": 818260380,
+      "name": "ao_vivo.py.diff",
+      "size": 7433
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/badging.txt",
+      "digest": "sha256:9d5fbd757e0922da6b0a1a9650aeafb7044c5723724ec7ad8d19c887793675b1",
+      "id": 818260425,
+      "name": "badging.txt",
+      "size": 8080
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/base-signature.txt",
+      "digest": "sha256:f11381dae6807f297a9b53ef28957165d9b9317c287be53f734b01304b2af1bb",
+      "id": 818260430,
+      "name": "base-signature.txt",
+      "size": 953
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/frozen-contract.json",
+      "digest": "sha256:e296385ef4e31a8569f86667e563412d61571e3959ed3b90e4d3c646f2311112",
+      "id": 818260411,
+      "name": "frozen-contract.json",
+      "size": 78334
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/INSTALLATION.md",
+      "digest": "sha256:1151ab6ce889fdeb2585fb757eff99dd6356eb6be1f92c8a4a875603175cd560",
+      "id": 818260467,
+      "name": "INSTALLATION.md",
+      "size": 5103
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/native-boot-summary.json",
+      "digest": "sha256:91002eec712feb398a2eb2e62b75b366e446f5a650a1acca6a5f1dc396638188",
+      "id": 818260464,
+      "name": "native-boot-summary.json",
+      "size": 676
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/preservation.json",
+      "digest": "sha256:9ac0edce24f16b955f62678eec131483f292901003151a6c54fcf3938177ddee",
+      "id": 818260375,
+      "name": "preservation.json",
+      "size": 2457
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/signature.txt",
+      "digest": "sha256:f11381dae6807f297a9b53ef28957165d9b9317c287be53f734b01304b2af1bb",
+      "id": 818260416,
+      "name": "signature.txt",
+      "size": 953
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/SMARTEDTV-universal.apk",
+      "digest": "sha256:1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414",
+      "id": 818260377,
+      "name": "SMARTEDTV-universal.apk",
+      "size": 263247355
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/SMARTEDTV-universal.apk.sha256",
+      "digest": "sha256:6edca8067fbadd961b5b6b2b8865ad9b4e91bcd2de8e9d051d6912fb3ee087fd",
+      "id": 818260379,
+      "name": "SMARTEDTV-universal.apk.sha256",
+      "size": 90
+    },
+    {
+      "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-external-vigia-46691361022-1/tests-before-apk.txt",
+      "digest": "sha256:c96f82699bfe3106c5254aaeb4f41adb9bacc4646a4792f901eecde36d2478ee",
+      "id": 818260373,
+      "name": "tests-before-apk.txt",
+      "size": 3513
+    }
+  ],
+  "name": "SMARTEDTV \u2014 vigia externo, VAST cd79319 intacto (valida\u00e7\u00e3o pendente)"
+}

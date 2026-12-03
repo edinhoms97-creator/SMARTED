@@ -1,0 +1,18 @@
+{
+  "release_url": "https://github.com/edinhoms97-creator/SMARTED/releases/tag/smarted-home-brazuca-46789951795-1",
+  "tag": "smarted-home-brazuca-46789951795-1",
+  "prerelease": true,
+  "apk_source_commit": "72c20b13e2348a6e695ecd651dfc8e6014580f19",
+  "publication_run": 46902574071,
+  "publication_workflow_commit": "6b9230837463fc179a3b10e117f35e12df95b659",
+  "apk": {
+    "id": 822601296,
+    "name": "SMARTEDTV-universal.apk",
+    "size": 263735101,
+    "digest": "sha256:39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a",
+    "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-home-brazuca-46789951795-1/SMARTEDTV-universal.apk"
+  },
+  "full_catalog_approved": false,
+  "native_favorites_add_remove_approved": false,
+  "real_playback_approved": false
+}

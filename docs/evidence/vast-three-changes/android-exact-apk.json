@@ -1,0 +1,70 @@
+{
+  "status": "apk-launch-attempted-content-cycles-not-executed",
+  "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "android_executed": true,
+  "requested_image": "system-images;android-30;google_apis;x86_64",
+  "install": {
+    "code": 0,
+    "output": "Performing Streamed Install\nSuccess\n"
+  },
+  "launch": {
+    "code": 0,
+    "output": "Starting: Intent { cmp=smartedtv.full/.Splash }\nStatus: ok\nLaunchState: COLD\nActivity: smartedtv.full/.Splash\nTotalTime: 2554\nWaitTime: 2577\nComplete\n"
+  },
+  "ro.product.cpu.abilist": "x86_64,x86,arm64-v8a,armeabi-v7a,armeabi",
+  "apk_ad_module_sha256": {
+    "smart_ads.py": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+    "ads_vast.py": "25e9d4b35c8116635b59e7cbdbeff400364aacf58fac8b544a87d30fb4263776",
+    "ads_regra.py": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563"
+  },
+  "runtime_ad_module_sha256": {
+    "/data/user/0/smartedtv.full/cache/apk/assets/addons/service.smarted.bootstrap/smart_ads.py": {
+      "code": 0,
+      "output": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36  /data/user/0/smartedtv.full/cache/apk/assets/addons/service.smarted.bootstrap/smart_ads.py\n"
+    },
+    "/data/user/0/smartedtv.full/cache/apk/assets/addons/service.smarted.bootstrap/ads_vast.py": {
+      "code": 0,
+      "output": "25e9d4b35c8116635b59e7cbdbeff400364aacf58fac8b544a87d30fb4263776  /data/user/0/smartedtv.full/cache/apk/assets/addons/service.smarted.bootstrap/ads_vast.py\n"
+    },
+    "/data/user/0/smartedtv.full/cache/apk/assets/addons/service.smarted.bootstrap/ads_regra.py": {
+      "code": 0,
+      "output": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563  /data/user/0/smartedtv.full/cache/apk/assets/addons/service.smarted.bootstrap/ads_regra.py\n"
+    },
+    "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.smarted.bootstrap/smart_ads.py": {
+      "code": 1,
+      "output": "sha256sum: /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.smarted.bootstrap/smart_ads.py: No such file or directory\n"
+    },
+    "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.smarted.bootstrap/ads_vast.py": {
+      "code": 1,
+      "output": "sha256sum: /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.smarted.bootstrap/ads_vast.py: No such file or directory\n"
+    },
+    "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.smarted.bootstrap/ads_regra.py": {
+      "code": 1,
+      "output": "sha256sum: /storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.smarted.bootstrap/ads_regra.py: No such file or directory\n"
+    }
+  },
+  "apk_ad_modules_absent_in_reference": [
+    "ads_openings.py",
+    "ads_tracking.py"
+  ],
+  "startup_native_events": [
+    "2026-11-30 16:57:41.691 T:6337  warning <general>: [script.smartedtv.welcome] vigia: a tela nao apareceu em 8 s; abrindo a Home",
+    "2026-11-30 16:57:41.693 T:6337  warning <general>: [script.smartedtv.welcome] abrindo a Home: vigia (tela nao chegou a desenhar)",
+    "2026-11-30 16:57:44.067 T:6337     info <general>: [script.smartedtv.welcome] Home ativa (ActivateWindow)",
+    "2026-11-30 16:57:49.879 T:6360     info <general>: [script.smartedtv.welcome] tela de entrada carregada (antes da Home)"
+  ],
+  "ad_module_hash_matches_by_root": {
+    "/data/user/0/smartedtv.full/cache/apk/assets/addons/service.smarted.bootstrap": {
+      "smart_ads.py": true,
+      "ads_vast.py": true,
+      "ads_regra.py": true
+    },
+    "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.smarted.bootstrap": {
+      "smart_ads.py": false,
+      "ads_vast.py": false,
+      "ads_regra.py": false
+    }
+  },
+  "native_content_or_dashboard_validation": false,
+  "android_run": 46467156825
+}

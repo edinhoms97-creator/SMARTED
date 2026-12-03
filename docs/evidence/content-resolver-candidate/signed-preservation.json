@@ -1,0 +1,17 @@
+{
+  "base_sha256": "33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67",
+  "base_build": 45996397116,
+  "changed": [
+    "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip",
+    "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py"
+  ],
+  "nested_zip_changed": [
+    "plugin.video.BrazucaPlay.Matrix/default.py"
+  ],
+  "preserved_entries": 8050,
+  "dex_libraries_vast_admob_manifest_resources_skin_startup_identical": true,
+  "no_other_runtime_file_changes": true,
+  "entry_count": 8052,
+  "apk_sha256": "d0a125de070630310f53007ca0fe297283537905e39d3d1aa64d0136bece9948",
+  "apk_bytes": 263226677
+}

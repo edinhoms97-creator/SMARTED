@@ -1,0 +1,52 @@
+[
+  {
+    "case": "p1-02-ok",
+    "native_ended": 133.892,
+    "complete": 133.924,
+    "released": 134.457,
+    "fresh_open": 134.537,
+    "confirmed": 139.893,
+    "dispatch_position": 15.797,
+    "creative_duration": 6.0
+  },
+  {
+    "case": "p1-04-ok",
+    "native_ended": 344.75,
+    "complete": 344.752,
+    "released": 345.252,
+    "fresh_open": 345.407,
+    "confirmed": 350.647,
+    "dispatch_position": 27.78,
+    "creative_duration": 6.0
+  },
+  {
+    "case": "p1-06-ok",
+    "native_ended": 580.829,
+    "complete": 580.831,
+    "released": 581.416,
+    "fresh_open": 582.013,
+    "confirmed": 587.521,
+    "dispatch_position": 39.972,
+    "creative_duration": 6.0
+  },
+  {
+    "case": "p2-02-ok",
+    "native_ended": 98.885,
+    "complete": 98.887,
+    "released": 99.145,
+    "fresh_open": 99.526,
+    "confirmed": 104.348,
+    "dispatch_position": 15.379,
+    "creative_duration": 6.0
+  },
+  {
+    "case": "p2-06-ok",
+    "native_ended": 523.069,
+    "complete": 523.072,
+    "released": 523.455,
+    "fresh_open": 523.566,
+    "confirmed": 528.903,
+    "dispatch_position": 35.109,
+    "creative_duration": 6.0
+  }
+]

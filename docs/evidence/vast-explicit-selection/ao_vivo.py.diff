@@ -1,0 +1,43 @@
+--- base/assets/addons/service.smarted.bootstrap/ao_vivo.py
++++ candidate/assets/addons/service.smarted.bootstrap/ao_vivo.py
+@@ -218,10 +218,11 @@
+         self.abertura_pedida = False
+ 
+ def _vigia_selo(player):
++    import selection_vast
+     # Read-only original monitor indicators. No ad flags/globals are written.
+     return (getattr(player, 'sessao', None),
+             getattr(player, '_ate_ignorar_volta_vast', None),
+-            getattr(player, '_volta_vast_chave', None))
++            getattr(player, '_volta_vast_chave', None), selection_vast.identity())
+ 
+ def _vigia_encerrar(vigia):
+     global _VIGIA_ATUAL
+@@ -267,7 +268,8 @@
+     with _VIGIA_LOCK:
+         if not _vigia_valido_sem_lock(vigia):
+             return False
+-        return acao()
++        import selection_vast
++        return selection_vast.owned_action(vigia.selo[-1], acao)
+ 
+ def _tocar_de_novo(caminho, _vigia=None):
+     """Reabre o canal pelo proprio player (entra no ponto atual da transmissao)."""
+@@ -300,6 +302,8 @@
+                     alvo = real
+     except Exception:
+         pass
++    import selection_vast
++    alvo = selection_vast.resume_route(alvo)
+     try:
+         if _vigia is None:
+             xbmc.executebuiltin('PlayMedia("%s")' % alvo.replace('"', '%22'))
+@@ -308,7 +312,7 @@
+             if not _vigia_valido_sem_lock(_vigia) or _vigia.abertura_pedida:
+                 return False
+             _vigia.abertura_pedida = True
+-            xbmc.executebuiltin('PlayMedia("%s")' % alvo.replace('"', '%22'))
++            return selection_vast.owned_action(_vigia.selo[-1], lambda: (xbmc.executebuiltin('PlayMedia("%s")' % alvo.replace('"', '%22')), True)[1])
+         return True
+     except Exception:
+         return False

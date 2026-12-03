@@ -1,0 +1,17 @@
+{
+  "reference_commit": "cd79319d50581237db7629160b719a8317c3a9f8",
+  "apk_sha256_before": "d9f5317d3279c5a4e07a14ddd831d0a0bfd793e25325afe792471f0d45de521c",
+  "apk_sha256_after": "d9f5317d3279c5a4e07a14ddd831d0a0bfd793e25325afe792471f0d45de521c",
+  "reference_copy_verified": true,
+  "protected": {
+    "assets/addons/service.smarted.bootstrap/ad_return.py": "e5e92999e9e200476e55ac9d4a6000fb9ad8afb2afd90a1650d79d52731ed112",
+    "assets/addons/service.smarted.bootstrap/ads_regra.py": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+    "assets/addons/service.smarted.bootstrap/ads_vast.py": "5dedb2b91543801991254ced38ca40093943961d7ef31e7be350aaceb44dbc2a",
+    "assets/addons/service.smarted.bootstrap/smart_ads.py": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+    "assets/addons/service.smarted.bootstrap/ads_admob.py": "6a5281b10d12487f81f18045836506e6fe1851565d4cedf1baed5019f989a05a",
+    "assets/addons/service.smarted.bootstrap/vast_live.py": "22aed0a4147f53732c8c98c4f116d77c35b55644c5fff4e1fa695092c4f6c9f2",
+    "assets/addons/service.smarted.bootstrap/live_return.py": "a6f2e38ee0c08d0bd7c16f56f6a342e18c7a96966575b8082318fd3920cc62ec"
+  },
+  "application_files_modified": [],
+  "vast_requests_executed": 0
+}

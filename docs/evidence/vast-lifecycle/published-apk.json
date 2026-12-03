@@ -1,0 +1,26 @@
+{
+  "base_commit": "cd79319d50581237db7629160b719a8317c3a9f8",
+  "base_sha256": "d9f5317d3279c5a4e07a14ddd831d0a0bfd793e25325afe792471f0d45de521c",
+  "apk_sha256": "edf5d56549df925912f1be8db96be72b756556587082b9f61c7541875888c2fd",
+  "changed": [
+    "assets/addons/service.smarted.bootstrap/ads_vast.py",
+    "assets/addons/service.smarted.bootstrap/smart_ads.py",
+    "assets/addons/service.smarted.bootstrap/vast_lifecycle.py",
+    "assets/addons/service.smarted.bootstrap/vast_live.py"
+  ],
+  "preserved_entries": 8051,
+  "rules_parser_tracking_macros_endpoints_live_return_admob_sdk_ui_manifest_untouched": true,
+  "apk_bytes": 263259746,
+  "same_signing_certificate": true,
+  "server_asset": {
+    "id": 815580687,
+    "name": "SMARTEDTV-universal.apk",
+    "size": 263259746,
+    "digest": "sha256:edf5d56549df925912f1be8db96be72b756556587082b9f61c7541875888c2fd",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-vast-lifecycle-46563427438-1/SMARTEDTV-universal.apk"
+  },
+  "build_run": 46563427438,
+  "apk_commit": "72d94d16a90164403603739899016350ed1a367e",
+  "implementation_commit": "6490a5c8b4094fd4e64eee4560efa466227a869d"
+}

@@ -1,0 +1,48 @@
+{
+  "base_apk_sha256": "e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6",
+  "apk_sha256": "fa7e7ef611995e7bb3828226d26a094ea015a2fdffe19d6078798d0960f938bd",
+  "changed": {
+    "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip": {
+      "before_sha256": "f26a892b54194ad3dc7675f4d09e0ce3ebbacdfcd367d8b23b8d0a9d16e6a2c7",
+      "after_sha256": "40875ba93596ca9f1c6aab446207642814ace09c20b093ae5287270694382dde"
+    },
+    "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py": {
+      "before_sha256": "050f4b716330f0b16eb7317e18ed75b63d52a1611048eceba2a5649fde026295",
+      "after_sha256": "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42"
+    }
+  },
+  "preserved_entries": 8055,
+  "added": [],
+  "removed": [],
+  "before_seed": {
+    "manifest_sha256": "14470942f5fc67cb2c99315a4f3e4484d1d810737a53aba1d712320f2b355992",
+    "files": 2136,
+    "bytes": 158989731,
+    "mismatches": [
+      {
+        "path": "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip",
+        "expected_sha256": "40875ba93596ca9f1c6aab446207642814ace09c20b093ae5287270694382dde",
+        "actual_sha256": "f26a892b54194ad3dc7675f4d09e0ce3ebbacdfcd367d8b23b8d0a9d16e6a2c7",
+        "expected_size": 808014,
+        "actual_size": 808130
+      },
+      {
+        "path": "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py",
+        "expected_sha256": "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42",
+        "actual_sha256": "050f4b716330f0b16eb7317e18ed75b63d52a1611048eceba2a5649fde026295",
+        "expected_size": 113426,
+        "actual_size": 113146
+      }
+    ]
+  },
+  "after_seed": {
+    "manifest_sha256": "14470942f5fc67cb2c99315a4f3e4484d1d810737a53aba1d712320f2b355992",
+    "files": 2136,
+    "bytes": 158989895,
+    "mismatches": []
+  },
+  "all_dex_and_manifest_identical": true,
+  "all_system_addons_including_vast_migration_identical": true,
+  "layout_and_category_mapping_identical": true,
+  "native_catalog_tested": false
+}

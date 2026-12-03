@@ -1,0 +1,152 @@
+12-01 19:11:07.013  5444  6103 I SmartAds: SeedBase: base estavel instalada (2136 arquivos)
+12-01 19:11:22.033  5444  5444 I SmartAds: Atualizacao: checagem automática já feita há pouco
+12-01 19:11:59.055  5444  6331 E Kodi    : 2026-12-01 19:11:59.054 T:6331    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                     - NOTE: IGNORING THIS CAN LEAD TO MEMORY LEAKS!
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Error Type: <class 'subprocess.CalledProcessError'>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Traceback (most recent call last):
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/runner.py", line 14, in <module>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        from version_check import service  # pylint: disable=import-error
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/service.py", line 44, in <module>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        DISTRIBUTION = distro.linux_distribution(full_distribution_name=False)[0].lower()
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/distro/distro.py", line 123, in linux_distribution
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        return _distro.linux_distribution(full_distribution_name)
+12-01 19:12:13.139  5444  6330 I Kodi    : 2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)
+12-01 19:12:13.140  5444  6330 I Kodi    : 2026-12-01 19:12:13.140 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] TV: anuncio de video (VAST) ativo - tocado pelo player do Kodi, sem precisar de SDK novo no APK
+12-01 19:12:13.321  5444  6330 I Kodi    : 2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)
+12-01 19:12:23.920  5444  6370 I Kodi    : 2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home
+12-01 19:12:23.923  5444  6370 I Kodi    : 2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)
+2026-12-01 19:11:59.054 T:6331    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+                                                    - NOTE: IGNORING THIS CAN LEAD TO MEMORY LEAKS!
+                                                   Error Type: <class 'subprocess.CalledProcessError'>
+                                                   Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+                                                   Traceback (most recent call last):
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/runner.py", line 14, in <module>
+                                                       from version_check import service  # pylint: disable=import-error
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/service.py", line 44, in <module>
+                                                       DISTRIBUTION = distro.linux_distribution(full_distribution_name=False)[0].lower()
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/distro/distro.py", line 123, in linux_distribution
+                                                       return _distro.linux_distribution(full_distribution_name)
+2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)
+2026-12-01 19:12:13.140 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] TV: anuncio de video (VAST) ativo - tocado pelo player do Kodi, sem precisar de SDK novo no APK
+2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)
+2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home
+2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)
+12-01 19:11:07.013  5444  6103 I SmartAds: SeedBase: base estavel instalada (2136 arquivos)
+12-01 19:11:22.033  5444  5444 I SmartAds: Atualizacao: checagem automática já feita há pouco
+12-01 19:11:59.055  5444  6331 E Kodi    : 2026-12-01 19:11:59.054 T:6331    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                     - NOTE: IGNORING THIS CAN LEAD TO MEMORY LEAKS!
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Error Type: <class 'subprocess.CalledProcessError'>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Traceback (most recent call last):
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/runner.py", line 14, in <module>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        from version_check import service  # pylint: disable=import-error
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/service.py", line 44, in <module>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        DISTRIBUTION = distro.linux_distribution(full_distribution_name=False)[0].lower()
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/distro/distro.py", line 123, in linux_distribution
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        return _distro.linux_distribution(full_distribution_name)
+12-01 19:12:13.139  5444  6330 I Kodi    : 2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)
+12-01 19:12:13.140  5444  6330 I Kodi    : 2026-12-01 19:12:13.140 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] TV: anuncio de video (VAST) ativo - tocado pelo player do Kodi, sem precisar de SDK novo no APK
+12-01 19:12:13.321  5444  6330 I Kodi    : 2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)
+12-01 19:12:23.920  5444  6370 I Kodi    : 2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home
+12-01 19:12:23.923  5444  6370 I Kodi    : 2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)
+2026-12-01 19:11:59.054 T:6331    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+                                                    - NOTE: IGNORING THIS CAN LEAD TO MEMORY LEAKS!
+                                                   Error Type: <class 'subprocess.CalledProcessError'>
+                                                   Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+                                                   Traceback (most recent call last):
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/runner.py", line 14, in <module>
+                                                       from version_check import service  # pylint: disable=import-error
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/service.py", line 44, in <module>
+                                                       DISTRIBUTION = distro.linux_distribution(full_distribution_name=False)[0].lower()
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/distro/distro.py", line 123, in linux_distribution
+                                                       return _distro.linux_distribution(full_distribution_name)
+2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)
+2026-12-01 19:12:13.140 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] TV: anuncio de video (VAST) ativo - tocado pelo player do Kodi, sem precisar de SDK novo no APK
+2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)
+2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home
+2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)
+12-01 19:11:07.013  5444  6103 I SmartAds: SeedBase: base estavel instalada (2136 arquivos)
+12-01 19:11:22.033  5444  5444 I SmartAds: Atualizacao: checagem automática já feita há pouco
+12-01 19:11:59.055  5444  6331 E Kodi    : 2026-12-01 19:11:59.054 T:6331    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                     - NOTE: IGNORING THIS CAN LEAD TO MEMORY LEAKS!
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Error Type: <class 'subprocess.CalledProcessError'>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Traceback (most recent call last):
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/runner.py", line 14, in <module>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        from version_check import service  # pylint: disable=import-error
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/service.py", line 44, in <module>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        DISTRIBUTION = distro.linux_distribution(full_distribution_name=False)[0].lower()
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/distro/distro.py", line 123, in linux_distribution
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        return _distro.linux_distribution(full_distribution_name)
+12-01 19:12:13.139  5444  6330 I Kodi    : 2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)
+12-01 19:12:13.140  5444  6330 I Kodi    : 2026-12-01 19:12:13.140 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] TV: anuncio de video (VAST) ativo - tocado pelo player do Kodi, sem precisar de SDK novo no APK
+12-01 19:12:13.321  5444  6330 I Kodi    : 2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)
+12-01 19:12:23.920  5444  6370 I Kodi    : 2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home
+12-01 19:12:23.923  5444  6370 I Kodi    : 2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)
+2026-12-01 19:11:59.054 T:6331    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+                                                    - NOTE: IGNORING THIS CAN LEAD TO MEMORY LEAKS!
+                                                   Error Type: <class 'subprocess.CalledProcessError'>
+                                                   Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+                                                   Traceback (most recent call last):
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/runner.py", line 14, in <module>
+                                                       from version_check import service  # pylint: disable=import-error
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/service.py", line 44, in <module>
+                                                       DISTRIBUTION = distro.linux_distribution(full_distribution_name=False)[0].lower()
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/distro/distro.py", line 123, in linux_distribution
+                                                       return _distro.linux_distribution(full_distribution_name)
+2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)
+2026-12-01 19:12:13.140 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] TV: anuncio de video (VAST) ativo - tocado pelo player do Kodi, sem precisar de SDK novo no APK
+2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)
+2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home
+2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)
+12-01 19:11:07.013  5444  6103 I SmartAds: SeedBase: base estavel instalada (2136 arquivos)
+12-01 19:11:22.033  5444  5444 I SmartAds: Atualizacao: checagem automática já feita há pouco
+12-01 19:11:59.055  5444  6331 E Kodi    : 2026-12-01 19:11:59.054 T:6331    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                     - NOTE: IGNORING THIS CAN LEAD TO MEMORY LEAKS!
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Error Type: <class 'subprocess.CalledProcessError'>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                    Traceback (most recent call last):
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/runner.py", line 14, in <module>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        from version_check import service  # pylint: disable=import-error
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/service.py", line 44, in <module>
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        DISTRIBUTION = distro.linux_distribution(full_distribution_name=False)[0].lower()
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                      File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/distro/distro.py", line 123, in linux_distribution
+12-01 19:11:59.055  5444  6331 E Kodi    :                                                        return _distro.linux_distribution(full_distribution_name)
+12-01 19:12:13.139  5444  6330 I Kodi    : 2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)
+12-01 19:12:13.140  5444  6330 I Kodi    : 2026-12-01 19:12:13.140 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] TV: anuncio de video (VAST) ativo - tocado pelo player do Kodi, sem precisar de SDK novo no APK
+12-01 19:12:13.321  5444  6330 I Kodi    : 2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)
+12-01 19:12:23.920  5444  6370 I Kodi    : 2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home
+12-01 19:12:23.923  5444  6370 I Kodi    : 2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)
+2026-12-01 19:11:59.054 T:6331    error <general>: EXCEPTION Thrown (PythonToCppException) : -->Python callback/script returned the following error<--
+                                                    - NOTE: IGNORING THIS CAN LEAD TO MEMORY LEAKS!
+                                                   Error Type: <class 'subprocess.CalledProcessError'>
+                                                   Error Contents: Command '('uname', '-rs')' died with <Signals.SIGSEGV: 11>.
+                                                   Traceback (most recent call last):
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/runner.py", line 14, in <module>
+                                                       from version_check import service  # pylint: disable=import-error
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/service.py", line 44, in <module>
+                                                       DISTRIBUTION = distro.linux_distribution(full_distribution_name=False)[0].lower()
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     File "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/service.xbmc.versioncheck/resources/lib/version_check/distro/distro.py", line 123, in linux_distribution
+                                                       return _distro.linux_distribution(full_distribution_name)
+2026-12-01 19:12:13.139 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] dispositivo: celular (Android com touchscreen fisico) | motor=vast (validacao-clickadilla-1508180-admob-desativado)
+2026-12-01 19:12:13.140 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] TV: anuncio de video (VAST) ativo - tocado pelo player do Kodi, sem precisar de SDK novo no APK
+2026-12-01 19:12:13.321 T:6330     info <general>: [service.smarted.bootstrap] [SmartAds] gancho de intersticial ligado (smartedtv-ads-v2, obrigatorio em toda troca; anti-duplicidade 10 s)
+2026-12-01 19:12:23.920 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] VAST (validacao-clickadilla-1508180-admob-desativado): sem pop-up de abertura em video na Home
+2026-12-01 19:12:23.923 T:6370     info <general>: [service.smarted.bootstrap] [SmartAds] aviso na tela: nao enviado (smartedtv.full.AppOpenActivity)

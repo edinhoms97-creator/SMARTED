@@ -1,0 +1,12 @@
+--- base/assets/addons/service.smarted.bootstrap/repair.py
++++ candidate/assets/addons/service.smarted.bootstrap/repair.py
+@@ -200,6 +200,9 @@
+         if os.path.isdir(target):
+             shutil.rmtree(target)
+         shutil.move(temporario, target)
++        if addon_id == BRAZUCA_ID:
++            import selection_vast
++            selection_vast.install_provider()
+         ok, reason = addon_status(addons_dir, addon_id)
+         _log(log, '%s %s a partir de %s (%s)' % (
+             'RESTAURADO' if ok else 'FALHOU', addon_id, os.path.basename(package), reason))

@@ -1,0 +1,77 @@
+{
+  "base_apk_sha256": "1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414",
+  "apk_sha256": "e29316e06b95de55d0325db9c65fd91790b44a4e4ed32d24cdbf3f40c3b48da6",
+  "changed": [
+    "AndroidManifest.xml",
+    "assets/addons/service.smarted.bootstrap/ao_vivo.py",
+    "assets/addons/service.smarted.bootstrap/repair.py",
+    "assets/addons/service.smarted.bootstrap/selection-providers.json",
+    "assets/addons/service.smarted.bootstrap/selection-providers.zip",
+    "assets/addons/service.smarted.bootstrap/selection_vast.py",
+    "assets/addons/service.smarted.bootstrap/smart_ads.py",
+    "assets/smarted/profile/addons/packages/plugin.video.BrazucaPlay.Matrix-2.1.4.zip",
+    "assets/smarted/profile/addons/plugin.video.BrazucaPlay.Matrix/default.py"
+  ],
+  "preserved_entries": 8048,
+  "added": [
+    "assets/addons/service.smarted.bootstrap/selection-providers.json",
+    "assets/addons/service.smarted.bootstrap/selection-providers.zip",
+    "assets/addons/service.smarted.bootstrap/selection_vast.py"
+  ],
+  "all_dex_byte_identical": true,
+  "engine_tracking_bytes_identical": true,
+  "native_ad_cycles_tested": false,
+  "physical_device_tested": false,
+  "real_inventory_tested": false,
+  "owners": {
+    "playlist": 3,
+    "player_normal": 6
+  },
+  "provider_raw_before": "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42",
+  "provider_raw_after": "050f4b716330f0b16eb7317e18ed75b63d52a1611048eceba2a5649fde026295",
+  "upgrade_variants": {
+    "f938c3848f4d95e0a131faf7b22c5263604ec92ec363d86800da2bb6d5df9b42": "050f4b716330f0b16eb7317e18ed75b63d52a1611048eceba2a5649fde026295",
+    "e59e2e774fd7a81f6b264e276903c6a91c6175202789c560a69c005ac7b9979e": "d96f16f611989fa0ef6b0b0c89174afefeac77ba6a179f8b4b760d06dc803df1"
+  },
+  "nested_owners": {
+    "playlist": 3,
+    "player_normal": 6
+  },
+  "admob_components_disabled": {
+    "smartedtv.full.AppOpenActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "smartedtv.full.PreRollActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.AdActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.MobileAdsInitProvider": {
+      "tag": "provider",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.AdService": {
+      "tag": "service",
+      "enabled_before": 4294967295,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.OutOfContextTestingActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    },
+    "com.google.android.gms.ads.NotificationHandlerActivity": {
+      "tag": "activity",
+      "enabled_before": true,
+      "enabled_after": false
+    }
+  }
+}

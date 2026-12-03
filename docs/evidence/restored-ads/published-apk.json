@@ -1,0 +1,35 @@
+{
+  "run": 46548440171,
+  "base_commit": "b9cf4f135ea1577553f7cc51d64329860192d9be",
+  "correction_commit": "cd79319d50581237db7629160b719a8317c3a9f8",
+  "server_asset": {
+    "browser_download_url": "https://github.com/edinhoms97-creator/SMARTED/releases/download/smarted-restored-ads-live-46548440171-1/SMARTEDTV-universal.apk",
+    "digest": "sha256:d9f5317d3279c5a4e07a14ddd831d0a0bfd793e25325afe792471f0d45de521c",
+    "name": "SMARTEDTV-universal.apk",
+    "size": 263247355
+  },
+  "preservation": {
+    "base_build": 46532120419,
+    "base_commit": "b9cf4f135ea1577553f7cc51d64329860192d9be",
+    "base_sha256": "fb26613b9d78160f6ca6f843619832074e44ef7c0dc89def32be19dd8fb8705e",
+    "apk_sha256": "d9f5317d3279c5a4e07a14ddd831d0a0bfd793e25325afe792471f0d45de521c",
+    "changed": [
+      "assets/addons/service.smarted.bootstrap/live_return.py",
+      "assets/addons/service.smarted.bootstrap/vast_live.py"
+    ],
+    "preserved_entries": 8052,
+    "shared_smart_ads_ads_vast_ads_regra_ao_vivo_byte_identical": true,
+    "no_shared_monitor_hooks_or_skip_tokens": true,
+    "vast_playback_callbacks_tracking_watchdogs_text_identical": true,
+    "original_error_timeout_recovery_text_identical": true,
+    "vod_admob_frequency_and_return_window_unchanged": true,
+    "protected_module_sha256": {
+      "smart_ads.py": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+      "ads_vast.py": "5dedb2b91543801991254ced38ca40093943961d7ef31e7be350aaceb44dbc2a",
+      "ads_regra.py": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+      "ao_vivo.py": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c"
+    },
+    "apk_bytes": 263247355,
+    "same_signing_certificate": true
+  }
+}

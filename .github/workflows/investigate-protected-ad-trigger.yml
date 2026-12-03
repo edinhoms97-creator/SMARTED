@@ -1,0 +1,119 @@
+name: Exact protected candidate - read-only Android trigger investigation
+on:
+  workflow_call:
+    inputs:
+      stability:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download exact candidate without rebuilding and verify frozen inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/protected-trigger
+          gh release download smarted-external-vigia-46691361022-1 --pattern SMARTEDTV-universal.apk --dir .cache/protected-trigger
+          echo '1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414  .cache/protected-trigger/SMARTEDTV-universal.apk' | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          evidence=Path('docs/evidence/protected-vast-external')
+          expected=json.loads((evidence/'preservation.json').read_text())['protected']
+          with zipfile.ZipFile('.cache/protected-trigger/SMARTEDTV-universal.apk') as z:
+              actual={p:hashlib.sha256(z.read(p)).hexdigest() for p in expected}
+              assert all(actual[p]==v['after_sha256']==v['before_sha256'] for p,v in expected.items())
+              # Compare candidate watcher to the previously reviewed exact diff
+              # through SHA, not by applying a newer patch to this APK.
+              watcher=hashlib.sha256(z.read('assets/addons/service.smarted.bootstrap/ao_vivo.py')).hexdigest()
+          Path('.cache/protected-trigger/input-inventory.json').write_text(json.dumps(dict(apk_sha256='1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414',protected=actual,ao_vivo_sha256=watcher),indent=2))
+          print('::notice title=Exact trigger investigation input::'+Path('.cache/protected-trigger/input-inventory.json').read_text().replace('\n',''))
+          PY
+      - name: Controlled monitor failures BEFORE any application change
+        if: inputs.stability
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          out=Path('.cache/vast-external-only/reference');out.mkdir(parents=True,exist_ok=True)
+          with zipfile.ZipFile('.cache/protected-trigger/SMARTEDTV-universal.apk') as z:
+              for name in ('smart_ads.py','ads_regra.py'):
+                  (out/name).write_bytes(z.read('assets/addons/service.smarted.bootstrap/'+name))
+          PY
+          python3 tools/test_probe_vast_session_failures.py
+          python3 tools/probe_vast_session_failures.py .cache/vast-external-only/reference .cache/protected-trigger/fault-evidence
+      - name: Inspect original native AdMob bridge without execution or mutation
+        if: inputs.stability
+        run: python3 tools/inspect_native_admob_suspension.py .cache/protected-trigger/SMARTEDTV-universal.apk "$ANDROID_HOME/build-tools/35.0.0/dexdump" .cache/protected-trigger/native-evidence
+      - name: Native bridge evidence segment 1
+        if: inputs.stability
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))[:9]:
+              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
+          PY
+      - name: Native bridge evidence segment 2
+        if: inputs.stability
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))[9:18]:
+              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
+          PY
+      - name: Native bridge evidence segment 3
+        if: inputs.stability
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          parts=sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))
+          for p in parts[18:27]:
+              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
+          if len(parts)>27:print('::warning::Full native read-only evidence retained in artifact; annotation preview partial')
+          PY
+      - name: Android controlled environment and original UI/catalog only
+        timeout-minutes: 65
+        env:
+          ANDROID_PROTECTED_TRIGGER_DIAGNOSTIC: true
+          SMARTED_VAST_STABILITY_DIAGNOSTIC: ${{ inputs.stability }}
+        run: |
+          set -Eeuo pipefail
+          sudo chmod a+rw /dev/kvm
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 tools/android_validation_environment.py --prepare --apk .cache/protected-trigger/SMARTEDTV-universal.apk --report .cache/android-validation/result.json
+      - name: Emit small read-only native observations, no raw catalog URLs in annotations
+        if: always()
+        run: |
+          python3 tools/read_android_monitor_logs.py .cache/android-validation
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('.cache/android-validation/protected-trigger/report.json')
+          if not p.exists():
+              print('::warning title=Trigger investigation not reached::Read environment result; no content/ad cycle is approved')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: protected-trigger-investigation
+          retention-days: 14
+          path: |
+            .cache/protected-trigger/input-inventory.json
+            .cache/protected-trigger/fault-evidence/
+            .cache/protected-trigger/native-evidence/
+            .cache/android-validation/
+            .cache/android-emulator.log

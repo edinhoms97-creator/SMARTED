@@ -1,0 +1,161 @@
+[
+  {
+    "at": 359.012,
+    "cycle": "later-channel",
+    "event": "content-request",
+    "thread": "MainThread",
+    "media": "next-live.m3u8"
+  },
+  {
+    "at": 367.57,
+    "cycle": "later-channel",
+    "event": "vast-cycle-enter",
+    "thread": "smarted-vast-preroll",
+    "snapshot": {
+      "file": "lab-live-next",
+      "playing": true,
+      "position": 1.884,
+      "duration": 0.0,
+      "paused": false
+    }
+  },
+  {
+    "at": 445.1,
+    "cycle": "later-channel",
+    "event": "cycle-observed",
+    "thread": "MainThread",
+    "result": {
+      "cycle": "later-channel",
+      "native_milestones": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "receipt": {},
+      "finished": false,
+      "after": {
+        "file": "lab-ad",
+        "playing": true,
+        "position": 74.512,
+        "duration": 24.0,
+        "paused": false
+      }
+    }
+  },
+  {
+    "at": 476.632,
+    "cycle": "vod-after",
+    "event": "content-request",
+    "thread": "MainThread",
+    "media": "content.mp4"
+  },
+  {
+    "at": 479.869,
+    "cycle": "vod-after",
+    "event": "vast-cycle-return",
+    "thread": "smarted-vast-preroll",
+    "receipt": {
+      "exibido": true,
+      "motivo": "pulado",
+      "segundos": 45.1,
+      "eventos": [
+        "firstQuartile",
+        "midpoint",
+        "skip",
+        "start",
+        "thirdQuartile"
+      ],
+      "precisa_restaurar": true,
+      "live_native_end_confirmed": false,
+      "conteudo_devolvido": true,
+      "retomada_confirmada": true
+    },
+    "snapshot": {
+      "file": "lab-live-next",
+      "playing": true,
+      "position": 0.0,
+      "duration": 120.0,
+      "paused": false
+    }
+  },
+  {
+    "at": 484.474,
+    "cycle": "vod-after",
+    "event": "vast-cycle-enter",
+    "thread": "smarted-vast-preroll",
+    "snapshot": {
+      "file": "lab-live-next",
+      "playing": true,
+      "position": 1.798,
+      "duration": 0.0,
+      "paused": false
+    }
+  },
+  {
+    "at": 538.404,
+    "cycle": "vod-after",
+    "event": "vast-cycle-return",
+    "thread": "smarted-vast-preroll",
+    "receipt": {
+      "exibido": true,
+      "motivo": "timeout-anuncio",
+      "segundos": 45.4,
+      "eventos": [
+        "firstQuartile",
+        "midpoint",
+        "start",
+        "thirdQuartile"
+      ],
+      "precisa_restaurar": true,
+      "live_native_end_confirmed": false,
+      "conteudo_devolvido": true,
+      "retomada_confirmada": true
+    },
+    "snapshot": {
+      "file": "lab-live-next",
+      "playing": true,
+      "position": 48.122,
+      "duration": 24.0,
+      "paused": false
+    }
+  },
+  {
+    "at": 539.996,
+    "cycle": "vod-after",
+    "event": "cycle-observed",
+    "thread": "MainThread",
+    "result": {
+      "cycle": "vod-after",
+      "native_milestones": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.4,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": false,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "finished": true,
+      "after": {
+        "file": "lab-live-next",
+        "playing": true,
+        "position": 48.122,
+        "duration": 24.0,
+        "paused": false
+      }
+    }
+  }
+]

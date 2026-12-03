@@ -1,0 +1,55 @@
+name: Inspect exact final APK VOD routes
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Read immutable APK
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/vod-coverage/base
+          gh release download smartedtv-live-admob-dismiss-final-2 --pattern SMARTEDTV-universal.apk --dir .cache/vod-coverage/base
+          python3 tools/read_vod_coverage.py
+      - name: Inspection chunks 48
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[48:56]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
+          PY
+      - name: Inspection chunks 56
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[56:64]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
+          PY
+      - name: Inspection chunks 64
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[64:72]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
+          PY
+      - name: Inspection chunks 72
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[72:80]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
+          PY
+      - name: Inspection chunks 80
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[80:88]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
+          PY
+      - name: Inspection chunks 88
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/vod-coverage/chunks.json'))[88:96]:print('::notice title=VOD coverage source::'+json.dumps(chunk))
+          PY

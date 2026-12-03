@@ -1,0 +1,12 @@
+test_changed_source_cannot_be_called_exact (__main__.FaultTests.test_changed_source_cannot_be_called_exact) ... ok
+test_different_content_eligible_but_same_return_not_new_opportunity (__main__.FaultTests.test_different_content_eligible_but_same_return_not_new_opportunity) ... ok
+test_normal_negative_dispatch_does_not_stick_in_controlled_harness (__main__.FaultTests.test_normal_negative_dispatch_does_not_stick_in_controlled_harness) ... ok
+test_normal_success_double_is_not_native_playback_evidence (__main__.FaultTests.test_normal_success_double_is_not_native_playback_evidence) ... ok
+test_return_bookkeeping_failure_reproduces_stuck_flag (__main__.FaultTests.test_return_bookkeeping_failure_reproduces_stuck_flag) ... ok
+test_thread_start_failure_reproduces_stuck_flag_and_blocks_new_content (__main__.FaultTests.test_thread_start_failure_reproduces_stuck_flag_and_blocks_new_content) ... ok
+test_required_twenty_rows_include_real_restart_and_no_second_selection (__main__.MatrixTests.test_required_twenty_rows_include_real_restart_and_no_second_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.034s
+
+OK

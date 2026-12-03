@@ -1,0 +1,267 @@
+{
+  "native_run": 46529591617,
+  "native_commit": "495226a363dcc13b17c60c3263c4fe0a86fdd2fb",
+  "native_apk_sha256": "da8780d10b8ec51b97fff32c55c8ba75dc1a05988517222987a50fc530a91491",
+  "read_only_verification_run": 46531349496,
+  "no_extra_playback_for_reader": true,
+  "native_acceptance": {
+    "status": "native-lab-cycles-recorded",
+    "tracker_start_confirmed": true,
+    "fixture_cycles": [
+      {
+        "cycle": "vod-before",
+        "checks": {
+          "receipt_collected": true,
+          "native_ad_identity_seen": true,
+          "receipt_concluded": false,
+          "quartiles_in_order_once": false,
+          "start_belongs_to_ad": false,
+          "native_progress_18s_seen": false,
+          "complete_not_premature": false,
+          "one_restore_after_complete": false,
+          "return_to_original_confirmed": true
+        },
+        "passed": false
+      },
+      {
+        "cycle": "live-1",
+        "checks": {
+          "receipt_collected": true,
+          "native_ad_identity_seen": true,
+          "receipt_concluded": true,
+          "quartiles_in_order_once": true,
+          "start_belongs_to_ad": true,
+          "native_progress_18s_seen": true,
+          "complete_not_premature": true,
+          "one_restore_after_complete": true,
+          "return_to_original_confirmed": true
+        },
+        "passed": true
+      },
+      {
+        "cycle": "live-2",
+        "checks": {
+          "receipt_collected": true,
+          "native_ad_identity_seen": true,
+          "receipt_concluded": false,
+          "quartiles_in_order_once": false,
+          "start_belongs_to_ad": true,
+          "native_progress_18s_seen": true,
+          "complete_not_premature": false,
+          "one_restore_after_complete": false,
+          "return_to_original_confirmed": false
+        },
+        "passed": false
+      },
+      {
+        "cycle": "live-3",
+        "checks": {
+          "receipt_collected": true,
+          "native_ad_identity_seen": true,
+          "receipt_concluded": true,
+          "quartiles_in_order_once": true,
+          "start_belongs_to_ad": true,
+          "native_progress_18s_seen": true,
+          "complete_not_premature": true,
+          "one_restore_after_complete": true,
+          "return_to_original_confirmed": true
+        },
+        "passed": true
+      },
+      {
+        "cycle": "vod-after",
+        "checks": {
+          "receipt_collected": false,
+          "native_ad_identity_seen": true,
+          "receipt_concluded": false,
+          "quartiles_in_order_once": false,
+          "start_belongs_to_ad": false,
+          "native_progress_18s_seen": true,
+          "complete_not_premature": false,
+          "one_restore_after_complete": false,
+          "return_to_original_confirmed": false
+        },
+        "passed": false
+      }
+    ],
+    "fixture_cycles_passed": 2,
+    "native_fixture_validated": false,
+    "correction_validated": false,
+    "user_catalog_or_provider_validation": false
+  },
+  "cycles": [
+    {
+      "cycle": "live-1",
+      "native_milestones": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "finished": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 33.1,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "http_204_pixel_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "worker_ended_callback_count": 1,
+      "restore_requests": 1,
+      "live_logs": [
+        "[SmartAdsLive] {\"event\": \"ad-bound\", \"thread\": \"smarted-vast-preroll\"}",
+        "[SmartAdsLive] {\"event\": \"ad-native-ended\", \"thread\": \"smarted-vast-preroll\"}",
+        "[SmartAdsLive] {\"event\": \"ad-terminal\", \"thread\": \"smarted-vast-preroll\", \"reason\": \"concluido\", \"native_ended\": true}",
+        "[SmartAdsLive] {\"event\": \"restore-once\", \"thread\": \"smarted-vast-preroll\", \"reason\": \"concluido\"}"
+      ]
+    },
+    {
+      "cycle": "live-2",
+      "native_milestones": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "finished": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.0,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": false,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "http_204_pixel_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1
+      },
+      "worker_ended_callback_count": 0,
+      "restore_requests": 1,
+      "live_logs": [
+        "[SmartAdsLive] {\"event\": \"ad-bound\", \"thread\": \"smarted-vast-preroll\"}",
+        "[SmartAdsLive] {\"event\": \"ad-terminal\", \"thread\": \"smarted-vast-preroll\", \"reason\": \"timeout-anuncio\", \"native_ended\": false}",
+        "[SmartAdsLive] {\"event\": \"restore-once\", \"thread\": \"smarted-vast-preroll\", \"reason\": \"timeout-anuncio\"}"
+      ]
+    },
+    {
+      "cycle": "live-3",
+      "native_milestones": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "finished": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 22.5,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "http_204_pixel_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "worker_ended_callback_count": 1,
+      "restore_requests": 1,
+      "live_logs": [
+        "[SmartAdsLive] {\"event\": \"ad-bound\", \"thread\": \"smarted-vast-preroll\"}",
+        "[SmartAdsLive] {\"event\": \"ad-native-ended\", \"thread\": \"smarted-vast-preroll\"}",
+        "[SmartAdsLive] {\"event\": \"ad-terminal\", \"thread\": \"smarted-vast-preroll\", \"reason\": \"concluido\", \"native_ended\": true}",
+        "[SmartAdsLive] {\"event\": \"restore-once\", \"thread\": \"smarted-vast-preroll\", \"reason\": \"concluido\"}"
+      ]
+    },
+    {
+      "cycle": "vod-after",
+      "native_milestones": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "finished": false,
+      "receipt": {},
+      "http_204_pixel_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1
+      },
+      "worker_ended_callback_count": 0,
+      "restore_requests": 1,
+      "live_logs": []
+    },
+    {
+      "cycle": "vod-before",
+      "native_milestones": [
+        0,
+        6
+      ],
+      "finished": true,
+      "receipt": {
+        "exibido": true,
+        "motivo": "travamento",
+        "segundos": 6.2,
+        "eventos": [
+          "start"
+        ],
+        "precisa_restaurar": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "http_204_pixel_receipts": {
+        "start": 1,
+        "impression": 1
+      },
+      "worker_ended_callback_count": 0,
+      "restore_requests": 1,
+      "live_logs": []
+    }
+  ],
+  "physical_tested": false,
+  "provider_dashboard_verified": false,
+  "production_tracking_sent_for_test": false
+}

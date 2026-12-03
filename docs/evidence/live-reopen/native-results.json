@@ -1,0 +1,229 @@
+{
+  "run": 46536562175,
+  "commit": "97e16a6a070ad9c704c560ef084d8445023cdadd",
+  "summary": {
+    "native_status": "native-lab-cycles-recorded",
+    "three_live_cycles_passed": true,
+    "later_different_channel_normal_ad_observed": true,
+    "physical_device_tested": false,
+    "provider_dashboard_verified": false,
+    "production_pixels_sent_for_test": false
+  },
+  "cycles": [
+    {
+      "cycle": "live-1",
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 33.1,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "http_204_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 34.491,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "a6ad187ea8603d3b349ff90245b5d7db49c02e9cfd62a23a17939e3c551758d3",
+          "listitem_retained": true
+        },
+        {
+          "at": 76.474,
+          "event": "ad-released"
+        },
+        {
+          "at": 76.949,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 84.472,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "Player.Process(videocodec)",
+          "progress": 1.545
+        }
+      ],
+      "passed": true,
+      "captured_url_sha_matches_full_original_including_query": true
+    },
+    {
+      "cycle": "live-2",
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 23.7,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "http_204_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 153.689,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "a85e239828e087c78b67dfb5dea27057edd9c7075055cf6324805b44bf7d1a80",
+          "listitem_retained": true
+        },
+        {
+          "at": 181.592,
+          "event": "ad-released"
+        },
+        {
+          "at": 182.389,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 187.71,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "Player.Process(videocodec)",
+          "progress": 0.543
+        }
+      ],
+      "passed": true,
+      "captured_url_sha_matches_full_original_including_query": true
+    },
+    {
+      "cycle": "live-3",
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 22.2,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": true,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true,
+        "live_fresh_reopen": true,
+        "live_fresh_reopen_confirmed": true
+      },
+      "http_204_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1,
+        "complete": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 257.116,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "a0fa00f8772214d435db32bd1bd2c091483cbc243880659d627e310b5341c9bf",
+          "listitem_retained": true
+        },
+        {
+          "at": 284.724,
+          "event": "ad-released"
+        },
+        {
+          "at": 285.394,
+          "event": "new-play-request",
+          "entries": 1,
+          "mechanism": "Player.play(new-playlist)"
+        },
+        {
+          "at": 290.859,
+          "event": "channel-video-confirmed",
+          "native_av_started": true,
+          "width": 320.0,
+          "codec": "Player.Process(videocodec)",
+          "progress": 0.714
+        }
+      ],
+      "passed": true,
+      "captured_url_sha_matches_full_original_including_query": true
+    },
+    {
+      "cycle": "later-channel",
+      "receipt": {
+        "exibido": true,
+        "motivo": "timeout-anuncio",
+        "segundos": 45.3,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "live_native_end_confirmed": false,
+        "conteudo_devolvido": true,
+        "retomada_confirmada": true
+      },
+      "http_204_receipts": {
+        "impression": 1,
+        "start": 1,
+        "firstQuartile": 1,
+        "midpoint": 1,
+        "thirdQuartile": 1
+      },
+      "vast_cycles_entered": 1,
+      "fresh_events": [
+        {
+          "at": 298.937,
+          "event": "channel-captured",
+          "source": "selected-listitem",
+          "route_sha256": "3cfd19bbc352b3c6304072ccc46655cc5fb30af186b0747da90501ca427dd04b",
+          "listitem_retained": true
+        }
+      ],
+      "passed": false,
+      "captured_url_sha_matches_full_original_including_query": true
+    }
+  ],
+  "limitation": "Player.Process(videocodec) returned the literal infolabel in this runtime, not an actual codec name. Do not use that field as codec proof. Native AVStarted + actual numeric video width + advancing native clock are the documented confirmation, not a TV-frame/visual assertion."
+}

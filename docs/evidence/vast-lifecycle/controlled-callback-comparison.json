@@ -1,0 +1,64 @@
+{
+  "kind": "CONTROLLED model of creator-thread callback queue; NOT native runtime or provider receipts",
+  "comparison": [
+    {
+      "variant": "previous-vod-worker-contract",
+      "receipt": {
+        "exibido": true,
+        "motivo": "interrompido",
+        "segundos": 4.1,
+        "eventos": [
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "url_anuncio": "ad.mp4"
+      },
+      "tracking_dispatch": [
+        "impression",
+        "start",
+        "creativeView",
+        "firstQuartile",
+        "midpoint",
+        "thirdQuartile",
+        "error"
+      ],
+      "simulated_seconds": 4.100000000000001,
+      "observer_active_after_return": [
+        false
+      ]
+    },
+    {
+      "variant": "lifecycle-candidate",
+      "receipt": {
+        "exibido": true,
+        "motivo": "concluido",
+        "segundos": 3.8,
+        "eventos": [
+          "complete",
+          "firstQuartile",
+          "midpoint",
+          "start",
+          "thirdQuartile"
+        ],
+        "precisa_restaurar": true,
+        "url_anuncio": "ad.mp4"
+      },
+      "tracking_dispatch": [
+        "impression",
+        "start",
+        "creativeView",
+        "firstQuartile",
+        "midpoint",
+        "thirdQuartile",
+        "complete"
+      ],
+      "simulated_seconds": 4.000000000000002,
+      "observer_active_after_return": [
+        false
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+--- b9cf4f135ea1577553f7cc51d64329860192d9be/vast_live.py
++++ selective-restore/vast_live.py
+@@ -209,11 +209,33 @@
+     if not _SESSION_LOCK.acquire(False):
+         return {'exibido': False, 'motivo': 'live-ocupado', 'precisa_restaurar': False}
+     try:
++        # Capture failures must NEVER prevent the original ad request.
++        channel = None
++        try:
++            from live_return import capture
++            channel = capture(estado, log=log)
++        except Exception as error:
++            _live_event(log, 'channel-capture-failed', error=type(error).__name__)
+         def play(ad, **kwargs):
+             return reproduzir_live(vast, ad, **kwargs)
+         receipt = vast.exibir(log=log, tag=tag, altura_tela=altura_tela,
+                              tempo_maximo=tempo_maximo, baixar_tag=baixar_tag,
+                              tocar=tocar, dormir=dormir, _reproduzir_live=play)
++        if receipt.get('motivo') == 'concluido' and receipt.get('live_native_end_confirmed'):
++            confirmed = False
++            try:
++                from live_return import reopen
++                confirmed = reopen(channel or dict(estado, route=estado.get('caminho', ''),
++                                                   original_path=estado.get('caminho', '')),
++                                   receipt.get('url_anuncio', ''), log=log,
++                                   dormir=dormir, agora=vast._agora)
++            except Exception as error:
++                _live_event(log, 'channel-reopen-failed', error=type(error).__name__)
++            receipt['conteudo_devolvido'] = confirmed
++            receipt['retomada_confirmada'] = confirmed
++            receipt['live_fresh_reopen'] = True
++            receipt['live_fresh_reopen_confirmed'] = confirmed
++            return receipt
+         # Never clobber an unrelated user-selected stream. Real failures and
+         # original timeout still recover, without fabricating complete.
+         if receipt.get('motivo') != 'conteudo-substituido' and (receipt.get('exibido') or receipt.get('precisa_restaurar') or not vast._player_tocando_video()):

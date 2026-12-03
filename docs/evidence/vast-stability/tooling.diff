@@ -1,0 +1,832 @@
+diff --git a/.github/workflows/build-universal-apk.yml b/.github/workflows/build-universal-apk.yml
+index 5025ef5..0ec4de7 100644
+--- a/.github/workflows/build-universal-apk.yml
++++ b/.github/workflows/build-universal-apk.yml
+@@ -365,6 +365,23 @@ jobs:
+               print('::notice title=Publish diagnostic chunks::'+json.dumps({'part':i//3500,'data':data[i:i+3500]}))
+           PYLOG
+ 
++      - name: Read-only evidence continuation 2
++        run: |
++          python3 - <<'PY'
++          from pathlib import Path
++          for p in sorted(Path('.cache/trigger-read-transfer').glob('*.json'))[8:16]:
++              print('::notice title=Read-only trigger evidence bundle::'+p.read_text())
++          PY
++      - name: Read-only evidence continuation 3
++        run: |
++          python3 - <<'PY'
++          from pathlib import Path
++          parts=sorted(Path('.cache/trigger-read-transfer').glob('*.json'))
++          for p in parts[16:24]:
++              print('::notice title=Read-only trigger evidence bundle::'+p.read_text())
++          if len(parts)>24:print('::warning::Read-only preview truncated; full evidence remains in original artifact')
++          PY
++
+   recover_publication:
+     if: inputs.publish_existing_run != ''
+     runs-on: ubuntu-24.04
+@@ -414,7 +431,7 @@ jobs:
+           fi
+ 
+   vast_function_lab:
+-    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && !startsWith(inputs.vast_function_lab, 'tracking-f-read-') && inputs.vast_function_lab != 'universal-routing-audit' && inputs.vast_function_lab != 'tracking-f-identity' && inputs.vast_function_lab != 'protected-trigger-investigate' && inputs.vast_function_lab != 'protected-external-build' && inputs.vast_function_lab != 'protected-external-audit' && inputs.vast_function_lab != 'vast-restore-release' && inputs.vast_function_lab != 'vast-lifecycle-release' && inputs.vast_function_lab != 'live-orchestration-release' && inputs.vast_function_lab != 'live-reopen-release' && inputs.vast_function_lab != 'live-callback-release' && inputs.vast_function_lab != 'live-callback-repack-46529591617' && !startsWith(inputs.vast_function_lab, 'live-callback-evidence-') && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
++    if: inputs.vast_function_lab != '' && inputs.vast_function_lab != 'history-startup' && inputs.vast_function_lab != 'history-budget' && inputs.vast_function_lab != 'history-release' && inputs.vast_function_lab != 'content-links-inspect' && inputs.vast_function_lab != 'content-links-release' && inputs.vast_function_lab != 'content-links-validate' && inputs.vast_function_lab != 'brazuca-resolver-release' && inputs.vast_function_lab != 'vast-three-release' && inputs.vast_function_lab != 'live-vast-inspect' && inputs.vast_function_lab != 'live-vast-release' && inputs.vast_function_lab != 'native-live-forensics' && inputs.vast_function_lab != 'live-callback-native-diagnostic' && !startsWith(inputs.vast_function_lab, 'tracking-f-read-') && inputs.vast_function_lab != 'vast-stability-diagnostic' && inputs.vast_function_lab != 'universal-routing-audit' && inputs.vast_function_lab != 'tracking-f-identity' && inputs.vast_function_lab != 'protected-trigger-investigate' && inputs.vast_function_lab != 'protected-external-build' && inputs.vast_function_lab != 'protected-external-audit' && inputs.vast_function_lab != 'vast-restore-release' && inputs.vast_function_lab != 'vast-lifecycle-release' && inputs.vast_function_lab != 'live-orchestration-release' && inputs.vast_function_lab != 'live-reopen-release' && inputs.vast_function_lab != 'live-callback-release' && inputs.vast_function_lab != 'live-callback-repack-46529591617' && !startsWith(inputs.vast_function_lab, 'live-callback-evidence-') && !startsWith(inputs.vast_function_lab, 'native-lab-contract')
+     runs-on: ubuntu-24.04
+     timeout-minutes: 15
+     permissions:
+@@ -1675,10 +1692,12 @@ jobs:
+       build_candidate: ${{ inputs.vast_function_lab == 'protected-external-build' }}
+ 
+   protected_trigger_investigation:
+-    if: inputs.vast_function_lab == 'protected-trigger-investigate'
++    if: inputs.vast_function_lab == 'protected-trigger-investigate' || inputs.vast_function_lab == 'vast-stability-diagnostic'
+     permissions:
+       contents: read
+     uses: ./.github/workflows/investigate-protected-ad-trigger.yml
++    with:
++      stability: ${{ inputs.vast_function_lab == 'vast-stability-diagnostic' }}
+ 
+   tracking_f_identity:
+     if: inputs.vast_function_lab == 'tracking-f-identity' || startsWith(inputs.vast_function_lab, 'tracking-f-read-')
+diff --git a/.github/workflows/investigate-protected-ad-trigger.yml b/.github/workflows/investigate-protected-ad-trigger.yml
+index f927290..72620a2 100644
+--- a/.github/workflows/investigate-protected-ad-trigger.yml
++++ b/.github/workflows/investigate-protected-ad-trigger.yml
+@@ -1,6 +1,10 @@
+ name: Exact protected candidate - read-only Android trigger investigation
+ on:
+   workflow_call:
++    inputs:
++      stability:
++        type: boolean
++        default: false
+ permissions:
+   contents: read
+ jobs:
+@@ -39,10 +43,53 @@ jobs:
+           Path('.cache/protected-trigger/input-inventory.json').write_text(json.dumps(dict(apk_sha256='1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414',protected=actual,ao_vivo_sha256=watcher),indent=2))
+           print('::notice title=Exact trigger investigation input::'+Path('.cache/protected-trigger/input-inventory.json').read_text().replace('\n',''))
+           PY
++      - name: Controlled monitor failures BEFORE any application change
++        if: inputs.stability
++        run: |
++          python3 - <<'PY'
++          import zipfile
++          from pathlib import Path
++          out=Path('.cache/vast-external-only/reference');out.mkdir(parents=True,exist_ok=True)
++          with zipfile.ZipFile('.cache/protected-trigger/SMARTEDTV-universal.apk') as z:
++              for name in ('smart_ads.py','ads_regra.py'):
++                  (out/name).write_bytes(z.read('assets/addons/service.smarted.bootstrap/'+name))
++          PY
++          python3 tools/test_probe_vast_session_failures.py
++          python3 tools/probe_vast_session_failures.py .cache/vast-external-only/reference .cache/protected-trigger/fault-evidence
++      - name: Inspect original native AdMob bridge without execution or mutation
++        if: inputs.stability
++        run: python3 tools/inspect_native_admob_suspension.py .cache/protected-trigger/SMARTEDTV-universal.apk "$ANDROID_HOME/build-tools/35.0.0/dexdump" .cache/protected-trigger/native-evidence
++      - name: Native bridge evidence segment 1
++        if: inputs.stability
++        run: |
++          python3 - <<'PY'
++          from pathlib import Path
++          for p in sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))[:9]:
++              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
++          PY
++      - name: Native bridge evidence segment 2
++        if: inputs.stability
++        run: |
++          python3 - <<'PY'
++          from pathlib import Path
++          for p in sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))[9:18]:
++              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
++          PY
++      - name: Native bridge evidence segment 3
++        if: inputs.stability
++        run: |
++          python3 - <<'PY'
++          from pathlib import Path
++          parts=sorted(Path('.cache/protected-trigger/native-evidence').glob('native-notice-*.json'))
++          for p in parts[18:27]:
++              print('::notice title=Native AdMob bridge chunks::'+p.read_text())
++          if len(parts)>27:print('::warning::Full native read-only evidence retained in artifact; annotation preview partial')
++          PY
+       - name: Android controlled environment and original UI/catalog only
+         timeout-minutes: 65
+         env:
+           ANDROID_PROTECTED_TRIGGER_DIAGNOSTIC: true
++          SMARTED_VAST_STABILITY_DIAGNOSTIC: ${{ inputs.stability }}
+         run: |
+           set -Eeuo pipefail
+           sudo chmod a+rw /dev/kvm
+@@ -66,5 +113,7 @@ jobs:
+           retention-days: 14
+           path: |
+             .cache/protected-trigger/input-inventory.json
++            .cache/protected-trigger/fault-evidence/
++            .cache/protected-trigger/native-evidence/
+             .cache/android-validation/
+             .cache/android-emulator.log
+diff --git a/tools/android_protected_trigger_diagnostic.py b/tools/android_protected_trigger_diagnostic.py
+index bc6d706..04c3449 100644
+--- a/tools/android_protected_trigger_diagnostic.py
++++ b/tools/android_protected_trigger_diagnostic.py
+@@ -7,6 +7,7 @@ Unobserved HTTP bodies/flags are UNKNOWN, never inferred as no-fill or success.
+ """
+ import hashlib
+ import json
++import os
+ from pathlib import Path
+ import re
+ import subprocess
+@@ -34,19 +35,52 @@ def plan():
+             for p in (1, 2) for i, (k, s) in enumerate(sequence, 1)]
+ 
+ 
++def stability_plan():
++    sequence = [
++        ('vod', 'movie-1', 'select'), ('vod', 'movie-2', 'select'),
++        ('vod', 'movie-3', 'select'), ('live', 'channel-1', 'select'),
++        ('live', 'channel-1', 'observe-return-no-selection'),
++        ('live', 'channel-2', 'select'), ('live', 'channel-3', 'select'),
++        ('vod', 'movie-4', 'observe-live-vod-transition'),
++        ('vod', 'movie-4', 'select'), ('vod', 'movie-4', 'restart'),
++    ]
++    return [dict(phase=p, number=i, kind=k, selection=name, operation=op,
++                 status='not-run', reason='prerequisites-not-established',
++                 vast_request=UNKNOWN, http_response=UNKNOWN, xml_result=UNKNOWN,
++                 no_fill=UNKNOWN, http_error=UNKNOWN, xml_error=UNKNOWN,
++                 media_available=UNKNOWN, ad_started=UNKNOWN, impression=UNKNOWN,
++                 quartiles=UNKNOWN, complete=UNKNOWN, player_released=UNKNOWN,
++                 content_opened=UNKNOWN)
++            for p in (1, 2) for i, (k, name, op) in enumerate(sequence, 1)]
++
++
+ def normalize(s):
+     return ''.join(c for c in unicodedata.normalize('NFD', re.sub(r'\[[^]]*\]', '', s).lower())
+                    if unicodedata.category(c) != 'Mn')
+ 
+ 
++def wait_original_home(attempts=30):
++    """Observe existing GUI readiness; never activate Home or write settings."""
++    observations = []
++    for _ in range(attempts):
++        gui = request('GUI.GetProperties', {'properties': ['currentwindow', 'currentcontrol']}, timeout=5)
++        observations.append(gui)
++        window = gui.get('result', {}).get('currentwindow', {})
++        if window.get('id') == 10000:
++            return True, observations
++        time.sleep(2)
++    return False, observations
++
++
+ def run_diagnostic(adb, evidence, apk):
+     out = Path(evidence) / 'protected-trigger'
+     out.mkdir(parents=True, exist_ok=True)
++    stability = os.environ.get('SMARTED_VAST_STABILITY_DIAGNOSTIC') == 'true'
+     report = dict(apk_sha256=hashlib.sha256(Path(apk).read_bytes()).hexdigest(),
+                   apk_modified=False, engine_modified=False, runtime_injection=False,
+                   method='existing native Kodi catalog RPC; original service remains running',
+                   fixture_vast_used=False, production_provider='original tag only, if original engine calls it',
+-                  cases=plan(), retry_after_failure=dict(status='not-run', reason='no-observed-failure-yet'),
++                  cases=stability_plan() if stability else plan(), retry_after_failure=dict(status='not-run', reason='no-observed-failure-yet'),
+                   private_flags=UNKNOWN, vast_http_body=UNKNOWN, blocker=None)
+     def save():
+         (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+@@ -143,27 +177,56 @@ def run_diagnostic(adb, evidence, apk):
+             report['welcome_qr_bright_fractions'] = fractions
+             if all(v > .12 for v in fractions):
+                 report['free_choice_exact_geometry_tap'] = tap_original(312)
++            elif stability and navigation[-1].get('currentwindow', {}).get('id') == 10000:
++                # Original welcome watchdog can already have opened Home.
++                # No welcome cards + observed Home: do not tap or send Back.
++                report['home_already_observed_without_welcome_cards'] = True
+             else:
+                 raise RuntimeError('original-free-choice-not-visible-no-speculative-tap')
+-        report['free_choice_callback_confirmed'] = clicked(312)
++        already_home = report.get('home_already_observed_without_welcome_cards', False)
++        report['free_choice_callback_confirmed'] = False if already_home else clicked(312)
+         if not report['free_choice_callback_confirmed']:
+-            raise RuntimeError('original-free-choice-callback-not-confirmed')
+-        time.sleep(3)
+-        report['continue_exact_geometry_tap'] = tap_original(906)
+-        report['continue_callback_confirmed'] = clicked(906)
+-        if not report['continue_callback_confirmed']:
+-            raise RuntimeError('original-continue-with-ads-callback-not-confirmed')
++            if not stability:
++                raise RuntimeError('original-free-choice-callback-not-confirmed')
++            if already_home:
++                report['entry_method'] = 'original watchdog already opened observed Home; NO free-button click, tap or Back issued'
++            else:
++                # Different laboratory entry path: ONE original Kodi Back.
++                # Never write VIP, ads settings or invoke the handler directly.
++                report['original_back_action'] = request('Input.Back', timeout=5)
++                ready, observations = wait_original_home()
++                report['after_original_back_gui'] = observations[-1]
++                report['home_readiness_observations'] = observations
++                report['home_after_back_confirmed'] = ready
++                if not ready:
++                    raise RuntimeError('original-back-home-not-ready-after-observation-budget')
++                report['entry_method'] = 'original Back then observed Home id 10000; NOT a confirmed free-button click'
++            report['selection_eligibility'] = UNKNOWN
++        else:
++            time.sleep(3)
++            report['continue_exact_geometry_tap'] = tap_original(906)
++            report['continue_callback_confirmed'] = clicked(906)
++            if not report['continue_callback_confirmed']:
++                raise RuntimeError('original-continue-with-ads-callback-not-confirmed')
+         time.sleep(10)
+         capture('after-free-choice-navigation')
+         # Discover real catalog entries; no fabricated route, sample or direct
+         # endpoint probe is counted as a movie/channel selection.
+         root = 'plugin://plugin.video.BrazucaPlay.Matrix/'
++        report['original_catalog_addon'] = request('Addons.GetAddonDetails', {
++            'addonid': 'plugin.video.BrazucaPlay.Matrix',
++            'properties': ['version', 'enabled', 'path']}, timeout=10)
++        report['catalog_rpc_wait_seconds'] = 120 if stability else 25
+         directories = []
+         def listing(route):
+             r = request('Files.GetDirectory', {'directory': route, 'media': 'video',
+-                        'properties': ['title']}, timeout=25)
++                        'properties': ['title']}, timeout=report['catalog_rpc_wait_seconds'])
+             directories.append(dict(route=route, response=r))
+             (out / 'catalog.json').write_text(json.dumps(directories, ensure_ascii=False, indent=2))
++            if r.get('transport_error'):
++                raise RuntimeError('original-catalog-rpc-transport-error; not a VAST timeout or no-fill')
++            if r.get('error'):
++                raise RuntimeError('original-catalog-rpc-error; not a VAST response')
+             return r.get('result', {}).get('files', [])
+         top = listing(root)
+         pools = {}
+@@ -193,7 +256,33 @@ def run_diagnostic(adb, evidence, apk):
+         # Original Player.Open receives original catalog/plugin routes. No call
+         # to mostrar_preroll/testar_anuncio, no force, no fabricated callbacks.
+         for row in report['cases']:
+-            if row['phase'] == 2 and row['number'] == 1:
++            operation = row.get('operation', 'select')
++            if operation == 'restart':
++                row['stop_code'] = cmd('shell', 'am', 'force-stop', 'smartedtv.full')[0]
++                row['launch_code'] = cmd('shell', 'am', 'start', '-W', '-n', 'smartedtv.full/.Splash')[0]
++                row['status'] = 'restart-attempted-not-playback-proof'
++                row['reason'] = 'profile-not-cleared; verify logs'
++                time.sleep(100)
++                cmd('forward', 'tcp:19090', 'tcp:9090')
++                ready, observations = wait_original_home(attempts=5)
++                if not ready:
++                    row['original_back_after_restart'] = request('Input.Back', timeout=5)
++                    ready, more = wait_original_home()
++                    observations.extend(more)
++                row['home_readiness_observations'] = observations
++                row['home_confirmed'] = ready
++                capture('p%d-restarted' % row['phase'])
++                save()
++                if not ready:
++                    raise RuntimeError('original-home-not-ready-after-actual-restart')
++                continue
++            if operation.startswith('observe-'):
++                row['native_observation'] = capture('p%d-%02d-observe' % (row['phase'], row['number']))
++                row['status'] = 'observation-only-no-selection-issued'
++                row['reason'] = 'not a playback or tracking approval; correlate with original preceding/next content logs'
++                save()
++                continue
++            if not stability and row['phase'] == 2 and row['number'] == 1:
+                 report['restart_stop'] = cmd('shell', 'am', 'force-stop', 'smartedtv.full')[0]
+                 report['restart_launch'] = cmd('shell', 'am', 'start', '-W', '-n', 'smartedtv.full/.Splash')[0]
+                 time.sleep(100)
+diff --git a/tools/inspect_native_admob_suspension.py b/tools/inspect_native_admob_suspension.py
+new file mode 100644
+index 0000000..5c5448c
+--- /dev/null
++++ b/tools/inspect_native_admob_suspension.py
+@@ -0,0 +1,57 @@
++#!/usr/bin/env python3
++"""Read-only DEX inspection, never SDK initialization or disabling by mutation.
++Only app-owned ad bridge class disassembly is retained; string values redacted.
++Presence/absence of calls is not declared runtime playback proof.
++"""
++import argparse
++import base64
++import gzip
++import hashlib
++import json
++from pathlib import Path
++import re
++import subprocess
++import zipfile
++
++SHA='1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414'
++CLASS=re.compile(r"Class descriptor\s*:\s*'Lsmartedtv/full/(?:SmartAds|AdTela|AppOpenActivity|PreRollActivity|Licenca|Splash|Main|XBMC)[^']*'")
++
++
++def inspect(apk, dexdump, out):
++    apk,out=Path(apk),Path(out);out.mkdir(parents=True,exist_ok=True)
++    if hashlib.sha256(apk.read_bytes()).hexdigest()!=SHA:raise ValueError('Wrong native APK')
++    rows=[];selected=[]
++    with zipfile.ZipFile(apk) as z:
++        for name in z.namelist():
++            if not re.fullmatch(r'classes\d*\.dex',name):continue
++            data=z.read(name)
++            dex=out/name;dex.write_bytes(data)
++            live=False;kept=[]
++            with subprocess.Popen([dexdump,'-d',str(dex)],stdout=subprocess.PIPE,text=True,errors='replace') as process:
++                for line in process.stdout:
++                    if line.startswith('Class #'):live=False
++                    if 'Class descriptor' in line:
++                        live=bool(CLASS.search(line))
++                    if live:
++                        if 'const-string' in line:line=re.sub(r'const-string.*','const-string <literal-redacted>',line)
++                        if re.search(r'^\s*value\s*:',line):line=re.sub(r'value\s*:.*','value : <literal-redacted>',line)
++                        kept.append(line)
++                code=process.wait()
++            dex.unlink()
++            if code:raise ValueError('dexdump failed')
++            text=''.join(kept);selected.append('=== '+name+' ===\n'+text)
++            rows.append({'dex':name,'dex_sha256':hashlib.sha256(data).hexdigest(),'selected_lines':len(kept)})
++    text='\n'.join(selected);(out/'native-admob-bridge-redacted.txt').write_text(text)
++    report={'apk_sha256':SHA,'apk_sha256_after_read':hashlib.sha256(apk.read_bytes()).hexdigest(),
++            'dex':rows,'app_files_changed':[],'sdk_executed':False,
++            'global_no_admob_runtime_proven':False,'method':'Original bridge DEX disassembly, literals redacted. Manual reachability review required.'}
++    (out/'native-admob-read.json').write_text(json.dumps(report,indent=2)+'\n')
++    payload=base64.b64encode(gzip.compress(json.dumps({'report':report,'disassembly':text}).encode())).decode()
++    parts=[payload[i:i+3500] for i in range(0,len(payload),3500)]
++    for i,data in enumerate(parts):
++        (out/('native-notice-%03d.json'%i)).write_text(json.dumps({'part':i,'total':len(parts),'data':data}))
++    print('::notice title=Native AdMob read-only count::'+json.dumps({'parts':len(parts),'selected_lines':sum(r['selected_lines'] for r in rows),'runtime_proven':False}))
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('apk');p.add_argument('dexdump');p.add_argument('out');a=p.parse_args();inspect(a.apk,a.dexdump,a.out)
+diff --git a/tools/probe_vast_callback_cycles.py b/tools/probe_vast_callback_cycles.py
+new file mode 100644
+index 0000000..2f1285a
+--- /dev/null
++++ b/tools/probe_vast_callback_cycles.py
+@@ -0,0 +1,179 @@
++#!/usr/bin/env python3
++"""Exact original monitor/rules with real Python worker threads and engine doubles.
++
++NOT Android/Kodi playback. No network, SDK, VAST XML, media or pixels. Named
++outcomes model engine return/raise only, never actual completion/timeout proof.
++No proposed correction is loaded or applied by this probe.
++"""
++import ast
++import hashlib
++import json
++from pathlib import Path
++import threading
++import time
++import types
++from probe_vast_session_failures import SMART_SHA, RULE_SHA
++
++
++def rules_environment(text):
++    if hashlib.sha256(text.encode()).hexdigest() != RULE_SHA:
++        raise ValueError('Wrong recovered rules')
++    tree = ast.parse(text)
++    env = {'time': time}
++    for node in tree.body:
++        if isinstance(node, ast.Assign):
++            try:
++                value = ast.literal_eval(node.value)
++            except (ValueError, TypeError):
++                continue
++            for target in node.targets:
++                if isinstance(target, ast.Name):
++                    env[target.id] = value
++    exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n, ast.FunctionDef)],
++                            type_ignores=[]), '<original-rules-memory-only>', 'exec'), env)
++    env['_caminho'] = lambda: None
++    return env
++
++
++class Harness:
++    def __init__(self, source, rules, fault=None):
++        if hashlib.sha256(source.encode()).hexdigest() != SMART_SHA:
++            raise ValueError('Wrong recovered monitor')
++        self.fault = fault
++        self.mode = 'success-result-double'
++        self.path = ''
++        self.opens = 0
++        self.starts = 0
++        self.errors = []
++        self.logs = []
++        self.worker = None
++        self.entered = threading.Event()
++        self.release = threading.Event()
++        self.rules = rules_environment(rules)
++        outer = self
++
++        class Worker:
++            def __init__(self, target, args, **kwargs):
++                self.thread = threading.Thread(target=self.execute, args=(target, args), **kwargs)
++                outer.worker = self.thread
++
++            def execute(self, target, args):
++                try:
++                    target(*args)
++                except Exception as exc:
++                    outer.errors.append(type(exc).__name__)
++
++            def start(self):
++                outer.starts += 1
++                if outer.fault == 'thread-start-failure':
++                    outer.worker = None
++                    raise RuntimeError('controlled start failure before worker execution')
++                self.thread.start()
++                if not outer.entered.wait(3):
++                    raise RuntimeError('harness worker did not enter engine double')
++
++        def engine(*args):
++            self.opens += 1
++            self.entered.set()
++            if not self.release.wait(3):
++                raise RuntimeError('harness release deadline, not a VAST timeout')
++            if self.mode == 'engine-exception-double':
++                raise OSError('controlled engine exception')
++            return self.mode == 'success-result-double'
++
++        def normalize(path):
++            if self.fault == 'return-key-failure':
++                raise ValueError('controlled normalization error, not observed in Kodi')
++            return path
++
++        self.env = {'_BasePlayer': object, 'time': time,
++                    'threading': types.SimpleNamespace(Lock=threading.Lock, Thread=Worker),
++                    'usar_vast': lambda: True, 'android': lambda: True,
++                    'abrir_anuncio': engine, '_normalizar_caminho_chave': normalize,
++                    '_chave_conteudo': lambda path: path, '_e_video': lambda p: True,
++                    'xbmc': types.SimpleNamespace(getInfoLabel=lambda key: '', LOGWARNING=2),
++                    'ads_regra': types.SimpleNamespace(**self.rules),
++                    'vip_ativo': lambda: False, 'intervalo_configurado': lambda: 0,
++                    'ATIVIDADE_PREROLL': 'original-activity-not-launched',
++                    '_LOCK_OPORTUNIDADE': threading.Lock(), 'esquecer': lambda: None}
++        nodes = [n for n in ast.parse(source).body if
++                 (isinstance(n, ast.ClassDef) and n.name == 'MonitorPreRoll') or
++                 (isinstance(n, ast.FunctionDef) and n.name == 'mostrar_preroll')]
++        exec(compile(ast.Module(body=nodes, type_ignores=[]), '<original-callbacks-not-patched>', 'exec'), self.env)
++        self.restart_monitor()
++
++    def restart_monitor(self):
++        self.monitor = self.env['MonitorPreRoll'](lambda *args: self.logs.append(str(args[0])), 0)
++        self.monitor.retomada = False
++        self.monitor._caminho = lambda: self.path
++        self.monitor._vigiar_imagem = lambda path: None
++        self.monitor._garantir_player_tela_cheia = lambda: None
++
++    def select(self, path, mode='success-result-double', observe_only=False):
++        self.path, self.mode = path, mode
++        self.entered.clear()
++        self.release.clear()
++        before, starts, errors = self.opens, self.starts, len(self.errors)
++        self.monitor.onPlayBackStarted()
++        self.monitor.onAVStarted()
++        # Kodi can notify again while the worker is active. Not a new selection.
++        self.monitor.onAVStarted()
++        self.release.set()
++        if self.worker and self.worker.is_alive():
++            self.worker.join(3)
++            if self.worker.is_alive():
++                raise RuntimeError('harness worker did not terminate')
++        return {'content': path, 'operation': 'automatic-return-callback-double' if observe_only else 'selection-callback-double',
++                'engine_outcome_double': mode, 'engine_calls_delta': self.opens-before,
++                'worker_starts_delta': self.starts-starts, 'em_vast_after_worker': self.monitor._em_vast,
++                'vast_lock_held': self.monitor._vast_lock.locked(),
++                'worker_exceptions': self.errors[errors:], 'rules_after': self.rules['_ler'](),
++                'vast_request': 'not-executed-controlled-harness', 'actual_complete': 'not-observed',
++                'tracking_pixels_sent': 0, 'native_playback': False}
++
++
++def analyze(reference, out):
++    root, out = Path(reference), Path(out)
++    source = (root/'smart_ads.py').read_text()
++    rules = (root/'ads_regra.py').read_text()
++    faults = []
++    for fault in ('thread-start-failure', 'return-key-failure'):
++        h = Harness(source, rules, fault)
++        rows = [h.select('movie-A'), h.select('movie-B'), h.select('channel-A'), h.select('channel-B')]
++        assert all(r['em_vast_after_worker'] and not r['vast_lock_held'] for r in rows)
++        assert all(r['engine_calls_delta'] == 0 for r in rows[1:])
++        assert rows[0]['engine_calls_delta'] == (0 if fault == 'thread-start-failure' else 1)
++        faults.append({'fault': fault, 'rows': rows, 'callback_logs': h.logs,
++                       'worker_exceptions': h.errors, 'stuck_flag_proven_under_injected_fault': True})
++    h = Harness(source, rules)
++    cycles = []
++    sequence = [('movie-A', 'success-result-double'), ('movie-B', 'timeout-false-result-double'),
++                ('movie-C', 'failure-false-result-double'), ('channel-A', 'success-result-double'),
++                ('channel-A', 'success-result-double'), ('channel-B', 'engine-exception-double'),
++                ('channel-C', 'success-result-double'), ('movie-D', 'success-result-double')]
++    for phase in (1, 2):
++        if phase == 2:
++            h.restart_monitor()  # Harness object only, NOT an Android restart.
++        for number, (path, mode) in enumerate(sequence, 1):
++            row = h.select(path, mode, observe_only=number == 5)
++            row.update(phase=phase, number=number)
++            assert row['engine_calls_delta'] == (0 if number == 5 else 1)
++            assert not row['em_vast_after_worker'] and not row['vast_lock_held']
++            cycles.append(row)
++    report = {'method': 'hash-verified ORIGINAL AST, actual Python worker threads, engine/Kodi doubles, no proposed patch applied',
++              'native_android': False, 'real_inventory': False, 'network_requests': 0,
++              'production_pixels_sent': 0, 'application_files_modified': [],
++              'smart_ads_sha256': SMART_SHA, 'ads_regra_sha256': RULE_SHA,
++              'fault_reproductions': faults, 'consecutive_controlled_callbacks': cycles,
++              'limits': 'Engine booleans/exceptions model success/timeout/failure only. No request, HTTP, XML, media, native release, completion or tracking validated. Monitor reinstantiation is NOT Android restart.'}
++    out.mkdir(parents=True, exist_ok=True)
++    (out/'original-callback-cycles.json').write_text(json.dumps(report, indent=2)+'\n')
++    return report
++
++
++if __name__ == '__main__':
++    import argparse
++    p = argparse.ArgumentParser()
++    p.add_argument('reference'); p.add_argument('out')
++    args = p.parse_args()
++    print(json.dumps(analyze(args.reference, args.out), indent=2))
+diff --git a/tools/probe_vast_session_failures.py b/tools/probe_vast_session_failures.py
+new file mode 100644
+index 0000000..8f21f9a
+--- /dev/null
++++ b/tools/probe_vast_session_failures.py
+@@ -0,0 +1,102 @@
++#!/usr/bin/env python3
++"""Controlled fault injection into exact monitor methods, not native ad tests.
++
++App files are never imported, rewritten or installed. Selected AST methods run
++with explicit test doubles; no network, real ad playback or tracking is claimed.
++"""
++import ast
++import hashlib
++import json
++from pathlib import Path
++import threading
++import types
++
++SMART_SHA = '7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36'
++RULE_SHA = '9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563'
++
++
++def load_monitor(text, mode):
++    if hashlib.sha256(text.encode()).hexdigest()!=SMART_SHA:raise ValueError('Not exact recovered monitor')
++    node=next(n for n in ast.parse(text).body if isinstance(n,ast.ClassDef) and n.name=='MonitorPreRoll')
++    state={'thread_starts':0,'opens':0,'path':'content-A','cancel':0,'complete_rule_calls':0}
++    env={'_BasePlayer':object,'threading':None,'usar_vast':lambda:True,'android':lambda:True,
++         'time':types.SimpleNamespace(monotonic=lambda:100.),'esquecer':lambda:None}
++    class Thread:
++        def __init__(self,target,args,**kw):self.target=target;self.args=args
++        def start(self):
++            state['thread_starts']+=1
++            if mode=='thread-start-failure':raise RuntimeError('injected Thread.start failure')
++            self.target(*self.args)
++    def open_ad(*args):state['opens']+=1;return mode!='normal-no-fill'
++    def normalize(path):
++        if mode=='return-key-failure':raise ValueError('injected return-key error')
++        return path
++    def cancel():state['cancel']+=1
++    def conclude():state['complete_rule_calls']+=1
++    env.update(threading=types.SimpleNamespace(Lock=threading.Lock,Thread=Thread),
++               abrir_anuncio=open_ad,_normalizar_caminho_chave=normalize,
++               ads_regra=types.SimpleNamespace(cancelar_anuncio=cancel,concluir_anuncio=conclude))
++    exec(compile(ast.Module(body=[node],type_ignores=[]),'<exact-monitor-controlled-faults>','exec'),env)
++    monitor=env['MonitorPreRoll']()
++    monitor._caminho=lambda:state['path']
++    monitor._vigiar_imagem=lambda path:None
++    monitor._garantir_player_tela_cheia=lambda:None
++    return monitor,state
++
++
++def reproduce(text, mode):
++    m,s=load_monitor(text,mode);error=None
++    try:m._disparar('original-activity',None)
++    except Exception as e:error=type(e).__name__
++    flag=m._em_vast;lock=m._vast_lock.locked()
++    s['path']='content-B';m.sessao+=1
++    second=m._disparar('original-activity',None) if mode in ('thread-start-failure','return-key-failure') else None
++    return {'case':mode,'controlled':True,'native':False,'first_exception':error,
++            'em_vast_after_failure':flag,'lock_held_after_failure':lock,
++            'next_content_dispatch_result':second,'state':s}
++
++
++def rules_sequence(text):
++    if hashlib.sha256(text.encode()).hexdigest()!=RULE_SHA:raise ValueError('Wrong rules')
++    tree=ast.parse(text);env={'time':types.SimpleNamespace(time=lambda:1000.)}
++    for node in tree.body:
++        if isinstance(node,ast.Assign):
++            try:value=ast.literal_eval(node.value)
++            except (ValueError,TypeError):continue
++            for target in node.targets:
++                if isinstance(target,ast.Name):env[target.id]=value
++    defs=[n for n in tree.body if isinstance(n,ast.FunctionDef)]
++    exec(compile(ast.Module(body=defs,type_ignores=[]),'<exact-rules-controlled-memory>','exec'),env)
++    env['_caminho']=lambda:None
++    records=[]
++    for key in ('movie-A','movie-B','movie-C','channel-A','channel-A','channel-B','channel-C','movie-D'):
++        env['abrir_troca'](key);eligible,reason=env['pode_anunciar'](key)
++        if eligible:env['reservar_tentativa'](key)
++        records.append({'content':key,'eligible':eligible,'reason':reason})
++    env['cancelar_anuncio']('movie-D')
++    env['abrir_troca']('movie-E-after-failure');retry=env['pode_anunciar']('movie-E-after-failure')
++    return {'controlled_in_memory_rules_only':True,'interval':env['INTERVALO'],'selections':records,
++            'different_content_after_failure_eligible':retry[0],
++            'limits':'No native callbacks, actual ads, HTTP, media, impressions or completion executed. concluir_anuncio is not a complete pixel.'}
++
++
++def analyze(reference, out):
++    reference,out=Path(reference),Path(out);out.mkdir(parents=True,exist_ok=True)
++    text=(reference/'smart_ads.py').read_text();rules=(reference/'ads_regra.py').read_text()
++    rows=[reproduce(text,m) for m in ('thread-start-failure','return-key-failure','normal-no-fill','normal-success-double')]
++    report={'method':'fault injection into hash-verified AST; no source modifications',
++            'smart_ads_sha256':SMART_SHA,'ads_regra_sha256':RULE_SHA,'cases':rows,
++            'rules':rules_sequence(rules),'application_files_modified':[],
++            'physical_root_cause_proven':False,'native_ads_played':0,'production_pixels_sent':0}
++    for row in rows[:2]:
++        assert row['em_vast_after_failure'] and row['next_content_dispatch_result'] is False
++        assert not row['lock_held_after_failure']
++    assert all(not row['em_vast_after_failure'] for row in rows[2:])
++    (out/'controlled-session-failures.json').write_text(json.dumps(report,indent=2)+'\n')
++    return report
++
++
++if __name__=='__main__':
++    import argparse
++    p=argparse.ArgumentParser();p.add_argument('reference');p.add_argument('out');a=p.parse_args()
++    print(json.dumps(analyze(a.reference,a.out),indent=2))
+diff --git a/tools/read_live_job_log.py b/tools/read_live_job_log.py
+index e3f9503..9fd7fd3 100644
+--- a/tools/read_live_job_log.py
++++ b/tools/read_live_job_log.py
+@@ -28,6 +28,27 @@ if job['status']=='completed' and job['name']=='protected_trigger_investigation
+     folder=Path('.cache/trigger-read');folder.mkdir(parents=True,exist_ok=True)
+     subprocess.run(['gh','run','download',run,'--name','protected-trigger-investigation','--dir',str(folder)],check=True)
+     bundle={}
++    native=next(folder.rglob('native-admob-bridge-redacted.txt'),None)
++    if native:
++        # Keep ad bridge classes in full. Kodi Main/XBMC and license classes
++        # can be huge: transfer only their ad-call references, without claiming
++        # this projection proves global reachability or runtime suspension.
++        text=native.read_text();sections=re.split(r'(?=  Class descriptor)',text)
++        kept=[];omitted=[]
++        for section in sections:
++            descriptor=section.splitlines()[0] if section else ''
++            if re.search(r'Lsmartedtv/full/(?:SmartAds|AdTela|AppOpenActivity|PreRollActivity|Splash)',descriptor):
++                kept.append(section)
++            else:
++                refs=[line for line in section.splitlines() if re.search(r'SmartAds|AppOpenActivity|PreRollActivity|AdTela|MobileAds|AdRequest|loadAd',line)]
++                if refs:kept.append(descriptor+'\n'+'\n'.join(refs))
++                omitted.append(descriptor[:200])
++        native_report=next(folder.rglob('native-admob-read.json'))
++        bundle['native-admob-read.json']=json.loads(native_report.read_text())
++        bundle['native-admob-projection.txt']='\n'.join(kept)
++        bundle['native-projection-limits.json']={'omitted_section_headers':omitted,'not_global_reachability_proof':True}
++    faults=next(folder.rglob('controlled-session-failures.json'),None)
++    if faults:bundle['controlled-session-failures.json']=json.loads(faults.read_text())
+     # Full, unredacted native logs stay in the access-controlled artifact.
+     # Read-only transfer omits media URLs/tokens, never logs account details.
+     for name in ('input-inventory.json','report.json','catalog.json','result.json'):
+@@ -52,13 +73,33 @@ if job['status']=='completed' and job['name']=='protected_trigger_investigation
+     import hashlib,zipfile,ast
+     apk=apkdir/'SMARTEDTV-universal.apk'
+     assert hashlib.sha256(apk.read_bytes()).hexdigest()=='1757ac89d663b5e51fe16fcfa3cb1e06d14f82cabb32cb96ed021e8c18e59414'
++    tools=Path(os.environ.get('ANDROID_HOME','/usr/local/lib/android/sdk'))/'build-tools/35.0.0'
++    signature=subprocess.check_output([str(tools/'apksigner'),'verify','--verbose','--print-certs',str(apk)],text=True)
++    bundle['original-apk-signature.txt']=signature
++    manifest=subprocess.check_output([str(tools/'aapt2'),'dump','xmltree',str(apk),'--file','AndroidManifest.xml'],text=True)
++    relevant=[];remaining=0
++    for line in manifest.splitlines():
++        if re.search(r'MobileAds|gms.ads|AppOpenActivity|PreRollActivity|AdActivity|AdServices|admob',line,re.I):remaining=8
++        if remaining:relevant.append(line);remaining-=1
++    bundle['native-admob-manifest-excerpt.txt']='\n'.join(relevant)
++    observed=[]
++    for path in folder.rglob('logcat.txt'):
++        if 'final' not in str(path) and path.parent.name!='android-validation':continue
++        for line in path.read_text(errors='replace').splitlines():
++            if re.search(r'\bAds\b|MobileAds|DynamiteModule|AppOpenActivity|PreRollActivity|AdMob',line,re.I):
++                observed.append(re.sub(r'(?:https?|plugin)://\S+','<url-redacted>',line))
++    bundle['native-admob-log-observations.json']={'lines':observed[-100:], 'limits':'Read-only matching log lines; absence is not packet capture or global SDK call proof.'}
+     with zipfile.ZipFile(apk) as archive:
+         source=archive.read('assets/addons/script.smartedtv.welcome/default.py').decode()
+         tree=ast.parse(source)
+         callbacks={n.name:ast.get_source_segment(source,n) for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name in ('onClick','onAction')}
+         bundle['exact-welcome-callback-contract.json']={'source_sha256':hashlib.sha256(source.encode()).hexdigest(),'has_control_id_marker_literal':'control_id=' in source,'has_free_button_marker_literal':'Botao 312' in source,'callbacks':callbacks}
+     payload=base64.b64encode(gzip.compress(json.dumps(bundle).encode())).decode()
+-    for i in range(0,len(payload),3500):print('::notice title=Read-only trigger evidence bundle::'+json.dumps({'part':i//3500,'total':(len(payload)+3499)//3500,'data':payload[i:i+3500]}))
++    transfer=Path('.cache/trigger-read-transfer');transfer.mkdir(parents=True,exist_ok=True)
++    for i in range(0,len(payload),3500):
++        notice=json.dumps({'part':i//3500,'total':(len(payload)+3499)//3500,'data':payload[i:i+3500]})
++        (transfer/('%03d.json'%(i//3500))).write_text(notice)
++        if i//3500<8:print('::notice title=Read-only trigger evidence bundle::'+notice)
+     subprocess.run(['python3','tools/read_android_monitor_logs.py',str(folder)],check=True)
+     raise SystemExit(0)
+ if job['status']=='completed':
+diff --git a/tools/test_android_protected_trigger_diagnostic.py b/tools/test_android_protected_trigger_diagnostic.py
+index 454d083..69be817 100644
+--- a/tools/test_android_protected_trigger_diagnostic.py
++++ b/tools/test_android_protected_trigger_diagnostic.py
+@@ -31,6 +31,24 @@ class DiagnosticTests(unittest.TestCase):
+     def test_normalization_of_real_labels(self):
+         self.assertEqual(diagnostic.normalize('[B]TV AO VÍVO[/B]'), 'tv ao vivo')
+ 
++    def test_home_is_observed_after_delayed_system_window_without_activation(self):
++        with patch.object(diagnostic, 'request', side_effect=[
++                {'result': {'currentwindow': {'id': 13000, 'label': 'Sistema'}}},
++                {'result': {'currentwindow': {'id': 10000, 'label': 'Home'}}}]) as rpc, \
++             patch.object(diagnostic.time, 'sleep'):
++            ready, observations = diagnostic.wait_original_home(attempts=3)
++        self.assertTrue(ready)
++        self.assertEqual(len(observations), 2)
++        self.assertTrue(all(c.args[0] == 'GUI.GetProperties' for c in rpc.call_args_list))
++
++    def test_unready_gui_never_becomes_home_from_ack_or_label(self):
++        with patch.object(diagnostic, 'request', return_value={
++                'result': {'currentwindow': {'id': 13000, 'label': 'Home'}}}), \
++             patch.object(diagnostic.time, 'sleep'):
++            ready, observations = diagnostic.wait_original_home(attempts=2)
++        self.assertFalse(ready)
++        self.assertEqual(len(observations), 2)
++
+     def attempt(self, rpc):
+         with tempfile.TemporaryDirectory() as d:
+             root = Path(d)
+@@ -72,6 +90,38 @@ class DiagnosticTests(unittest.TestCase):
+         self.assertEqual(result['blocker'], 'original-free-choice-not-visible-no-speculative-tap')
+         self.assertNotIn('free_choice_exact_geometry_tap', result)
+ 
++    def test_existing_watchdog_home_does_not_trigger_tap_or_back(self):
++        methods = []
++        def rpc(method, *args, **kwargs):
++            methods.append(method)
++            if method == 'JSONRPC.Ping':
++                return {'result': 'pong'}
++            if method == 'GUI.GetProperties':
++                return {'result': {'currentcontrol': {'label': 'Favoritos'},
++                                   'currentwindow': {'id': 10000, 'label': 'Home'}}}
++            return {'result': {}}
++        with patch.dict(diagnostic.os.environ, {'SMARTED_VAST_STABILITY_DIAGNOSTIC': 'true'}):
++            result = self.attempt(rpc)
++        self.assertTrue(result['home_already_observed_without_welcome_cards'])
++        self.assertFalse(result['free_choice_callback_confirmed'])
++        self.assertNotIn('free_choice_exact_geometry_tap', result)
++        self.assertFalse(any(m.startswith('Input.') for m in methods))
++        self.assertIn('Files.GetDirectory', methods)
++
++    def test_catalog_transport_timeout_is_not_ad_timeout_or_no_fill(self):
++        def rpc(method, *args, **kwargs):
++            if method == 'JSONRPC.Ping':
++                return {'result': 'pong'}
++            if method == 'GUI.GetProperties':
++                return {'result': {'currentcontrol': {'label': 'Assistir grátis'}}}
++            if method == 'Files.GetDirectory':
++                return {'transport_error': 'TimeoutError: timed out'}
++            return {'result': {}}
++        result = self.attempt(rpc)
++        self.assertEqual(result['blocker'], 'original-catalog-rpc-transport-error; not a VAST timeout or no-fill')
++        self.assertTrue(all(r['vast_request'] == diagnostic.UNKNOWN for r in result['cases']))
++        self.assertTrue(all(r['no_fill'] == diagnostic.UNKNOWN for r in result['cases']))
++
+     def test_empty_catalog_is_blocker_not_provider_no_fill(self):
+         def rpc(method, *args, **kwargs):
+             if method == 'JSONRPC.Ping':
+diff --git a/tools/test_probe_vast_session_failures.py b/tools/test_probe_vast_session_failures.py
+new file mode 100644
+index 0000000..c38b3ed
+--- /dev/null
++++ b/tools/test_probe_vast_session_failures.py
+@@ -0,0 +1,41 @@
++#!/usr/bin/env python3
++"""Controlled fault proofs, never native/provider approval."""
++import hashlib
++from pathlib import Path
++import unittest
++from probe_vast_session_failures import SMART_SHA, load_monitor, reproduce, rules_sequence
++from android_protected_trigger_diagnostic import stability_plan
++
++ROOT=Path('.cache/vast-external-only/reference')
++
++
++class MatrixTests(unittest.TestCase):
++    def test_required_twenty_rows_include_real_restart_and_no_second_selection(self):
++        rows=stability_plan();self.assertEqual(len(rows),20)
++        for phase in (1,2):
++            group=[r for r in rows if r['phase']==phase]
++            self.assertEqual(group[4]['operation'],'observe-return-no-selection')
++            self.assertEqual(group[-1]['operation'],'restart')
++            self.assertEqual(sum(r['operation']=='select' for r in group),7)
++        self.assertTrue(all(r['complete']=='unknown-not-observed' for r in rows))
++
++
++@unittest.skipUnless((ROOT/'smart_ads.py').exists(),'Exact preserved sources required')
++class FaultTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):cls.text=(ROOT/'smart_ads.py').read_text();assert hashlib.sha256(cls.text.encode()).hexdigest()==SMART_SHA
++    def test_thread_start_failure_reproduces_stuck_flag_and_blocks_new_content(self):
++        r=reproduce(self.text,'thread-start-failure');self.assertTrue(r['em_vast_after_failure']);self.assertFalse(r['next_content_dispatch_result']);self.assertEqual(r['state']['opens'],0)
++    def test_return_bookkeeping_failure_reproduces_stuck_flag(self):
++        r=reproduce(self.text,'return-key-failure');self.assertTrue(r['em_vast_after_failure']);self.assertFalse(r['lock_held_after_failure']);self.assertFalse(r['next_content_dispatch_result'])
++    def test_normal_negative_dispatch_does_not_stick_in_controlled_harness(self):
++        r=reproduce(self.text,'normal-no-fill');self.assertFalse(r['em_vast_after_failure']);self.assertEqual(r['state']['cancel'],1)
++    def test_normal_success_double_is_not_native_playback_evidence(self):
++        r=reproduce(self.text,'normal-success-double');self.assertFalse(r['native']);self.assertFalse(r['em_vast_after_failure'])
++    def test_different_content_eligible_but_same_return_not_new_opportunity(self):
++        r=rules_sequence((ROOT/'ads_regra.py').read_text());self.assertEqual(r['interval'],0);self.assertEqual([x['eligible'] for x in r['selections']],[True,True,True,True,False,True,True,True]);self.assertTrue(r['different_content_after_failure_eligible'])
++    def test_changed_source_cannot_be_called_exact(self):
++        with self.assertRaises(ValueError):load_monitor(self.text+'\n','thread-start-failure')
++
++
++if __name__=='__main__':unittest.main(verbosity=2)

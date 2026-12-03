@@ -1,0 +1,289 @@
+{
+  "android-validation/kodi.log": {
+    "sha256": "a78b548dbd16b9c1b48945d23152e044b5467ec7a3647890942f196af3919d27",
+    "total_lines": 1953,
+    "selected": [
+      {
+        "line": 787,
+        "text": "2026-11-30 19:16:48.942 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/content.mp4?cycle=vod-before"
+      },
+      {
+        "line": 856,
+        "text": "2026-11-30 19:17:02.674 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/ad.mp4?cycle=vod-before"
+      },
+      {
+        "line": 865,
+        "text": "2026-11-30 19:17:03.285 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 897,
+        "text": "2026-11-30 19:17:05.034 T:6242    error <general>: CDVDVideoCodecAndroidMediaCodec::Open - InstanceGuard locked"
+      },
+      {
+        "line": 911,
+        "text": "2026-11-30 19:17:28.676 T:6242     info <general>: Process - eof reading from demuxer"
+      },
+      {
+        "line": 912,
+        "text": "2026-11-30 19:17:28.677 T:6242     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 913,
+        "text": "2026-11-30 19:17:28.677 T:6242     info <general>: VideoPlayer: eof, waiting for queues to empty"
+      },
+      {
+        "line": 947,
+        "text": "2026-11-30 19:17:29.857 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/content.mp4?cycle=vod-before"
+      },
+      {
+        "line": 1015,
+        "text": "2026-11-30 19:17:32.690 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 1018,
+        "text": "2026-11-30 19:17:34.545 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1020,
+        "text": "2026-11-30 19:17:34.550 T:6329     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 1032,
+        "text": "2026-11-30 19:17:34.656 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1035,
+        "text": "2026-11-30 19:18:04.698 T:6184    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/content.mp4?cycle=vod-before> Failed: Timeout was reached(28)"
+      },
+      {
+        "line": 1049,
+        "text": "2026-11-30 19:18:36.051 T:6134    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/live.m3u8?cycle=live-1> Failed: Timeout was reached(28)"
+      },
+      {
+        "line": 1050,
+        "text": "2026-11-30 19:18:36.087 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/live.m3u8?cycle=live-1"
+      },
+      {
+        "line": 1113,
+        "text": "2026-11-30 19:18:42.677 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/ad.mp4?cycle=live-1"
+      },
+      {
+        "line": 1158,
+        "text": "2026-11-30 19:18:45.464 T:6741    error <general>: CDVDVideoCodecAndroidMediaCodec::Open - InstanceGuard locked"
+      },
+      {
+        "line": 1165,
+        "text": "2026-11-30 19:18:45.475 T:6754    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 1182,
+        "text": "2026-11-30 19:18:58.567 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(true)"
+      },
+      {
+        "line": 1184,
+        "text": "2026-11-30 19:19:23.579 T:6741     info <general>: Process - eof reading from demuxer"
+      },
+      {
+        "line": 1185,
+        "text": "2026-11-30 19:19:23.580 T:6741     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 1186,
+        "text": "2026-11-30 19:19:23.580 T:6741     info <general>: VideoPlayer: eof, waiting for queues to empty"
+      },
+      {
+        "line": 1218,
+        "text": "2026-11-30 19:19:24.692 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/live.m3u8?cycle=live-1"
+      },
+      {
+        "line": 1236,
+        "text": "2026-11-30 19:19:26.223 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1245,
+        "text": "2026-11-30 19:19:56.801 T:6871     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 1247,
+        "text": "2026-11-30 19:19:56.804 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1257,
+        "text": "2026-11-30 19:19:58.384 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/live.m3u8?cycle=live-2"
+      },
+      {
+        "line": 1316,
+        "text": "2026-11-30 19:20:03.225 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/ad.mp4?cycle=live-2"
+      },
+      {
+        "line": 1357,
+        "text": "2026-11-30 19:20:06.957 T:6926    error <general>: CDVDVideoCodecAndroidMediaCodec::Open - InstanceGuard locked"
+      },
+      {
+        "line": 1364,
+        "text": "2026-11-30 19:20:06.978 T:6941    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 1382,
+        "text": "2026-11-30 19:20:18.958 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(true)"
+      },
+      {
+        "line": 1391,
+        "text": "2026-11-30 19:20:51.969 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/live.m3u8?cycle=live-2"
+      },
+      {
+        "line": 1421,
+        "text": "2026-11-30 19:20:54.328 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1422,
+        "text": "2026-11-30 19:20:54.329 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 1425,
+        "text": "2026-11-30 19:20:54.346 T:6926     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 1436,
+        "text": "2026-11-30 19:20:54.383 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1447,
+        "text": "2026-11-30 19:20:56.059 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/live.m3u8?cycle=live-3"
+      },
+      {
+        "line": 1508,
+        "text": "2026-11-30 19:21:03.433 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/ad.mp4?cycle=live-3"
+      },
+      {
+        "line": 1517,
+        "text": "2026-11-30 19:21:04.001 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 1545,
+        "text": "2026-11-30 19:21:04.934 T:7080    error <general>: CDVDVideoCodecAndroidMediaCodec::Open - InstanceGuard locked"
+      },
+      {
+        "line": 1568,
+        "text": "2026-11-30 19:21:16.065 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(true)"
+      },
+      {
+        "line": 1570,
+        "text": "2026-11-30 19:21:27.015 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(true)"
+      },
+      {
+        "line": 1571,
+        "text": "2026-11-30 19:21:27.029 T:7080     info <general>: Process - eof reading from demuxer"
+      },
+      {
+        "line": 1572,
+        "text": "2026-11-30 19:21:27.029 T:7080     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 1573,
+        "text": "2026-11-30 19:21:27.029 T:7080     info <general>: VideoPlayer: eof, waiting for queues to empty"
+      },
+      {
+        "line": 1590,
+        "text": "2026-11-30 19:21:27.386 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1593,
+        "text": "2026-11-30 19:21:27.387 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1608,
+        "text": "2026-11-30 19:21:28.033 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/live.m3u8?cycle=live-3"
+      },
+      {
+        "line": 1668,
+        "text": "2026-11-30 19:21:33.334 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1670,
+        "text": "2026-11-30 19:21:33.425 T:7157     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 1681,
+        "text": "2026-11-30 19:21:33.534 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1685,
+        "text": "2026-11-30 19:22:03.612 T:7109    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/live.m3u8?cycle=live-3> Failed: Timeout was reached(28)"
+      },
+      {
+        "line": 1702,
+        "text": "2026-11-30 19:22:34.599 T:6134    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/content.mp4> Failed: Timeout was reached(28)"
+      },
+      {
+        "line": 1703,
+        "text": "2026-11-30 19:22:34.648 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/content.mp4?cycle=vod-after"
+      },
+      {
+        "line": 1772,
+        "text": "2026-11-30 19:22:39.345 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/ad.mp4?cycle=vod-after"
+      },
+      {
+        "line": 1808,
+        "text": "2026-11-30 19:22:41.382 T:7269    error <general>: CDVDVideoCodecAndroidMediaCodec::Open - InstanceGuard locked"
+      },
+      {
+        "line": 1817,
+        "text": "2026-11-30 19:22:41.774 T:7284    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 1819,
+        "text": "2026-11-30 19:22:52.188 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 1821,
+        "text": "2026-11-30 19:23:02.744 T:7269     info <general>: Process - eof reading from demuxer"
+      },
+      {
+        "line": 1822,
+        "text": "2026-11-30 19:23:02.744 T:7269     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 1823,
+        "text": "2026-11-30 19:23:02.744 T:7269     info <general>: VideoPlayer: eof, waiting for queues to empty"
+      },
+      {
+        "line": 1833,
+        "text": "2026-11-30 19:23:02.758 T:7269    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(false)"
+      },
+      {
+        "line": 1842,
+        "text": "2026-11-30 19:23:03.247 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1845,
+        "text": "2026-11-30 19:23:03.248 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1856,
+        "text": "2026-11-30 19:23:03.391 T:6134     info <general>: VideoPlayer::OpenFile: http://10.0.2.2:18765/content.mp4"
+      },
+      {
+        "line": 1923,
+        "text": "2026-11-30 19:23:05.680 T:6134    error <general>: CMediaCodecVideoBuffer::ReleaseOutputBuffer error in render(true)"
+      },
+      {
+        "line": 1925,
+        "text": "2026-11-30 19:23:07.237 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1927,
+        "text": "2026-11-30 19:23:07.245 T:7340     info <general>: CVideoPlayer::OnExit()"
+      },
+      {
+        "line": 1938,
+        "text": "2026-11-30 19:23:07.346 T:6134     info <general>: CVideoPlayer::CloseFile()"
+      },
+      {
+        "line": 1942,
+        "text": "2026-11-30 19:23:37.369 T:7271    error <general>: CCurlFile::Stat - <http://10.0.2.2:18765/content.mp4> Failed: Timeout was reached(28)"
+      }
+    ],
+    "selection": "Only player lifecycle, decoder and local Stat timeout lines; line numbers and raw log hash preserved."
+  }
+}

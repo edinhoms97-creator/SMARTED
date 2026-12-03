@@ -1,0 +1,64 @@
+{
+  "working_base_commit": "b9cf4f135ea1577553f7cc51d64329860192d9be",
+  "working_base_sha256": "fb26613b9d78160f6ca6f843619832074e44ef7c0dc89def32be19dd8fb8705e",
+  "rejected_commit": "97e16a6a070ad9c704c560ef084d8445023cdadd",
+  "rejected_vs_working_changed_entries": [
+    "assets/addons/service.smarted.bootstrap/live_reopen.py",
+    "assets/addons/service.smarted.bootstrap/smart_ads.py",
+    "assets/addons/service.smarted.bootstrap/vast_live.py"
+  ],
+  "rejected_vs_working_changed_functions": {
+    "smart_ads.py": [
+      "_ciclo_vast",
+      "onAVStarted",
+      "onPlay",
+      "onPlayBackEnded",
+      "onPlayBackStarted",
+      "onPlayBackStopped"
+    ],
+    "vast_live.py": [
+      "exibir_e_devolver_live"
+    ]
+  },
+  "candidate_vs_working_changed_entries": [
+    "assets/addons/service.smarted.bootstrap/live_return.py",
+    "assets/addons/service.smarted.bootstrap/vast_live.py"
+  ],
+  "candidate_vs_rejected_changed_entries": [
+    "assets/addons/service.smarted.bootstrap/live_reopen.py",
+    "assets/addons/service.smarted.bootstrap/live_return.py",
+    "assets/addons/service.smarted.bootstrap/smart_ads.py",
+    "assets/addons/service.smarted.bootstrap/vast_live.py"
+  ],
+  "shared_restoration_proof": {
+    "smart_ads.py": {
+      "working_sha256": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+      "restored_sha256": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+      "identical": true
+    },
+    "ads_vast.py": {
+      "working_sha256": "5dedb2b91543801991254ced38ca40093943961d7ef31e7be350aaceb44dbc2a",
+      "restored_sha256": "5dedb2b91543801991254ced38ca40093943961d7ef31e7be350aaceb44dbc2a",
+      "identical": true
+    },
+    "ads_regra.py": {
+      "working_sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+      "restored_sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+      "identical": true
+    },
+    "ao_vivo.py": {
+      "working_sha256": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c",
+      "restored_sha256": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c",
+      "identical": true
+    }
+  },
+  "identified_behavioral_changes": [
+    "97e16a6 inserted imports/monitor_event guards BEFORE original _em_vast guards in onPlayBackStarted, onAVStarted, onPlay, onPlayBackStopped and onPlayBackEnded. Every stream including VOD/AdMob became dependent on live_reopen importing/returning successfully; no local try covered those injected imports.",
+    "The injected guards may return before original session increment/decision/cleanup and assign shared _ultima_sessao. These are ad-decision lifecycle changes, even with the pixel sender untouched.",
+    "97e16a6 conditionally replaced original _ciclo_vast 18-second keyed return policy using _live_reopen_window_handled and a new token; a consumed token accepted later AV callbacks until another Started. Reverted entirely.",
+    "97e16a6 imported and called capture BEFORE vast.exibir without an exception boundary; capture/import failures could prevent original ad requesting. Isolated here so original exibir executes even on capture/import failure.",
+    "No modification of parser, request URL/configuration, Wrapper/InLine, creative selector, impression/complete sender or reproduzir_live existed in 97e16a6; their indirect execution could be affected by the guards above.",
+    "No device trace supplied for the reported failure: these are exact source changes and reproducible failure paths, NOT a claimed proven unique on-device root cause."
+  ],
+  "restoration": "Use working APK as binary base; smart_ads/ads_vast/ads_regra/ao_vivo restored byte-for-byte. No live_reopen module or shared monitor hooks shipped. Only live wrapper additions plus new live_return.py; original monitor _em_vast and original keyed 18s return behavior unchanged."
+}

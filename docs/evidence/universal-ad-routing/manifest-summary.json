@@ -1,0 +1,7 @@
+{
+  "package_and_abis": [
+    "package: name='smartedtv.full' versionCode='2103147' versionName='1.0.161' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+    "native-code: 'arm64-v8a' 'armeabi-v7a'"
+  ],
+  "new_apk_generated": false
+}

@@ -1,0 +1,104 @@
+name: Final device ad routing and VAST busy overlay
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Inspect immutable functional production base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p .cache/device-final/base
+          exec > >(tee .cache/device-final/inspect.log) 2>&1
+          trap 'python3 tools/report_build_diagnostics.py .cache/device-final/inspect.log' ERR
+          gh release download smarted-home-brazuca-46789951795-1 --pattern SMARTEDTV-universal.apk --dir .cache/device-final/base
+          echo '39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a  .cache/device-final/base/SMARTEDTV-universal.apk' | sha256sum -c
+          gh release download v2.12.1 --repo iBotPeaches/Apktool --pattern apktool_2.12.1.jar --dir .cache/device-final
+          echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  .cache/device-final/apktool_2.12.1.jar' | sha256sum -c
+          unzip -p .cache/device-final/base/SMARTEDTV-universal.apk classes.dex > .cache/device-final/classes.dex
+          jar tf .cache/device-final/apktool_2.12.1.jar | grep -E "(smali|baksmali)/Main.class"
+          javap -classpath .cache/device-final/apktool_2.12.1.jar brut.androlib.src.SmaliBuilder brut.androlib.src.SmaliDecoder com.android.tools.smali.smali.Main > .cache/device-final/api.txt
+          python3 tools/report_build_diagnostics.py .cache/device-final/api.txt
+          java -jar .cache/device-final/apktool_2.12.1.jar d -r -f .cache/device-final/base/SMARTEDTV-universal.apk -o .cache/device-final/decoded
+          native=$(find .cache/device-final/decoded -path '*/smartedtv/full/SmartAds.smali' -print -quit)
+          dir=${native%/smartedtv/full/SmartAds.smali}
+          ln -s "${dir#'.cache/device-final/'}" .cache/device-final/smali
+          echo "${dir##*/}" > .cache/device-final/native-folder.txt
+          python3 tools/read_final_device_ads.py
+      - name: Transfer bounded inspection chunks 8
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[8:16]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 16
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[16:24]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 24
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[24:32]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 32
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[32:40]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 40
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[40:48]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 48
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[48:56]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 56
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[56:64]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 64
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[64:72]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 72
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[72:80]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - name: Transfer bounded inspection chunks 80
+        run: |
+          python3 - <<'PY'
+          import json
+          for chunk in json.load(open('.cache/device-final/chunks.json'))[80:88]:print('::notice title=Final ad bridge inspection::'+json.dumps(chunk))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-device-ads-inspection
+          path: .cache/device-final/inspection.json

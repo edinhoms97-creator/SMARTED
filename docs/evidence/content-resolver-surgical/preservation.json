@@ -1,0 +1,15 @@
+{
+  "comparison_base_commit": "549ed50",
+  "recorded_before_new_spec_head": "9036fc1f4d7602d8684650a8ee02e04e2a19b4c3",
+  "diagnostic_commit": "88132ee59de260f6acf08ed6066d6ac7253213bf",
+  "tracked_changes_at_audit": [
+    ".github/workflows/build-universal-apk.yml",
+    "docs/CONTENT_RESOLVER_SCOPE_BASELINE.md",
+    "tools/diagnose_content_endpoint.py"
+  ],
+  "application_code_diff_empty": true,
+  "prior_content_patcher_and_validator_restored": true,
+  "apk_read_only_hash_before_after_equal": true,
+  "apk_sha256": "33efaca604526c01f0762a50d2838cadd5f7474287c870de018f0326d58a5b67",
+  "no_new_apk_delivered": true
+}

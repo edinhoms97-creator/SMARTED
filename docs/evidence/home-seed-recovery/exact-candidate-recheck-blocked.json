@@ -1,0 +1,246 @@
+{
+  "apk_sha256": "39b67dacdde8bab440ffae7e26d9a0a2007d25ae5140a5d0e012b4a129e9ae1a",
+  "kind": "real Kodi JSON-RPC directory reads; no catalog fixtures, playback or ad calls",
+  "rows": [
+    {
+      "label": "movies-menu",
+      "seconds": 25.03,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "series-menu",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "novelas-menu",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "animes-menu",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "desenhos-menu",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "live-menu",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "favorites-native",
+      "seconds": 20.02,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "home-movies",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "home-series",
+      "seconds": 35.04,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-movies-menu",
+      "seconds": 90.08,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-series-menu",
+      "seconds": 90.09,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-novelas-menu",
+      "seconds": 90.09,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-animes-menu",
+      "seconds": 90.09,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-desenhos-menu",
+      "seconds": 90.1,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-live-menu",
+      "seconds": 90.09,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-home-movies",
+      "seconds": 90.09,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    },
+    {
+      "label": "warm-home-series",
+      "seconds": 90.09,
+      "files": 0,
+      "titles": [],
+      "art": 0,
+      "error": null,
+      "transport_error": "TimeoutError: timed out"
+    }
+  ],
+  "status": "real-native-catalog-incomplete-see-rows",
+  "ping": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": "pong"
+  },
+  "gui": {
+    "initial": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "currentcontrol": {
+          "label": ""
+        },
+        "currentwindow": {
+          "id": 13000,
+          "label": "Sistema"
+        }
+      }
+    },
+    "after-movies": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-series": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-novelas": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-animes": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-desenhos": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "after-live": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    },
+    "final": {
+      "transport_error": "TimeoutError: timed out",
+      "method": "GUI.GetProperties"
+    }
+  },
+  "addon": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "addon": {
+        "addonid": "plugin.video.BrazucaPlay.Matrix",
+        "enabled": true,
+        "path": "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons/plugin.video.BrazucaPlay.Matrix/",
+        "type": "xbmc.python.pluginsource",
+        "version": "2.1.4"
+      }
+    }
+  },
+  "favorites_roundtrip": {
+    "status": "not-run-no-real-provider-route-discovered"
+  },
+  "runtime_inventory": {
+    "/storage/emulated/0/Android/data/smartedtv.full/files/.kodi/addons": "timeout",
+    "/data/user/0/smartedtv.full/cache/apk/assets/addons": "timeout"
+  },
+  "runtime_vast_hooks": {
+    "provider_sha256": "f77d1bb58da886e3cbeebbf35a0b3d217b003506792268052c6a730fbc5ec9bc",
+    "matches_hash_pinned_migrated_payload": false,
+    "handoffs": 0,
+    "update_persistence": false,
+    "inspection_error": ""
+  },
+  "startup_milestones": [],
+  "native_seed_log": "timeout",
+  "native_seed_events": [],
+  "source_run": 46792348249,
+  "full_catalog_approved": false,
+  "release_published": false,
+  "evidence_interpretation": {
+    "status": "blocked-native-environment-unresponsive",
+    "runtime_vast_hooks_raw_invalid": true,
+    "reason": "All final ADB reads returned timeout. The recorded provider_sha256 hashes the literal timeout marker, not a provider. Handoff and persistence fields from this failed read are invalid, not proof of absent hooks. Cause of ADB unresponsiveness undetermined."
+  }
+}

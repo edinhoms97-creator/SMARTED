@@ -1,0 +1,17 @@
+{
+  "base_build": 45992589750,
+  "base_sha256": "f6ecfb6059bd1afbfadb9bd81065f45887781c1223e2d85b3bf19f748c7f44c6",
+  "changed": [
+    "assets/addons/service.smarted.bootstrap/ads_regra.py",
+    "assets/addons/service.smarted.bootstrap/ads_vast.py",
+    "assets/addons/service.smarted.bootstrap/smart_ads.py"
+  ],
+  "preserved_entries": 8049,
+  "wrapper_inline_selection_tag_transport_macros_watchdogs_resume_identical": true,
+  "dex_libraries_admob_vip_manifest_skin_startup_brazuca_identical": true,
+  "playback_control_ast_identical": true,
+  "frequency": "one-attempt-per-real-content-opening-no-time-cooldown",
+  "live_channels": "same-original-monitor-and-VAST-route; new channel eligible without cooldown or same-session veto",
+  "apk_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "apk_bytes": 263226677
+}

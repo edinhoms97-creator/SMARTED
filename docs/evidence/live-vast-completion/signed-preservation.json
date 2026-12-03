@@ -1,0 +1,17 @@
+{
+  "base_build": 46466727859,
+  "base_sha256": "93208bdb8d62052da0e312878f11469d98c109a1ee37f4a5937210e90a797a4c",
+  "changed": [
+    "assets/addons/service.smarted.bootstrap/ao_vivo.py"
+  ],
+  "changed_functions": [
+    "ao_vivo.vigiar"
+  ],
+  "preserved_entries": 8051,
+  "ads_vast_tracking_frequency_and_monitor_byte_identical": true,
+  "vod_playback_resume_byte_identical": true,
+  "live_original_timeout_and_fallback_logic_preserved": true,
+  "all_other_resources_byte_identical": true,
+  "apk_sha256": "a111662c26897089ddbed4c727f6e5c870f8a14df271beacc1242e922490fe57",
+  "apk_bytes": 263226677
+}

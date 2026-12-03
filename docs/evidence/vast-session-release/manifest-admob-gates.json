@@ -1,0 +1,37 @@
+{
+  "smartedtv.full.AppOpenActivity": {
+    "tag": "activity",
+    "enabled_before": true,
+    "enabled_after": false
+  },
+  "smartedtv.full.PreRollActivity": {
+    "tag": "activity",
+    "enabled_before": true,
+    "enabled_after": false
+  },
+  "com.google.android.gms.ads.AdActivity": {
+    "tag": "activity",
+    "enabled_before": true,
+    "enabled_after": false
+  },
+  "com.google.android.gms.ads.MobileAdsInitProvider": {
+    "tag": "provider",
+    "enabled_before": true,
+    "enabled_after": false
+  },
+  "com.google.android.gms.ads.AdService": {
+    "tag": "service",
+    "enabled_before": 4294967295,
+    "enabled_after": false
+  },
+  "com.google.android.gms.ads.OutOfContextTestingActivity": {
+    "tag": "activity",
+    "enabled_before": true,
+    "enabled_after": false
+  },
+  "com.google.android.gms.ads.NotificationHandlerActivity": {
+    "tag": "activity",
+    "enabled_before": true,
+    "enabled_after": false
+  }
+}

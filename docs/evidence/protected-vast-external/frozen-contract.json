@@ -1,0 +1,3306 @@
+{
+  "method": "AST read only; no imports/monkeypatch/callback simulation of protected modules",
+  "checks": [
+    {
+      "check": "service.main calls original smart_ads.iniciar_monitor",
+      "passed": true
+    },
+    {
+      "check": "service.main retains original boot thread callback",
+      "passed": true
+    },
+    {
+      "check": "normal VOD/live ad entry is exibir_e_devolver",
+      "passed": true
+    },
+    {
+      "check": "monitor onAVStarted uses original eligibility path",
+      "passed": true
+    },
+    {
+      "check": "monitor image helper calls ao_vivo.iniciar",
+      "passed": true
+    },
+    {
+      "check": "normal dispatch creates original worker",
+      "passed": true
+    },
+    {
+      "check": "VOD/live dispatcher calls existing live wrapper",
+      "passed": true
+    },
+    {
+      "check": "live wrapper calls original exibir",
+      "passed": true
+    },
+    {
+      "check": "completed live return uses existing external helper",
+      "passed": true
+    },
+    {
+      "check": "live return opens one native player call",
+      "passed": true
+    },
+    {
+      "check": "live return reads original monitor instead of replacing it",
+      "passed": true
+    },
+    {
+      "check": "external image checker does not request ads",
+      "passed": true
+    },
+    {
+      "check": "frozen VAST uses legacy ao_vivo open without watcher token",
+      "passed": true
+    },
+    {
+      "check": "frozen ad_return also uses legacy ao_vivo open",
+      "passed": true
+    }
+  ],
+  "modules": {
+    "ao_vivo.py": {
+      "sha256": "a4bed2804d3d3b9e74462e5cb19aa23b6451b02200e87ab4aa5a09ac607d2a9c",
+      "imports": [
+        "__future__",
+        "ipaddress",
+        "json",
+        "os",
+        "socket",
+        "threading",
+        "time",
+        "urllib.parse",
+        "xbmc",
+        "xbmcvfs"
+      ],
+      "functions": [
+        {
+          "name": "_marker_path",
+          "line": 55,
+          "parameters": [],
+          "calls": [
+            "os.path.isabs",
+            "os.path.join",
+            "xbmcvfs.translatePath"
+          ]
+        },
+        {
+          "name": "_label",
+          "line": 72,
+          "parameters": [
+            "rotulo"
+          ],
+          "calls": [
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "extrair_url_proxy",
+          "line": 79,
+          "parameters": [
+            "caminho"
+          ],
+          "calls": [
+            "(caminho or '').strip",
+            "decodificada.lower",
+            "decodificada.lower().startswith",
+            "parse_qs",
+            "parse_qs(parsed.query).get",
+            "texto.split",
+            "unquote",
+            "unquote(decodificada).strip",
+            "urlparse",
+            "valores[0].strip"
+          ]
+        },
+        {
+          "name": "eh_ao_vivo",
+          "line": 101,
+          "parameters": [
+            "caminho",
+            "canal_pvr"
+          ],
+          "calls": [
+            "(caminho or '').strip",
+            "any",
+            "base.endswith",
+            "bool",
+            "candidato.split",
+            "candidato.split('|', 1)[0].lower",
+            "endereco.split",
+            "extrair_url_proxy",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "tem_imagem",
+          "line": 130,
+          "parameters": [],
+          "calls": [
+            "_label",
+            "_label(rotulo).strip"
+          ]
+        },
+        {
+          "name": "tem_audio",
+          "line": 142,
+          "parameters": [],
+          "calls": [
+            "_label",
+            "_label(rotulo).strip"
+          ]
+        },
+        {
+          "name": "fallback_ligado",
+          "line": 150,
+          "parameters": [],
+          "calls": [
+            "_marker_path",
+            "arquivo.read",
+            "open",
+            "os.path.exists"
+          ]
+        },
+        {
+          "name": "marcar_fallback",
+          "line": 164,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "_marker_path",
+            "arquivo.write",
+            "log",
+            "open",
+            "os.makedirs",
+            "os.path.dirname",
+            "os.path.isdir"
+          ]
+        },
+        {
+          "name": "aplicar_fallback",
+          "line": 186,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "definir",
+            "json.dumps",
+            "json.loads",
+            "log",
+            "xbmc.executeJSONRPC"
+          ]
+        },
+        {
+          "name": "_tocar_de_novo",
+          "line": 207,
+          "parameters": [
+            "caminho"
+          ],
+          "calls": [
+            "(parsed.hostname or '').strip",
+            "alvo.replace",
+            "bool",
+            "caminho.split",
+            "caminho.split('|', 1)[0].strip",
+            "extrair_url_proxy",
+            "ipaddress.ip_address",
+            "socket.create_connection",
+            "urlparse",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "vigiar",
+          "line": 245,
+          "parameters": [
+            "player",
+            "caminho",
+            "log",
+            "espera"
+          ],
+          "calls": [
+            "_tocar_de_novo",
+            "aplicar_fallback",
+            "eh_ao_vivo",
+            "fallback_ligado",
+            "log",
+            "marcar_fallback",
+            "max",
+            "player.getPlayingFile",
+            "player.isPlayingVideo",
+            "tem_audio",
+            "tem_imagem",
+            "time.sleep",
+            "time.time"
+          ]
+        },
+        {
+          "name": "iniciar",
+          "line": 293,
+          "parameters": [
+            "player",
+            "caminho",
+            "log",
+            "espera"
+          ],
+          "calls": [
+            "log",
+            "thread.start",
+            "threading.Thread",
+            "type",
+            "vigiar"
+          ]
+        }
+      ]
+    },
+    "vast_live.py": {
+      "sha256": "22aed0a4147f53732c8c98c4f116d77c35b55644c5fff4e1fa695092c4f6c9f2",
+      "imports": [
+        "json",
+        "live_return",
+        "threading",
+        "xbmc"
+      ],
+      "functions": [
+        {
+          "name": "_key",
+          "line": 14,
+          "parameters": [
+            "url"
+          ],
+          "calls": [
+            "(url or '').split",
+            "(url or '').split('|', 1)[0].strip"
+          ]
+        },
+        {
+          "name": "_matches",
+          "line": 19,
+          "parameters": [
+            "observed",
+            "requested"
+          ],
+          "calls": [
+            "_key",
+            "requested.split"
+          ]
+        },
+        {
+          "name": "_state",
+          "line": 33,
+          "parameters": [],
+          "calls": [
+            "_key",
+            "bool",
+            "float",
+            "p.getPlayingFile",
+            "p.getTime",
+            "p.isPlayingVideo",
+            "xbmc.Player"
+          ]
+        },
+        {
+          "name": "_live_event",
+          "line": 50,
+          "parameters": [
+            "log",
+            "event"
+          ],
+          "calls": [
+            "dict",
+            "json.dumps",
+            "log",
+            "threading.current_thread"
+          ]
+        },
+        {
+          "name": "_sleep",
+          "line": 58,
+          "parameters": [
+            "seconds"
+          ],
+          "calls": [
+            "int",
+            "max",
+            "round",
+            "xbmc.sleep"
+          ]
+        },
+        {
+          "name": "reproduzir_live",
+          "line": 63,
+          "parameters": [
+            "vast",
+            "anuncio",
+            "log",
+            "tempo_maximo",
+            "tocar",
+            "dormir"
+          ],
+          "calls": [
+            "LiveObserver",
+            "_key",
+            "_live_event",
+            "_matches",
+            "_state",
+            "anuncio.get",
+            "events.get",
+            "fired.add",
+            "float",
+            "list",
+            "min",
+            "round",
+            "set",
+            "sorted",
+            "tocar or vast._tocar",
+            "vast._agora",
+            "vast._audio_sem_quadro_video",
+            "vast._desligar_surface_tela_preta",
+            "vast._garantir_tela_cheia",
+            "vast._posicao_e_duracao",
+            "vast._vast_tracking_progress",
+            "vast._vast_tracking_send",
+            "wait"
+          ]
+        },
+        {
+          "name": "exibir_e_devolver_live",
+          "line": 202,
+          "parameters": [
+            "vast",
+            "estado",
+            "log",
+            "tag",
+            "altura_tela",
+            "tempo_maximo",
+            "baixar_tag",
+            "tocar",
+            "dormir"
+          ],
+          "calls": [
+            "_SESSION_LOCK.acquire",
+            "_SESSION_LOCK.release",
+            "_key",
+            "_live_event",
+            "_matches",
+            "_state",
+            "any",
+            "capture",
+            "dict",
+            "dormir or _sleep",
+            "estado.get",
+            "receipt.get",
+            "reopen",
+            "reproduzir_live",
+            "threading.current_thread",
+            "threading.main_thread",
+            "type",
+            "vast._agora",
+            "vast._candidatos_restauracao",
+            "vast._player_tocando_video",
+            "vast.exibir",
+            "vast.restaurar"
+          ]
+        }
+      ]
+    },
+    "smart_ads.py": {
+      "sha256": "7483aa2f635e5b59f053589f49b1b2794c9f320901704a36b7b5aadfceac3c36",
+      "imports": [
+        "__future__",
+        "ad_return",
+        "ads_regra",
+        "ads_vast",
+        "ao_vivo",
+        "importlib.util",
+        "os",
+        "subprocess",
+        "threading",
+        "time",
+        "unicodedata",
+        "variante",
+        "vip",
+        "xbmc",
+        "xbmcaddon",
+        "xbmcvfs"
+      ],
+      "functions": [
+        {
+          "name": "intervalo_configurado",
+          "line": 124,
+          "parameters": [
+            "padrao"
+          ],
+          "calls": [
+            "float",
+            "int",
+            "xbmcaddon.Addon",
+            "xbmcaddon.Addon().getSetting"
+          ]
+        },
+        {
+          "name": "_marker_path",
+          "line": 139,
+          "parameters": [],
+          "calls": [
+            "os.path.join",
+            "xbmcvfs.translatePath"
+          ]
+        },
+        {
+          "name": "abertura_ja_mostrada",
+          "line": 148,
+          "parameters": [],
+          "calls": [
+            "_marker_path",
+            "arquivo.read",
+            "open",
+            "os.path.exists"
+          ]
+        },
+        {
+          "name": "marcar_abertura",
+          "line": 168,
+          "parameters": [
+            "quando"
+          ],
+          "calls": [
+            "_marker_path",
+            "arquivo.write",
+            "open",
+            "os.makedirs",
+            "os.path.dirname",
+            "os.path.isdir",
+            "time.localtime",
+            "time.strftime"
+          ]
+        },
+        {
+          "name": "_condicao",
+          "line": 206,
+          "parameters": [
+            "consulta"
+          ],
+          "calls": [
+            "bool",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "_info",
+          "line": 213,
+          "parameters": [
+            "rotulo"
+          ],
+          "calls": [
+            "(xbmc.getInfoLabel(rotulo) or '').strip",
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "_sem_acento",
+          "line": 220,
+          "parameters": [
+            "texto"
+          ],
+          "calls": [
+            "''.join",
+            "''.join((c for c in unicodedata.normalize('NFKD', texto or '') if not unicodedata.combining(c))).lower",
+            "unicodedata.combining",
+            "unicodedata.normalize"
+          ]
+        },
+        {
+          "name": "_condicao_plataforma_especifica",
+          "line": 226,
+          "parameters": [
+            "consulta"
+          ],
+          "calls": [
+            "_condicao"
+          ]
+        },
+        {
+          "name": "perfil_dispositivo",
+          "line": 235,
+          "parameters": [],
+          "calls": [
+            "_condicao",
+            "_condicao_plataforma_especifica",
+            "_info",
+            "_sem_acento",
+            "_variante.classificar_dispositivo",
+            "float",
+            "hasattr",
+            "int"
+          ]
+        },
+        {
+          "name": "_dispositivo_atual",
+          "line": 293,
+          "parameters": [],
+          "calls": [
+            "_variante.classificar_dispositivo",
+            "_variante.compatibilidade_admob",
+            "_variante.e_tv",
+            "e_tv",
+            "hasattr",
+            "info.get",
+            "isinstance",
+            "str"
+          ]
+        },
+        {
+          "name": "resetar_saude_admob",
+          "line": 318,
+          "parameters": [],
+          "calls": []
+        },
+        {
+          "name": "registrar_sucesso_admob",
+          "line": 326,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "_SAUDE_ADMOB.get",
+            "log"
+          ]
+        },
+        {
+          "name": "registrar_falha_admob",
+          "line": 335,
+          "parameters": [
+            "motivo",
+            "critico",
+            "log",
+            "agora"
+          ],
+          "calls": [
+            "_SAUDE_ADMOB.get",
+            "_dispositivo_atual",
+            "float",
+            "int",
+            "log",
+            "str",
+            "time.time"
+          ]
+        },
+        {
+          "name": "_recuperar_foco_kodi",
+          "line": 370,
+          "parameters": [
+            "atividade",
+            "log"
+          ],
+          "calls": [
+            "log",
+            "xbmc.executebuiltin",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "_despausar_se_necessario",
+          "line": 392,
+          "parameters": [
+            "atividade"
+          ],
+          "calls": [
+            "xbmc.executebuiltin",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "_ler_linhas_logcat_smartads",
+          "line": 404,
+          "parameters": [],
+          "calls": [
+            "_PROVEDOR_LOGCAT",
+            "callable",
+            "list",
+            "ln.strip",
+            "os.path.isfile",
+            "saida.splitlines",
+            "subprocess.check_output",
+            "subprocess.check_output([_LOGCAT_BIN, '-d', '-t', '60', '-s', 'SmartAds:V'], stderr=subprocess.DEVNULL, timeout=1.2).decode"
+          ]
+        },
+        {
+          "name": "processar_logcat_smartads",
+          "line": 424,
+          "parameters": [
+            "linhas",
+            "atividade",
+            "log"
+          ],
+          "calls": [
+            "_SAUDE_ADMOB.get",
+            "_despausar_se_necessario",
+            "_ler_linhas_logcat_smartads",
+            "_recuperar_foco_kodi",
+            "ads_regra.cancelar_anuncio",
+            "len",
+            "linha.lower",
+            "linhas[::-1].index",
+            "list",
+            "registrar_falha_admob",
+            "registrar_sucesso_admob"
+          ]
+        },
+        {
+          "name": "_vigiar_execucao_admob",
+          "line": 492,
+          "parameters": [
+            "atividade",
+            "log",
+            "dormir",
+            "prazo"
+          ],
+          "calls": [
+            "dormir",
+            "processar_logcat_smartads",
+            "time.monotonic"
+          ]
+        },
+        {
+          "name": "motor_anuncio",
+          "line": 511,
+          "parameters": [
+            "agora"
+          ],
+          "calls": []
+        },
+        {
+          "name": "usar_vast",
+          "line": 516,
+          "parameters": [],
+          "calls": [
+            "motor_anuncio"
+          ]
+        },
+        {
+          "name": "publicar_perfil",
+          "line": 521,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "log",
+            "motor_anuncio",
+            "perfil_dispositivo",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "android",
+          "line": 538,
+          "parameters": [],
+          "calls": [
+            "bool",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "builtin_para",
+          "line": 546,
+          "parameters": [
+            "atividade",
+            "package",
+            "acao",
+            "uri"
+          ],
+          "calls": [
+            "','.join"
+          ]
+        },
+        {
+          "name": "tocar_anuncio",
+          "line": 564,
+          "parameters": [
+            "atividade",
+            "log",
+            "uri"
+          ],
+          "calls": [
+            "android",
+            "builtin_para",
+            "callable",
+            "log",
+            "motor_anuncio",
+            "os.path.isfile",
+            "perfil_dispositivo",
+            "registrar_falha_admob",
+            "threading.Thread",
+            "threading.Thread(target=_vigiar_execucao_admob, args=(atividade, log), name='smarted-admob-watchdog', daemon=True).start",
+            "tocar_anuncio_de_video",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "_kodi_em_foco",
+          "line": 612,
+          "parameters": [
+            "limite",
+            "passo"
+          ],
+          "calls": [
+            "time.sleep",
+            "time.time",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "_ads_vast",
+          "line": 637,
+          "parameters": [],
+          "calls": [
+            "_ilu.module_from_spec",
+            "_ilu.spec_from_file_location",
+            "_spec.loader.exec_module",
+            "os.path.abspath",
+            "os.path.dirname",
+            "os.path.join"
+          ]
+        },
+        {
+          "name": "tocar_anuncio_de_video",
+          "line": 662,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "_ads_vast",
+            "_info",
+            "ads_vast.exibir_e_devolver",
+            "ads_vast.resumo",
+            "ads_vast.tag_configurada",
+            "bool",
+            "explicar_anuncio_tv",
+            "float",
+            "int",
+            "log",
+            "recibo.get"
+          ]
+        },
+        {
+          "name": "testar_anuncio_video",
+          "line": 692,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "_ads_vast",
+            "_info",
+            "ads_vast.exibir_e_devolver",
+            "ads_vast.resumo",
+            "ads_vast.tag_configurada",
+            "float",
+            "int",
+            "log"
+          ]
+        },
+        {
+          "name": "tag_de_teste_disponivel",
+          "line": 714,
+          "parameters": [],
+          "calls": [
+            "_ads_vast",
+            "_condicao",
+            "ads_vast.tag_configurada",
+            "bool"
+          ]
+        },
+        {
+          "name": "e_tv",
+          "line": 751,
+          "parameters": [],
+          "calls": [
+            "_variante.e_tv",
+            "bool"
+          ]
+        },
+        {
+          "name": "anuncio_de_video_disponivel",
+          "line": 764,
+          "parameters": [],
+          "calls": [
+            "_ads_vast",
+            "ads_vast.tag_configurada",
+            "bool"
+          ]
+        },
+        {
+          "name": "explicar_anuncio_tv",
+          "line": 778,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "anuncio_de_video_disponivel",
+            "log",
+            "usar_vast"
+          ]
+        },
+        {
+          "name": "vast_disponivel",
+          "line": 796,
+          "parameters": [],
+          "calls": [
+            "(VAST_TAG_PADRAO or '').strip",
+            "android",
+            "bool"
+          ]
+        },
+        {
+          "name": "abrir_anuncio_vast",
+          "line": 808,
+          "parameters": [
+            "atividade",
+            "log",
+            "uri"
+          ],
+          "calls": [
+            "android",
+            "log",
+            "tocar_anuncio",
+            "vast_disponivel"
+          ]
+        },
+        {
+          "name": "abrir_anuncio",
+          "line": 833,
+          "parameters": [
+            "atividade",
+            "log",
+            "uri"
+          ],
+          "calls": [
+            "_kodi_em_foco",
+            "tocar_anuncio",
+            "xbmc.Player",
+            "xbmc.Player().isPlayingVideo",
+            "xbmc.executebuiltin",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "tocar_anuncio_com_aviso",
+          "line": 849,
+          "parameters": [
+            "atividade",
+            "log"
+          ],
+          "calls": [
+            "_garantir_tela_visivel",
+            "abrir_anuncio",
+            "log",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "_garantir_tela_visivel",
+          "line": 875,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "log",
+            "xbmc.Player",
+            "xbmc.Player().isPlaying",
+            "xbmc.executebuiltin",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "vip_ativo",
+          "line": 906,
+          "parameters": [],
+          "calls": [
+            "bool",
+            "vip.ativa"
+          ]
+        },
+        {
+          "name": "_normalizar_caminho_chave",
+          "line": 915,
+          "parameters": [
+            "caminho"
+          ],
+          "calls": [
+            "ao_vivo.extrair_url_proxy",
+            "str",
+            "str(caminho or '').strip",
+            "texto.split",
+            "texto.split('|', 1)[0].strip"
+          ]
+        },
+        {
+          "name": "_chave_conteudo",
+          "line": 930,
+          "parameters": [
+            "caminho"
+          ],
+          "calls": [
+            "'|'.join",
+            "_normalizar_caminho_chave",
+            "partes.append",
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "esquecer",
+          "line": 954,
+          "parameters": [],
+          "calls": [
+            "ads_regra.encerrar_conteudo",
+            "globals"
+          ]
+        },
+        {
+          "name": "mostrar_preroll",
+          "line": 973,
+          "parameters": [
+            "log",
+            "intervalo",
+            "agora",
+            "caminho",
+            "chave",
+            "sessao",
+            "disparar",
+            "forcar"
+          ],
+          "calls": [
+            "_chave_conteudo",
+            "ads_regra.abrir_troca",
+            "ads_regra.cancelar_anuncio",
+            "ads_regra.marcar_conteudo",
+            "ads_regra.pode_anunciar",
+            "ads_regra.registrar_anuncio",
+            "ads_regra.reservar_tentativa",
+            "disparar or tocar_anuncio_com_aviso",
+            "globals",
+            "globals().get",
+            "intervalo_configurado",
+            "log",
+            "time.time",
+            "vip_ativo"
+          ]
+        },
+        {
+          "name": "testar_anuncio",
+          "line": 1043,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "bool",
+            "log",
+            "mostrar_preroll",
+            "vip_ativo"
+          ]
+        },
+        {
+          "name": "mostrar_abertura",
+          "line": 1056,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "abertura_ja_mostrada",
+            "log",
+            "marcar_abertura",
+            "tocar_anuncio_com_aviso",
+            "vip_ativo"
+          ]
+        },
+        {
+          "name": "abertura_depois_do_boot",
+          "line": 1075,
+          "parameters": [
+            "monitor",
+            "log",
+            "espera_home"
+          ],
+          "calls": [
+            "int",
+            "log",
+            "max",
+            "monitor.abortRequested",
+            "monitor.waitForAbort",
+            "mostrar_abertura",
+            "time.sleep",
+            "time.time",
+            "xbmc.Player",
+            "xbmc.Player().isPlayingVideo",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "_e_video",
+          "line": 1119,
+          "parameters": [
+            "player"
+          ],
+          "calls": [
+            "bool",
+            "player.isPlayingVideo"
+          ]
+        },
+        {
+          "name": "iniciar_monitor",
+          "line": 1396,
+          "parameters": [
+            "log",
+            "intervalo"
+          ],
+          "calls": [
+            "MonitorPreRoll",
+            "android",
+            "intervalo_configurado",
+            "log"
+          ]
+        },
+        {
+          "name": "monitor",
+          "line": 1415,
+          "parameters": [],
+          "calls": []
+        }
+      ]
+    },
+    "ads_vast.py": {
+      "sha256": "5dedb2b91543801991254ced38ca40093943961d7ef31e7be350aaceb44dbc2a",
+      "imports": [
+        "__future__",
+        "ao_vivo",
+        "datetime",
+        "ipaddress",
+        "json",
+        "os",
+        "random",
+        "re",
+        "socket",
+        "ssl",
+        "sys",
+        "threading",
+        "time",
+        "urllib.parse",
+        "urllib.request",
+        "vast_live",
+        "xbmc",
+        "xml.etree.ElementTree"
+      ],
+      "functions": [
+        {
+          "name": "_agora",
+          "line": 91,
+          "parameters": [],
+          "calls": [
+            "time.monotonic"
+          ]
+        },
+        {
+          "name": "tag_configurada",
+          "line": 99,
+          "parameters": [
+            "padrao"
+          ],
+          "calls": []
+        },
+        {
+          "name": "modo_de_teste",
+          "line": 104,
+          "parameters": [],
+          "calls": [
+            "(valor or '').strip",
+            "(valor or '').strip().lower",
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "tag_de_teste",
+          "line": 121,
+          "parameters": [],
+          "calls": []
+        },
+        {
+          "name": "_texto",
+          "line": 144,
+          "parameters": [
+            "elemento",
+            "nome"
+          ],
+          "calls": [
+            "achado.text.strip",
+            "elemento.find"
+          ]
+        },
+        {
+          "name": "_urls_de_evento",
+          "line": 151,
+          "parameters": [
+            "linear",
+            "evento"
+          ],
+          "calls": [
+            "(rastreio.get('event') or '').strip",
+            "(rastreio.get('event') or '').strip().lower",
+            "(rastreio.text or '').strip",
+            "evento.lower",
+            "linear.iter",
+            "rastreio.get",
+            "urls.append",
+            "valor.startswith"
+          ]
+        },
+        {
+          "name": "_urls_de_impressao",
+          "line": 163,
+          "parameters": [
+            "inline"
+          ],
+          "calls": [
+            "(impressao.text or '').strip",
+            "inline.iter",
+            "urls.append",
+            "valor.startswith"
+          ]
+        },
+        {
+          "name": "_media_escolhido",
+          "line": 172,
+          "parameters": [
+            "inline",
+            "altura_tela"
+          ],
+          "calls": [
+            "(media.get('type') or '').lower",
+            "(media.text or '').strip",
+            "_inteiro",
+            "abs",
+            "candidatos.append",
+            "candidatos.sort",
+            "inline.iter",
+            "linear.iter",
+            "media.get",
+            "tipo.startswith",
+            "url.lower",
+            "url.lower().split",
+            "url.startswith",
+            "url_limpa.endswith"
+          ]
+        },
+        {
+          "name": "_inteiro",
+          "line": 213,
+          "parameters": [
+            "valor"
+          ],
+          "calls": [
+            "float",
+            "int",
+            "str",
+            "str(valor).strip"
+          ]
+        },
+        {
+          "name": "_segundos",
+          "line": 220,
+          "parameters": [
+            "valor"
+          ],
+          "calls": [
+            "_duracao_texto",
+            "_inteiro",
+            "int",
+            "str",
+            "str(valor or '').strip"
+          ]
+        },
+        {
+          "name": "_duracao",
+          "line": 230,
+          "parameters": [
+            "linear"
+          ],
+          "calls": [
+            "_duracao_texto",
+            "_texto"
+          ]
+        },
+        {
+          "name": "_duracao_texto",
+          "line": 234,
+          "parameters": [
+            "bruto"
+          ],
+          "calls": [
+            "achado.groups",
+            "float",
+            "int",
+            "re.match"
+          ]
+        },
+        {
+          "name": "sem_namespace",
+          "line": 242,
+          "parameters": [
+            "xml"
+          ],
+          "calls": [
+            "isinstance",
+            "re.sub",
+            "xml.decode"
+          ]
+        },
+        {
+          "name": "tag_do_wrapper",
+          "line": 266,
+          "parameters": [
+            "xml"
+          ],
+          "calls": [
+            "(alvo.text or '').strip",
+            "ET.fromstring",
+            "anuncio.find",
+            "raiz.iter",
+            "sem_namespace",
+            "valor.startswith",
+            "wrapper.iter",
+            "xml.strip"
+          ]
+        },
+        {
+          "name": "tag_do_vmap",
+          "line": 287,
+          "parameters": [
+            "xml"
+          ],
+          "calls": [
+            "(alvo.text or '').strip",
+            "ET.fromstring",
+            "alvo.tag.split",
+            "raiz.iter",
+            "raiz.tag.split",
+            "sem_namespace",
+            "valor.startswith",
+            "xml.strip"
+          ]
+        },
+        {
+          "name": "escolher_anuncio",
+          "line": 313,
+          "parameters": [
+            "xml",
+            "altura_tela"
+          ],
+          "calls": [
+            "ET.fromstring",
+            "_duracao",
+            "_media_escolhido",
+            "_segundos",
+            "_urls_de_evento",
+            "_urls_de_impressao",
+            "anuncio.find",
+            "criativo.get",
+            "inline.find",
+            "inline.iter",
+            "linear.get",
+            "raiz.iter",
+            "sem_namespace",
+            "valor.strip",
+            "valor.strip().startswith",
+            "xml.strip"
+          ]
+        },
+        {
+          "name": "baixar",
+          "line": 371,
+          "parameters": [
+            "url",
+            "timeout"
+          ],
+          "calls": [
+            "Request",
+            "_clock.monotonic",
+            "b''.join",
+            "chunks.append",
+            "float",
+            "len",
+            "max",
+            "min",
+            "response.read",
+            "ssl.create_default_context",
+            "urlopen"
+          ]
+        },
+        {
+          "name": "disparar",
+          "line": 406,
+          "parameters": [
+            "urls"
+          ],
+          "calls": [
+            "baixar",
+            "datetime.datetime.now",
+            "datetime.datetime.now(datetime.timezone.utc).isoformat",
+            "quote",
+            "random.randint",
+            "str",
+            "str(url).replace",
+            "url.replace"
+          ]
+        },
+        {
+          "name": "_disparar_eventos",
+          "line": 423,
+          "parameters": [
+            "urls"
+          ],
+          "calls": [
+            "disparar",
+            "len",
+            "list",
+            "threading.Thread",
+            "threading.Thread(target=disparar, args=(copia,), name='vast-tracking', daemon=True).start"
+          ]
+        },
+        {
+          "name": "_player_tocando_video",
+          "line": 440,
+          "parameters": [],
+          "calls": [
+            "bool",
+            "xbmc.Player",
+            "xbmc.Player().isPlayingVideo"
+          ]
+        },
+        {
+          "name": "_arquivo_atual",
+          "line": 447,
+          "parameters": [],
+          "calls": [
+            "(xbmc.Player().getPlayingFile() or '').strip",
+            "xbmc.Player",
+            "xbmc.Player().getPlayingFile"
+          ]
+        },
+        {
+          "name": "_aguardar_anuncio_tocar",
+          "line": 454,
+          "parameters": [
+            "log",
+            "espera",
+            "dormir",
+            "agora",
+            "anterior"
+          ],
+          "calls": [
+            "_arquivo_atual",
+            "_player_tocando_video",
+            "agora",
+            "dormir",
+            "float",
+            "min"
+          ]
+        },
+        {
+          "name": "_posicao_e_duracao",
+          "line": 475,
+          "parameters": [],
+          "calls": [
+            "float",
+            "player.getTime",
+            "player.getTotalTime",
+            "xbmc.Player"
+          ]
+        },
+        {
+          "name": "_garantir_tela_cheia",
+          "line": 483,
+          "parameters": [],
+          "calls": [
+            "xbmc.executebuiltin",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "_audio_sem_quadro_video",
+          "line": 492,
+          "parameters": [],
+          "calls": [
+            "(xbmc.getInfoLabel('VideoPlayer.AudioCodec') or '').strip",
+            "(xbmc.getInfoLabel('VideoPlayer.VideoCodec') or '').strip",
+            "(xbmc.getInfoLabel('VideoPlayer.VideoResolution') or '').strip",
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "_desligar_surface_tela_preta",
+          "line": 505,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "_rpc",
+            "ao_vivo.gravar_fallback",
+            "hasattr",
+            "log"
+          ]
+        },
+        {
+          "name": "extrair_url_real_do_proxy",
+          "line": 523,
+          "parameters": [
+            "url"
+          ],
+          "calls": [
+            "(url or '').strip",
+            "decodificada.lower",
+            "decodificada.lower().startswith",
+            "parse_qs",
+            "parse_qs(parsed.query).get",
+            "texto.split",
+            "unquote",
+            "unquote(decodificada).strip",
+            "urlparse",
+            "valores[0].strip"
+          ]
+        },
+        {
+          "name": "_proxy_local_inativo",
+          "line": 545,
+          "parameters": [
+            "url"
+          ],
+          "calls": [
+            "(parsed.hostname or '').strip",
+            "(url or '').split",
+            "(url or '').split('|', 1)[0].strip",
+            "bool",
+            "ipaddress.ip_address",
+            "socket.create_connection",
+            "texto.startswith",
+            "urlparse"
+          ]
+        },
+        {
+          "name": "_tocar",
+          "line": 574,
+          "parameters": [
+            "url",
+            "log"
+          ],
+          "calls": [
+            "_garantir_tela_cheia",
+            "log",
+            "url.replace",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "reproduzir",
+          "line": 594,
+          "parameters": [
+            "anuncio",
+            "log",
+            "tempo_maximo",
+            "tocar",
+            "dormir",
+            "anterior"
+          ],
+          "calls": [
+            "_AdEvents",
+            "_agora",
+            "_aguardar_anuncio_tocar",
+            "_arquivo_atual",
+            "_audio_sem_quadro_video",
+            "_desligar_surface_tela_preta",
+            "_garantir_tela_cheia",
+            "_player_tocando_video",
+            "_posicao_e_duracao",
+            "_vast_tracking_progress",
+            "_vast_tracking_send",
+            "anuncio.get",
+            "dormir",
+            "error",
+            "events.get",
+            "fired.add",
+            "float",
+            "list",
+            "min",
+            "round",
+            "sorted",
+            "tocar"
+          ]
+        },
+        {
+          "name": "exibir",
+          "line": 698,
+          "parameters": [
+            "log",
+            "tag",
+            "altura_tela",
+            "tempo_maximo",
+            "baixar_tag",
+            "tocar",
+            "dormir",
+            "_reproduzir_live"
+          ],
+          "calls": [
+            "_reproduzir_live",
+            "_vast_tracking_metadata",
+            "anuncio.get",
+            "baixar_tag",
+            "bool",
+            "documentos_tracking.append",
+            "escolher_anuncio",
+            "log",
+            "reproduzir",
+            "tag_do_vmap",
+            "tag_do_wrapper"
+          ]
+        },
+        {
+          "name": "estado_do_conteudo",
+          "line": 766,
+          "parameters": [
+            "player",
+            "log"
+          ],
+          "calls": [
+            "(caminho + ' ' + url_real).lower",
+            "(xbmc.getInfoLabel(rotulo) or '').strip",
+            "_mod_ao_vivo.eh_ao_vivo",
+            "bool",
+            "extrair_url_real_do_proxy",
+            "float",
+            "log",
+            "player.getPlayingFile",
+            "player.getTime",
+            "player.getTotalTime",
+            "player.isPlayingVideo",
+            "type",
+            "xbmc.Player",
+            "xbmc.getCondVisibility",
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "_rpc",
+          "line": 821,
+          "parameters": [
+            "method"
+          ],
+          "calls": [
+            "json.dumps",
+            "json.loads",
+            "xbmc.executeJSONRPC"
+          ]
+        },
+        {
+          "name": "_player_video_id",
+          "line": 827,
+          "parameters": [],
+          "calls": [
+            "_rpc",
+            "_rpc('Player.GetActivePlayers').get",
+            "item.get"
+          ]
+        },
+        {
+          "name": "_iniciar_em_tela_cheia",
+          "line": 837,
+          "parameters": [
+            "url",
+            "log"
+          ],
+          "calls": [
+            "_garantir_tela_cheia",
+            "log",
+            "url.replace",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "_candidatos_restauracao",
+          "line": 850,
+          "parameters": [
+            "estado"
+          ],
+          "calls": [
+            "(estado.get('caminho') or '').strip",
+            "(estado.get('plugin_path') or '').strip",
+            "(estado.get('url_real') or extrair_url_real_do_proxy(caminho)).strip",
+            "_proxy_local_inativo",
+            "bool",
+            "estado.get",
+            "extrair_url_real_do_proxy",
+            "ordem.extend",
+            "plugin_path.lower",
+            "saida.append",
+            "set",
+            "vistos.add"
+          ]
+        },
+        {
+          "name": "_smarted_restaurar_original",
+          "line": 880,
+          "parameters": [
+            "estado",
+            "log",
+            "espera",
+            "dormir",
+            "agora",
+            "url_anuncio"
+          ],
+          "calls": [
+            "_arquivo_atual",
+            "_candidatos_restauracao",
+            "_garantir_tela_cheia",
+            "_iniciar_em_tela_cheia",
+            "_player_tocando_video",
+            "_player_video_id",
+            "_rpc",
+            "abs",
+            "agora",
+            "ao_vivo._tocar_de_novo",
+            "bool",
+            "dormir",
+            "enumerate",
+            "estado.get",
+            "float",
+            "len",
+            "log",
+            "min",
+            "xbmc.Player",
+            "xbmc.Player().getTime",
+            "xbmc.Player().seekTime"
+          ]
+        },
+        {
+          "name": "restaurar",
+          "line": 970,
+          "parameters": [
+            "estado",
+            "log",
+            "espera",
+            "dormir",
+            "agora",
+            "url_anuncio"
+          ],
+          "calls": [
+            "_smarted_restaurar_original",
+            "abs",
+            "agora",
+            "dormir",
+            "estado.get",
+            "float",
+            "log",
+            "player.getPlayingFile",
+            "player.getTime",
+            "player.isPlayingVideo",
+            "player.pause",
+            "player.seekTime",
+            "range",
+            "xbmc.Player",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "exibir_e_devolver",
+          "line": 1007,
+          "parameters": [
+            "log",
+            "tag",
+            "altura_tela",
+            "tempo_maximo",
+            "baixar_tag",
+            "tocar",
+            "dormir",
+            "estado"
+          ],
+          "calls": [
+            "_player_tocando_video",
+            "bool",
+            "dict",
+            "estado.get",
+            "estado.setdefault",
+            "estado_do_conteudo",
+            "exibir",
+            "exibir_e_devolver_live",
+            "receipt.get",
+            "restaurar",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "resumo",
+          "line": 1033,
+          "parameters": [
+            "recibo"
+          ],
+          "calls": [
+            "','.join",
+            "recibo.get"
+          ]
+        },
+        {
+          "name": "_vast_tracking_metadata",
+          "line": 1053,
+          "parameters": [
+            "anuncio",
+            "documentos"
+          ],
+          "calls": [
+            "(anuncio.get('eventos') or {}).items",
+            "(m.text or '').strip",
+            "(n.text or '').strip",
+            "(text or '').strip",
+            "(uri.text or '').strip",
+            "ET.fromstring",
+            "ad.find",
+            "anuncio.get",
+            "any",
+            "creative.find",
+            "dict",
+            "enumerate",
+            "errors.extend",
+            "events.setdefault",
+            "events.setdefault(event, []).append",
+            "events.setdefault(event, []).extend",
+            "impressao.extend",
+            "inline.iter",
+            "len",
+            "linear.findall",
+            "linear.iter",
+            "list",
+            "node.get",
+            "progress.append",
+            "resolved",
+            "root.iter",
+            "scope.findall",
+            "sem_namespace",
+            "sem_namespace(xml).strip",
+            "set",
+            "urljoin",
+            "wrapper.find"
+          ]
+        },
+        {
+          "name": "_vast_tracking_expand",
+          "line": 1117,
+          "parameters": [
+            "url",
+            "anuncio",
+            "position",
+            "error_code"
+          ],
+          "calls": [
+            "anuncio.get",
+            "divmod",
+            "float",
+            "int",
+            "max",
+            "quote",
+            "random.randint",
+            "str",
+            "url.replace",
+            "values.items"
+          ]
+        },
+        {
+          "name": "_vast_tracking_send",
+          "line": 1137,
+          "parameters": [
+            "anuncio",
+            "event",
+            "urls",
+            "position",
+            "error_code"
+          ],
+          "calls": [
+            "_disparar_eventos",
+            "_vast_tracking_expand",
+            "anuncio.setdefault",
+            "outgoing.append",
+            "sent.add",
+            "set",
+            "str",
+            "str(url).strip",
+            "threading.Lock",
+            "urlsplit"
+          ]
+        },
+        {
+          "name": "_vast_tracking_progress",
+          "line": 1161,
+          "parameters": [
+            "anuncio",
+            "position",
+            "duration"
+          ],
+          "calls": [
+            "_vast_tracking_send",
+            "anuncio.get",
+            "float",
+            "int",
+            "offset.endswith",
+            "offset.split"
+          ]
+        }
+      ]
+    },
+    "ads_regra.py": {
+      "sha256": "9027616e8ae478e25ef0129899e91e24876bba6aa4da760f95038a6be64ec563",
+      "imports": [
+        "__future__",
+        "json",
+        "os",
+        "time",
+        "xbmc",
+        "xbmcvfs"
+      ],
+      "functions": [
+        {
+          "name": "_caminho",
+          "line": 76,
+          "parameters": [],
+          "calls": [
+            "os.path.isabs",
+            "os.path.join",
+            "xbmcvfs.translatePath"
+          ]
+        },
+        {
+          "name": "_ler",
+          "line": 89,
+          "parameters": [],
+          "calls": [
+            "_caminho",
+            "dict",
+            "isinstance",
+            "json.load",
+            "open"
+          ]
+        },
+        {
+          "name": "_gravar",
+          "line": 102,
+          "parameters": [
+            "dados"
+          ],
+          "calls": [
+            "_MEMORIA.clear",
+            "_MEMORIA.update",
+            "_caminho",
+            "arquivo.fileno",
+            "arquivo.flush",
+            "json.dump",
+            "open",
+            "os.fsync",
+            "os.makedirs",
+            "os.path.dirname",
+            "os.path.isdir",
+            "os.replace"
+          ]
+        },
+        {
+          "name": "chave_do_conteudo",
+          "line": 123,
+          "parameters": [
+            "caminho",
+            "canal",
+            "titulo"
+          ],
+          "calls": [
+            "'|'.join",
+            "partes.append"
+          ]
+        },
+        {
+          "name": "_sem_metadados",
+          "line": 138,
+          "parameters": [
+            "chave"
+          ],
+          "calls": []
+        },
+        {
+          "name": "ultimo_anuncio",
+          "line": 143,
+          "parameters": [
+            "agora"
+          ],
+          "calls": [
+            "_ler",
+            "dados.get",
+            "float",
+            "time.time"
+          ]
+        },
+        {
+          "name": "decorrido",
+          "line": 160,
+          "parameters": [
+            "agora"
+          ],
+          "calls": [
+            "max",
+            "time.time",
+            "ultimo_anuncio"
+          ]
+        },
+        {
+          "name": "conteudo_atual",
+          "line": 169,
+          "parameters": [],
+          "calls": [
+            "_ler",
+            "_ler().get"
+          ]
+        },
+        {
+          "name": "anunciado_no_conteudo",
+          "line": 174,
+          "parameters": [],
+          "calls": [
+            "_ler",
+            "_ler().get",
+            "bool"
+          ]
+        },
+        {
+          "name": "ja_anunciado",
+          "line": 179,
+          "parameters": [
+            "chave"
+          ],
+          "calls": [
+            "_ler",
+            "_sem_metadados",
+            "bool",
+            "dados.get"
+          ]
+        },
+        {
+          "name": "marcar_anunciado",
+          "line": 193,
+          "parameters": [
+            "chave",
+            "dados"
+          ],
+          "calls": [
+            "_ler",
+            "_sem_metadados",
+            "dados.pop"
+          ]
+        },
+        {
+          "name": "tentativa_feita",
+          "line": 204,
+          "parameters": [
+            "chave"
+          ],
+          "calls": [
+            "_ler",
+            "_sem_metadados",
+            "dados.get"
+          ]
+        },
+        {
+          "name": "marcar_conteudo",
+          "line": 219,
+          "parameters": [
+            "chave"
+          ],
+          "calls": [
+            "_gravar",
+            "_ler",
+            "dados.get",
+            "dados.pop"
+          ]
+        },
+        {
+          "name": "abrir_troca",
+          "line": 237,
+          "parameters": [
+            "chave"
+          ],
+          "calls": [
+            "_gravar",
+            "_ler",
+            "dados.get",
+            "dados.pop"
+          ]
+        },
+        {
+          "name": "pode_anunciar",
+          "line": 256,
+          "parameters": [
+            "chave",
+            "agora"
+          ],
+          "calls": [
+            "_ler",
+            "_sem_metadados",
+            "bool",
+            "dados.get",
+            "ja_anunciado",
+            "tentativa_feita",
+            "time.time",
+            "ultimo_anuncio"
+          ]
+        },
+        {
+          "name": "registrar_anuncio",
+          "line": 300,
+          "parameters": [
+            "chave",
+            "quando"
+          ],
+          "calls": [
+            "_gravar",
+            "_ler",
+            "float",
+            "marcar_anunciado",
+            "time.time"
+          ]
+        },
+        {
+          "name": "concluir_anuncio",
+          "line": 324,
+          "parameters": [
+            "quando"
+          ],
+          "calls": [
+            "_gravar",
+            "_ler",
+            "dados.get",
+            "dados.pop",
+            "float",
+            "time.time"
+          ]
+        },
+        {
+          "name": "cancelar_anuncio",
+          "line": 353,
+          "parameters": [
+            "chave"
+          ],
+          "calls": [
+            "_gravar",
+            "_ler",
+            "dados.get",
+            "dados.pop",
+            "float"
+          ]
+        },
+        {
+          "name": "encerrar_conteudo",
+          "line": 385,
+          "parameters": [],
+          "calls": [
+            "_gravar",
+            "_ler",
+            "dados.pop"
+          ]
+        },
+        {
+          "name": "esquecer_tudo",
+          "line": 400,
+          "parameters": [],
+          "calls": [
+            "_gravar"
+          ]
+        },
+        {
+          "name": "espera_maxima",
+          "line": 405,
+          "parameters": [],
+          "calls": []
+        },
+        {
+          "name": "reservar_tentativa",
+          "line": 415,
+          "parameters": [
+            "chave"
+          ],
+          "calls": [
+            "_gravar",
+            "_ler"
+          ]
+        }
+      ]
+    },
+    "live_return.py": {
+      "sha256": "a6f2e38ee0c08d0bd7c16f56f6a342e18c7a96966575b8082318fd3920cc62ec",
+      "imports": [
+        "hashlib",
+        "json",
+        "re",
+        "smart_ads",
+        "threading",
+        "time",
+        "vast_live",
+        "xbmc",
+        "xbmcgui"
+      ],
+      "functions": [
+        {
+          "name": "_matches",
+          "line": 13,
+          "parameters": [
+            "actual",
+            "requested"
+          ],
+          "calls": [
+            "matches"
+          ]
+        },
+        {
+          "name": "_path",
+          "line": 18,
+          "parameters": [],
+          "calls": [
+            "xbmc.Player",
+            "xbmc.Player().getPlayingFile"
+          ]
+        },
+        {
+          "name": "_playing",
+          "line": 25,
+          "parameters": [],
+          "calls": [
+            "xbmc.Player",
+            "xbmc.Player().isPlayingVideo"
+          ]
+        },
+        {
+          "name": "_busy",
+          "line": 32,
+          "parameters": [],
+          "calls": [
+            "_playing",
+            "bool",
+            "xbmc.Player",
+            "xbmc.Player().isPlaying"
+          ]
+        },
+        {
+          "name": "_log",
+          "line": 39,
+          "parameters": [
+            "log",
+            "event"
+          ],
+          "calls": [
+            "dict",
+            "json.dumps",
+            "log"
+          ]
+        },
+        {
+          "name": "_error_text",
+          "line": 49,
+          "parameters": [
+            "error"
+          ],
+          "calls": [
+            "re.sub",
+            "str"
+          ]
+        },
+        {
+          "name": "capture",
+          "line": 53,
+          "parameters": [
+            "estado",
+            "log"
+          ],
+          "calls": [
+            "_log",
+            "_matches",
+            "_path",
+            "bool",
+            "dict",
+            "hashlib.sha256",
+            "hashlib.sha256(route.encode()).hexdigest",
+            "item.getPath",
+            "item.getProperty",
+            "labelled.startswith",
+            "original.startswith",
+            "playlist.getposition",
+            "route.encode",
+            "saved.get",
+            "saved.update",
+            "selected.getPath",
+            "xbmc.PlayList",
+            "xbmc.Player",
+            "xbmc.Player().getPlayingItem"
+          ]
+        },
+        {
+          "name": "_monitor",
+          "line": 108,
+          "parameters": [],
+          "calls": [
+            "smart_ads.monitor"
+          ]
+        },
+        {
+          "name": "_belongs",
+          "line": 113,
+          "parameters": [
+            "path",
+            "targets",
+            "resolver"
+          ],
+          "calls": [
+            "_matches",
+            "any",
+            "xbmc.Player",
+            "xbmc.Player().getPlayingItem",
+            "xbmc.Player().getPlayingItem().getProperty"
+          ]
+        },
+        {
+          "name": "reopen",
+          "line": 124,
+          "parameters": [
+            "saved",
+            "ad_url",
+            "log",
+            "dormir",
+            "agora"
+          ],
+          "calls": [
+            "ChannelObserver",
+            "_belongs",
+            "_busy",
+            "_error_text",
+            "_log",
+            "_matches",
+            "_monitor",
+            "_path",
+            "_playing",
+            "float",
+            "getattr",
+            "int",
+            "item.setProperty",
+            "max",
+            "now",
+            "player.getTime",
+            "player.play",
+            "playlist.add",
+            "playlist.clear",
+            "round",
+            "saved.get",
+            "targets.add",
+            "threading.current_thread",
+            "threading.main_thread",
+            "type",
+            "wait",
+            "xbmc.PlayList",
+            "xbmc.Player",
+            "xbmc.Player().stop",
+            "xbmc.getInfoLabel",
+            "xbmc.sleep",
+            "xbmcgui.ListItem"
+          ]
+        }
+      ]
+    },
+    "repair.py": {
+      "sha256": "2a387829819342c94dfae1bdd99a3f7b5ae6428fead403679508d9e92734fb78",
+      "imports": [
+        "__future__",
+        "os",
+        "shutil",
+        "xml.etree",
+        "zipfile"
+      ],
+      "functions": [
+        {
+          "name": "_log",
+          "line": 49,
+          "parameters": [
+            "entries",
+            "message"
+          ],
+          "calls": [
+            "entries.append"
+          ]
+        },
+        {
+          "name": "parse_addon_xml",
+          "line": 53,
+          "parameters": [
+            "path"
+          ],
+          "calls": [
+            "(imp.get('optional') or '').lower",
+            "ElementTree.parse",
+            "ElementTree.parse(path).getroot",
+            "ext.get",
+            "imp.get",
+            "libraries.append",
+            "requires.append",
+            "root.findall",
+            "root.get"
+          ]
+        },
+        {
+          "name": "addon_status",
+          "line": 90,
+          "parameters": [
+            "addons_dir",
+            "addon_id"
+          ],
+          "calls": [
+            "os.path.exists",
+            "os.path.isdir",
+            "os.path.join",
+            "parse_addon_xml"
+          ]
+        },
+        {
+          "name": "find_package",
+          "line": 109,
+          "parameters": [
+            "packages_dir",
+            "addon_id"
+          ],
+          "calls": [
+            "candidates.append",
+            "len",
+            "name.lower",
+            "name.lower().endswith",
+            "os.listdir",
+            "os.path.isdir",
+            "os.path.join",
+            "rest[0].isdigit",
+            "sorted",
+            "stem.startswith"
+          ]
+        },
+        {
+          "name": "_safe_members",
+          "line": 128,
+          "parameters": [
+            "archive",
+            "addon_id",
+            "strip_root"
+          ],
+          "calls": [
+            "ValueError",
+            "all",
+            "archive.infolist",
+            "entry.is_dir",
+            "len",
+            "members.append",
+            "name.split",
+            "name.startswith",
+            "names[0].split"
+          ]
+        },
+        {
+          "name": "_checar_espaco",
+          "line": 155,
+          "parameters": [
+            "pacote",
+            "destino",
+            "log",
+            "folga"
+          ],
+          "calls": [
+            "_log",
+            "os.path.getsize",
+            "shutil.disk_usage"
+          ]
+        },
+        {
+          "name": "install_package",
+          "line": 174,
+          "parameters": [
+            "packages_dir",
+            "addons_dir",
+            "addon_id",
+            "log"
+          ],
+          "calls": [
+            "_checar_espaco",
+            "_log",
+            "_safe_members",
+            "addon_status",
+            "archive.open",
+            "find_package",
+            "open",
+            "os.makedirs",
+            "os.path.basename",
+            "os.path.dirname",
+            "os.path.isdir",
+            "os.path.join",
+            "relative.split",
+            "shutil.copyfileobj",
+            "shutil.move",
+            "shutil.rmtree",
+            "zipfile.ZipFile"
+          ]
+        },
+        {
+          "name": "_ensure_addon",
+          "line": 215,
+          "parameters": [
+            "addon_id",
+            "addons_dir",
+            "packages_dir",
+            "log",
+            "seen",
+            "repaired"
+          ],
+          "calls": [
+            "_ensure_addon",
+            "_log",
+            "addon_status",
+            "install_package",
+            "os.path.join",
+            "parse_addon_xml",
+            "problems.append",
+            "problems.extend",
+            "repaired.append",
+            "require['id'].startswith",
+            "seen.add"
+          ]
+        },
+        {
+          "name": "ensure_addon_data",
+          "line": 248,
+          "parameters": [
+            "home",
+            "addon_id",
+            "addons_dir",
+            "log"
+          ],
+          "calls": [
+            "_log",
+            "os.makedirs",
+            "os.path.isdir",
+            "os.path.join"
+          ]
+        },
+        {
+          "name": "cloudrequest_ready",
+          "line": 262,
+          "parameters": [
+            "addon_path"
+          ],
+          "calls": [
+            "CLOUDREQUEST_MEMBER.split",
+            "handle.read",
+            "open",
+            "os.path.isfile",
+            "os.path.join"
+          ]
+        },
+        {
+          "name": "install_cloudrequest",
+          "line": 276,
+          "parameters": [
+            "addon_path",
+            "payload_zip",
+            "log"
+          ],
+          "calls": [
+            "_log",
+            "_safe_members",
+            "archive.open",
+            "cloudrequest_ready",
+            "open",
+            "os.makedirs",
+            "os.path.dirname",
+            "os.path.isdir",
+            "os.path.isfile",
+            "os.path.join",
+            "relative.split",
+            "shutil.copyfileobj",
+            "zipfile.ZipFile"
+          ]
+        },
+        {
+          "name": "repair_profile",
+          "line": 302,
+          "parameters": [
+            "home",
+            "payload_dir",
+            "log"
+          ],
+          "calls": [
+            "_ensure_addon",
+            "_log",
+            "addon_status",
+            "ensure_addon_data",
+            "install_cloudrequest",
+            "len",
+            "os.makedirs",
+            "os.path.isdir",
+            "os.path.join",
+            "problems.extend",
+            "set",
+            "sorted"
+          ]
+        }
+      ]
+    },
+    "service.py": {
+      "sha256": "d8784cc145e532ec6947c670a18e8edba0ad0da856180060f73c95cef4065233",
+      "imports": [
+        "__future__",
+        "favourites",
+        "json",
+        "menu_smarted",
+        "os",
+        "performance",
+        "repair",
+        "shutil",
+        "skin_setup",
+        "smart_ads",
+        "sqlite3",
+        "threading",
+        "time",
+        "xbmc",
+        "xbmcaddon",
+        "xbmcgui",
+        "xbmcvfs",
+        "xml.etree.ElementTree"
+      ],
+      "functions": [
+        {
+          "name": "log",
+          "line": 60,
+          "parameters": [
+            "message",
+            "level"
+          ],
+          "calls": [
+            "xbmc.log"
+          ]
+        },
+        {
+          "name": "jsonrpc",
+          "line": 64,
+          "parameters": [
+            "method",
+            "params"
+          ],
+          "calls": [
+            "json.dumps",
+            "json.loads",
+            "log",
+            "xbmc.executeJSONRPC"
+          ]
+        },
+        {
+          "name": "addon_manager_ready",
+          "line": 76,
+          "parameters": [],
+          "calls": [
+            "jsonrpc"
+          ]
+        },
+        {
+          "name": "addon_registrado",
+          "line": 88,
+          "parameters": [
+            "addon_id"
+          ],
+          "calls": [
+            "(response or {}).get",
+            "(response or {}).get('result', {}).get",
+            "bool",
+            "detalhe.get",
+            "jsonrpc"
+          ]
+        },
+        {
+          "name": "esperar_addon_registrado",
+          "line": 96,
+          "parameters": [
+            "addon_id",
+            "limite",
+            "monitor"
+          ],
+          "calls": [
+            "addon_registrado",
+            "monitor.waitForAbort",
+            "time.sleep"
+          ]
+        },
+        {
+          "name": "enable_addons",
+          "line": 123,
+          "parameters": [
+            "addon_ids",
+            "esperar",
+            "monitor",
+            "recem_instalados"
+          ],
+          "calls": [
+            "esperar_addon_registrado",
+            "failed.append",
+            "jsonrpc",
+            "log",
+            "response.get",
+            "set",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "apply_silencio",
+          "line": 153,
+          "parameters": [],
+          "calls": [
+            "enable_addons",
+            "jsonrpc",
+            "log",
+            "resposta.get"
+          ]
+        },
+        {
+          "name": "_remover_arvore",
+          "line": 170,
+          "parameters": [
+            "caminho"
+          ],
+          "calls": [
+            "_remover_arvore",
+            "xbmcvfs.delete",
+            "xbmcvfs.listdir",
+            "xbmcvfs.rmdir"
+          ]
+        },
+        {
+          "name": "_pasta_de_addons_do_perfil",
+          "line": 196,
+          "parameters": [],
+          "calls": [
+            "os.path.basename",
+            "os.path.isdir",
+            "os.path.join",
+            "xbmc.translatePath",
+            "xbmc.translatePath(chave).rstrip",
+            "xbmcvfs.translatePath",
+            "xbmcvfs.translatePath('special://home').rstrip"
+          ]
+        },
+        {
+          "name": "_addon_esta_quebrado",
+          "line": 230,
+          "parameters": [
+            "pasta"
+          ],
+          "calls": [
+            "(ext.get('library') or '').strip",
+            "ET.parse",
+            "ET.parse(xml).getroot",
+            "ext.get",
+            "os.path.basename",
+            "os.path.exists",
+            "os.path.isdir",
+            "os.path.join",
+            "raiz.findall"
+          ]
+        },
+        {
+          "name": "_e_do_app",
+          "line": 330,
+          "parameters": [
+            "addon"
+          ],
+          "calls": [
+            "addon.startswith"
+          ]
+        },
+        {
+          "name": "_pastas_do_perfil_com_addon_de_terceiro",
+          "line": 336,
+          "parameters": [],
+          "calls": [
+            "any",
+            "nome.startswith",
+            "os.listdir",
+            "os.path.isdir",
+            "os.path.join",
+            "removidos.append",
+            "shutil.rmtree",
+            "sorted",
+            "xbmcvfs.translatePath",
+            "xbmcvfs.translatePath('special://home').rstrip"
+          ]
+        },
+        {
+          "name": "limpar_repositorios_de_terceiros",
+          "line": 368,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "', '.join",
+            "_esquecer_repositorios_no_banco",
+            "_pasta_de_addons_do_perfil",
+            "_pastas_do_perfil_com_addon_de_terceiro",
+            "arq.startswith",
+            "dependencias_obrigatorias",
+            "dict.fromkeys",
+            "jsonrpc",
+            "list",
+            "log",
+            "os.listdir",
+            "os.path.isdir",
+            "os.path.join",
+            "os.remove",
+            "removidos.append",
+            "removidos.extend",
+            "set",
+            "shutil.rmtree",
+            "sorted",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "_esquecer_repositorios_no_banco",
+          "line": 435,
+          "parameters": [
+            "removidos",
+            "log"
+          ],
+          "calls": [
+            "conexao.close",
+            "conexao.commit",
+            "conexao.execute",
+            "dbs.append",
+            "getattr",
+            "log",
+            "nome.endswith",
+            "nome.startswith",
+            "os.listdir",
+            "os.path.basename",
+            "os.path.isdir",
+            "os.path.join",
+            "pastas.append",
+            "sorted",
+            "sqlite3.connect",
+            "xbmcvfs.translatePath",
+            "xbmcvfs.translatePath('special://home').rstrip",
+            "xbmcvfs.translatePath(chave).rstrip"
+          ]
+        },
+        {
+          "name": "_dependencias_declaradas",
+          "line": 553,
+          "parameters": [
+            "base"
+          ],
+          "calls": [
+            "(item.get('optional') or '').lower",
+            "ET.parse",
+            "ET.parse(xml).getroot",
+            "exigidas.add",
+            "item.get",
+            "os.listdir",
+            "os.path.exists",
+            "os.path.isdir",
+            "os.path.join",
+            "raiz.findall",
+            "requires.findall",
+            "set",
+            "sorted"
+          ]
+        },
+        {
+          "name": "dependencias_obrigatorias",
+          "line": 577,
+          "parameters": [
+            "base"
+          ],
+          "calls": [
+            "_dependencias_declaradas",
+            "_dependencias_declaradas(base).items",
+            "_pasta_de_addons_do_perfil",
+            "set"
+          ]
+        },
+        {
+          "name": "limpar_addons_quebrados",
+          "line": 589,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "', '.join",
+            "_addon_esta_quebrado",
+            "_pasta_de_addons_do_perfil",
+            "dependencias_obrigatorias",
+            "log",
+            "os.listdir",
+            "os.path.isdir",
+            "os.path.join",
+            "removidos.append",
+            "shutil.rmtree",
+            "sorted"
+          ]
+        },
+        {
+          "name": "limpar_estagios_de_seed",
+          "line": 619,
+          "parameters": [],
+          "calls": [
+            "_remover_arvore",
+            "log",
+            "nome.startswith",
+            "raiz.rstrip",
+            "xbmcvfs.exists",
+            "xbmcvfs.listdir",
+            "xbmcvfs.translatePath"
+          ]
+        },
+        {
+          "name": "limpar_estado_interface",
+          "line": 648,
+          "parameters": [],
+          "calls": [
+            "janela.clearProperty",
+            "limpar_estagios_de_seed",
+            "log",
+            "xbmcgui.Window"
+          ]
+        },
+        {
+          "name": "_janela_atual",
+          "line": 674,
+          "parameters": [],
+          "calls": [
+            "(xbmc.getInfoLabel('System.CurrentWindow') or '').strip",
+            "(xbmc.getInfoLabel('System.CurrentWindow') or '').strip().lower",
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "esperar_addons_manager",
+          "line": 681,
+          "parameters": [
+            "monitor",
+            "log"
+          ],
+          "calls": [
+            "addon_manager_ready",
+            "log",
+            "monitor.abortRequested",
+            "monitor.waitForAbort"
+          ]
+        },
+        {
+          "name": "_tela_de_entrada_aberta",
+          "line": 713,
+          "parameters": [],
+          "calls": [
+            "_home_na_tela",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "_home_na_tela",
+          "line": 734,
+          "parameters": [],
+          "calls": [
+            "_janela_atual",
+            "xbmc.getCondVisibility"
+          ]
+        },
+        {
+          "name": "garantir_interface_inicial",
+          "line": 743,
+          "parameters": [
+            "monitor",
+            "log",
+            "espera"
+          ],
+          "calls": [
+            "_home_na_tela",
+            "_janela_atual",
+            "_tela_de_entrada_aberta",
+            "int",
+            "log",
+            "max",
+            "monitor.abortRequested",
+            "monitor.waitForAbort",
+            "time.sleep",
+            "time.time",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "write_report",
+          "line": 789,
+          "parameters": [
+            "home",
+            "report"
+          ],
+          "calls": [
+            "'\\n'.join",
+            "handle.write",
+            "log",
+            "open",
+            "os.makedirs",
+            "os.path.dirname",
+            "os.path.isdir",
+            "os.path.join",
+            "time.strftime"
+          ]
+        },
+        {
+          "name": "run_repair",
+          "line": 804,
+          "parameters": [
+            "show_dialogs"
+          ],
+          "calls": [
+            "'\\n'.join",
+            "enable_addons",
+            "len",
+            "log",
+            "repair.repair_profile",
+            "write_report",
+            "xbmc.executebuiltin",
+            "xbmcaddon.Addon",
+            "xbmcgui.Dialog",
+            "xbmcgui.Dialog().ok",
+            "xbmcvfs.translatePath"
+          ]
+        },
+        {
+          "name": "write_favourites",
+          "line": 830,
+          "parameters": [],
+          "calls": [
+            "ensure_favourites",
+            "len",
+            "log",
+            "xbmcvfs.translatePath"
+          ]
+        },
+        {
+          "name": "apply_navigation",
+          "line": 845,
+          "parameters": [],
+          "calls": [
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "_hero_livre",
+          "line": 859,
+          "parameters": [],
+          "calls": [
+            "bool",
+            "xbmc.getCondVisibility",
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "_posicao_hero",
+          "line": 872,
+          "parameters": [],
+          "calls": [
+            "int",
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "_avanca_hero",
+          "line": 879,
+          "parameters": [],
+          "calls": [
+            "_posicao_hero",
+            "time.sleep",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "rotate_hero",
+          "line": 890,
+          "parameters": [
+            "monitor",
+            "intervalo"
+          ],
+          "calls": [
+            "_avanca_hero",
+            "_hero_livre",
+            "_posicao_hero",
+            "getattr",
+            "monitor.abortRequested",
+            "monitor.waitForAbort",
+            "xbmc.executebuiltin",
+            "xbmc.log"
+          ]
+        },
+        {
+          "name": "apply_performance",
+          "line": 916,
+          "parameters": [],
+          "calls": [
+            "ensure_performance",
+            "log",
+            "result.get",
+            "xbmc.getInfoLabel",
+            "xbmcvfs.translatePath"
+          ]
+        },
+        {
+          "name": "repair_until_ready",
+          "line": 939,
+          "parameters": [
+            "monitor"
+          ],
+          "calls": [
+            "', '.join",
+            "log",
+            "monitor.abortRequested",
+            "monitor.waitForAbort",
+            "range",
+            "run_repair"
+          ]
+        },
+        {
+          "name": "_liberar_home_agora",
+          "line": 956,
+          "parameters": [
+            "log"
+          ],
+          "calls": [
+            "_janela_atual",
+            "log",
+            "time.sleep",
+            "xbmc.executebuiltin"
+          ]
+        },
+        {
+          "name": "_preparar_em_segundo_plano",
+          "line": 979,
+          "parameters": [
+            "monitor"
+          ],
+          "calls": [
+            "', '.join",
+            "apply_navigation",
+            "apply_performance",
+            "enable_addons",
+            "ensure_home_nodes",
+            "ensure_skin",
+            "esperar_addons_manager",
+            "garantir_menu",
+            "home_xml_candidates",
+            "log",
+            "os.path.join",
+            "repair_until_ready",
+            "silenciar_avisos_brazuca",
+            "thread.start",
+            "threading.Thread",
+            "write_favourites",
+            "xbmc.executebuiltin",
+            "xbmcvfs.translatePath"
+          ]
+        },
+        {
+          "name": "garantir_perfil_sem_terceiros",
+          "line": 1040,
+          "parameters": [
+            "monitor",
+            "log"
+          ],
+          "calls": [
+            "', '.join",
+            "_pasta_de_addons_do_perfil",
+            "len",
+            "limpar_addons_quebrados",
+            "limpar_repositorios_de_terceiros",
+            "log",
+            "monitor.abortRequested",
+            "monitor.waitForAbort",
+            "os.listdir",
+            "os.path.isdir",
+            "range",
+            "sorted"
+          ]
+        },
+        {
+          "name": "vigiar_addons_que_voltam",
+          "line": 1069,
+          "parameters": [
+            "monitor",
+            "log"
+          ],
+          "calls": [
+            "', '.join",
+            "_pasta_de_addons_do_perfil",
+            "limpar_repositorios_de_terceiros",
+            "log",
+            "monitor.abortRequested",
+            "monitor.waitForAbort",
+            "os.listdir",
+            "os.path.isdir",
+            "set",
+            "sorted",
+            "vistos.update"
+          ]
+        },
+        {
+          "name": "main",
+          "line": 1093,
+          "parameters": [],
+          "calls": [
+            "', '.join",
+            "_liberar_home_agora",
+            "_preparar_em_segundo_plano",
+            "_tela_de_entrada_aberta",
+            "abertura.start",
+            "apply_navigation",
+            "apply_performance",
+            "apply_silencio",
+            "enable_addons",
+            "ensure_home_nodes",
+            "ensure_skin",
+            "esperar_addons_manager",
+            "garantir_menu",
+            "garantir_perfil_sem_terceiros",
+            "getattr",
+            "home_xml_candidates",
+            "len",
+            "limpar_estado_interface",
+            "log",
+            "monitor.abortRequested",
+            "monitor.waitForAbort",
+            "os.path.join",
+            "repair_until_ready",
+            "rodar_validacao_navegacao",
+            "rotacao.start",
+            "run_repair",
+            "sanear_epg_brazuca_no_disco",
+            "silenciar_avisos_brazuca",
+            "smart_ads.explicar_anuncio_tv",
+            "smart_ads.iniciar_monitor",
+            "smart_ads.publicar_perfil",
+            "threading.Thread",
+            "threading.Thread(target=checar_navegacao, name='nav-check', daemon=True).start",
+            "usar_vast_fn",
+            "vigia.start",
+            "vigia_addons.start",
+            "write_favourites",
+            "xbmc.Monitor",
+            "xbmc.executebuiltin",
+            "xbmcvfs.translatePath"
+          ]
+        }
+      ]
+    },
+    "ads_admob.py": {
+      "sha256": "6a5281b10d12487f81f18045836506e6fe1851565d4cedf1baed5019f989a05a",
+      "imports": [],
+      "functions": [
+        {
+          "name": "enabled",
+          "line": 13,
+          "parameters": [],
+          "calls": []
+        }
+      ]
+    },
+    "ad_return.py": {
+      "sha256": "e5e92999e9e200476e55ac9d4a6000fb9ad8afb2afd90a1650d79d52731ed112",
+      "imports": [
+        "__future__",
+        "ads_regra",
+        "ao_vivo",
+        "json",
+        "threading",
+        "time",
+        "xbmc"
+      ],
+      "functions": [
+        {
+          "name": "_rpc",
+          "line": 39,
+          "parameters": [
+            "method"
+          ],
+          "calls": [
+            "RuntimeError",
+            "json.dumps",
+            "json.loads",
+            "xbmc.executeJSONRPC"
+          ]
+        },
+        {
+          "name": "_video_id",
+          "line": 47,
+          "parameters": [],
+          "calls": [
+            "_rpc",
+            "player.get"
+          ]
+        },
+        {
+          "name": "_canal",
+          "line": 54,
+          "parameters": [],
+          "calls": [
+            "xbmc.getInfoLabel"
+          ]
+        },
+        {
+          "name": "_ao_vivo",
+          "line": 65,
+          "parameters": [
+            "caminho"
+          ],
+          "calls": [
+            "ao_vivo.eh_ao_vivo",
+            "bool"
+          ]
+        },
+        {
+          "name": "_url_base",
+          "line": 74,
+          "parameters": [
+            "caminho"
+          ],
+          "calls": [
+            "ao_vivo.extrair_url_proxy",
+            "str",
+            "str(caminho or '').strip",
+            "texto.split",
+            "texto.split('|', 1)[0].strip"
+          ]
+        }
+      ]
+    }
+  },
+  "runtime_constants_not_legacy_comments": {
+    "ads_regra.py": {
+      "INTERVALO": 0
+    },
+    "ads_vast.py": {
+      "TEMPO_MAXIMO_ANUNCIO": 45,
+      "ESPERA_INICIO": 10,
+      "TIMEOUT_HTTP": 8,
+      "PROFUNDIDADE_WRAPPER": 2,
+      "VAST_TAG_PADRAO": "https://vast.yomeno.xyz/vast?spot_id=1508180"
+    },
+    "smart_ads.py": {
+      "MOTOR_VAST": "vast"
+    }
+  },
+  "all_contract_checks_passed": true,
+  "runtime_service_or_provider_success_claimed": false
+}
